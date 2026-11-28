@@ -189,6 +189,7 @@ $$
 - [ ] No em dashes, no `$` used for currency, curly apostrophes.
 - [ ] The answer is independently verified (by hand, and with a quick script or Monte Carlo check where practical).
 - [ ] The file ends with `</details>` and a newline.
+- [ ] The question was checked against every note in `JS/` and handled as Section 8 describes (skip, variant, merged part, or new note with a pointer).
 
 ---
 
@@ -247,3 +248,71 @@ $$
 
 </details>
 ```
+
+---
+
+## 8. Handling duplicate and similar questions
+
+Many question banks repeat the same puzzle with new wording or new numbers. Before writing a note, compare the question with **every** note already in `JS/`, and with the other questions in the same batch. Then put it in one of the four categories below.
+
+### 8.1 Classify the question
+
+| Category | Test | Action |
+|---|---|---|
+| **Exact duplicate** | Same setup and same answer, even if reworded. This includes the complement of an existing question when the answer is identical (for example, “odd number of heads” vs. “even number of heads”, both $\frac12$). | Do not write a note. Record the skip (see 8.5). |
+| **Similar: new numbers** | Same setup and same method; only the numbers change, or the question asks for a different form of the same result. | Merge it as a variant (8.2 or 8.3). |
+| **Related: different method** | Same theme or objects, but solving it needs a different idea. | Write a separate note and add a one-line pointer to the related note (8.4). |
+| **Unrelated** | None of the above. | Write a normal note. |
+
+Judge by **method**, not by surface details. Two die-reroll games are related, not similar, if one allows a single reroll (one comparison) and the other allows unlimited rerolls (a stopping-rule optimization). When in doubt between “similar” and “related”, choose “related” and write a separate note: merging two different methods makes a note harder to follow.
+
+### 8.2 Merging a variant into an existing note
+
+When the similar question matches a note already in `JS/`:
+
+1. **Back up first.** Copy the folder before editing existing notes, for example `cp -Rp JS JS_backup_YYYY-MM-DD`, and confirm the copy matches.
+2. **Only add text.** Never change or remove the existing Question, Hint or Result text.
+3. Add three pieces:
+   - **Question:** a paragraph after the assumptions, starting with `**Variant:**`, that states the new version in full.
+   - **Hint:** one extra numbered hint at the end, starting with `**Variant:**`, saying what changes in the method.
+   - **Result:** one extra final step, `### N. Variant: <short description>`, with the full working and a `\boxed{}` answer, and a sentence on how and why the answer differs from the original.
+4. Keep the closing line `Try these steps before revealing the solution.` and the `</details>` ending in place.
+5. After editing, diff against the backup and confirm that only lines were added.
+
+### 8.3 Merging similar questions that are all new
+
+When two or more new questions are similar to each other but not to an existing note, write **one multi-part note**:
+
+- Name the file after one of the source questions.
+- List each question as a numbered part in the Question section, following the multi-part rules in Section 3.
+- Start each hint with a bold label matching its part.
+- Open the Result with a summary table of every part’s answer.
+- Prefer a general formula when the parts differ only in a parameter (for example, $\mathbb E|X-Y|=\frac{n^2-1}{3n}$ for $n$-sided dice), then apply it to each part.
+
+If a source question has several unrelated parts, split it: put each part in the note it belongs to, and add a sentence in the Question saying where the other part is solved.
+
+### 8.4 Pointing to a related note
+
+When a new note is related to an existing one but uses a different method, add one sentence at the end of the Question section, for example:
+
+> A related existing note, Blue Cube Mystery, conditions on five unpainted faces instead of one painted face.
+
+Refer to notes by their title, not their filename. If the comparison is instructive, a closing step may also explain how the two methods differ.
+
+### 8.5 Recording decisions
+
+Report every skip and merge to the user, naming the question and the existing note it matches. Keep the list of pulled questions (for example `missing_questions.md`) up to date, so that skipped questions are not mistaken for questions that still need a note.
+
+### 8.6 Examples
+
+| Question | Existing or new note | Category | Action taken |
+|---|---|---|---|
+| hidden-color-paradox | Blue Cube Mystery | Exact duplicate | Skipped |
+| odd-coin-flips | Flip Symmetry | Exact duplicate (complement, same answer) | Skipped |
+| digit-multiplier-quest | Digit Jigsaw Quest | Exact duplicate (reworded) | Skipped |
+| heads-prediction-puzzle | Biased Coin Puzzle | Similar: 100 coins instead of 1000 | Variant added |
+| double-month-puzzle | Birthday Bonanza | Similar: 2 people instead of 5 | Variant added |
+| penny-payout-puzzle | Max Stone Product | Similar: 100 instead of 20 | Variant added |
+| dice-difference-dream | Dice Delta Dance (new) | Similar: 30-sided instead of 6-sided | Merged as part 2 |
+| dicey-decisions | Optimal Die Strategy | Related: one reroll vs. unlimited | Separate note with pointer |
+| cubed-color-chance | Blue Cube Mystery | Related: different observation | Separate note with pointer |

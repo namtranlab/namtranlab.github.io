@@ -6,6 +6,8 @@ Suppose you have 20 stones, and you can place these stones into groups of any si
 
 All stones must be used, and each group must contain a positive integer number of stones.
 
+**Variant:** You have 100 pennies instead, organized into stacks, and your payout is the product of the stack sizes. For example, stacks of 10, 20 and 70 pay $10\cdot20\cdot70=14000$. The best arrangement pays $a\cdot b^c$, where $a$ and $b$ are coprime. Determine $abc$.
+
 ## Hint
 
 1. Can a group of size 1 help maximize a product? Compare keeping it separate with combining it with another group.
@@ -13,6 +15,7 @@ All stones must be used, and each group must contain a positive integer number o
 3. A group of size 4 can be replaced by two groups of size 2 without changing the score.
 4. Compare three groups of size 2 with two groups of size 3. Both use six stones.
 5. Use these observations to build an optimal grouping whose sizes sum to 20.
+6. **Variant:** The same rules apply to 100 pennies. What remainder does 100 leave when divided by 3, and how should that remainder be handled?
 
 Try these steps before revealing the solution.
 
@@ -100,5 +103,27 @@ Therefore, the optimal choice is $a=1$ and $b=6$:
 $$
 \boxed{\text{Maximum score}=2\cdot3^6=1458}.
 $$
+
+### 6. Variant: 100 pennies
+
+Steps 1 through 4 do not depend on the total, so the best arrangement again uses only stacks of 3 with at most two stacks of 2. Now we need $2a+3b=100$ with $a\in\{0,1,2\}$:
+
+- If $a=0$, 100 is not divisible by 3.
+- If $a=1$, the remaining 98 is not divisible by 3.
+- If $a=2$, the remaining 96 forms 32 stacks of 3.
+
+The maximum payout is therefore
+
+$$
+2^2\cdot3^{32}=4\cdot3^{32}.
+$$
+
+In the form $a\cdot b^c$ with $a$ and $b$ coprime, $a=4$, $b=3$ and $c=32$, so
+
+$$
+\boxed{abc=4\times3\times32=384}.
+$$
+
+The two stacks of 2 could equally be one stack of 4. Either way, the remainder of 1 when dividing by 3 is absorbed by turning a $3+1$ into $2+2$, since $2\cdot2>3\cdot1$.
 
 </details>

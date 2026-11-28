@@ -4,11 +4,14 @@
 
 Suppose you have a gathering of people. What is the smallest number you must have in that room so that, no matter how birthdays are distributed, there will definitely be five people born in the same month?
 
+**Variant:** What is the least number of people needed in a group so that at least two of them have their birthday in the same month?
+
 ## Hint
 
 1. Group people according to their birth month. How many groups are there?
 2. To avoid having five people in any one group, how many people can each group contain at most?
 3. Find the largest total that could still avoid five people sharing a birth month. Then consider what happens when one more person enters.
+4. **Variant:** Repeat the same argument when the goal is only two people sharing a month. How many people can each month hold before the condition is forced?
 
 Try these steps before revealing the solution.
 
@@ -48,5 +51,21 @@ $$
 $$
 
 No assumption about how likely each birth month is is needed. The conclusion holds for every possible distribution of birthdays.
+
+### 4. Variant: two people in the same month
+
+To avoid two people sharing a birth month, each month can contain at most **1 person**. So 12 people, one born in each month, do not guarantee a match.
+
+A 13th person must share a month with someone, because 13 people cannot fit into 12 months with at most one per month. In general, guaranteeing $k$ people in the same month requires
+
+$$
+12(k-1)+1
+$$
+
+people. For $k=2$ this gives
+
+$$
+\boxed{13}.
+$$
 
 </details>
