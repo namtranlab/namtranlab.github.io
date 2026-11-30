@@ -31,8 +31,7 @@ DESCRIPTION = ("Interview-style probability and logic puzzles as flashcards. "
                "Pick a question, then reveal hints one at a time or the full solution.")
 
 # One post holds every deck. Its filename sets the URL
-# (/blog/2026/probability-flashcards/). The old address redirects there via
-# _pages/redirect-jane-street-flashcards.html.
+# (/blog/2026/probability-flashcards/).
 OUT = HERE.parent / "2026-11-28-probability-flashcards.md"
 TITLE = "Quant Interview Probability Flashcards"
 DATE = "2026-11-28"
