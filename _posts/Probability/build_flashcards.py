@@ -5,7 +5,7 @@ Usage (from anywhere):
     python3 _posts/Probability/build_flashcards.py
 
 Every entry in DECKS (JS/ as "Jane Street", Citadel/ as "Citadel") becomes a
-deck in one hidden post, _posts/2026-11-28-jane-street-probability-flashcards.md,
+deck in one hidden post, _posts/2026-11-28-probability-flashcards.md,
 with a deck selector on the page. To add a firm, add one line to DECKS.
 Files in a folder that are not notes (no `## Question` section, such as
 citadel_questions.md) are skipped. Re-run the script after adding or editing
@@ -30,9 +30,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 DESCRIPTION = ("Interview-style probability and logic puzzles as flashcards. "
                "Pick a question, then reveal hints one at a time or the full solution.")
 
-# One post holds every deck. Its filename keeps the original URL
-# (/blog/2026/jane-street-probability-flashcards/) so existing links still work.
-OUT = HERE.parent / "2026-11-28-jane-street-probability-flashcards.md"
+# One post holds every deck. Its filename sets the URL
+# (/blog/2026/probability-flashcards/). The old address redirects there via
+# _pages/redirect-jane-street-flashcards.html.
+OUT = HERE.parent / "2026-11-28-probability-flashcards.md"
 TITLE = "Quant Interview Probability Flashcards"
 DATE = "2026-11-28"
 
