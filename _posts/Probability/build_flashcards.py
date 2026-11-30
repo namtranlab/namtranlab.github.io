@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Build the hidden flashcard blog post from the puzzle notes in JS/.
+"""Build the hidden flashcard blog post from the puzzle notes.
 
 Usage (from anywhere):
     python3 _posts/Probability/build_flashcards.py
 
-Reads every JS/*.md note (format described in agent.md) and writes
-_posts/2026-11-28-jane-street-probability-flashcards.md. Re-run it after
-adding or editing notes. The output file is generated: edit the notes or
-this script, not the post.
+Every entry in DECKS (JS/ as "Jane Street", Citadel/ as "Citadel") becomes a
+deck in one hidden post, _posts/2026-11-28-jane-street-probability-flashcards.md,
+with a deck selector on the page. To add a firm, add one line to DECKS.
+Files in a folder that are not notes (no `## Question` section, such as
+citadel_questions.md) are skipped. Re-run the script after adding or editing
+notes. The output file is generated: edit the notes or this script, not the
+post.
 
 What it converts:
 - Inline math `$x$` becomes `$$x$$`, because the site's kramdown/MathJax setup
@@ -23,16 +26,32 @@ import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-NOTES = HERE / "JS"
-OUT = HERE.parent / "2026-11-28-jane-street-probability-flashcards.md"
 
+DESCRIPTION = ("Interview-style probability and logic puzzles as flashcards. "
+               "Pick a question, then reveal hints one at a time or the full solution.")
+
+# One post holds every deck. Its filename keeps the original URL
+# (/blog/2026/jane-street-probability-flashcards/) so existing links still work.
+OUT = HERE.parent / "2026-11-28-jane-street-probability-flashcards.md"
+TITLE = "Quant Interview Probability Flashcards"
+DATE = "2026-11-28"
+
+# (notes folder, deck key, deck label, card id prefix). Jane Street ids have no
+# prefix so earlier links such as #coin-clash keep working.
+DECKS = [
+    (HERE / "JS", "jane-street", "Jane Street", ""),
+    (HERE / "Citadel", "citadel", "Citadel", "citadel-"),
+]
+
+# @@TITLE@@, @@DESCRIPTION@@ and @@DATE@@ are filled in per deck (the CSS
+# below contains braces, so str.format is not used).
 FRONT_MATTER = """---
 layout: distill
-title: "Jane Street Probability Flashcards"
-description: Interview-style probability and logic puzzles as flashcards. Pick a question, then reveal hints one at a time or the full solution.
+title: "@@TITLE@@"
+description: @@DESCRIPTION@@
 tags: Probability Quant Interview Puzzles
 giscus_comments: false
-date: 2026-11-28
+date: @@DATE@@
 featured: false
 hidden: true  # exclude from the paginated /blog/ list; the post URL still works
 
@@ -45,6 +64,7 @@ authors:
 _styles: >
   .fc-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 1.25rem; padding: 0.75rem 1rem; background: #f0f4ff; border: 0.5px solid #d6defa; border-radius: 10px; }
   .fc-toolbar select { flex: 1 1 16rem; min-width: 0; padding: 0.4rem 0.5rem; border: 1px solid #c7d2f5; border-radius: 6px; background: #fff; font-size: 0.9rem; }
+  .fc-toolbar select.fc-deck { flex: 0 0 auto; font-weight: 600; }
   .fc-counter { font-size: 0.8rem; color: #555; white-space: nowrap; }
   .fc-btn { border: 1px solid #5b7de8; background: #fff; color: #3c5bd0; border-radius: 6px; padding: 0.35rem 0.8rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
   .fc-btn:hover { background: #e4eaff; }
@@ -76,7 +96,7 @@ _styles: >
 SCRIPT = """
 <script>
 (function () {
-  var cards, select, counter, current = 0;
+  var all, cards = [], select, deckSel, counter, current = 0;
 
   function hintItems(card) {
     return card.querySelectorAll('.fc-hint li');
@@ -128,28 +148,56 @@ SCRIPT = """
   }
 
   function show(i) {
+    if (!cards.length) return;
     current = (i + cards.length) % cards.length;
-    cards.forEach(function (c, k) {
-      if (k === current) { c.classList.add('active'); } else if (c.classList.contains('active')) { c.classList.remove('active'); resetCard(c); }
+    all.forEach(function (c) {
+      if (c === cards[current]) { c.classList.add('active'); } else if (c.classList.contains('active')) { c.classList.remove('active'); resetCard(c); }
     });
     select.value = String(current);
     counter.textContent = (current + 1) + ' / ' + cards.length;
     if (history.replaceState) history.replaceState(null, '', '#' + cards[current].id);
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    cards = Array.prototype.slice.call(document.querySelectorAll('.fc-card'));
-    select = document.getElementById('fc-select');
-    counter = document.getElementById('fc-counter');
-    if (!cards.length) return;
-    cards.forEach(function (card, k) {
+  // Show only the cards of one deck ('all' for every deck) and rebuild the question list.
+  function setDeck(deck, keepId) {
+    deckSel.value = deck;
+    cards = all.filter(function (c) { return deck === 'all' || c.getAttribute('data-deck') === deck; });
+    select.innerHTML = '';
+    cards.forEach(function (c, k) {
       var opt = document.createElement('option');
       opt.value = String(k);
-      opt.textContent = (k + 1) + '. ' + card.getAttribute('data-title');
+      opt.textContent = (k + 1) + '. ' + (deck === 'all' ? '[' + c.getAttribute('data-deck-label') + '] ' : '') + c.getAttribute('data-title');
       select.appendChild(opt);
+    });
+    var start = 0;
+    cards.forEach(function (c, k) { if (c.id === keepId) start = k; });
+    show(start);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    all = Array.prototype.slice.call(document.querySelectorAll('.fc-card'));
+    select = document.getElementById('fc-select');
+    deckSel = document.getElementById('fc-deck');
+    counter = document.getElementById('fc-counter');
+    if (!all.length) return;
+    var decks = [], labels = {}, counts = {};
+    all.forEach(function (card) {
+      var d = card.getAttribute('data-deck');
+      if (!(d in counts)) { decks.push(d); counts[d] = 0; labels[d] = card.getAttribute('data-deck-label'); }
+      counts[d]++;
       card.querySelector('.fc-hint-btn').addEventListener('click', function () { nextHint(card); });
       card.querySelector('.fc-sol-btn').addEventListener('click', function () { toggleSolution(card); });
       resetCard(card);
+    });
+    [['all', 'All decks (' + all.length + ')']].concat(decks.map(function (d) { return [d, labels[d] + ' (' + counts[d] + ')']; }))
+      .forEach(function (o) {
+        var opt = document.createElement('option');
+        opt.value = o[0]; opt.textContent = o[1];
+        deckSel.appendChild(opt);
+      });
+    deckSel.addEventListener('change', function () {
+      var cur = cards[current];
+      setDeck(deckSel.value, cur ? cur.id : null);
     });
     select.addEventListener('change', function () { show(parseInt(select.value, 10)); });
     document.getElementById('fc-prev').addEventListener('click', function () { show(current - 1); });
@@ -168,9 +216,7 @@ SCRIPT = """
       else if (e.key === 's' || e.key === 'S') toggleSolution(cards[current]);
       else if (e.key === 'r' || e.key === 'R') document.getElementById('fc-random').click();
     });
-    var start = 0, hash = window.location.hash.slice(1);
-    cards.forEach(function (c, k) { if (c.id === hash) start = k; });
-    show(start);
+    setDeck('all', window.location.hash.slice(1));
   });
 })();
 </script>
@@ -178,6 +224,7 @@ SCRIPT = """
 
 TOOLBAR = """
 <div class="fc-toolbar">
+  <select id="fc-deck" class="fc-deck" aria-label="Choose a deck"></select>
   <button type="button" class="fc-btn" id="fc-prev" aria-label="Previous question">&#8592; Prev</button>
   <select id="fc-select" aria-label="Choose a question"></select>
   <button type="button" class="fc-btn" id="fc-next" aria-label="Next question">Next &#8594;</button>
@@ -266,17 +313,17 @@ def build_solution(result, slug):
     return result.strip("\n")
 
 
-def card(note_path, index):
+def card(note_path, index, deck, label, id_prefix):
     text = note_path.read_text(encoding="utf-8")
     title = text.split("\n", 1)[0].lstrip("# ").strip()
-    slug = note_path.stem.replace("_", "-")
+    slug = id_prefix + note_path.stem.replace("_", "-")
     question = convert_math(section(text, "Question", "Hint"))
     hint = convert_math(build_hint(section(text, "Hint", "Result")))
     solution = convert_math(build_solution(section(text, "Result", None), slug))
     title_attr = title.replace('"', "&quot;")
     return f"""
-<div class="fc-card" id="{slug}" data-title="{title_attr}">
-<div class="fc-head"><span class="fc-badge">Q{index}</span><span class="fc-title">{title}</span></div>
+<div class="fc-card" id="{slug}" data-title="{title_attr}" data-deck="{deck}" data-deck-label="{label}">
+<div class="fc-head"><span class="fc-badge">{label} {index}</span><span class="fc-title">{title}</span></div>
 <div class="fc-question" markdown="1">
 
 {question}
@@ -302,18 +349,29 @@ def card(note_path, index):
 """
 
 
+def is_note(path):
+    """A note has the agent.md sections; other files in the folder are skipped."""
+    return re.search(r"^## Question\s*$", path.read_text(encoding="utf-8"), re.M) is not None
+
+
 def main():
-    notes = sorted(NOTES.glob("*.md"), key=lambda p: p.read_text(encoding="utf-8").split("\n", 1)[0].lower())
-    if not notes:
-        sys.exit("no notes found in " + str(NOTES))
-    parts = [FRONT_MATTER, SCRIPT, TOOLBAR]
-    for i, p in enumerate(notes, 1):
-        try:
-            parts.append(card(p, i))
-        except ValueError as e:
-            sys.exit(f"{p.name}: {e}")
+    front = (FRONT_MATTER.replace("@@TITLE@@", TITLE)
+             .replace("@@DESCRIPTION@@", DESCRIPTION)
+             .replace("@@DATE@@", DATE))
+    parts = [front, SCRIPT, TOOLBAR]
+    for folder, deck, label, id_prefix in DECKS:
+        notes = sorted((p for p in folder.glob("*.md") if is_note(p)),
+                       key=lambda p: p.read_text(encoding="utf-8").split("\n", 1)[0].lower())
+        if not notes:
+            sys.exit("no notes found in " + str(folder))
+        for i, p in enumerate(notes, 1):
+            try:
+                parts.append(card(p, i, deck, label, id_prefix))
+            except ValueError as e:
+                sys.exit(f"{folder.name}/{p.name}: {e}")
+        print(f"{label}: {len(notes)} cards")
     OUT.write_text("\n".join(parts).rstrip("\n") + "\n", encoding="utf-8")
-    print(f"wrote {OUT} with {len(notes)} cards")
+    print(f"wrote {OUT}")
 
 
 if __name__ == "__main__":
