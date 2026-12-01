@@ -1,12 +1,12 @@
 # agent.md: Writing Guide for Probability Puzzle Posts
 
-This guide sets the format and writing style for every puzzle post in this folder. Follow it exactly when adding a new post, so it matches the existing 20 posts in `JS/`.
+This guide sets the format and writing style for every puzzle post in this folder. Follow it exactly when adding a new post, so it matches the existing notes in `Combined/`.
 
 ---
 
 ## 1. Files and naming
 
-- **Location:** `JS/` (one puzzle per file).
+- **Location:** `Combined/` (one puzzle per file, or one group of similar puzzles as a multi-part note). Each note also carries an `Asked at:` line naming the firm or firms and a `Difficulty:` line (Easy, Medium or Hard; see `Combined/combined_index.md`).
 - **Filename:** short, playful, `snake_case`, two or three words, `.md` extension. The name is about the puzzle's theme, not its answer.
   - Examples: `bacterial_roulette.md`, `card_flip_maximizer.md`, `bearly_catching_five.md`, `binary_fifteen_quest.md`.
 - **Title (H1):** the filename in Title Case, with spaces instead of underscores: `bacterial_roulette.md` → `# Bacterial Roulette`.
@@ -189,7 +189,7 @@ $$
 - [ ] No em dashes, no `$` used for currency, curly apostrophes.
 - [ ] The answer is independently verified (by hand, and with a quick script or Monte Carlo check where practical).
 - [ ] The file ends with `</details>` and a newline.
-- [ ] The question was checked against every note in `JS/` and handled as Section 8 describes (skip, variant, merged part, or new note with a pointer).
+- [ ] The question was checked against every note in `Combined/` and handled as Section 8 describes (skip, variant, merged part, or new note with a pointer).
 
 ---
 
@@ -253,7 +253,7 @@ $$
 
 ## 8. Handling duplicate and similar questions
 
-Many question banks repeat the same puzzle with new wording or new numbers. Before writing a note, compare the question with **every** note already in `JS/`, and with the other questions in the same batch. Then put it in one of the four categories below.
+Many question banks repeat the same puzzle with new wording or new numbers. Before writing a note, compare the question with **every** note already in `Combined/`, and with the other questions in the same batch. Then put it in one of the four categories below.
 
 ### 8.1 Classify the question
 
@@ -268,9 +268,9 @@ Judge by **method**, not by surface details. Two die-reroll games are related, n
 
 ### 8.2 Merging a variant into an existing note
 
-When the similar question matches a note already in `JS/`:
+When the similar question matches a note already in `Combined/`:
 
-1. **Back up first.** Copy the folder before editing existing notes, for example `cp -Rp JS JS_backup_YYYY-MM-DD`, and confirm the copy matches.
+1. **Back up first.** Copy the folder before editing existing notes, for example `cp -Rp Combined Combined_backup_YYYY-MM-DD`, and confirm the copy matches.
 2. **Only add text.** Never change or remove the existing Question, Hint or Result text.
 3. Add three pieces:
    - **Question:** a paragraph after the assumptions, starting with `**Variant:**`, that states the new version in full.

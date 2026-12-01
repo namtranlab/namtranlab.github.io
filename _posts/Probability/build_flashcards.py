@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-"""Build the hidden flashcard blog posts from the puzzle notes.
+"""Build the hidden flashcard blog post from the puzzle notes.
 
 Usage (from anywhere):
     python3 _posts/Probability/build_flashcards.py
 
-It writes two hidden posts:
-- By firm: every entry in DECKS (JS/ "Jane Street", Citadel/ "Citadel",
-  Optiver/ "Optiver") is a deck in _posts/2026-11-28-probability-flashcards.md.
-  To add a firm, add one line to DECKS.
-- By difficulty: the merged notes in Combined/ are split into Easy, Medium and
-  Hard decks by their `Difficulty:` line, in
-  _posts/2026-12-01-probability-flashcards-by-difficulty.md.
-Files in a folder that are not notes (no `## Question` section, such as
-citadel_questions.md) are skipped. Re-run the script after adding or editing
+The notes in Combined/ are split into Easy, Medium and Hard decks by their
+`Difficulty:` line, in one hidden post,
+_posts/2026-12-01-probability-flashcards-by-difficulty.md, with a deck
+selector on the page.
+
+Files that are not notes (no `## Question` section, such as
+combined_index.md) are skipped. Re-run the script after adding or editing
 notes. The output file is generated: edit the notes or this script, not the
 post.
 
@@ -34,22 +32,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 DESCRIPTION = ("Interview-style probability and logic puzzles as flashcards. "
                "Pick a question, then reveal hints one at a time or the full solution.")
 
-# One post holds every deck. Its filename sets the URL
-# (/blog/2026/probability-flashcards/).
-OUT = HERE.parent / "2026-11-28-probability-flashcards.md"
-TITLE = "Quant Interview Probability Flashcards"
-DATE = "2026-11-28"
-
-# (notes folder, deck key, deck label, card id prefix). Jane Street ids have no
-# prefix so earlier links such as #coin-clash keep working.
-DECKS = [
-    (HERE / "JS", "jane-street", "Jane Street", ""),
-    (HERE / "Citadel", "citadel", "Citadel", "citadel-"),
-    (HERE / "Optiver", "optiver", "Optiver", "optiver-"),
-]
-
-# A second post groups the merged Combined/ notes into Easy, Medium and Hard
-# decks, using each note's `Difficulty:` line
+# The post groups the Combined/ notes into Easy, Medium and Hard decks, using
+# each note's `Difficulty:` line
 # (/blog/2026/probability-flashcards-by-difficulty/).
 COMBINED = HERE / "Combined"
 LEVELS = ["Easy", "Medium", "Hard"]
@@ -378,22 +362,6 @@ def front_matter(title, date):
             .replace("@@DATE@@", date))
 
 
-def build_firm_post():
-    parts = [front_matter(TITLE, DATE), SCRIPT, TOOLBAR]
-    for folder, deck, label, id_prefix in DECKS:
-        notes = sorted_notes(p for p in folder.glob("*.md") if is_note(p))
-        if not notes:
-            sys.exit("no notes found in " + str(folder))
-        for i, p in enumerate(notes, 1):
-            try:
-                parts.append(card(p, i, deck, label, id_prefix))
-            except ValueError as e:
-                sys.exit(f"{folder.name}/{p.name}: {e}")
-        print(f"{label}: {len(notes)} cards")
-    OUT.write_text("\n".join(parts).rstrip("\n") + "\n", encoding="utf-8")
-    print(f"wrote {OUT}")
-
-
 def build_difficulty_post():
     """One deck per difficulty, from the Combined/ notes' `Difficulty:` lines."""
     notes = [p for p in COMBINED.glob("*.md") if is_note(p)]
@@ -416,7 +384,6 @@ def build_difficulty_post():
 
 
 def main():
-    build_firm_post()
     build_difficulty_post()
 
 

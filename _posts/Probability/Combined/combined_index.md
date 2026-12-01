@@ -1,6 +1,6 @@
 # Combined Notes Index
 
-This folder combines the Jane Street (`../JS/`), Citadel (`../Citadel/`) and Optiver (`../Optiver/`) notes. The firm folders are unchanged; this folder is a merged copy.
+This folder combines the notes that were first written per firm, in the Jane Street (`JS/`), Citadel (`Citadel/`) and Optiver (`Optiver/`) folders. Those folders were removed on 2026-12-01 and remain in the git history; this folder is now the only copy. Questions still missing are listed in `../missing_questions.md`.
 
 - **Merged notes (18):** similar questions from different firms are combined into one multi-part note, with each part labeled by firm. Similar means the same method, as in `../agent.md` Section 8.
 - **Copied notes (117):** every other note is copied unchanged, with an `Asked at:` line naming the firm or firms. Questions asked at several firms list all of them.
