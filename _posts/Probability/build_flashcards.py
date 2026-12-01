@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Build the hidden flashcard blog post from the puzzle notes.
+"""Build the hidden flashcard blog posts from the puzzle notes.
 
 Usage (from anywhere):
     python3 _posts/Probability/build_flashcards.py
 
-Every entry in DECKS (JS/ "Jane Street", Citadel/ "Citadel", Optiver/ "Optiver") is a
-deck in one hidden post, _posts/2026-11-28-probability-flashcards.md,
-with a deck selector on the page. To add a firm, add one line to DECKS.
+It writes two hidden posts:
+- By firm: every entry in DECKS (JS/ "Jane Street", Citadel/ "Citadel",
+  Optiver/ "Optiver") is a deck in _posts/2026-11-28-probability-flashcards.md.
+  To add a firm, add one line to DECKS.
+- By difficulty: the merged notes in Combined/ are split into Easy, Medium and
+  Hard decks by their `Difficulty:` line, in
+  _posts/2026-12-01-probability-flashcards-by-difficulty.md.
 Files in a folder that are not notes (no `## Question` section, such as
 citadel_questions.md) are skipped. Re-run the script after adding or editing
 notes. The output file is generated: edit the notes or this script, not the
@@ -43,6 +47,15 @@ DECKS = [
     (HERE / "Citadel", "citadel", "Citadel", "citadel-"),
     (HERE / "Optiver", "optiver", "Optiver", "optiver-"),
 ]
+
+# A second post groups the merged Combined/ notes into Easy, Medium and Hard
+# decks, using each note's `Difficulty:` line
+# (/blog/2026/probability-flashcards-by-difficulty/).
+COMBINED = HERE / "Combined"
+LEVELS = ["Easy", "Medium", "Hard"]
+DIFFICULTY_OUT = HERE.parent / "2026-12-01-probability-flashcards-by-difficulty.md"
+DIFFICULTY_TITLE = "Probability Flashcards by Difficulty"
+DIFFICULTY_DATE = "2026-12-01"
 
 # @@TITLE@@, @@DESCRIPTION@@ and @@DATE@@ are filled in per deck (the CSS
 # below contains braces, so str.format is not used).
@@ -355,14 +368,20 @@ def is_note(path):
     return re.search(r"^## Question\s*$", path.read_text(encoding="utf-8"), re.M) is not None
 
 
-def main():
-    front = (FRONT_MATTER.replace("@@TITLE@@", TITLE)
-             .replace("@@DESCRIPTION@@", DESCRIPTION)
-             .replace("@@DATE@@", DATE))
-    parts = [front, SCRIPT, TOOLBAR]
+def sorted_notes(paths):
+    return sorted(paths, key=lambda p: p.read_text(encoding="utf-8").split("\n", 1)[0].lower())
+
+
+def front_matter(title, date):
+    return (FRONT_MATTER.replace("@@TITLE@@", title)
+            .replace("@@DESCRIPTION@@", DESCRIPTION)
+            .replace("@@DATE@@", date))
+
+
+def build_firm_post():
+    parts = [front_matter(TITLE, DATE), SCRIPT, TOOLBAR]
     for folder, deck, label, id_prefix in DECKS:
-        notes = sorted((p for p in folder.glob("*.md") if is_note(p)),
-                       key=lambda p: p.read_text(encoding="utf-8").split("\n", 1)[0].lower())
+        notes = sorted_notes(p for p in folder.glob("*.md") if is_note(p))
         if not notes:
             sys.exit("no notes found in " + str(folder))
         for i, p in enumerate(notes, 1):
@@ -373,6 +392,32 @@ def main():
         print(f"{label}: {len(notes)} cards")
     OUT.write_text("\n".join(parts).rstrip("\n") + "\n", encoding="utf-8")
     print(f"wrote {OUT}")
+
+
+def build_difficulty_post():
+    """One deck per difficulty, from the Combined/ notes' `Difficulty:` lines."""
+    notes = [p for p in COMBINED.glob("*.md") if is_note(p)]
+    by_level = {level: [] for level in LEVELS}
+    for p in notes:
+        m = re.search(r"^Difficulty: (Easy|Medium|Hard)\b", p.read_text(encoding="utf-8"), re.M)
+        if not m:
+            sys.exit(f"Combined/{p.name}: no Difficulty line")
+        by_level[m.group(1)].append(p)
+    parts = [front_matter(DIFFICULTY_TITLE, DIFFICULTY_DATE), SCRIPT, TOOLBAR]
+    for level in LEVELS:
+        for i, p in enumerate(sorted_notes(by_level[level]), 1):
+            try:
+                parts.append(card(p, i, level.lower(), level, ""))
+            except ValueError as e:
+                sys.exit(f"Combined/{p.name}: {e}")
+        print(f"{level}: {len(by_level[level])} cards")
+    DIFFICULTY_OUT.write_text("\n".join(parts).rstrip("\n") + "\n", encoding="utf-8")
+    print(f"wrote {DIFFICULTY_OUT}")
+
+
+def main():
+    build_firm_post()
+    build_difficulty_post()
 
 
 if __name__ == "__main__":
