@@ -6,7 +6,7 @@ Usage (from anywhere):
 
 The notes in Combined/ are split into Easy, Medium and Hard decks by their
 `Difficulty:` line, in one hidden post,
-_posts/2026-12-01-probability-flashcards-by-difficulty.md, with a deck
+_posts/2026-12-01-probability-flashcards.md, with a deck
 selector on the page.
 
 Files that are not notes (no `## Question` section, such as
@@ -34,10 +34,10 @@ DESCRIPTION = ("Interview-style probability and logic puzzles as flashcards. "
 
 # The post groups the Combined/ notes into Easy, Medium and Hard decks, using
 # each note's `Difficulty:` line
-# (/blog/2026/probability-flashcards-by-difficulty/).
+# (/blog/2026/probability-flashcards/).
 COMBINED = HERE / "Combined"
 LEVELS = ["Easy", "Medium", "Hard"]
-DIFFICULTY_OUT = HERE.parent / "2026-12-01-probability-flashcards-by-difficulty.md"
+DIFFICULTY_OUT = HERE.parent / "2026-12-01-probability-flashcards.md"
 DIFFICULTY_TITLE = "Probability Flashcards by Difficulty"
 DIFFICULTY_DATE = "2026-12-01"
 
