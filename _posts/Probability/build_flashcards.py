@@ -4,7 +4,7 @@
 Usage (from anywhere):
     python3 _posts/Probability/build_flashcards.py
 
-Every entry in DECKS (JS/ as "Jane Street", Citadel/ as "Citadel") becomes a
+Every entry in DECKS (JS/ "Jane Street", Citadel/ "Citadel", Optiver/ "Optiver") is a
 deck in one hidden post, _posts/2026-11-28-probability-flashcards.md,
 with a deck selector on the page. To add a firm, add one line to DECKS.
 Files in a folder that are not notes (no `## Question` section, such as
@@ -41,6 +41,7 @@ DATE = "2026-11-28"
 DECKS = [
     (HERE / "JS", "jane-street", "Jane Street", ""),
     (HERE / "Citadel", "citadel", "Citadel", "citadel-"),
+    (HERE / "Optiver", "optiver", "Optiver", "optiver-"),
 ]
 
 # @@TITLE@@, @@DESCRIPTION@@ and @@DATE@@ are filled in per deck (the CSS

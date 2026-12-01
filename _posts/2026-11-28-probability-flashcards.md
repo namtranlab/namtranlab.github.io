@@ -9756,3 +9756,2574 @@ A fair die gives $$\frac16\approx16.67\%$$. Weighting toward high faces makes th
 
 </div>
 </div>
+
+
+<div class="fc-card" id="optiver-above-seven-hills" data-title="Above Seven Hills" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 1</span><span class="fc-title">Above Seven Hills</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following:
+
+1. Find the smallest integer $$n$$ with $$77n\ge700000$$, that is, the smallest multiple of 77 that is at least 700000. Explain why no smaller multiple of 77 works.
+2. Find the smallest multiple of 77 that is not less than 70000.
+
+Assume $$n$$ is a positive integer.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Divide the target by 77. What does the quotient tell you about which multiples lie below and above the target?
+2. Do the division by hand: $$77=7\times11$$, so you can divide by 7 and then by 11, or use $$77\times9=693$$ to get started.
+3. Round the quotient up, then check the multiple just below the target to show it falls short.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Smallest $$n$$ | Smallest multiple |
+|---|---:|---:|
+| 1. At least 700000 | $$9091$$ | $$700007$$ |
+| 2. At least 70000 | $$910$$ | $$70070$$ |
+
+#### 1. Reduce to a division {#fc-optiver-above-seven-hills-s1}
+
+The smallest multiple of 77 that is at least $$T$$ is $$77\left\lceil\frac T{77}\right\rceil$$: round the quotient up to the next whole number.
+
+#### 2. Divide 700000 by 77 {#fc-optiver-above-seven-hills-s2}
+
+Since $$77\times9=693$$, we get $$77\times9000=693000$$, leaving $$700000-693000=7000$$. Then $$77\times90=6930$$ leaves $$70$$, which is less than 77. So
+
+$$
+700000=77\times9090+70,\qquad\frac{700000}{77}\approx9090.9.
+$$
+
+#### 3. Answer part 1 {#fc-optiver-above-seven-hills-s3}
+
+Rounding up gives $$n=9091$$ and
+
+$$
+77\times9091=699930+77=\boxed{700007}.
+$$
+
+No smaller multiple works: the one before it is $$77\times9090=699930$$, which is 70 short of 700000.
+
+#### 4. Answer part 2 {#fc-optiver-above-seven-hills-s4}
+
+Dividing by 10 in Step 2, $$70000=77\times909+7$$, since $$77\times909=69993$$. Rounding up gives $$n=910$$:
+
+$$
+77\times910=\boxed{70070}.
+$$
+
+The previous multiple, 69993, is 7 short.
+
+#### 5. Interpret the result {#fc-optiver-above-seven-hills-s5}
+
+Both answers follow from the remainder: the target exceeds a multiple of 77 by the remainder $$r$$, so you need $$77-r$$ more to reach the next multiple. In part 1, $$77-70=7$$ gives 700007; in part 2, $$77-7=70$$ gives 70070. A quick check is that 700007 and 70070 are both divisible by 7 and by 11.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-ace-probability-playoff" data-title="Ace Probability Playoff" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 2</span><span class="fc-title">Ace Probability Playoff</span></div>
+<div class="fc-question" markdown="1">
+
+In a tennis game, scores go 0, 15, 30, 40. A player at 40 wins the game with the next point unless the opponent is also at 40. At 40-40 (deuce), the next point gives a player the advantage; if the player with the advantage wins the following point, they win the game, and if they lose it, the score returns to deuce. Novak and Carlos are at 30-30, and Novak wins each point with probability 0.6, independently. What is the probability that Novak wins the game?
+
+Assume points are independent with the same probability throughout.
+
+A related Citadel note, Basketball Decider, uses the same “win by two” formula.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. From deuce, look at the next two points. Which pairs end the game, and which pair returns to deuce?
+2. Find the probability $$D$$ that Novak wins from deuce.
+3. From 30-30, list what the next two points can do. What state does a split take you to?
+4. Do you notice anything about 30-30 compared with deuce?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+Let $$p=0.6$$ be Novak’s probability of winning a point and $$q=0.4$$ Carlos’s.
+
+#### 1. Solve deuce {#fc-optiver-ace-probability-playoff-s1}
+
+From deuce, two Novak points win the game, two Carlos points lose it, and a split returns to deuce. Splits only restart the same situation, so
+
+$$
+D=\frac{p^2}{p^2+q^2}=\frac{0.36}{0.36+0.16}=\frac9{13}.
+$$
+
+#### 2. Analyze 30-30 {#fc-optiver-ace-probability-playoff-s2}
+
+From 30-30, the next two points give:
+
+- **Novak wins both** (probability $$p^2=0.36$$): 40-30, then game to Novak.
+- **Carlos wins both** (probability $$q^2=0.16$$): game to Carlos.
+- **One each** (probability $$2pq=0.48$$): 40-40, which is deuce.
+
+#### 3. Calculate the probability {#fc-optiver-ace-probability-playoff-s3}
+
+$$
+P(\text{Novak wins})=p^2+2pq\,D=0.36+0.48\times\frac9{13}=\frac{4.68+4.32}{13}=\boxed{\frac9{13}\approx69.23\%}.
+$$
+
+#### 4. Interpret the result {#fc-optiver-ace-probability-playoff-s4}
+
+30-30 is equivalent to deuce: in both cases a player needs two more points than the opponent, and a split leads to deuce. So the answer equals the deuce probability. Novak wins 60% of points but about 69% of games from this position, because winning by two amplifies a per-point edge.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-binary-sibling-puzzle" data-title="Binary Sibling Puzzle" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 3</span><span class="fc-title">Binary Sibling Puzzle</span></div>
+<div class="fc-question" markdown="1">
+
+A family has two children. You are told that at least one of them is a girl. What is the probability that the other child is a boy?
+
+Assume each child is a boy or a girl with probability $$\frac12$$, independently, and the information is “at least one is a girl”, without saying which child.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. List the equally likely gender combinations for an older and a younger child.
+2. Which combinations are ruled out by the information?
+3. Among those left, in how many is there a boy?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. List the possibilities {#fc-optiver-binary-sibling-puzzle-s1}
+
+For (older, younger), the four equally likely cases are
+
+$$
+GG,\quad GB,\quad BG,\quad BB.
+$$
+
+#### 2. Apply the information {#fc-optiver-binary-sibling-puzzle-s2}
+
+“At least one is a girl” rules out only $$BB$$. Three equally likely cases remain: $$GG$$, $$GB$$, $$BG$$.
+
+#### 3. Calculate the probability {#fc-optiver-binary-sibling-puzzle-s3}
+
+“The other child is a boy” means the family has one girl and one boy, which holds in $$GB$$ and $$BG$$:
+
+$$
+P=\boxed{\frac23}.
+$$
+
+#### 4. Why the answer is not 1/2 {#fc-optiver-binary-sibling-puzzle-s4}
+
+The tempting answer, $$\frac12$$, would be right if you were told that a **specific** child is a girl, for example “the older child is a girl”. Then only $$GG$$ and $$GB$$ remain, and the other child is a boy with probability $$\frac12$$. “At least one” is weaker information: it does not identify which child, so the mixed families $$GB$$ and $$BG$$ both stay in play.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-canoe-clock-conundrum" data-title="Canoe Clock Conundrum" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 4</span><span class="fc-title">Canoe Clock Conundrum</span></div>
+<div class="fc-question" markdown="1">
+
+Friends paddle upstream from their campsite for 3 hours, then turn and paddle downstream for 5 hours, ending 32 miles downstream of the campsite. The next day they paddle upstream from that point back to the campsite, arriving at 7:00 pm (1900). The river flows at 2 mph, and they row at a constant $$x$$ mph in still water, so they move at $$x-2$$ upstream and $$x+2$$ downstream. At what time did they leave on the return journey? Give the answer in military time (for example, 4:30 pm is 1630).
+
+Assume the speeds are constant and turning around takes no time.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Write the net downstream distance after the first day in terms of $$x$$, and set it equal to 32.
+2. Solve for $$x$$.
+3. Find the time needed to paddle 32 miles upstream, then subtract it from 1900.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Write the first day’s displacement {#fc-optiver-canoe-clock-conundrum-s1}
+
+Upstream for 3 hours moves them $$3(x-2)$$ miles up; downstream for 5 hours moves them $$5(x+2)$$ miles down. The net position downstream of the campsite is
+
+$$
+5(x+2)-3(x-2)=2x+16.
+$$
+
+#### 2. Solve for the rowing speed {#fc-optiver-canoe-clock-conundrum-s2}
+
+$$
+2x+16=32\quad\Longrightarrow\quad x=8\text{ mph}.
+$$
+
+#### 3. Find the return time {#fc-optiver-canoe-clock-conundrum-s3}
+
+Upstream they move at $$8-2=6$$ mph, so 32 miles take
+
+$$
+\frac{32}6=5\tfrac13\text{ hours}=5\text{ h }20\text{ min}.
+$$
+
+#### 4. Calculate the departure time {#fc-optiver-canoe-clock-conundrum-s4}
+
+$$
+19{:}00-5{:}20=13{:}40\quad\Longrightarrow\quad\boxed{1340}.
+$$
+
+#### 5. Interpret the result {#fc-optiver-canoe-clock-conundrum-s5}
+
+The key step is to use the **net** displacement: the 3 hours upstream partly cancel the 5 hours downstream. Treating 32 miles as the downstream distance alone would give $$x=4.4$$ and the wrong answer.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-card-chaos" data-title="Card Chaos" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 5</span><span class="fc-title">Card Chaos</span></div>
+<div class="fc-question" markdown="1">
+
+There are 2 containers and 100 different cards labeled 1 through 100. Each card is placed into one of the two containers, chosen uniformly at random. What is the expected value of the smallest card in the container that holds card 100? The answer has the form $$a(1-a^{-b})$$ for integers $$a$$ and $$b$$. Compute $$ab$$.
+
+Assume each card’s container is chosen independently.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Only whether each card shares a container with card 100 matters. What is the probability that card $$k<100$$ does?
+2. Let $$M$$ be the smallest card in card 100’s container. Use the tail-sum formula $$\mathbb E[M]=\sum_{k\ge1}P(M\ge k)$$.
+3. When is $$M\ge k$$? Write its probability as a power of $$\frac12$$ and sum the geometric series.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Describe the container of card 100 {#fc-optiver-card-chaos-s1}
+
+Each card $$1,\ldots,99$$ is in the same container as card 100 with probability $$\frac12$$, independently. Card 100 is always there, so the minimum $$M$$ is at most 100.
+
+#### 2. Find the tail probabilities {#fc-optiver-card-chaos-s2}
+
+$$M\ge k$$ means none of cards $$1,\ldots,k-1$$ is with card 100:
+
+$$
+P(M\ge k)=\left(\frac12\right)^{k-1},\qquad k=1,\ldots,100.
+$$
+
+#### 3. Apply the tail-sum formula {#fc-optiver-card-chaos-s3}
+
+$$
+\mathbb E[M]=\sum_{k=1}^{100}\left(\frac12\right)^{k-1}=\frac{1-2^{-100}}{1-\frac12}=2\left(1-2^{-100}\right).
+$$
+
+#### 4. Read off the answer {#fc-optiver-card-chaos-s4}
+
+This matches $$a(1-a^{-b})$$ with $$a=2$$ and $$b=100$$:
+
+$$
+ab=\boxed{200}.
+$$
+
+A simulation with 100,000 trials gives an average of about 2.003, consistent with $$\mathbb E[M]\approx2$$.
+
+#### 5. Interpret the result {#fc-optiver-card-chaos-s5}
+
+The minimum is card 1 with probability $$\frac12$$, card 2 with probability $$\frac14$$, and so on, so it averages almost exactly 2. The tiny correction $$2^{-100}$$ comes from the cap at 100: card 100 itself is the minimum only if all 99 other cards went to the other container.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-card-select-strategy" data-title="Card Select Strategy" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 6</span><span class="fc-title">Card Select Strategy</span></div>
+<div class="fc-question" markdown="1">
+
+A deck of 100 cards numbered 1 through 100 is shuffled and dealt one card at a time. For each card you choose to keep it or discard it, and each discard costs 1. At the end you are paid the average value of the cards you kept, minus your discard costs. What is the optimal strategy, and what are the expected earnings?
+
+Assume you must keep at least one card, so the average is defined, and you decide on each card when it is dealt.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. What do you earn if you keep every card?
+2. Suppose you discard $$D$$ cards. Even with perfect knowledge of the deck, what is the highest possible average of the cards you keep?
+3. Compare that best case with the cost of the $$D$$ discards. Is discarding ever worth it?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Value of keeping everything {#fc-optiver-card-select-strategy-s1}
+
+Keeping all 100 cards gives the average of 1 through 100, at no cost:
+
+$$
+\frac{1+100}2=50.5.
+$$
+
+#### 2. Bound any strategy that discards {#fc-optiver-card-select-strategy-s2}
+
+If you discard $$D$$ cards, you keep $$100-D$$ cards. Their average is at most the average of the $$100-D$$ largest cards, $$D+1,\ldots,100$$:
+
+$$
+\frac{(D+1)+100}2=50.5+\frac D2.
+$$
+
+So the payout is at most
+
+$$
+50.5+\frac D2-D=50.5-\frac D2.
+$$
+
+#### 3. Conclude the optimal strategy {#fc-optiver-card-select-strategy-s3}
+
+The bound is below 50.5 for every $$D\ge1$$, even with perfect knowledge of the deck. So the optimal strategy is to **keep every card**, and the expected earnings are
+
+$$
+\boxed{50.5}.
+$$
+
+#### 4. Interpret the result {#fc-optiver-card-select-strategy-s4}
+
+Discarding one card can raise the average by at most about half a point, but it always costs a full point. Selective strategies such as “discard low cards early” look attractive, but they cannot beat the perfect-information bound, which already loses.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-chance-boosting" data-title="Chance Boosting" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 7</span><span class="fc-title">Chance Boosting</span></div>
+<div class="fc-question" markdown="1">
+
+A uniform random number on $$(0,1)$$ is generated for free. You may then generate more uniform numbers, as many as you like, paying 0.02 for each extra number, and you may decide after seeing all previous values. Your reward is the largest number generated. What is the expected reward under the best strategy?
+
+Assume draws are independent, and “best” means maximizing the reward minus the costs paid. Both the expected largest number and the expected net value are given.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. If your current best is $$m$$, what is the expected gain from one more draw, ignoring cost? Write it as an integral.
+2. Draw again when that gain exceeds 0.02. Find the threshold $$t$$ at which they are equal.
+3. Why is it optimal to use the same threshold at every step?
+4. Under the threshold rule, find the expected final maximum and the expected number of paid draws.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Quantity | Value |
+|---|---:|
+| Optimal rule | stop once the maximum is at least $$0.8$$ |
+| Expected largest number | $$0.90$$ |
+| Expected net value (after costs) | $$0.82$$ |
+
+#### 1. Find the gain from one more draw {#fc-optiver-chance-boosting-s1}
+
+With current maximum $$m$$, a new draw $$U$$ improves it by $$(U-m)^+$$:
+
+$$
+\mathbb E[(U-m)^+]=\int_m^1(u-m)\,du=\frac{(1-m)^2}2.
+$$
+
+#### 2. Find the threshold {#fc-optiver-chance-boosting-s2}
+
+Draw again when $$\frac{(1-m)^2}2>0.02$$, that is, $$(1-m)^2>0.04$$, or $$m<0.8$$. So the threshold is
+
+$$
+t=1-\sqrt{2\times0.02}=0.8.
+$$
+
+#### 3. Why one threshold is optimal {#fc-optiver-chance-boosting-s3}
+
+Each extra draw costs the same and the future draws look the same, so the comparison in Step 2 does not change over time. Once $$m\ge0.8$$, any further draw has an expected gain of at most 0.02, so stopping is optimal; below 0.8, drawing again is strictly worthwhile. This one-step look-ahead rule is optimal because the maximum never decreases.
+
+#### 4. Find the expected largest number {#fc-optiver-chance-boosting-s4}
+
+The game ends with the first value above 0.8 (or the free first draw if it is already above 0.8). That value is uniform on $$(0.8,1)$$, so
+
+$$
+\mathbb E[\text{largest number}]=\boxed{0.9}.
+$$
+
+#### 5. Find the expected net value {#fc-optiver-chance-boosting-s5}
+
+The first draw is below 0.8 with probability 0.8, and then each paid draw succeeds with probability 0.2, so on average $$0.8\times5=4$$ paid draws cost $$4\times0.02=0.08$$:
+
+$$
+\mathbb E[\text{net}]=0.9-0.08=\boxed{0.82}.
+$$
+
+Equivalently, the value is $$\mathbb E[\max(U,0.8)]=0.64+0.18=0.82$$. A simulation with 200,000 games gives 0.900 and 0.820.
+
+#### 6. Interpret the result {#fc-optiver-chance-boosting-s6}
+
+The threshold equals the net value of the game: at 0.8 you are exactly indifferent between stopping and paying to continue. This “reservation value” idea appears throughout optimal stopping and search problems.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-chasing-aces" data-title="Chasing Aces" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 8</span><span class="fc-title">Chasing Aces</span></div>
+<div class="fc-question" markdown="1">
+
+On average, how many cards must be turned over from a standard 52-card deck to see the first ace?
+
+Assume the deck is well shuffled, and the count includes the ace itself.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. The 4 aces split the 48 other cards into 5 groups: before the first ace, between aces, and after the last ace.
+2. By symmetry, how many non-aces does each group hold on average?
+3. Add the ace itself.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Split the non-aces into gaps {#fc-optiver-chasing-aces-s1}
+
+The 4 aces divide the deck into 5 gaps. Every non-ace falls into one of them.
+
+#### 2. Use symmetry {#fc-optiver-chasing-aces-s2}
+
+A given non-ace is equally likely to be in any of the 5 gaps, because its position relative to the 4 aces is uniformly random. So the gap before the first ace holds on average
+
+$$
+\frac{48}5=9.6
+$$
+
+non-aces.
+
+#### 3. Calculate the answer {#fc-optiver-chasing-aces-s3}
+
+The first ace comes after those cards:
+
+$$
+\mathbb E[\text{cards turned}]=9.6+1=\boxed{\frac{53}5=10.6}.
+$$
+
+#### 4. Interpret the result {#fc-optiver-chasing-aces-s4}
+
+In general, with $$n$$ cards of which $$k$$ are special, the first special card is at position $$\frac{n+1}{k+1}$$ on average. The tempting answer $$\frac{52}4=13$$ treats the aces as evenly spaced with one at the end of each block, which ignores the extra gap at the end of the deck.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-circular-puzzle-quandary" data-title="Circular Puzzle Quandary" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 9</span><span class="fc-title">Circular Puzzle Quandary</span></div>
+<div class="fc-question" markdown="1">
+
+Five people labeled 1, 2, 3, 4, 5 sit at a round table with 5 chairs. Person 4 sits directly to the right of 2, and 2 sits directly to the right of 5. Person 1 does not sit next to 2 or 5. Who sits directly to the left of 5?
+
+Assume “directly to the right of” refers to the same direction around the table each time, and every seat has exactly two neighbors.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. The first two conditions fix a block of three consecutive people. Which order are they in?
+2. Two seats remain, one next to 4 and one next to 5. Which of them can person 1 take?
+3. Place person 3 and read off the neighbor on 5’s left.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Build the fixed block {#fc-optiver-circular-puzzle-quandary-s1}
+
+2 is directly to the right of 5, and 4 is directly to the right of 2. Going around the table in the “right” direction, three consecutive seats are
+
+$$
+5,\ 2,\ 4.
+$$
+
+#### 2. Place person 1 {#fc-optiver-circular-puzzle-quandary-s2}
+
+The two remaining seats are the one after 4 and the one between that seat and 5. The seat next to 5 would make 1 a neighbor of 5, which is not allowed. So 1 sits next to 4, and 1 is then adjacent to 4 and the last seat, not to 2 or 5.
+
+#### 3. Place person 3 {#fc-optiver-circular-puzzle-quandary-s3}
+
+Person 3 takes the last seat, which is next to 5 on the side opposite 2. Going around: $$5,2,4,1,3$$, and back to 5.
+
+#### 4. State the answer {#fc-optiver-circular-puzzle-quandary-s4}
+
+5’s two neighbors are 2, on the right, and 3, on the other side. So the person directly to the left of 5 is
+
+$$
+\boxed{3}.
+$$
+
+#### 5. Interpret the result {#fc-optiver-circular-puzzle-quandary-s5}
+
+The arrangement is forced up to rotation: the two “right of” conditions fix a block, and the adjacency condition leaves only one seat for person 1. Whatever orientation you use for “right”, the answer is the same because the conditions use it consistently.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-coin-dice-quest" data-title="Coin Dice Quest" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 10</span><span class="fc-title">Coin Dice Quest</span></div>
+<div class="fc-question" markdown="1">
+
+A fair coin is tossed until the first head appears. If the first head comes on toss $$n$$, a fair six-sided die is then rolled $$n$$ times. What is the probability that at least one 1 appears among the die rolls?
+
+Assume all tosses and rolls are independent.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Find $$P(N=n)$$ for the toss of the first head.
+2. Given $$N=n$$, what is the probability of no 1 in $$n$$ rolls?
+3. Use the law of total probability and sum the geometric series for the complement.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Distribution of the number of rolls {#fc-optiver-coin-dice-quest-s1}
+
+The first head comes on toss $$n$$ with probability
+
+$$
+P(N=n)=\left(\frac12\right)^n,\qquad n=1,2,\ldots
+$$
+
+#### 2. Condition on the number of rolls {#fc-optiver-coin-dice-quest-s2}
+
+Given $$N=n$$, the probability of no 1 in $$n$$ rolls is $$\left(\frac56\right)^n$$.
+
+#### 3. Sum over n {#fc-optiver-coin-dice-quest-s3}
+
+By the law of total probability,
+
+$$
+P(\text{no }1)=\sum_{n\ge1}\left(\frac12\right)^n\left(\frac56\right)^n=\sum_{n\ge1}\left(\frac5{12}\right)^n=\frac{5/12}{1-5/12}=\frac57.
+$$
+
+#### 4. Calculate the answer {#fc-optiver-coin-dice-quest-s4}
+
+$$
+P(\text{at least one }1)=1-\frac57=\boxed{\frac27\approx28.57\%}.
+$$
+
+#### 5. Interpret the result {#fc-optiver-coin-dice-quest-s5}
+
+On average the die is rolled twice, and two rolls give a 1 with probability $$1-\frac{25}{36}\approx30.6\%$$. The true answer is a little lower because the number of rolls is random, and $$1-\left(\frac56\right)^n$$ grows more slowly than linearly in $$n$$, so averaging over $$n$$ loses a little.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-coin-flip-balance" data-title="Coin Flip Balance" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 11</span><span class="fc-title">Coin Flip Balance</span></div>
+<div class="fc-question" markdown="1">
+
+Alice and Bob each choose the probability of heads for their own coin, then both flip. If both show heads, Alice pays Bob 6. If both show tails, Alice pays Bob 4. Otherwise, Bob pays Alice 5. Alice must announce her probability $$p_1$$ before Bob chooses his $$p_2$$. Answer each of the following:
+
+1. The set of $$p_1$$ for which Bob’s expected value is non-positive whatever he chooses is an interval $$[a,b]$$ with rational endpoints. Find $$b-a$$.
+2. If $$p_1=\frac34$$, the values of $$p_2$$ that give Bob a positive expected return form an interval $$(a,1]$$. Find $$a$$.
+
+Assume $$p_1,p_2\in[0,1]$$ and the flips are independent.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Write Bob’s expected value $$E_B(p_1,p_2)$$ from the four outcomes.
+2. For fixed $$p_1$$, $$E_B$$ is linear in $$p_2$$. Where does a linear function on $$[0,1]$$ reach its maximum?
+3. **Part 1:** Require Bob’s value to be at most 0 at both $$p_2=0$$ and $$p_2=1$$, and solve for $$p_1$$.
+4. **Part 2:** Substitute $$p_1=\frac34$$ and solve $$E_B>0$$ for $$p_2$$.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. Interval $$\left[\frac49,\frac5{11}\right]$$ | $$b-a=\frac1{99}$$ |
+| 2. Bob profits for $$p_2>a$$ | $$a=\frac{11}{24}$$ |
+
+#### 1. Write Bob’s expected value {#fc-optiver-coin-flip-balance-s1}
+
+Bob gains 6 on HH and 4 on TT, and loses 5 on HT or TH:
+
+$$
+E_B=6p_1p_2+4(1-p_1)(1-p_2)-5\bigl[p_1(1-p_2)+(1-p_1)p_2\bigr].
+$$
+
+Collecting terms in $$p_2$$,
+
+$$
+E_B=(4-9p_1)+(20p_1-9)\,p_2.
+$$
+
+#### 2. Find Bob’s best response {#fc-optiver-coin-flip-balance-s2}
+
+For fixed $$p_1$$, $$E_B$$ is linear in $$p_2$$, so Bob’s best value is at an endpoint:
+
+$$
+\max_{p_2}E_B=\max\bigl(4-9p_1,\ 11p_1-5\bigr),
+$$
+
+from $$p_2=0$$ and $$p_2=1$$.
+
+#### 3. Solve part 1 {#fc-optiver-coin-flip-balance-s3}
+
+Bob cannot make a profit exactly when both endpoint values are at most 0:
+
+$$
+4-9p_1\le0\quad\text{and}\quad11p_1-5\le0\quad\Longleftrightarrow\quad\frac49\le p_1\le\frac5{11}.
+$$
+
+So $$b-a=\frac5{11}-\frac49=\frac{45-44}{99}=\boxed{\frac1{99}}$$.
+
+#### 4. Solve part 2 {#fc-optiver-coin-flip-balance-s4}
+
+With $$p_1=\frac34$$,
+
+$$
+E_B=\left(4-\frac{27}4\right)+\left(15-9\right)p_2=-\frac{11}4+6p_2,
+$$
+
+which is positive when $$p_2>\frac{11}{24}$$. So $$a=\boxed{\frac{11}{24}}$$.
+
+#### 5. Interpret the result {#fc-optiver-coin-flip-balance-s5}
+
+Alice can protect herself only by choosing $$p_1$$ in a very narrow window around 0.45. Announcing $$p_1=\frac34$$ is far outside it, and Bob then profits by choosing any $$p_2$$ above $$\frac{11}{24}$$, most of all with $$p_2=1$$.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-coin-flip-dynamics" data-title="Coin Flip Dynamics" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 12</span><span class="fc-title">Coin Flip Dynamics</span></div>
+<div class="fc-question" markdown="1">
+
+To simulate an event with probability $$\frac13$$, toss a fair coin twice. HH means the event occurs; HT or TH means it does not; TT means you start over with two new tosses. What is the expected number of tosses needed?
+
+Assume tosses are independent.
+
+A related Jane Street note, Dice Fusion Fun, uses the same accept-or-repeat idea with dice.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Each round uses 2 tosses. What is the probability that a round gives an answer?
+2. The number of rounds is geometric. What is its mean?
+3. Multiply by the tosses per round. As a check, why does the method give probability $$\frac13$$?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Probability that a round decides {#fc-optiver-coin-flip-dynamics-s1}
+
+A round of two tosses decides the outcome unless it is TT:
+
+$$
+P(\text{round decides})=1-\frac14=\frac34.
+$$
+
+#### 2. Expected number of rounds {#fc-optiver-coin-flip-dynamics-s2}
+
+The number of rounds is geometric with success probability $$\frac34$$, so it has mean $$\frac43$$.
+
+#### 3. Expected number of tosses {#fc-optiver-coin-flip-dynamics-s3}
+
+Each round uses 2 tosses:
+
+$$
+\mathbb E[\text{tosses}]=2\times\frac43=\boxed{\frac83\approx2.67}.
+$$
+
+#### 4. Check that the method is correct {#fc-optiver-coin-flip-dynamics-s4}
+
+Given that a round decides, the outcomes HH, HT and TH are equally likely, so the event occurs with probability $$\frac13$$, as required.
+
+#### 5. Interpret the result {#fc-optiver-coin-flip-dynamics-s5}
+
+Rejection sampling trades extra tosses for exact probabilities. Here a quarter of the rounds are wasted, which costs $$\frac23$$ of a toss on top of the 2 needed for one round.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-coin-flip-synchronicity" data-title="Coin Flip Synchronicity" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 13</span><span class="fc-title">Coin Flip Synchronicity</span></div>
+<div class="fc-question" markdown="1">
+
+Two players each toss a fair coin 4 times. What is the probability that they get the same number of tails?
+
+Assume all tosses are independent.
+
+A related Citadel note, Coin Toss Parity, uses the same counting trick.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. For each possible number of tails $$k$$, how many sequences of 4 tosses have exactly $$k$$ tails?
+2. Both players must get the same $$k$$. Add up the squared counts and divide by the number of pairs of sequences.
+3. Use Vandermonde’s identity to see the sum as a single binomial coefficient.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Count matching pairs {#fc-optiver-coin-flip-synchronicity-s1}
+
+Each player gets $$k$$ tails in $$\binom4k$$ ways, so both get $$k$$ tails in $$\binom4k^2$$ ways:
+
+$$
+\sum_{k=0}^4\binom4k^2=1+16+36+16+1=70.
+$$
+
+#### 2. Calculate the probability {#fc-optiver-coin-flip-synchronicity-s2}
+
+There are $$2^4\times2^4=256$$ equally likely pairs of sequences:
+
+$$
+P(\text{same number of tails})=\frac{70}{256}=\boxed{\frac{35}{128}\approx27.34\%}.
+$$
+
+#### 3. Check with Vandermonde’s identity {#fc-optiver-coin-flip-synchronicity-s3}
+
+Since $$\binom4k=\binom4{4-k}$$,
+
+$$
+\sum_k\binom4k^2=\sum_k\binom4k\binom4{4-k}=\binom84=70.
+$$
+
+This has a direct meaning: flip every toss of the second player. Then “same number of tails” becomes “4 tails in total among 8 tosses”, which has probability $$\frac{\binom84}{2^8}$$.
+
+#### 4. Interpret the result {#fc-optiver-coin-flip-synchronicity-s4}
+
+Matching is most likely around the middle, with 2 tails each contributing more than half of the matches. In general, two players with $$n$$ tosses each match with probability $$\binom{2n}n/4^n\approx\frac1{\sqrt{\pi n}}$$.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-conflicted-companions" data-title="Conflicted Companions" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 14</span><span class="fc-title">Conflicted Companions</span></div>
+<div class="fc-question" markdown="1">
+
+Jimmy has 8 friends and will invite 5 of them to a party. Two of the friends refuse to attend together. How many different groups of guests can he invite?
+
+Assume a group is an unordered set of 5 friends, and the two who dislike each other cannot both be in it.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. How many groups of 5 can be chosen from 8 with no restriction?
+2. Count the groups that contain both of the quarrelling friends.
+3. Subtract.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Count all groups {#fc-optiver-conflicted-companions-s1}
+
+$$
+\binom85=56.
+$$
+
+#### 2. Count the forbidden groups {#fc-optiver-conflicted-companions-s2}
+
+If both quarrelling friends are invited, the other 3 guests come from the remaining 6 friends:
+
+$$
+\binom63=20.
+$$
+
+#### 3. Calculate the answer {#fc-optiver-conflicted-companions-s3}
+
+$$
+56-20=\boxed{36}.
+$$
+
+#### 4. Check by cases {#fc-optiver-conflicted-companions-s4}
+
+Invite neither of the two: $$\binom65=6$$ groups. Invite exactly one of them: $$2\times\binom64=30$$ groups. The total is $$6+30=36$$.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-dice-bet-dilemma" data-title="Dice Bet Dilemma" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 15</span><span class="fc-title">Dice Bet Dilemma</span></div>
+<div class="fc-question" markdown="1">
+
+A fair six-sided die is rolled, and you may bet on even or odd. For each 4 staked on even, you get back 6 if the result is even. For each 6 staked on odd, you get back 9 if the result is odd. Under the best strategy, how much should you stake?
+
+Assume “get back” is the total returned, including your stake, and you may also bet on both outcomes or not at all.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Even and odd each have probability $$\frac12$$. What is the expected return per unit staked on each bet?
+2. Could betting on both even and odd together guarantee a profit?
+3. If every bet loses money on average, what is the best stake?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Value the even bet {#fc-optiver-dice-bet-dilemma-s1}
+
+Stake 4: you get back 6 with probability $$\frac12$$ and nothing otherwise.
+
+$$
+\mathbb E[\text{net}]=\frac12\times6-4=-1,
+$$
+
+a loss of 25% of the stake.
+
+#### 2. Value the odd bet {#fc-optiver-dice-bet-dilemma-s2}
+
+Stake 6: you get back 9 with probability $$\frac12$$.
+
+$$
+\mathbb E[\text{net}]=\frac12\times9-6=-1.5,
+$$
+
+also a loss of 25% of the stake.
+
+#### 3. Check combinations {#fc-optiver-dice-bet-dilemma-s3}
+
+Betting 4 on even and 6 on odd costs 10 and returns either 6 or 9, so it loses for sure. Any mix of the two bets has negative expected value, because each component does.
+
+#### 4. State the answer {#fc-optiver-dice-bet-dilemma-s4}
+
+$$
+\boxed{\text{stake }0}.
+$$
+
+#### 5. Interpret the result {#fc-optiver-dice-bet-dilemma-s5}
+
+Both bets pay 1.5 times the stake on a fair 50% outcome, while a fair bet would pay 2 times. The payouts look generous in absolute terms, but they are the same unfavorable odds in disguise, so the best strategy is not to play.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-dice-chase-duo" data-title="Dice Chase Duo" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 16</span><span class="fc-title">Dice Chase Duo</span></div>
+<div class="fc-question" markdown="1">
+
+On average, how many rolls of a fair six-sided die are needed to see a 5 immediately followed by a 6?
+
+Assume rolls are independent, and the count includes the 6 that completes the pattern.
+
+A related Citadel note, Double Dice Delight, finds the waiting time for two 6s in a row, which turns out to be longer.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Define states: no progress, or the last roll was a 5.
+2. From the “last roll was 5” state, what does each roll do? Note what happens if you roll another 5.
+3. Write equations for the expected remaining rolls and solve.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+Let $$E_0$$ be the expected remaining rolls with no progress, and $$E_1$$ the expected remaining rolls when the last roll was a 5.
+
+#### 1. Write the state equations {#fc-optiver-dice-chase-duo-s1}
+
+From state 0, a 5 moves to state 1 and anything else stays in state 0. From state 1, a 6 finishes, another 5 keeps you in state 1, and anything else sends you back to state 0:
+
+$$
+E_0=1+\frac16E_1+\frac56E_0,\qquad E_1=1+\frac16E_1+\frac46E_0.
+$$
+
+#### 2. Solve the equations {#fc-optiver-dice-chase-duo-s2}
+
+The first equation gives $$E_0=6+E_1$$. Substituting into the second,
+
+$$
+E_1=1+\frac16E_1+\frac46(6+E_1)=5+\frac56E_1\quad\Longrightarrow\quad E_1=30,
+$$
+
+so
+
+$$
+E_0=\boxed{36}.
+$$
+
+#### 3. Compare with two 6s in a row {#fc-optiver-dice-chase-duo-s3}
+
+Two 6s in a row take 42 rolls on average. The difference is what a failed attempt costs. Chasing 5-then-6, if you roll a 5 when you needed a 6, that 5 is itself a fresh start, so you keep your progress. Chasing 6-then-6, a miss after a 6 is never a 6, so it always sends you back to no progress.
+
+#### 4. Interpret the result {#fc-optiver-dice-chase-duo-s4}
+
+Both patterns have probability $$\frac1{36}$$ per pair of rolls, but their waiting times differ. A pattern that cannot overlap with itself, such as 56, takes exactly $$\frac1{p}=36$$ rolls on average; an overlapping pattern such as 66 takes longer.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-dice-climb-challenge" data-title="Dice Climb Challenge" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 17</span><span class="fc-title">Dice Climb Challenge</span></div>
+<div class="fc-question" markdown="1">
+
+A fair 10-sided die, numbered 1 through 10, is rolled 5 times. The probability that the results are strictly increasing can be written as $$\frac x{10^5}$$. Find $$x$$.
+
+Assume the rolls are independent.
+
+A related Jane Street note, Dice Ascendancy Exploration, solves the same question for three rolls of a six-sided die.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. How many ordered outcomes are there?
+2. A strictly increasing sequence uses 5 different values. How many sets of 5 values can you choose from 1 to 10?
+3. For each set, how many orderings are strictly increasing?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Count all outcomes {#fc-optiver-dice-climb-challenge-s1}
+
+There are $$10^5$$ equally likely ordered outcomes.
+
+#### 2. Count the strictly increasing outcomes {#fc-optiver-dice-climb-challenge-s2}
+
+Each set of 5 different values has exactly one increasing order, and a strictly increasing sequence must use 5 different values. So the favorable outcomes correspond to 5-element subsets:
+
+$$
+\binom{10}5=252.
+$$
+
+#### 3. State the answer {#fc-optiver-dice-climb-challenge-s3}
+
+$$
+P=\frac{252}{10^5},\qquad x=\boxed{252}.
+$$
+
+#### 4. Interpret the result {#fc-optiver-dice-climb-challenge-s4}
+
+The probability is about 0.25%. Two things make it small: all five values must be different, which happens with probability $$\frac{10\cdot9\cdot8\cdot7\cdot6}{10^5}\approx30\%$$, and then only one of the $$5!=120$$ orders is increasing.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-dice-deja-vu" data-title="Dice Deja Vu" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 18</span><span class="fc-title">Dice Deja Vu</span></div>
+<div class="fc-question" markdown="1">
+
+Two fair six-sided dice are rolled and the results noted. Both dice are then rolled again. What is the probability that the second roll gives the same results as the first?
+
+Assume the dice are distinguishable (say, one red and one blue), so “the same results” means each die shows the same number as before. The answer for indistinguishable dice is also given.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. For distinguishable dice, what must each die do on the second roll?
+2. For indistinguishable dice, condition on whether the first roll was a double.
+3. If the first roll showed two different numbers, how many ordered second rolls reproduce the same pair?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Reading | Probability |
+|---|---:|
+| Distinguishable dice | $$\frac1{36}\approx2.78\%$$ |
+| Indistinguishable dice (same pair of numbers) | $$\frac{11}{216}\approx5.09\%$$ |
+
+#### 1. Distinguishable dice {#fc-optiver-dice-deja-vu-s1}
+
+Each die must repeat its own number, which has probability $$\frac16$$, independently:
+
+$$
+P=\frac16\times\frac16=\boxed{\frac1{36}}.
+$$
+
+#### 2. Indistinguishable dice: condition on the first roll {#fc-optiver-dice-deja-vu-s2}
+
+- **First roll is a double** (probability $$\frac6{36}$$): only that double repeats it, probability $$\frac1{36}$$.
+- **First roll shows two different numbers** (probability $$\frac{30}{36}$$): either order repeats the pair, probability $$\frac2{36}$$.
+
+#### 3. Calculate the indistinguishable case {#fc-optiver-dice-deja-vu-s3}
+
+$$
+P=\frac6{36}\times\frac1{36}+\frac{30}{36}\times\frac2{36}=\frac{6+60}{1296}=\frac{11}{216}.
+$$
+
+#### 4. Interpret the result {#fc-optiver-dice-deja-vu-s4}
+
+The first roll does not matter when the dice are distinguishable, so the answer is just the chance of one specific ordered outcome. When only the pair of numbers matters, mixed pairs are twice as easy to repeat as doubles, which almost doubles the probability.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-dice-delight" data-title="Dice Delight" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 19</span><span class="fc-title">Dice Delight</span></div>
+<div class="fc-question" markdown="1">
+
+A six-sided die has faces 1 through 6 with probabilities $$\frac16$$, $$\frac15-x$$, $$\frac1{10}+2x$$, $$\frac15-x$$, $$\frac16$$ and $$\frac16$$. Find the value of $$x$$ that maximizes the probability of a total of 7 when the die is rolled twice.
+
+Assume the rolls are independent and all probabilities are non-negative, so $$-\frac1{20}\le x\le\frac15$$.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Check that the probabilities add up to 1 for every $$x$$.
+2. A total of 7 comes from the pairs $$(1,6)$$, $$(2,5)$$, $$(3,4)$$ and their reverses. Write $$P(7)$$ in terms of $$x$$.
+3. $$P(7)$$ is a quadratic in $$x$$. Find its vertex and check that it lies in the allowed range.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+Write $$p_1,\ldots,p_6$$ for the face probabilities.
+
+#### 1. Check the probabilities {#fc-optiver-dice-delight-s1}
+
+$$
+\frac16+\left(\frac15-x\right)+\left(\frac1{10}+2x\right)+\left(\frac15-x\right)+\frac16+\frac16=\frac12+\frac12=1.
+$$
+
+#### 2. Write the probability of a 7 {#fc-optiver-dice-delight-s2}
+
+$$
+P(7)=2\left(p_1p_6+p_2p_5+p_3p_4\right)=2\left[\frac1{36}+\frac16\left(\frac15-x\right)+\left(\frac1{10}+2x\right)\left(\frac15-x\right)\right].
+$$
+
+#### 3. Differentiate {#fc-optiver-dice-delight-s3}
+
+$$
+\frac{d}{dx}P(7)=2\left[-\frac16+2\left(\frac15-x\right)-\left(\frac1{10}+2x\right)\right]=2\left[\frac2{15}-4x\right].
+$$
+
+The second derivative is $$-8<0$$, so the quadratic has a maximum where the derivative is zero:
+
+$$
+x=\boxed{\frac1{30}}.
+$$
+
+This lies inside $$\left[-\frac1{20},\frac15\right]$$.
+
+#### 4. Compute the maximum {#fc-optiver-dice-delight-s4}
+
+At $$x=\frac1{30}$$ the faces have probabilities $$\frac16,\frac16,\frac16,\frac16,\frac16,\frac16$$, a fair die, and
+
+$$
+P(7)=\frac16\approx16.67\%,
+$$
+
+compared with $$\frac{73}{450}\approx16.22\%$$ at $$x=0$$.
+
+#### 5. Interpret the result {#fc-optiver-dice-delight-s5}
+
+The optimum makes the die fair. For a total of 7, each pair $$(k,7-k)$$ contributes $$p_kp_{7-k}$$, and with faces 2, 3 and 4 tied together by $$x$$, the products are balanced best when the probabilities are equal.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-dice-delight-value" data-title="Dice Delight Value" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 20</span><span class="fc-title">Dice Delight Value</span></div>
+<div class="fc-question" markdown="1">
+
+You are paid the value shown on a fair six-sided die, and you decide after each roll whether to keep it. Answer each of the following:
+
+1. You may reroll once, but then you must keep the second result. What is the game worth?
+2. You may reroll up to twice: after the first or second roll you may stop, and the third roll, if taken, must be kept. What is the game worth?
+3. You roll a fair 8-sided die once. You may keep it or roll a fair 12-sided die once and keep that instead. What is your expected payout under the best strategy?
+
+Assume rolls are independent and the game’s worth is its expected payout under optimal play.
+
+A related Jane Street note, Dicey Decisions, solves part 1 and a 100-sided variant.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Work backward:** The last roll must be kept, so its value is the plain average of the die.
+2. **One step earlier:** Keep a result only if it beats the value of continuing. Average over the six outcomes to get the value of that stage.
+3. **Two rerolls:** Repeat the same step once more with the new continuation value.
+4. **Two different dice:** Compare each 8-sided result with the average of a 12-sided die.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Rule | Value |
+|---|---|---:|
+| 1. One optional reroll | keep 4 or more | $$\frac{17}4=4.25$$ |
+| 2. Two optional rerolls | keep 5 or more on the first roll | $$\frac{14}3\approx4.67$$ |
+| 3. 8-sided, then optional 12-sided | keep 7 or 8 | $$\frac{27}4=6.75$$ |
+
+#### 1. Value the last roll {#fc-optiver-dice-delight-value-s1}
+
+A roll you must keep is worth its average, $$\frac{1+\cdots+6}6=3.5$$.
+
+#### 2. Solve part 1 {#fc-optiver-dice-delight-value-s2}
+
+With one reroll left, keep a first roll above 3.5, that is 4, 5 or 6:
+
+$$
+V_1=\frac{4+5+6}6+\frac36\times3.5=2.5+1.75=\boxed{\frac{17}4}.
+$$
+
+#### 3. Solve part 2 {#fc-optiver-dice-delight-value-s3}
+
+With two rerolls left, continuing is worth $$V_1=4.25$$. Keep the first roll only if it is 5 or 6:
+
+$$
+V_2=\frac{5+6}6+\frac46\times\frac{17}4=\frac{11}6+\frac{17}6=\boxed{\frac{14}3\approx4.67}.
+$$
+
+#### 4. Solve part 3 {#fc-optiver-dice-delight-value-s4}
+
+A 12-sided die averages $$\frac{13}2=6.5$$. Keep the 8-sided result if it is 7 or 8:
+
+$$
+V=\frac{7+8}8+\frac68\times6.5=\frac{15}8+\frac{39}8=\boxed{\frac{27}4=6.75}.
+$$
+
+#### 5. Interpret the result {#fc-optiver-dice-delight-value-s5}
+
+Each extra option raises the value but by less each time: 3.5, then 4.25, then 4.67. The keeping threshold also rises, because the option to continue becomes more valuable. Part 3 shows the same rule with different dice: the second die is better on average, so you switch unless the first roll is already high.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-dice-duality" data-title="Dice Duality" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 21</span><span class="fc-title">Dice Duality</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following:
+
+1. Emma has two six-sided dice numbered 1 to 6. One is fair; the other is weighted so that each face’s probability is proportional to its number. She rolls both. What is the probability that the total is odd?
+2. Abdelrahman tosses 2 fair coins, and for each head he rolls a fair six-sided die. What is the probability that the total of the dice rolled is odd?
+
+Assume all coins and dice are independent. In part 2, if no die is rolled, the total is 0, which is even.
+
+A related Jane Street note, Coin Flip Paradox, shows why one fair component makes the parity a fair coin flip.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Two dice:** The total is odd exactly when the two dice have different parities. Condition on the weighted die’s parity.
+2. **Two dice:** What is the chance that the fair die is even?
+3. **Coins and dice:** Condition on the number of heads, 0, 1 or 2. For each case, what is the chance that the total is odd?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. Fair die plus weighted die | $$\frac12$$ |
+| 2. Dice rolled for each head | $$\frac38$$ |
+
+#### 1. Use the fair die in part 1 {#fc-optiver-dice-duality-s1}
+
+Whatever the weighted die shows, the total is odd exactly when the fair die has the opposite parity. The fair die is odd or even with probability $$\frac12$$ each, independently of the weighted die. So
+
+$$
+P(\text{odd total})=\boxed{\frac12}.
+$$
+
+The weighting does not matter.
+
+#### 2. Condition on heads in part 2 {#fc-optiver-dice-duality-s2}
+
+The number of heads is 0, 1 or 2 with probabilities $$\frac14$$, $$\frac12$$, $$\frac14$$:
+
+- **No heads:** no dice, total 0, which is even.
+- **One head:** one fair die, odd with probability $$\frac12$$.
+- **Two heads:** two fair dice, whose total is odd with probability $$\frac12$$, by the argument of Step 1.
+
+#### 3. Calculate part 2 {#fc-optiver-dice-duality-s3}
+
+$$
+P(\text{odd total})=\frac14\times0+\frac12\times\frac12+\frac14\times\frac12=\boxed{\frac38}.
+$$
+
+#### 4. Interpret the result {#fc-optiver-dice-duality-s4}
+
+Once at least one fair die is rolled, the parity of the total is a fair coin flip, whatever else is added. The only way to lose that symmetry is to roll no dice at all, which in part 2 happens a quarter of the time and always gives an even total. That pulls the answer from $$\frac12$$ down to $$\frac38$$.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-dice-duel" data-title="Dice Duel" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 22</span><span class="fc-title">Dice Duel</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following:
+
+1. Dave and Buster each roll a fair six-sided die at the same time. Buster wins if the dice are equal. Dave wins if Buster’s die is strictly greater. If Dave’s die is strictly greater, they roll again. What is the probability that Buster wins?
+2. A red and a blue fair 10-sided die, numbered 1 to 10, are rolled together repeatedly. The game ends when they show the same number. On any roll where the blue die is at least 3 more than the red die, you earn 1 and the game continues. Every other roll earns nothing. What are your expected total earnings?
+
+Assume all rolls are independent.
+
+A related Jane Street note, Even Odd Duel, conditions on the roll that ends the game in the same way.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Duel:** Count the outcomes for each result among the 36. Rerolls only delay the decision.
+2. **Duel:** Given that a roll is decisive, what is the chance that it is a tie?
+3. **Earnings:** Count the pairs with blue at least 3 above red, and the pairs that end the game.
+4. **Earnings:** On average, how many earning rolls happen for each game-ending roll?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. Buster wins | $$\frac27\approx28.57\%$$ |
+| 2. Expected earnings | $$\frac{14}5=2.8$$ |
+
+#### 1. Classify the duel outcomes {#fc-optiver-dice-duel-s1}
+
+Of the 36 outcomes: 6 are ties (Buster wins), 15 have Buster’s die greater (Dave wins), and 15 have Dave’s die greater (reroll).
+
+#### 2. Solve part 1 {#fc-optiver-dice-duel-s2}
+
+Rerolls change nothing, so only the decisive outcomes matter:
+
+$$
+P(\text{Buster wins})=\frac{6}{6+15}=\boxed{\frac27}.
+$$
+
+#### 3. Count the earning rolls in part 2 {#fc-optiver-dice-duel-s3}
+
+Blue exceeds red by exactly $$d$$ in $$10-d$$ pairs. For $$d=3,\ldots,9$$:
+
+$$
+7+6+5+4+3+2+1=28
+$$
+
+of the 100 pairs earn 1. Ties, which end the game, are 10 of the 100 pairs.
+
+#### 4. Solve part 2 {#fc-optiver-dice-duel-s4}
+
+Each roll ends the game with probability $$\frac1{10}$$, so the number of rolls $$N$$ has mean 10. Every roll, including the last, earns with probability $$\frac{28}{100}$$ (the last roll is a tie, so it earns 0 automatically). By Wald’s identity,
+
+$$
+\mathbb E[\text{earnings}]=\mathbb E[N]\times\frac{28}{100}=\boxed{\frac{14}5=2.8}.
+$$
+
+Equivalently, the earnings are the count of earning rolls before the first tie, with ratio $$\frac{28}{10}$$ of earning outcomes to ending outcomes.
+
+#### 5. Interpret the result {#fc-optiver-dice-duel-s5}
+
+Both parts use the same idea: in a sequence of independent rolls, only the relative frequencies of the outcomes that matter count. Buster’s 6 winning outcomes face Dave’s 15, and the 28 earning outcomes are counted against the 10 ending ones.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-dice-duel-balance" data-title="Dice Duel Balance" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 23</span><span class="fc-title">Dice Duel Balance</span></div>
+<div class="fc-question" markdown="1">
+
+Alice rolls $$m$$ fair six-sided dice and Bob rolls $$n$$ fair eight-sided dice. Let $$S_m$$ be Alice’s total and $$T_n$$ Bob’s total. Find the product $$m^*n^*$$, where $$m^*$$ and $$n^*$$ are the smallest positive whole numbers such that $$P(S_{m^*}<T_{n^*})=P(S_{m^*}>T_{n^*})$$.
+
+Assume all dice are independent, with faces numbered from 1.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Each total has a symmetric distribution. About which value is $$S_m$$ symmetric? And $$T_n$$?
+2. Consider $$D=T_n-S_m$$. About which value is it symmetric?
+3. If that center is 0, the two probabilities are equal. If it is not 0, why must one probability be larger?
+4. Solve for the smallest whole numbers that put the center at 0.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Find the centers of symmetry {#fc-optiver-dice-duel-balance-s1}
+
+A fair die numbered 1 to $$k$$ is symmetric about $$\frac{k+1}2$$, and so is a sum of such dice about the sum of the centers. So $$S_m$$ is symmetric about $$3.5m$$ and $$T_n$$ about $$4.5n$$, and $$D=T_n-S_m$$ is symmetric about
+
+$$
+c=4.5n-3.5m.
+$$
+
+#### 2. Equal means give equal probabilities {#fc-optiver-dice-duel-balance-s2}
+
+If $$c=0$$, $$D$$ and $$-D$$ have the same distribution, so $$P(D>0)=P(D<0)$$, which is exactly the required condition.
+
+#### 3. Unequal means break the tie {#fc-optiver-dice-duel-balance-s3}
+
+If $$c>0$$, symmetry about $$c$$ gives $$P(D<0)=P(D>2c)$$. The event $$D>2c$$ is strictly smaller than $$D>0$$, because $$D$$ takes every integer value between its minimum and maximum, including values in $$(0,2c]$$. So $$P(D<0)<P(D>0)$$. The case $$c<0$$ is the mirror image. So the condition holds exactly when $$c=0$$.
+
+#### 4. Solve for the smallest dice counts {#fc-optiver-dice-duel-balance-s4}
+
+$$
+4.5n=3.5m\quad\Longleftrightarrow\quad9n=7m.
+$$
+
+Since 7 and 9 share no factor, the smallest solution is $$m^*=9$$ and $$n^*=7$$, so
+
+$$
+m^*n^*=\boxed{63}.
+$$
+
+An exact computation over all $$m\le9$$ and $$n\le7$$ confirms that $$(9,7)$$ is the only pair in that range with equal probabilities.
+
+#### 5. Interpret the result {#fc-optiver-dice-duel-balance-s5}
+
+The condition sounds like a delicate balance between two complicated distributions, but symmetry reduces it to equal expected totals: 9 six-sided dice and 7 eight-sided dice both average 31.5.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-dice-option-puzzle" data-title="Dice Option Puzzle" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 24</span><span class="fc-title">Dice Option Puzzle</span></div>
+<div class="fc-question" markdown="1">
+
+The underlying is the product $$P$$ of two fair six-sided dice. Answer each of the following:
+
+1. What is the fair value of a put option with strike 4?
+2. You make a market 2 units wide around the fair value of the call option with strike 19. What is the sum of your bid and ask? (For example, a market of 5 @ 7 gives 12.)
+3. A fair 12-sided die shows the numbers 1 through 12. What is the fair value of a call option with strike 12 on the number rolled?
+
+Assume a call with strike $$K$$ pays $$\max(P-K,0)$$, a put pays $$\max(K-P,0)$$, and fair value means expected payoff. In part 3 the source lists the faces as “1, 3, …, 12”, read here as 1 through 12.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Put:** The put pays only when the product is below 4. List those outcomes and their payoffs.
+2. **Call:** The call pays only when the product is above 19. List the products 20, 24, 25, 30 and 36 with their counts.
+3. **Market:** A market of width 2 centered on fair value $$V$$ is $$(V-1)$$ @ $$(V+1)$$. What is the sum?
+4. **12-sided die:** Can the payoff ever be positive?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. Put, strike 4 | $$\frac14=0.25$$ |
+| 2. Bid + ask for the 19 call | $$\frac{19}6\approx3.17$$ |
+| 3. 12-sided die, call strike 12 | $$0$$ |
+
+#### 1. Value the put {#fc-optiver-dice-option-puzzle-s1}
+
+The product is below 4 only for:
+
+| Product | Outcomes | Payoff each | Total |
+|---:|---:|---:|---:|
+| 1 | 1 | 3 | 3 |
+| 2 | 2 | 2 | 4 |
+| 3 | 2 | 1 | 2 |
+
+$$
+\text{Put}(4)=\frac{9}{36}=\boxed{\frac14}.
+$$
+
+#### 2. Value the 19 call {#fc-optiver-dice-option-puzzle-s2}
+
+| Product | Outcomes | Payoff each | Total |
+|---:|---:|---:|---:|
+| 20 | 2 | 1 | 2 |
+| 24 | 2 | 5 | 10 |
+| 25 | 1 | 6 | 6 |
+| 30 | 2 | 11 | 22 |
+| 36 | 1 | 17 | 17 |
+
+$$
+\text{Call}(19)=\frac{57}{36}=\frac{19}{12}\approx1.58.
+$$
+
+#### 3. Make the market {#fc-optiver-dice-option-puzzle-s3}
+
+A 2-unit-wide market centered on $$\frac{19}{12}$$ is about $$0.58$$ @ $$2.58$$. The sum of bid and ask is twice the fair value:
+
+$$
+2\times\frac{19}{12}=\boxed{\frac{19}6\approx3.17}.
+$$
+
+#### 4. Value the 12-sided call {#fc-optiver-dice-option-puzzle-s4}
+
+The die never exceeds 12, so a call with strike 12 never pays:
+
+$$
+\text{Call}(12)=\boxed{0}.
+$$
+
+If the option were a put instead, it would be worth $$12-6.5=5.5$$.
+
+#### 5. Interpret the result {#fc-optiver-dice-option-puzzle-s5}
+
+Option values on a discrete underlying are just expected payoffs over the outcomes in the money. Deep out-of-the-money options, such as the 4 put and the 19 call on a product averaging 12.25, are cheap because only a few outcomes pay.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-dice-strategy-quest" data-title="Dice Strategy Quest" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 25</span><span class="fc-title">Dice Strategy Quest</span></div>
+<div class="fc-question" markdown="1">
+
+A fair 20-sided die starts showing 1, and you have 100 moves. Each move is either **roll**, which replaces the top face with a uniform random number from 1 to 20, or **take**, which adds the top face to your score without changing it. Commit to a threshold $$n$$ from 1 to 20: keep rolling until the die shows at least $$n$$. The move that first reaches the threshold counts as both a roll and a take, and every remaining move takes the same value. So if the threshold is reached on roll $$R$$, you score that value $$101-R$$ times. Which threshold maximizes the expected total score, and what is that score?
+
+Assume rolls are independent, and if the threshold is never reached within 100 moves, the score is 0.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. For threshold $$n$$, what is the chance $$p$$ that a roll reaches it, and the average value $$\mathbb E[V]$$ of the roll that does?
+2. The value reached and the number of rolls $$R$$ are independent. Write the expected score as $$\mathbb E[V]\times\mathbb E[(101-R)^+]$$.
+3. Write $$(101-R)^+$$ as a sum of indicators $$1\{R\le m\}$$ and sum the geometric probabilities.
+4. Compare neighboring thresholds.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Describe one block of rolling {#fc-optiver-dice-strategy-quest-s1}
+
+With threshold $$n$$, a roll reaches it with probability $$p=\frac{21-n}{20}$$. The value reached is uniform on $$n,\ldots,20$$, so
+
+$$
+\mathbb E[V]=\frac{n+20}2.
+$$
+
+$$R$$ is geometric with success probability $$p$$, independent of $$V$$.
+
+#### 2. Compute the expected number of takes {#fc-optiver-dice-strategy-quest-s2}
+
+$$(101-R)^+=\sum_{m=1}^{100}1\{R\le m\}$$, so with $$q=1-p$$,
+
+$$
+\mathbb E[(101-R)^+]=\sum_{m=1}^{100}(1-q^m)=100-\frac q{1-q}\left(1-q^{100}\right).
+$$
+
+#### 3. Compare thresholds {#fc-optiver-dice-strategy-quest-s3}
+
+The factor $$q^{100}$$ is negligible for these thresholds. The expected score is about $$\mathbb E[V]\left(100-\frac qp\right)$$:
+
+| $$n$$ | $$\mathbb E[V]$$ | $$\frac qp$$ | Expected score |
+|---:|---:|---:|---:|
+| 16 | 18 | 3 | 1746 |
+| 17 | 18.5 | 4 | 1776 |
+| 18 | 19 | $$\frac{17}3$$ | 1792.33 |
+| 19 | 19.5 | 9 | 1774.5 |
+| 20 | 20 | 19 | 1620 |
+
+#### 4. State the answer {#fc-optiver-dice-strategy-quest-s4}
+
+The best threshold is $$n=18$$, with expected score
+
+$$
+19\left[100-\frac{17}3\left(1-\left(\tfrac{17}{20}\right)^{100}\right)\right]\approx\boxed{1792.33}.
+$$
+
+#### 5. Interpret the result {#fc-optiver-dice-strategy-quest-s5}
+
+Each extra roll spent searching costs one take of the final value, roughly 19 points. Raising the threshold from 18 to 19 improves the average value by only 0.5 per take but costs about 3.3 extra rolls on average, which is not worth it. The best threshold balances a higher value per take against fewer takes.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-dicey-multiples" data-title="Dicey Multiples" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 26</span><span class="fc-title">Dicey Multiples</span></div>
+<div class="fc-question" markdown="1">
+
+Two fair six-sided dice are rolled. What is the probability that the product of the two numbers is a multiple of 6?
+
+Assume the dice are independent, so all 36 ordered outcomes are equally likely.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. A number is a multiple of 6 exactly when it has a factor 2 and a factor 3.
+2. Count the outcomes whose product has no factor 2, and those with no factor 3.
+3. Use inclusion-exclusion to count the outcomes missing at least one of the factors.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Count products without a factor 2 {#fc-optiver-dicey-multiples-s1}
+
+The product is odd exactly when both dice are odd: $$3\times3=9$$ outcomes.
+
+#### 2. Count products without a factor 3 {#fc-optiver-dicey-multiples-s2}
+
+Neither die may be 3 or 6, so both come from $$\{1,2,4,5\}$$: $$4\times4=16$$ outcomes.
+
+#### 3. Count products without either factor {#fc-optiver-dicey-multiples-s3}
+
+Both dice from $$\{1,5\}$$: $$2\times2=4$$ outcomes.
+
+#### 4. Apply inclusion-exclusion {#fc-optiver-dicey-multiples-s4}
+
+The outcomes missing a factor 2 or a factor 3 number $$9+16-4=21$$. So the multiples of 6 number $$36-21=15$$:
+
+$$
+P(\text{multiple of }6)=\frac{15}{36}=\boxed{\frac5{12}\approx41.67\%}.
+$$
+
+#### 5. Interpret the result {#fc-optiver-dicey-multiples-s5}
+
+The answer also equals $$P(\text{factor }2)\times P(\text{factor }3)=\frac34\times\frac59=\frac5{12}$$. This is not a coincidence: for a fair die, a face’s remainder mod 2 and its remainder mod 3 are independent, since the six faces 1 to 6 cover every combination of the two remainders exactly once. So “the product is even” and “the product is a multiple of 3” are independent events.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-die-dilemma" data-title="Die Dilemma" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 27</span><span class="fc-title">Die Dilemma</span></div>
+<div class="fc-question" markdown="1">
+
+You roll a fair six-sided die. If it shows 6, the game ends and you get nothing. Otherwise you may stop and take the value $$k$$ of that roll, or roll again under the same rules. What is your expected gain under the best strategy?
+
+Assume rolls are independent and you may continue as many times as you like.
+
+A related Jane Street note, Lucky Streak Gamble, has the same risk of losing everything to a 6, but accumulates a total.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Let $$V$$ be the value of the game before a roll. After rolling $$k\in\{1,\ldots,5\}$$, you choose the better of $$k$$ and $$V$$.
+2. Write an equation for $$V$$ that averages over the six outcomes, with a 6 contributing 0.
+3. Guess which values you should keep, solve the equation, and check that the guess is consistent.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Write the optimality equation {#fc-optiver-die-dilemma-s1}
+
+The game looks the same before every roll, so it has a single value $$V$$. After rolling $$k\le5$$ you take $$\max(k,V)$$, and a 6 gives 0:
+
+$$
+V=\frac16\sum_{k=1}^5\max(k,V).
+$$
+
+#### 2. Guess a stopping set {#fc-optiver-die-dilemma-s2}
+
+Suppose you keep 4 or 5 and roll again on 1, 2 or 3:
+
+$$
+V=\frac{4+5}6+\frac36V\quad\Longrightarrow\quad\frac12V=\frac32\quad\Longrightarrow\quad V=3.
+$$
+
+#### 3. Check consistency {#fc-optiver-die-dilemma-s3}
+
+With $$V=3$$, rolls of 1 and 2 are worth less than continuing, rolls of 4 and 5 are worth more, and a roll of 3 is exactly as good as continuing. Keeping 3 instead gives $$V=\frac{3+4+5}6+\frac26V$$, which also solves to $$V=3$$. So the guess is consistent, and
+
+$$
+\mathbb E[\text{gain}]=\boxed{3},
+$$
+
+with the rule: keep any roll of 3 or more, and roll again on 1 or 2.
+
+#### 4. Interpret the result {#fc-optiver-die-dilemma-s4}
+
+The value of the game, 3, is also the threshold for keeping: you keep a roll exactly when it is at least what the game is worth. The constant risk of a 6 keeps the value well below the 5 you could get by waiting for the top non-losing face.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-double-trouble-dice" data-title="Double Trouble Dice" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 28</span><span class="fc-title">Double Trouble Dice</span></div>
+<div class="fc-question" markdown="1">
+
+You roll a fair six-sided die. You may keep the roll and win its value in dollars, or roll again. If you roll again and the two rolls total at least 7, you lose an amount equal to your first roll; if the total is less than 7, you win the total of both rolls. Under the best strategy, what is the expected payout?
+
+Assume rolls are independent and the decision is made after seeing the first roll.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. For a first roll $$x$$, which second rolls keep the total below 7?
+2. Write the expected payout of rolling again given $$x$$, counting the winning totals and the losses.
+3. Compare with keeping $$x$$ for each $$x$$, then average the better choice over the six first rolls.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Value of rolling again {#fc-optiver-double-trouble-dice-s1}
+
+Given a first roll $$x$$, a second roll $$y\le6-x$$ pays $$x+y$$, and $$y\ge7-x$$ costs $$x$$. There are $$x$$ losing values of $$y$$, so
+
+$$
+R(x)=\frac16\left[\sum_{y=1}^{6-x}(x+y)-x\cdot x\right].
+$$
+
+#### 2. Compare with keeping {#fc-optiver-double-trouble-dice-s2}
+
+| $$x$$ | Keep | Roll again $$R(x)$$ | Best |
+|---:|---:|---:|---|
+| 1 | 1 | $$\frac{20-1}6=\frac{19}6\approx3.17$$ | roll |
+| 2 | 2 | $$\frac{18-4}6=\frac73\approx2.33$$ | roll |
+| 3 | 3 | $$\frac{15-9}6=1$$ | keep |
+| 4 | 4 | $$\frac{11-16}6<0$$ | keep |
+| 5 | 5 | $$\frac{6-25}6<0$$ | keep |
+| 6 | 6 | $$-6$$ | keep |
+
+#### 3. Calculate the expected payout {#fc-optiver-double-trouble-dice-s3}
+
+$$
+\mathbb E=\frac16\left(\frac{19}6+\frac73+3+4+5+6\right)=\frac16\times\frac{141}6=\boxed{\frac{47}{12}\approx3.92}.
+$$
+
+#### 4. Interpret the result {#fc-optiver-double-trouble-dice-s4}
+
+Rolling again is only worth it on a 1 or 2. A higher first roll both raises what you would give up and makes busting more likely, because more second rolls push the total to 7 or above. The option adds about 0.42 to the plain value of 3.5.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-egg-drop-challenge" data-title="Egg Drop Challenge" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 29</span><span class="fc-title">Egg Drop Challenge</span></div>
+<div class="fc-question" markdown="1">
+
+You have two identical eggs and a building with 100 floors. You want to find the highest floor from which an egg can be dropped without breaking. What is the smallest number of drops that guarantees finding it in the worst case?
+
+Assume an egg that survives can be reused, a broken egg cannot, the critical floor could be any of the floors (or none), and the eggs behave identically.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. With one egg left, what is the only safe strategy?
+2. With two eggs and at most $$d$$ drops, if the first egg breaks on the first drop, how many floors below can the second egg check?
+3. Find how many floors $$d$$ drops can cover in total, and find the smallest $$d$$ that covers 100.
+4. Describe the floors for the first egg’s drops.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. One egg left {#fc-optiver-egg-drop-challenge-s1}
+
+With one egg, you must test floors one by one from the lowest untested floor upward, because a break ends your testing.
+
+#### 2. Count what d drops can cover {#fc-optiver-egg-drop-challenge-s2}
+
+Let $$f(d)$$ be the most floors that $$d$$ drops with two eggs can handle. Drop the first egg from floor $$d$$. If it breaks, the second egg checks floors 1 to $$d-1$$ in the remaining $$d-1$$ drops. If it survives, you have $$d-1$$ drops and two eggs for the floors above. So
+
+$$
+f(d)=d+f(d-1),\qquad f(d)=1+2+\cdots+d=\frac{d(d+1)}2.
+$$
+
+#### 3. Find the smallest d {#fc-optiver-egg-drop-challenge-s3}
+
+We need $$\frac{d(d+1)}2\ge100$$. Since $$\frac{13\times14}2=91<100$$ and $$\frac{14\times15}2=105\ge100$$,
+
+$$
+\boxed{14\text{ drops}}.
+$$
+
+#### 4. Give the strategy {#fc-optiver-egg-drop-challenge-s4}
+
+Drop the first egg from floors 14, 27, 39, 50, 60, 69, 77, 84, 90, 95, 99, 100, reducing the step by one each time. If it breaks, test the floors in the last gap one by one with the second egg. Every path uses at most 14 drops.
+
+#### 5. Why equal steps are worse {#fc-optiver-egg-drop-challenge-s5}
+
+Dropping every 10 floors seems natural, but it can take 10 drops for the first egg plus 9 for the second, 19 in total. Shrinking the steps balances the worst cases: each extra drop of the first egg is paid for by one fewer floor to check with the second.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-equitable-odds-challenge" data-title="Equitable Odds Challenge" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 30</span><span class="fc-title">Equitable Odds Challenge</span></div>
+<div class="fc-question" markdown="1">
+
+You can bet on a football match. Team Alpha pays odds of 2:1, so a winning stake of 1 returns 3 (a net gain of 2). Team Beta pays 3:1 and a draw pays 10:1. Let $$A$$, $$B$$ and $$C$$ be the smallest whole-dollar stakes on Alpha, Beta and the draw that give the same profit whatever the result. What is that profit? If betting is unwise, the answer is 0.
+
+Assume you may bet on all three outcomes at once, and returns include the stake.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Write the total returned for each outcome: $$3A$$, $$4B$$ and $$11C$$. For the same profit in every case, how must these compare?
+2. Find the smallest whole numbers with $$3A=4B=11C$$.
+3. Subtract the total stake. Is the profit positive?
+4. As a check, add up the implied probabilities $$\frac13+\frac14+\frac1{11}$$. What does a sum below 1 mean?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Equalize the returns {#fc-optiver-equitable-odds-challenge-s1}
+
+The profit is the return minus the total stake $$A+B+C$$. It is the same for every outcome exactly when the returns are equal:
+
+$$
+3A=4B=11C.
+$$
+
+#### 2. Find the smallest whole stakes {#fc-optiver-equitable-odds-challenge-s2}
+
+The common return must be a multiple of $$3$$, $$4$$ and $$11$$, so the smallest is $$\operatorname{lcm}(3,4,11)=132$$:
+
+$$
+A=44,\qquad B=33,\qquad C=12.
+$$
+
+#### 3. Calculate the profit {#fc-optiver-equitable-odds-challenge-s3}
+
+The total stake is $$44+33+12=89$$, and every outcome returns 132:
+
+$$
+\text{profit}=132-89=\boxed{43}.
+$$
+
+#### 4. Check with implied probabilities {#fc-optiver-equitable-odds-challenge-s4}
+
+Odds returning $$r$$ per unit imply a probability of $$\frac1r$$. Here
+
+$$
+\frac13+\frac14+\frac1{11}=\frac{44+33+12}{132}=\frac{89}{132}<1.
+$$
+
+A sum below 1 means the odds are too generous overall, and spreading stakes in proportion to these implied probabilities locks in a profit. This is an **arbitrage**.
+
+#### 5. Interpret the result {#fc-optiver-equitable-odds-challenge-s5}
+
+Bookmakers normally set odds whose implied probabilities add to more than 1, their margin. When they add to less than 1, betting on every outcome in the right proportions is risk-free, and the guaranteed return on the 89 staked is about 48%.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-even-quest-rolls" data-title="Even Quest Rolls" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 31</span><span class="fc-title">Even Quest Rolls</span></div>
+<div class="fc-question" markdown="1">
+
+You roll a fair six-sided die until you get a 6. Given that every roll was even, what is the expected number of rolls, including the 6?
+
+Assume rolls are independent.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Rolls of 2 and 4 keep the condition alive but do not end the game. Rolls of 1, 3, 5 and 6 are different: each one ends the question, one way or another.
+2. Let $$T$$ be the first roll that shows 1, 3, 5 or 6. Express “all rolls were even and the game ended at a 6” in terms of $$T$$.
+3. Is the value shown at time $$T$$ independent of $$T$$ itself? Use this to find $$\mathbb E[T\mid\text{condition}]$$.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Restate the condition {#fc-optiver-even-quest-rolls-s1}
+
+Let $$T$$ be the first roll showing 1, 3, 5 or 6. Every roll before $$T$$ is a 2 or a 4. All rolls are even and the game ends at a 6 exactly when the roll at time $$T$$ is a 6. In that case the game lasts exactly $$T$$ rolls.
+
+#### 2. Find the distribution of T {#fc-optiver-even-quest-rolls-s2}
+
+Each roll is in $$\{1,3,5,6\}$$ with probability $$\frac46=\frac23$$, so $$T$$ is geometric with mean $$\frac32$$.
+
+#### 3. Use independence {#fc-optiver-even-quest-rolls-s3}
+
+Given that a roll is in $$\{1,3,5,6\}$$, it is a 6 with probability $$\frac14$$, whatever the time $$T$$. So the event “the roll at $$T$$ is a 6” is independent of $$T$$, and conditioning on it does not change $$T$$’s distribution:
+
+$$
+\mathbb E[\text{rolls}\mid\text{all even}]=\mathbb E[T]=\boxed{\frac32}.
+$$
+
+A simulation with 300,000 games gives about 1.497.
+
+#### 4. Why the answer is not 3 {#fc-optiver-even-quest-rolls-s4}
+
+The tempting argument says: given all rolls are even, each roll is 2, 4 or 6 with equal probability, so the wait for a 6 is geometric with mean 3. That conditions each roll separately, but the condition is on the whole sequence. Long sequences have many chances to show an odd number, so conditioning on “all even” heavily favors short games. Rolling a 6 quickly is the most likely way to avoid odd numbers.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-fraction-fibbing" data-title="Fraction Fibbing" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 32</span><span class="fc-title">Fraction Fibbing</span></div>
+<div class="fc-question" markdown="1">
+
+Find the next term in each sequence:
+
+1. $$\frac11,\ \frac12,\ \frac13,\ \frac15,\ \frac18,\ \ldots$$
+2. $$\frac35,\ \frac1{10},\ \frac{23}{30},\ \frac1{60},\ \frac{49}{60},\ -\frac1{60},\ \ldots$$
+3. $$1,\ 4,\ 9,\ 16,\ 25,\ \ldots$$
+
+Assume each sequence follows the simplest rule that fits all the given terms.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Fractions with numerator 1:** Look only at the denominators. How is each one related to the two before it?
+2. **Mixed fractions:** Take differences of consecutive terms. Do the differences form a pattern with alternating signs?
+3. **Integers:** Each term is a familiar kind of number.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Next term |
+|---|---:|
+| 1 | $$\frac1{13}$$ |
+| 2 | $$\frac{353}{420}$$ |
+| 3 | $$36$$ |
+
+#### 1. Solve part 1 {#fc-optiver-fraction-fibbing-s1}
+
+The denominators $$1,2,3,5,8$$ are Fibonacci numbers: each is the sum of the two before. The next is $$5+8=13$$:
+
+$$
+\boxed{\frac1{13}}.
+$$
+
+#### 2. Find the differences in part 2 {#fc-optiver-fraction-fibbing-s2}
+
+$$
+\begin{aligned}
+\frac1{10}-\frac35&=-\frac12, &\frac{23}{30}-\frac1{10}&=\frac23, &\frac1{60}-\frac{23}{30}&=-\frac34,\\[4pt]
+\frac{49}{60}-\frac1{60}&=\frac45, &-\frac1{60}-\frac{49}{60}&=-\frac56.
+\end{aligned}
+$$
+
+The differences are $$\pm\frac{k}{k+1}$$ with alternating signs.
+
+#### 3. Solve part 2 {#fc-optiver-fraction-fibbing-s3}
+
+The next difference is $$+\frac67$$:
+
+$$
+-\frac1{60}+\frac67=\frac{-7+360}{420}=\boxed{\frac{353}{420}}.
+$$
+
+#### 4. Solve part 3 {#fc-optiver-fraction-fibbing-s4}
+
+The terms are the squares $$1^2,2^2,\ldots,5^2$$, so the next is
+
+$$
+6^2=\boxed{36}.
+$$
+
+#### 5. Interpret the result {#fc-optiver-fraction-fibbing-s5}
+
+Sequence questions reward checking a few standard transformations: the denominators or numerators alone, the differences, and familiar families such as squares and Fibonacci numbers. Part 2 looks irregular until you take differences, which reveal a clean pattern.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-last-roll-roulette" data-title="Last Roll Roulette" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 33</span><span class="fc-title">Last Roll Roulette</span></div>
+<div class="fc-question" markdown="1">
+
+A fair six-sided die is rolled repeatedly until the running total reaches or exceeds 1000. Which number is most likely to be the final roll?
+
+Assume rolls are independent.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. For the final roll to be $$k$$, where must the running total be just before it?
+2. Far from the start, how likely is the running total to land on any particular value? Think about the average step size.
+3. Combine the two: how does $$P(\text{final roll}=k)$$ depend on $$k$$?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Where the final roll starts {#fc-optiver-last-roll-roulette-s1}
+
+The final roll is $$k$$ exactly when the running total is at some $$s$$ with $$1000-k\le s\le999$$ and the next roll is $$k$$. So there are $$k$$ possible starting totals for a final roll of $$k$$.
+
+#### 2. How often a total is visited {#fc-optiver-last-roll-roulette-s2}
+
+The running total moves forward by 3.5 on average per roll, so far from the start each particular value is hit with probability close to $$\frac1{3.5}=\frac27$$.
+
+#### 3. Combine {#fc-optiver-last-roll-roulette-s3}
+
+Each of the $$k$$ starting totals is visited with probability about $$\frac27$$, and then the roll is $$k$$ with probability $$\frac16$$:
+
+$$
+P(\text{final roll}=k)\approx k\times\frac27\times\frac16=\frac k{21}.
+$$
+
+So the probabilities are about $$\frac1{21},\frac2{21},\ldots,\frac6{21}$$, and the most likely final roll is
+
+$$
+\boxed{6},
+$$
+
+with probability about $$\frac27\approx28.6\%$$. An exact computation over all totals up to 1000 gives the same values to four decimal places.
+
+#### 4. Interpret the result {#fc-optiver-last-roll-roulette-s4}
+
+This is the inspection paradox: the roll that crosses the line is more likely to be a big one, because big rolls cover more ground and so have more ways to cross. Each face is equally likely on an ordinary roll, but not on the roll that ends the game.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-million-hunt-challenge" data-title="Million Hunt Challenge" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 34</span><span class="fc-title">Million Hunt Challenge</span></div>
+<div class="fc-question" markdown="1">
+
+On a game show, one of 3 doors hides a million and the other two are empty. You may spin a wheel twice. On each spin, independently, the wheel reveals the prize door with probability $$\frac35$$ and otherwise tells you nothing. If neither spin reveals the door, you guess at random. What is the probability that you find the million?
+
+Assume a revealed door is always correct, and a random guess picks each door with probability $$\frac13$$.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. What is the probability that neither spin reveals the door?
+2. If the door is revealed, you win for sure. If not, what is your chance?
+3. Combine the two cases with the law of total probability.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Probability of no reveal {#fc-optiver-million-hunt-challenge-s1}
+
+Each spin fails to reveal the door with probability $$\frac25$$, independently:
+
+$$
+P(\text{no reveal})=\left(\frac25\right)^2=\frac4{25}.
+$$
+
+#### 2. Combine the cases {#fc-optiver-million-hunt-challenge-s2}
+
+$$
+P(\text{win})=\left(1-\frac4{25}\right)\times1+\frac4{25}\times\frac13=\frac{21}{25}+\frac4{75}=\boxed{\frac{67}{75}\approx89.33\%}.
+$$
+
+#### 3. Interpret the result {#fc-optiver-million-hunt-challenge-s3}
+
+The two spins do most of the work: they reveal the door 84% of the time. The random guess only adds a third of the remaining 16%, about 5 percentage points.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-prime-roll-luck" data-title="Prime Roll Luck" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 35</span><span class="fc-title">Prime Roll Luck</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following:
+
+1. A fair six-sided die is rolled 6 times. A roll is a success if it shows a prime number. What is the probability of exactly 3 successes?
+2. Three fair six-sided dice are rolled. What is the probability that the product of the three numbers is prime?
+
+Assume all rolls are independent, and recall that 1 is not prime.
+
+A related Jane Street note, Coin Flip Quartet, uses the same binomial count.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Successes:** Which faces are prime? What is the probability of a success on one roll?
+2. **Successes:** The number of successes is binomial. Count the ways to place 3 successes among 6 rolls.
+3. **Product:** A product of whole numbers is prime only if one factor is prime and all the others equal 1. Count those outcomes.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. Exactly 3 prime rolls in 6 | $$\frac5{16}=31.25\%$$ |
+| 2. Product of three dice is prime | $$\frac1{24}\approx4.17\%$$ |
+
+#### 1. Success probability {#fc-optiver-prime-roll-luck-s1}
+
+The prime faces are 2, 3 and 5, so each roll succeeds with probability $$\frac36=\frac12$$.
+
+#### 2. Solve part 1 {#fc-optiver-prime-roll-luck-s2}
+
+The number of successes is binomial with $$n=6$$ and $$p=\frac12$$:
+
+$$
+P(3)=\binom63\left(\frac12\right)^6=\frac{20}{64}=\boxed{\frac5{16}}.
+$$
+
+#### 3. Characterize prime products {#fc-optiver-prime-roll-luck-s3}
+
+If a product of positive whole numbers is prime, one factor must be that prime and the rest must be 1, since any factor above 1 would be a nontrivial divisor. So two dice show 1 and the third shows 2, 3 or 5.
+
+#### 4. Solve part 2 {#fc-optiver-prime-roll-luck-s4}
+
+Choose which die shows the prime (3 ways) and which prime it is (3 ways): 9 outcomes out of 216.
+
+$$
+P(\text{prime product})=\frac9{216}=\boxed{\frac1{24}}.
+$$
+
+#### 5. Interpret the result {#fc-optiver-prime-roll-luck-s5}
+
+Part 1 is a coin-flip problem in disguise, since half the faces are prime. Part 2 is a reminder that a product is prime only in a very special situation; requiring the dice to be prime individually would be a very different question.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-regression-sum-magic" data-title="Regression Sum Magic" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 36</span><span class="fc-title">Regression Sum Magic</span></div>
+<div class="fc-question" markdown="1">
+
+Random variables $$X$$ and $$Y$$ have $$\mathbb E[X]=6$$, $$\operatorname{Var}(X)=2$$, $$\mathbb E[Y]=8$$, $$\operatorname{Var}(Y)=10$$ and $$\operatorname{Cov}(X,Y)=0$$. Fit the simple linear regression $$Y=aX+b$$ by least squares. Find $$a+b$$.
+
+Assume the population (theoretical) least-squares line, which minimizes $$\mathbb E[(Y-aX-b)^2]$$.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Recall the formulas for the least-squares slope and intercept in terms of means, variance and covariance.
+2. What is the slope when the covariance is zero?
+3. The fitted line always passes through the point of means. Use this to find $$b$$.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Reminder: the least-squares line {#fc-optiver-regression-sum-magic-s1}
+
+Minimizing $$\mathbb E[(Y-aX-b)^2]$$ gives
+
+$$
+\boxed{a=\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)},\qquad b=\mathbb E[Y]-a\,\mathbb E[X]}.
+$$
+
+#### 2. Compute the slope {#fc-optiver-regression-sum-magic-s2}
+
+$$
+a=\frac02=0.
+$$
+
+#### 3. Compute the intercept {#fc-optiver-regression-sum-magic-s3}
+
+$$
+b=8-0\times6=8.
+$$
+
+#### 4. State the answer {#fc-optiver-regression-sum-magic-s4}
+
+$$
+a+b=\boxed{8}.
+$$
+
+#### 5. Interpret the result {#fc-optiver-regression-sum-magic-s5}
+
+With zero covariance, $$X$$ carries no linear information about $$Y$$, so the best linear prediction of $$Y$$ is just its mean, 8. The variances of $$X$$ and $$Y$$ do not enter the answer at all; they are there to distract.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-roll-dollar-deeds" data-title="Roll Dollar Deeds" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 37</span><span class="fc-title">Roll Dollar Deeds</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following:
+
+1. You roll a fair six-sided die and win its value in dollars. What should you pay to play so that the expected net result is zero?
+2. Each card in a standard deck is worth its rank (A = 1, J = 11, Q = 12, K = 13), and hearts are worth double. What is the expected value of a randomly drawn card?
+3. A stack has 35 cards labeled 1 through 35. Each card drawn pays 5 times its number. What is the expected reward for drawing 2 cards, with replacement?
+4. A container holds one 100 bill, three 20 bills and four 10 bills. You draw 7 bills at random without replacement. What is the expected total value?
+
+Assume all draws and rolls are uniformly random.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Fair price:** The fair price of a game is its expected payout.
+2. **Hearts:** Find the average rank, then add the extra value contributed by hearts.
+3. **Linearity:** For several draws, add the expected value of each draw. Does it matter whether draws are with or without replacement?
+4. **Bills:** Each bill is left behind with the same probability. Use linearity on the bills that are taken, or on the one that is not.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. Fair price of a die roll | $$3.5$$ |
+| 2. Card with doubled hearts | $$8.75$$ |
+| 3. Two cards from 35 | $$180$$ |
+| 4. Seven of eight bills | $$175$$ |
+
+#### 1. Reminder: linearity of expectation {#fc-optiver-roll-dollar-deeds-s1}
+
+$$
+\boxed{\mathbb E[X_1+\cdots+X_n]=\mathbb E[X_1]+\cdots+\mathbb E[X_n]},
+$$
+
+for any random variables, independent or not.
+
+#### 2. Calculate part 1 {#fc-optiver-roll-dollar-deeds-s2}
+
+The fair price is the expected payout:
+
+$$
+\frac{1+2+\cdots+6}6=\boxed{3.5}.
+$$
+
+#### 3. Calculate part 2 {#fc-optiver-roll-dollar-deeds-s3}
+
+The rank is uniform on 1 to 13, with mean 7. A heart (probability $$\frac14$$) adds its rank again, so
+
+$$
+\mathbb E[\text{value}]=7+\frac14\times7=\boxed{8.75}.
+$$
+
+#### 4. Calculate part 3 {#fc-optiver-roll-dollar-deeds-s4}
+
+Each draw pays 5 times a uniform number from 1 to 35, with mean $$5\times18=90$$. Two draws give
+
+$$
+2\times90=\boxed{180}.
+$$
+
+Linearity means the answer would be the same without replacement.
+
+#### 5. Calculate part 4 {#fc-optiver-roll-dollar-deeds-s5}
+
+The 8 bills total $$100+3\times20+4\times10=200$$. Drawing 7 of 8 leaves exactly one bill behind, and each bill is equally likely to be the one left. So each bill is taken with probability $$\frac78$$:
+
+$$
+\mathbb E[\text{total}]=\frac78\times200=\boxed{175}.
+$$
+
+#### 6. Interpret the result {#fc-optiver-roll-dollar-deeds-s6}
+
+All four parts are linearity of expectation. The fair price of a game is its expected payout, and expected totals add up item by item, so there is no need to list the many possible combinations of cards or bills.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-shuffled-unions" data-title="Shuffled Unions" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 38</span><span class="fc-title">Shuffled Unions</span></div>
+<div class="fc-question" markdown="1">
+
+Nine married couples, 18 people in all, are split into 9 pairs uniformly at random. What is the expected number of married couples who end up paired together?
+
+Assume every way of splitting the 18 people into 9 pairs is equally likely, and same-gender pairs are allowed.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Define an indicator for each couple that equals 1 if they are paired together.
+2. For one particular couple, what is the probability that the wife’s partner is her husband?
+3. Use linearity of expectation.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Use indicators {#fc-optiver-shuffled-unions-s1}
+
+For couple $$i$$, let $$I_i=1$$ if they are paired together. The number of reunited couples is $$I_1+\cdots+I_9$$.
+
+#### 2. Probability for one couple {#fc-optiver-shuffled-unions-s2}
+
+By symmetry, one spouse’s partner is equally likely to be any of the other 17 people, so
+
+$$
+P(I_i=1)=\frac1{17}.
+$$
+
+#### 3. Apply linearity {#fc-optiver-shuffled-unions-s3}
+
+$$
+\mathbb E[\text{reunited couples}]=9\times\frac1{17}=\boxed{\frac9{17}\approx0.53}.
+$$
+
+#### 4. Interpret the result {#fc-optiver-shuffled-unions-s4}
+
+Linearity works even though the indicators are dependent: if one couple is together, the others are slightly more likely to be together too. Allowing same-gender pairs is what makes each person’s partner uniform over all 17 others; restricting to mixed pairs would give $$9\times\frac19=1$$.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-square-lightbulb-game" data-title="Square Lightbulb Game" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 39</span><span class="fc-title">Square Lightbulb Game</span></div>
+<div class="fc-question" markdown="1">
+
+Four lightbulbs sit at the corners A, B, C, D of a square, and all start on. A player walks around the square clockwise, A to B to C to D to A, and so on, starting at A. On each step, if the bulb being left is on, the player toggles the bulb at the next corner; if it is off, nothing changes. After 4 steps the bulbs are A on, B off, C on, D off. What is the configuration after the 1000th step? Solve it by hand.
+
+Assume step 1 moves from A to B.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Write “on” as 1 and “off” as 0. Toggling the next bulb when the current one is on is the same as replacing the next bulb by its sum with the current one, mod 2.
+2. Group the steps into laps of 4 steps. The configuration after each lap is a fixed function of the configuration before it.
+3. Track the configuration lap by lap until it returns to all on.
+4. 1000 steps is 250 laps. Reduce 250 modulo the cycle length.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Rewrite the rule {#fc-optiver-square-lightbulb-game-s1}
+
+With 1 for on and 0 for off, a step from corner $$X$$ to the next corner $$Y$$ does
+
+$$
+Y\leftarrow Y+X\pmod 2.
+$$
+
+If $$X=0$$ nothing changes, and if $$X=1$$ the bulb $$Y$$ flips.
+
+#### 2. Work lap by lap {#fc-optiver-square-lightbulb-game-s2}
+
+One lap is 4 steps, updating B, C, D and then A in turn. Applying the rule to (A, B, C, D):
+
+| Lap | A | B | C | D |
+|---:|---|---|---|---|
+| 0 | on | on | on | on |
+| 1 | on | off | on | off |
+| 2 | on | on | off | off |
+| 3 | on | off | off | off |
+| 4 | off | on | on | on |
+| 5 | on | on | off | on |
+| 6 | off | off | off | on |
+| 7 | on | off | off | on |
+| 8 | on | on | on | off |
+| 9 | off | off | on | on |
+| 10 | off | off | on | off |
+| 11 | on | off | on | on |
+| 12 | off | on | off | on |
+| 13 | off | on | on | off |
+| 14 | off | on | off | off |
+| 15 | on | on | on | on |
+
+Lap 1 matches the given configuration after 4 steps.
+
+#### 3. Find the cycle {#fc-optiver-square-lightbulb-game-s3}
+
+After 15 laps (60 steps) all bulbs are on again, so the pattern repeats every 15 laps.
+
+#### 4. Reduce 1000 steps {#fc-optiver-square-lightbulb-game-s4}
+
+1000 steps is exactly 250 laps, and $$250=16\times15+10$$. So the configuration after step 1000 equals the one after lap 10:
+
+$$
+\boxed{\text{A off, B off, C on, D off}}.
+$$
+
+#### 5. Interpret the result {#fc-optiver-square-lightbulb-game-s5}
+
+Each lap is a linear map on the 16 possible configurations, working mod 2. It never reaches all-off from a nonzero state, and here it cycles through all 15 nonzero configurations before repeating. Finding the cycle reduces a 1000-step simulation to a 15-row table.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-target-tower-takedown" data-title="Target Tower Takedown" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 40</span><span class="fc-title">Target Tower Takedown</span></div>
+<div class="fc-question" markdown="1">
+
+An archer faces 4 columns of identical targets stacked vertically, with 2, 3, 3 and 4 targets. Each shot, the archer picks a column that still has targets and hits its lowest remaining target. In how many different orders can the archer hit all the targets?
+
+Assume every shot hits, and orders differ in which column is chosen at each shot.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Within a column, is the order of its targets free or forced?
+2. So an order of shots is determined by which column is chosen at each of the 12 shots. How many times is each column chosen?
+3. Count arrangements of a word with repeated letters.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Reduce to choosing columns {#fc-optiver-target-tower-takedown-s1}
+
+Each column must be hit from the bottom up, so the order within a column is forced. A complete sequence is determined by the column chosen at each of the 12 shots.
+
+#### 2. Count the arrangements {#fc-optiver-target-tower-takedown-s2}
+
+Label the columns $$W$$, $$X$$, $$Y$$, $$Z$$. A sequence is an arrangement of the letters $$WWXXXYYYZZZZ$$: 2, 3, 3 and 4 copies. The number of distinct arrangements is the multinomial coefficient
+
+$$
+\frac{12!}{2!\,3!\,3!\,4!}=\frac{479001600}{2\times6\times6\times24}=\boxed{277200}.
+$$
+
+#### 3. Interpret the result {#fc-optiver-target-tower-takedown-s3}
+
+Forced orders inside each column turn a sequencing problem into a counting-letters problem. The answer is the same as the number of ways to interleave four fixed sequences of lengths 2, 3, 3 and 4.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="optiver-tilted-coin-rivalry" data-title="Tilted Coin Rivalry" data-deck="optiver" data-deck-label="Optiver">
+<div class="fc-head"><span class="fc-badge">Optiver 41</span><span class="fc-title">Tilted Coin Rivalry</span></div>
+<div class="fc-question" markdown="1">
+
+Annie and Bob take turns flipping their own biased coins, with Annie first. Annie’s coin shows heads with probability $$\frac13$$ and Bob’s with probability $$\frac25$$. The first person to flip heads wins. What is the probability that Annie wins?
+
+Assume all flips are independent.
+
+A related Jane Street note, Chamber Challenge, solves an alternating game the same way.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Consider one round: Annie flips, then Bob flips if needed. What is the probability that both miss?
+2. If both miss, the game is back where it started.
+3. Let $$p$$ be Annie’s winning probability. Write an equation for $$p$$ and solve it.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Analyze one round {#fc-optiver-tilted-coin-rivalry-s1}
+
+Annie wins immediately with probability $$\frac13$$. Both miss with probability
+
+$$
+\frac23\times\frac35=\frac25,
+$$
+
+and then the game restarts.
+
+#### 2. Write the equation {#fc-optiver-tilted-coin-rivalry-s2}
+
+$$
+p=\frac13+\frac25p.
+$$
+
+#### 3. Solve {#fc-optiver-tilted-coin-rivalry-s3}
+
+$$
+\frac35p=\frac13\quad\Longrightarrow\quad p=\boxed{\frac59\approx55.56\%}.
+$$
+
+#### 4. Check by summing rounds {#fc-optiver-tilted-coin-rivalry-s4}
+
+Annie wins in round $$r$$ with probability $$\left(\frac25\right)^{r-1}\frac13$$. Summing the geometric series gives $$\frac{1/3}{1-2/5}=\frac59$$.
+
+#### 5. Interpret the result {#fc-optiver-tilted-coin-rivalry-s5}
+
+Bob’s coin is better, $$\frac25$$ against $$\frac13$$, but going first is worth more here: Annie wins about 56% of games. Going first gives her a full turn before Bob has any chance.
+
+</div>
+</div>
