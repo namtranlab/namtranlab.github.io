@@ -6,7 +6,7 @@ Emilia has $n+1$ fair coins, while Ron has $n$ fair coins. Both flip all of thei
 
 Assume all flips are independent and $n\ge0$ is an integer.
 
-Asked at: Jane Street, Citadel.
+Asked at: Jane Street, Citadel, SIG.
 Difficulty: Medium.
 
 ## Hint

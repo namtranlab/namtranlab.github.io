@@ -5,7 +5,7 @@
 Answer each of the following:
 
 1. A fair coin is tossed 5 times. What is the probability that the number of tails in the first 3 tosses equals the number of tails in the last 2? (Citadel)
-2. Two players each toss a fair coin 4 times. What is the probability that they get the same number of tails? (Optiver)
+2. Two players each toss a fair coin 4 times. What is the probability that they get the same number of tails? (Optiver, SIG)
 
 Assume all tosses are independent.
 

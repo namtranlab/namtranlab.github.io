@@ -10,14 +10,17 @@ You roll three fair six-sided dice. Answer each of the following:
 
 Assume the dice are independent.
 
-Asked at: Citadel.
-Difficulty: Medium (part 1 medium, part 2 medium, part 3 easy).
+**Variant (SIG):** Three fair dice are rolled. What is the expected value of the median?
+
+Asked at: Citadel, SIG.
+Difficulty: Medium (part 1 medium, part 2 medium, part 3 easy, SIG variant medium).
 
 ## Hint
 
 1. **Largest value:** $P(\max\le k)$ is easy: every die must be at most $k$. Turn this into $P(\max=k)$ by subtraction.
 2. **Smallest value:** For a variable taking values 1 to 6, use the tail-sum formula $\mathbb E[M]=\sum_{k=1}^6P(M\ge k)$. When is the minimum at least $k$?
 3. **Range of 4:** The pair (lowest, highest) must be $(1,5)$ or $(2,6)$. For each pair, count outcomes with all dice between them and both endpoints used, by inclusion-exclusion.
+4. **Variant:** Replace every die value $x$ by $7-x$. What happens to the median?
 
 Try these steps before revealing the solution.
 
@@ -69,5 +72,15 @@ $$
 ### 5. Interpret the result
 
 All three parts use the same move: events about the maximum or minimum are easiest through “all dice at most $k$” or “all dice at least $k$”, which multiply across independent dice. The expected minimum, about 2.04, is well below the single-die mean of 3.5, as the smallest of three values should be.
+
+### 6. Variant: the median of three dice
+
+Replacing each value $x$ by $7-x$ gives another equally likely outcome and turns the median $M$ into $7-M$. So $M$ and $7-M$ have the same distribution, and
+
+$$
+\mathbb E[M]=\boxed{3.5}.
+$$
+
+Unlike the minimum, the median is pulled neither up nor down.
 
 </details>

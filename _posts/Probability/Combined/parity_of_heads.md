@@ -6,7 +6,7 @@ Answer each of the following:
 
 1. Four fair coins are flipped. What are the probabilities of an even and of an odd number of heads? (Jane Street)
 2. $n\ge1$ fair coins are flipped. What is the probability of an even number of heads? In particular, what is the probability of an odd number of heads with 100 coins? (Jane Street, Citadel)
-3. Of $n$ coins, one is fair and $n-1$ land heads with probability $\lambda$, where $0<\lambda<1$. What is the probability of an even number of heads? (Jane Street, Citadel)
+3. Of $n$ coins, one is fair and $n-1$ land heads with probability $\lambda$, where $0<\lambda<1$. What is the probability of an even number of heads? (Jane Street, Citadel, SIG)
 4. Of 10 coins, 5 are fair and 5 are biased by unknown amounts. What is the probability of an even number of heads? (Jane Street)
 5. Coins land heads with probabilities $p_1,\ldots,p_n$. What is the probability of an even number of heads? (Jane Street)
 6. A fair die and a die weighted in proportion to its face values are rolled. What is the probability that the total is odd? (Optiver)

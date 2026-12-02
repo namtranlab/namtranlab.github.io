@@ -6,7 +6,7 @@ David, Emma, Frank, and Grace must cross a river at night by a bridge that holds
 
 Assume the lantern cannot be thrown across, and each crossing takes the time of the slowest person on it.
 
-Asked at: Jane Street.
+Asked at: Jane Street, SIG.
 Difficulty: Medium.
 
 ## Hint

@@ -6,7 +6,7 @@ A fair coin is tossed 5 times. What is the probability of getting exactly 3 head
 
 Assume the tosses are independent. “Exactly 3 heads in a row” means a run of exactly 3 heads, bounded by tails or by the start or end of the sequence. A run of 4 or 5 heads does not count. The answer for “at least 3 heads in a row” is also given.
 
-Asked at: Jane Street.
+Asked at: Jane Street, SIG.
 Difficulty: Easy.
 
 ## Hint

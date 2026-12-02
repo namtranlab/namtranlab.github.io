@@ -9,13 +9,16 @@ Answer each of the following:
 
 Assume rolls are independent.
 
-Difficulty: Easy (part 1 easy, part 2 easy).
+**Variant (SIG):** A deck has 83 cards numbered 1 to 83. After a shuffle, the top 5 cards pay $x$ if they are in strictly increasing or strictly decreasing order, and entry costs 1. What value of $x$ makes the game fair? Also, if you draw 4 cards from a deck numbered 1 to 100 without replacement, what is the probability that they come out in increasing order?
+
+Difficulty: Easy (part 1 easy, part 2 easy, SIG variant easy).
 
 ## Hint
 
 1. How many ordered outcomes are there?
 2. A strictly increasing sequence uses all different values. How many sets of $k$ different values can be chosen from $n$?
 3. For each such set, how many of its orderings are strictly increasing?
+4. **Variant:** Cards drawn without replacement are always different. What fraction of the orderings of a fixed set of cards is increasing? Decreasing?
 
 Try these steps before revealing the solution.
 
@@ -56,5 +59,15 @@ The rolls are all different with probability $\frac{n(n-1)\cdots(n-k+1)}{n^k}$, 
 ### 5. Interpret the result
 
 The tempting answer $\frac1{k!}$ ignores ties. With few faces, ties are common: three rolls of a six-sided die repeat a value 44% of the time, which cuts the answer from $\frac16$ to $\frac5{54}$.
+
+### 6. Variant: cards drawn without replacement
+
+Cards are never tied, so given which cards are drawn, all $k!$ orders are equally likely and exactly one is increasing. The deck size does not matter.
+
+$$
+P(\text{5 cards monotone})=\frac2{5!}=\frac1{60},\qquad P(\text{4 cards increasing})=\frac1{4!}=\boxed{\frac1{24}}.
+$$
+
+The game is fair when the expected payout $\frac x{60}$ equals the entry fee of 1, so $x=\boxed{60}$.
 
 </details>

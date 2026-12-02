@@ -5,7 +5,7 @@
 Answer each of the following:
 
 1. Alice and Bob start at 0 points. Alice wins each game with probability 30%; the winner gains a point and the loser loses one. The first to reach 2 points wins. What is the probability that Alice wins? (Citadel, Optiver)
-2. Player 1 has 1 unit and Player 2 has 2. On each flip, heads (probability $\frac23$) moves one unit from Player 2 to Player 1, and tails moves one unit the other way. What is the probability that Player 1 wins everything? (Citadel, Optiver)
+2. Player 1 has 1 unit and Player 2 has 2. On each flip, heads (probability $\frac23$) moves one unit from Player 2 to Player 1, and tails moves one unit the other way. What is the probability that Player 1 wins everything? (Citadel, Optiver, SIG)
 3. In tennis, Novak and Carlos are at 30-30 and Novak wins each point with probability 0.6. With the usual deuce and advantage rules, what is the probability that Novak wins the game? (Optiver)
 
 Assume all games, flips and points are independent.

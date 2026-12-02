@@ -6,7 +6,7 @@ You roll two six-sided dice whose faces are labeled with the first 6 prime numbe
 
 Assume the dice are fair and independent.
 
-Asked at: Jane Street.
+Asked at: Jane Street, SIG.
 Difficulty: Easy.
 
 ## Hint

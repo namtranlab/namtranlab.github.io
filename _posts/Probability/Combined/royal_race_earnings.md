@@ -6,7 +6,7 @@ Eve shuffles a standard 52-card deck. She wins 100 if the last queen in the deck
 
 Assume a uniformly random shuffle, and that Jenny’s statement is true and is the only information Eve has.
 
-Asked at: Citadel.
+Asked at: Citadel, SIG.
 Difficulty: Medium.
 
 ## Hint

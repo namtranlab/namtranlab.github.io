@@ -10,8 +10,10 @@ The underlying is the product $P$ of two fair six-sided dice. Answer each of the
 
 Assume a call with strike $K$ pays $\max(P-K,0)$, a put pays $\max(K-P,0)$, and fair value means expected payoff. In part 3 the source lists the faces as “1, 3, …, 12”, read here as 1 through 12.
 
-Asked at: Optiver.
-Difficulty: Medium (part 1 easy, part 2 medium, part 3 easy).
+**Variant (SIG):** An oil company’s shares will be worth 100 if a well succeeds (probability 30%) and 20 if it fails. You hold an option to buy the shares for 50 tomorrow, after the result is known. What is the option worth?
+
+Asked at: Optiver, SIG.
+Difficulty: Medium (part 1 easy, part 2 medium, part 3 easy, SIG variant easy).
 
 ## Hint
 
@@ -19,6 +21,7 @@ Difficulty: Medium (part 1 easy, part 2 medium, part 3 easy).
 2. **Call:** The call pays only when the product is above 19. List the products 20, 24, 25, 30 and 36 with their counts.
 3. **Market:** A market of width 2 centered on fair value $V$ is $(V-1)$ @ $(V+1)$. What is the sum?
 4. **12-sided die:** Can the payoff ever be positive?
+5. **Variant:** The option is a call with strike 50. In which outcome would you exercise it?
 
 Try these steps before revealing the solution.
 
@@ -82,5 +85,15 @@ If the option were a put instead, it would be worth $12-6.5=5.5$.
 ### 5. Interpret the result
 
 Option values on a discrete underlying are just expected payoffs over the outcomes in the money. Deep out-of-the-money options, such as the 4 put and the 19 call on a product averaging 12.25, are cheap because only a few outcomes pay.
+
+### 6. Variant: a call on an oil well
+
+You exercise only if the well succeeds, gaining $100-50$:
+
+$$
+\text{Call}(50)=0.3\times50+0.7\times0=\boxed{15},
+$$
+
+ignoring interest.
 
 </details>

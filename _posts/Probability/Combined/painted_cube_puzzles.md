@@ -6,14 +6,16 @@ A large cube has its outer surface painted and is cut into unit cubes. Answer ea
 
 1. A $3\times3\times3$ cube is cut into 27 unit cubes. You pick one at random and inspect 5 of its 6 faces, chosen at random; all 5 are unpainted. What is the probability that the cube has exactly one painted face? (Jane Street, Citadel)
 2. A random unit cube from a $3\times3\times3$ cube is rolled. What is the probability that the top face is painted? (Jane Street)
-3. The same question for a $5\times5\times5$ cube. (Jane Street, Citadel)
+3. The same question for a $5\times5\times5$ cube. (Jane Street, Citadel, SIG)
 4. For the $3\times3\times3$ cube, given that the rolled cube shows a painted top, what is the probability that it is a corner cube? (Jane Street, Citadel)
 5. A $10\times10\times10$ cube is dipped in paint. How many unit cubes have at least one painted face? (Citadel)
 6. A $4\times4\times4$ puzzle cube has stickers on its outer surface. How many small cubes carry at least one sticker? (Citadel)
 
 Assume every unit cube is equally likely to be picked, a roll shows each face with probability $\frac16$, and in part 1 each face is equally likely to be the one left unseen.
 
-Difficulty: Medium (part 1 medium, part 2 easy, part 3 easy, part 4 medium, part 5 easy, part 6 easy).
+**Variant (SIG):** A random unit cube is taken from a painted $10\times10\times10$ cube. What is the expected number of painted faces on it? Answer the same question for a painted $10\times20\times30$ box cut into 6000 unit cubes.
+
+Difficulty: Medium (part 1 medium, part 2 easy, part 3 easy, part 4 medium, part 5 easy, part 6 easy, SIG variant easy).
 
 ## Hint
 
@@ -22,6 +24,7 @@ Difficulty: Medium (part 1 medium, part 2 easy, part 3 easy, part 4 medium, part
 3. **Rolling:** A random cube with a random top face is a uniformly random unit-cube face. Count painted faces out of all faces.
 4. **Corner given painted:** Among the painted faces, what fraction belongs to corner cubes?
 5. **Counting painted cubes:** Count the unpainted inner cube and subtract.
+6. **Variant:** The painted unit faces add up to the painted surface area. Spread them over all the cubes.
 
 Try these steps before revealing the solution.
 
@@ -88,5 +91,13 @@ Equivalently, $8+12(n-2)+6(n-2)^2$ counts corners, edges and face centers direct
 ### 6. Interpret the result
 
 The same classification table answers every part. Seeing paint is evidence for cubes with more paint (part 4), while seeing clean faces is evidence against paint, but the face-center cubes are so numerous that they still make up half of the posterior (part 1).
+
+### 7. Variant: expected painted faces
+
+Every painted square of the surface is a painted face of exactly one unit cube, so by linearity the expected number of painted faces is the surface area divided by the number of cubes:
+
+$$
+\frac{6\times10^2}{1000}=\boxed{\frac35},\qquad\frac{2(10\cdot20+20\cdot30+10\cdot30)}{6000}=\frac{2200}{6000}=\boxed{\frac{11}{30}}.
+$$
 
 </details>

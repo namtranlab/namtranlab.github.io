@@ -6,14 +6,17 @@ A fair six-sided die is rolled, and you may bet on even or odd. For each 4 stake
 
 Assume “get back” is the total returned, including your stake, and you may also bet on both outcomes or not at all.
 
-Asked at: Optiver.
-Difficulty: Easy.
+**Variant (SIG):** A number $n$ is chosen uniformly from 2 to 10. You win $n$ if it is prime and lose $\frac n2$ if it is not. How much would you pay to play? Answer 0 if you would not play.
+
+Asked at: Optiver, SIG.
+Difficulty: Easy (main question easy, SIG variant easy).
 
 ## Hint
 
 1. Even and odd each have probability $\frac12$. What is the expected return per unit staked on each bet?
 2. Could betting on both even and odd together guarantee a profit?
 3. If every bet loses money on average, what is the best stake?
+4. **Variant:** Compute the expected payoff. Would paying anything make sense if it is negative?
 
 Try these steps before revealing the solution.
 
@@ -55,5 +58,15 @@ $$
 ### 5. Interpret the result
 
 Both bets pay 1.5 times the stake on a fair 50% outcome, while a fair bet would pay 2 times. The payouts look generous in absolute terms, but they are the same unfavorable odds in disguise, so the best strategy is not to play.
+
+### 6. Variant: a prime-number bet
+
+The primes 2, 3, 5, 7 add up to 17; the others 4, 6, 8, 9, 10 add up to 37 and cost half that:
+
+$$
+\mathbb E=\frac{17-18.5}9=-\frac16<0,
+$$
+
+so you should pay $\boxed{0}$ and not play.
 
 </details>

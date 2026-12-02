@@ -9,13 +9,16 @@ A fair six-sided die is rolled repeatedly. On average, how many rolls are needed
 
 Assume rolls are independent, and the count includes the roll that completes the pattern.
 
-Difficulty: Medium (part 1 medium, part 2 medium).
+**Variant (SIG):** A fair coin is flipped repeatedly. You win if HTH appears before HHT; otherwise your companion wins. What is the probability that your companion wins?
+
+Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium).
 
 ## Hint
 
 1. Define states by your progress: none, or the first symbol of the pattern was just rolled.
 2. From the “first symbol just rolled” state, what does each possible roll do? In particular, what happens if the next roll is the first symbol again?
 3. Write equations for the expected remaining rolls from each state and solve.
+4. **Variant:** Once two heads in a row have appeared, can HTH still come first? Track the states “just saw H” and “just saw HT”.
 
 Try these steps before revealing the solution.
 
@@ -66,5 +69,15 @@ $$
 ### 5. Why the waiting times differ
 
 Both patterns have probability $\frac1{36}$ on any two consecutive rolls, which suggests 36 for both. Chasing 5-then-6, a failed second roll that shows 5 is itself a fresh start, so progress is never wasted. Chasing 6-then-6, every miss after a 6 sends you back to zero. A pattern that overlaps with itself takes longer to appear: for $k$ sixes in a row the wait is $6+6^2+\cdots+6^k$.
+
+### 6. Variant: HTH against HHT
+
+Let $p$ be the probability that HHT wins; nothing matters until the first H. From “just saw H”: another H gives HH, after which HHT must come first (more heads keep HH, and the first tail completes HHT). A tail gives HT: then H completes HTH, while T leaves no useful progress, so the race restarts. Hence
+
+$$
+p=\frac12\cdot1+\frac12\left(\frac12\cdot0+\frac12p\right)\quad\Longrightarrow\quad p=\boxed{\frac23}.
+$$
+
+Chased alone, HHT takes 8 flips on average and HTH takes 10, because HTH overlaps with itself. But a race is decided by how the two patterns overlap with **each other**, not by their separate waiting times: in some races, the pattern with the longer waiting time is the favorite.
 
 </details>

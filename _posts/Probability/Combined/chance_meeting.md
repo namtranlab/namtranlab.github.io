@@ -6,7 +6,7 @@ Two quants plan to meet for dinner. Each arrives at a uniformly random time betw
 
 Assume arrival times are independent and uniform on the hour, and they meet exactly when their arrival times differ by at most 10 minutes. Someone arriving after 8:50 pm still waits the full 10 minutes, even past 9:00 pm.
 
-Asked at: Citadel.
+Asked at: Citadel, SIG.
 Difficulty: Medium.
 
 ## Hint

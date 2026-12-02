@@ -4,7 +4,41 @@ This folder combines the notes that were first written per firm, in the Jane Str
 
 - **Merged notes (18):** similar questions from different firms are combined into one multi-part note, with each part labeled by firm. Similar means the same method, as in `../agent.md` Section 8.
 - **Copied notes (117):** every other note is copied unchanged, with an `Asked at:` line naming the firm or firms. Questions asked at several firms list all of them.
-- **Total:** 135 notes from the 160 firm notes.
+- **Total:** 147 notes: 135 from the 160 firm notes, plus 12 new SIG notes (2026-12-02).
+
+---
+
+## SIG questions (added 2026-12-02)
+
+The 54 SIG questions were checked against every note. Notes that cover a SIG question name SIG in their `Asked at:` line or part labels.
+
+| Outcome | Questions | Where |
+|---|---:|---|
+| Same as an existing question | 22 | SIG added to the firm label of the existing note |
+| Similar to an existing note | 20 | Added as a `Variant (SIG)` to 15 notes |
+| New | 12 | 12 new notes |
+
+**Same as an existing question (22):** bean-weight-quest, biased-flip-picks, blue-overload-quest, chance-meeting, coin-clash, coin-conundrum, coin-flip-paradox, coin-flip-synchronicity, crimson-roll, dice-delight-dilemma, dice-gamble-spread, dicey-decisions, duel-mowers-dash, equitable-odds-challenge, ferry-flux, heads-prediction-puzzle, heads-wins, lantern-bridge-dash, last-roll-roulette, prime-dice-quest, royal-race-earnings, triple-toss-trail.
+
+| SIG question | Added as a variant to |
+|---|---|
+| card-cascade-challenge, rising-hand-probability | `strictly_increasing_rolls` |
+| charred-pancake-puzzle, toasty-odds | `bayes_evidence_updates` |
+| cluster-count-chaos | `indicator_expectations` |
+| coin-chase-duel | `pattern_waiting_times` |
+| dice-divisor-duel, dice-duel-dominance | `alternating_first_success` |
+| dice-divisors-delight | `dicey_multiples` |
+| dice-median-quest | `dice_range_quest` |
+| dual-gamble-algebra, market-bet-symmetry | `equitable_odds_challenge` |
+| oil-gamble-option | `dice_option_puzzle` |
+| painted-cube-puzzle, red-cube-hunt | `painted_cube_puzzles` |
+| pond-paradox | `lilypad_countdown` |
+| pooling-paradox | `duel_mowers_dash` |
+| prime-playoff | `dice_bet_dilemma` |
+| ripple-radius-race | `equal_growth_riddle` |
+| twin-shuffle | `blue_overload_quest` |
+
+**New notes (12):** `auction_gamble`, `betting_brilliance`, `coin_ratio_chase`, `double_five_quest`, `factorial_zero_quest`, `fishy_mathematics`, `leggy_livestock_logic`, `letter_blitz_strategy`, `odd_first_charm`, `parity_dance`, `tardy_pair_probability`, `unhappy_countdown`.
 
 ---
 
@@ -16,25 +50,25 @@ Each note has a `Difficulty:` line. The rating is a judgment, not the source sit
 - **Medium:** a standard technique applied in a few steps, such as Bayes’ theorem, conditioning on the first step or a short recursion.
 - **Hard:** a non-obvious insight, an optimal-stopping or game argument, or a computation that needs care.
 
-Multi-part notes list a rating for each part and take the level of their hardest part.
+Multi-part notes list a rating for each part (and for any SIG variant) and take the level of their hardest part.
 
 | Difficulty | Notes |
 |---|---:|
-| Easy | 53 |
-| Medium | 57 |
-| Hard | 25 |
+| Easy | 57 |
+| Medium | 64 |
+| Hard | 26 |
 
-### Easy (53)
+### Easy (57)
 
-`above_seven_hills`, `age_circle_riddle`, `at_least_once_odds`, `binary_fifteen_quest`, `binary_sibling_puzzle`, `binomial_head_counts`, `canoe_clock_conundrum`, `card_flip_gambit`, `card_gamble_value`, `cheesecake_geometry`, `cinema_seat_shuffle`, `circular_puzzle_quandary`, `clockface_clash`, `clockhand_reunion`, `colorful_coincidence`, `conflicted_companions`, `counting_ones_challenge`, `covariance_conundrum`, `dark_deck_dilemma`, `dice_bet_dilemma`, `dice_deja_vu`, `dice_ladder_expectation`, `dice_redux_quandary`, `dicey_dilemma`, `dicey_multiples`, `digit_jigsaw_quest`, `divisor_hunt`, `duel_mowers_dash`, `endless_square_roots`, `equal_growth_riddle`, `fair_door_hunt`, `handshake_hoopla`, `height_harmony`, `lilypad_countdown`, `lucky_even_tosses`, `million_hunt_challenge`, `passenger_puzzle_roll`, `pigeonhole_guarantees`, `power_surprise`, `prime_dice_quest`, `prime_pair_puzzle`, `regression_sum_magic`, `river_rush_riddle`, `roadside_roulette`, `roll_dollar_deeds`, `sock_pair_puzzle`, `strictly_increasing_rolls`, `target_tower_takedown`, `triangular_ant_trek`, `triple_ten_toss`, `triple_toss_trail`, `weighted_dice_duet`, `windy_pedal_puzzle`
+`above_seven_hills`, `age_circle_riddle`, `at_least_once_odds`, `binary_fifteen_quest`, `binary_sibling_puzzle`, `binomial_head_counts`, `canoe_clock_conundrum`, `card_flip_gambit`, `card_gamble_value`, `cheesecake_geometry`, `cinema_seat_shuffle`, `circular_puzzle_quandary`, `clockface_clash`, `clockhand_reunion`, `colorful_coincidence`, `conflicted_companions`, `counting_ones_challenge`, `covariance_conundrum`, `dark_deck_dilemma`, `dice_bet_dilemma`, `dice_deja_vu`, `dice_ladder_expectation`, `dice_redux_quandary`, `dicey_dilemma`, `dicey_multiples`, `digit_jigsaw_quest`, `divisor_hunt`, `duel_mowers_dash`, `endless_square_roots`, `equal_growth_riddle`, `factorial_zero_quest`, `fair_door_hunt`, `fishy_mathematics`, `handshake_hoopla`, `height_harmony`, `leggy_livestock_logic`, `lilypad_countdown`, `lucky_even_tosses`, `million_hunt_challenge`, `passenger_puzzle_roll`, `pigeonhole_guarantees`, `power_surprise`, `prime_dice_quest`, `prime_pair_puzzle`, `regression_sum_magic`, `river_rush_riddle`, `roadside_roulette`, `roll_dollar_deeds`, `sock_pair_puzzle`, `strictly_increasing_rolls`, `tardy_pair_probability`, `target_tower_takedown`, `triangular_ant_trek`, `triple_ten_toss`, `triple_toss_trail`, `weighted_dice_duet`, `windy_pedal_puzzle`
 
-### Medium (57)
+### Medium (64)
 
-`absolute_gap_expectations`, `alice_bob_coin_flips`, `alternating_first_success`, `bayes_evidence_updates`, `bean_weight_quest`, `bearly_catching_five`, `blue_overload_quest`, `bread_slice_triangles`, `bullet_logic_roulette`, `card_chaos`, `card_select_strategy`, `chance_meeting`, `chasing_aces`, `coin_clash`, `coin_dice_quest`, `coin_flip_balance`, `concert_mystery_math`, `crash_watch_probability`, `deciding_roll_duels`, `dialing_dreams`, `dice_delight`, `dice_dilemma`, `dice_dilemma_delight`, `dice_option_puzzle`, `dice_range_quest`, `dice_triad_triumph`, `double_trouble_dice`, `duo_draw_drama`, `equitable_odds_challenge`, `fives_roulette`, `fraction_fibbing`, `hat_chaos_calculus`, `indicator_expectations`, `intersecting_lines_probability`, `lantern_bridge_dash`, `light_isolation_puzzle`, `line_division_puzzle`, `logarithmic_wonderland`, `matching_count_odds`, `max_stone_product`, `orb_forecast_challenge`, `orbital_reunion`, `ordered_triple_comparison`, `painted_cube_puzzles`, `pattern_waiting_times`, `poison_puzzle`, `rejection_sampling_tricks`, `reroll_or_keep`, `royal_race_earnings`, `scissor_showdown`, `sheep_paradox`, `speedy_trio_quest`, `square_lightbulb_game`, `stamp_sum_limit`, `triangular_square_quest`, `unlinked_puzzle`, `win_by_two`
+`absolute_gap_expectations`, `alice_bob_coin_flips`, `alternating_first_success`, `auction_gamble`, `bayes_evidence_updates`, `bean_weight_quest`, `bearly_catching_five`, `betting_brilliance`, `blue_overload_quest`, `bread_slice_triangles`, `bullet_logic_roulette`, `card_chaos`, `card_select_strategy`, `chance_meeting`, `chasing_aces`, `coin_clash`, `coin_dice_quest`, `coin_flip_balance`, `concert_mystery_math`, `crash_watch_probability`, `deciding_roll_duels`, `dialing_dreams`, `dice_delight`, `dice_dilemma`, `dice_dilemma_delight`, `dice_option_puzzle`, `dice_range_quest`, `dice_triad_triumph`, `double_five_quest`, `double_trouble_dice`, `duo_draw_drama`, `equitable_odds_challenge`, `fives_roulette`, `fraction_fibbing`, `hat_chaos_calculus`, `indicator_expectations`, `intersecting_lines_probability`, `lantern_bridge_dash`, `letter_blitz_strategy`, `light_isolation_puzzle`, `line_division_puzzle`, `logarithmic_wonderland`, `matching_count_odds`, `max_stone_product`, `odd_first_charm`, `orb_forecast_challenge`, `orbital_reunion`, `ordered_triple_comparison`, `painted_cube_puzzles`, `parity_dance`, `pattern_waiting_times`, `poison_puzzle`, `rejection_sampling_tricks`, `reroll_or_keep`, `royal_race_earnings`, `scissor_showdown`, `sheep_paradox`, `speedy_trio_quest`, `square_lightbulb_game`, `stamp_sum_limit`, `triangular_square_quest`, `unhappy_countdown`, `unlinked_puzzle`, `win_by_two`
 
-### Hard (25)
+### Hard (26)
 
-`bacterial_roulette`, `bust_on_six`, `card_flip_maximizer`, `chance_boosting`, `circle_eviction_enigma`, `circle_trio_gamble`, `classical_rabbit_hop`, `dice_completion_quest`, `dice_duel_balance`, `dice_duel_dynamics`, `dice_paradox_puzzle`, `dice_strategy_quest`, `egg_drop_challenge`, `even_quest_rolls`, `ferry_flux`, `handshake_couples`, `heads_marathon`, `high_rollers_expectation`, `king_flip_countdown`, `last_roll_roulette`, `marble_mindgame`, `optimal_die_strategy`, `parity_of_heads`, `spherical_harmony`, `weighted_die_strategy`
+`bacterial_roulette`, `bust_on_six`, `card_flip_maximizer`, `chance_boosting`, `circle_eviction_enigma`, `circle_trio_gamble`, `classical_rabbit_hop`, `coin_ratio_chase`, `dice_completion_quest`, `dice_duel_balance`, `dice_duel_dynamics`, `dice_paradox_puzzle`, `dice_strategy_quest`, `egg_drop_challenge`, `even_quest_rolls`, `ferry_flux`, `handshake_couples`, `heads_marathon`, `high_rollers_expectation`, `king_flip_countdown`, `last_roll_roulette`, `marble_mindgame`, `optimal_die_strategy`, `parity_of_heads`, `spherical_harmony`, `weighted_die_strategy`
 
 ---
 

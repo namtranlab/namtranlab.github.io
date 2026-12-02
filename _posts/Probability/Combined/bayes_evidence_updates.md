@@ -5,14 +5,16 @@
 Answer each of the following:
 
 1. Of 1000 coins, 999 are fair and 1 is double-headed. A random coin is flipped 10 times and shows heads every time. What is the probability that it is the double-headed coin? (Jane Street, Optiver)
-2. The same question with 100 coins: 99 fair and 1 double-headed. (Jane Street, Citadel)
-3. A bag has 98 fair coins, one double-headed coin and one double-tailed coin. A random coin is tossed once and lands heads. What is the probability that it is the double-headed coin? (Jane Street, Citadel)
+2. The same question with 100 coins: 99 fair and 1 double-headed. (Jane Street, Citadel, SIG)
+3. A bag has 98 fair coins, one double-headed coin and one double-tailed coin. A random coin is tossed once and lands heads. What is the probability that it is the double-headed coin? (Jane Street, Citadel, SIG)
 4. You pick a fair four-sided die or a fair six-sided die with equal probability and roll a 2. What is the probability that you picked the four-sided die? (Jane Street)
 5. Of all students, 45% do not use a prep service, 30% are light users and 25% are heavy users. Heavy users are twice as likely as light users to get an offer, and light users twice as likely as non-users. Given an offer, what is the probability that the student is a heavy user? (Citadel)
 
 Assume random choices are uniform and flips and rolls are independent.
 
-Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 easy, part 5 medium).
+**Variant (SIG):** Three pancakes are burnt on both sides, on one side, and on neither side. One is placed on top at random, with a random side up, and the visible side is burnt. What is the probability that its other side is also burnt? (Two SIG questions ask this in slightly different words.)
+
+Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 easy, part 5 medium, SIG variant medium).
 
 ## Hint
 
@@ -20,6 +22,7 @@ Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 easy, pa
 2. **Likelihoods:** For each hypothesis, find the probability of the observed evidence.
 3. **Total probability:** Add prior times likelihood over all hypotheses to get the probability of the evidence.
 4. **Update:** The posterior of a hypothesis is its share of that total. Unknown constants, such as a base offer rate, often cancel.
+5. **Variant:** As in part 3, count sides rather than pancakes. How many burnt sides could be showing?
 
 Try these steps before revealing the solution.
 
@@ -85,5 +88,15 @@ The unknown $r$ cancels.
 ### 6. Interpret the result
 
 Every part is prior times likelihood, normalized. A small prior can be overturned by strong evidence (part 2) or survive it (part 1), and evidence that rules out one hypothesis still reweights the others unevenly (part 3).
+
+### 7. Variant: the burnt pancake
+
+The visible side is equally likely to be any of the 6 pancake sides. Three of them are burnt, and two of those belong to the pancake burnt on both sides:
+
+$$
+P(\text{other side burnt}\mid\text{burnt side showing})=\boxed{\frac23}.
+$$
+
+The tempting answer $\frac12$ treats the two possible pancakes as equally likely. They are not: the double-burnt pancake shows a burnt side twice as often.
 
 </details>

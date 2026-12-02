@@ -9,13 +9,16 @@ Two players take turns, and the first to succeed wins. Answer each of the follow
 
 Treat part 1 as an abstract probability puzzle. Assume all turns are independent.
 
-Difficulty: Medium (part 1 medium, part 2 medium).
+**Variant (SIG):** (a) Two players alternately roll a fair die and keep a running total; whoever first makes the total a multiple of 7 wins. You may choose to go first or second. What is your winning probability with the better choice? (b) Player 1 wins on a roll of 1 or 2; otherwise Player 2 rolls and wins on 3 to 6; otherwise the game repeats. What is the larger of the two players’ winning probabilities? (The source of (a) says “a factor of 7”, read here as a multiple of 7.)
+
+Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium).
 
 ## Hint
 
 1. Consider one round: the first player’s turn, then the second player’s turn if needed. What is the probability that both fail?
 2. If both fail, the game is back where it started. Write an equation for the first player’s winning probability.
 3. In part 1, “winning” means your companion is the one who fires the bullet. Which player is “succeeding” on each turn?
+4. **Variant:** In (a), can the very first roll make the total a multiple of 7? After that, how many faces work on each roll?
 
 Try these steps before revealing the solution.
 
@@ -60,5 +63,17 @@ In part 2, Annie wins in round $r$ with probability $\left(\frac25\right)^{r-1}\
 ### 5. Interpret the result
 
 Going first is an advantage when succeeding is good (Annie wins despite her worse coin) and a disadvantage when succeeding is bad (in roulette, the second player wins more often). The game ends with probability 1, since the chance of surviving $m$ rounds shrinks geometrically.
+
+### 6. Variant: two more alternating games
+
+(a) The first roll gives a total from 1 to 6, so it can never win. After that, whatever the total, exactly one face makes it a multiple of 7, so every later roll wins with probability $\frac16$. The second player is effectively first to try:
+
+$$
+P(\text{second player wins})=\frac{1/6}{1-\left(\frac56\right)^2}=\boxed{\frac6{11}},
+$$
+
+so choose to go second.
+
+(b) With $a=\frac13$ and $b=\frac23$, the formula gives $p_1=\frac{1/3}{1-\frac23\cdot\frac13}=\frac37$ and $p_2=\frac47$, so the larger is $\boxed{\frac47}$.
 
 </details>

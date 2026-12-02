@@ -6,14 +6,17 @@ Mr. Rabbit can mow a lawn in 1 hour, while Mr. Turtle takes 1 hour and 15 minute
 
 Assume each works at a constant rate, and working together their rates add.
 
-Asked at: Jane Street.
-Difficulty: Easy.
+**Variant (SIG):** One hose fills a pool in 20 minutes and another in 10 minutes; an open drain empties a full pool in 15 minutes. With both hoses running and the drain open, how long does it take to fill the pool?
+
+Asked at: Jane Street, SIG.
+Difficulty: Easy (main question easy, SIG variant easy).
 
 ## Hint
 
 1. Convert both times to minutes.
 2. What fraction of the lawn does each mow per minute?
 3. Add the rates, then take the reciprocal to find the time for one whole lawn.
+4. **Variant:** Treat the drain as a negative rate and add all three rates.
 
 Try these steps before revealing the solution.
 
@@ -51,5 +54,13 @@ In $\frac{100}3$ minutes, Mr. Rabbit mows $\frac{100}{180}=\frac59$ of the lawn 
 ### 5. Why the answer is not the average
 
 Averaging the two times, 67.5 minutes, gives the time for **one** person working at an average speed. Two people working together must be faster than the faster person alone, so the answer has to be less than 60 minutes. The quantities that add are rates, not times.
+
+### 6. Variant: two hoses and a drain
+
+$$
+\frac1{20}+\frac1{10}-\frac1{15}=\frac{3+6-4}{60}=\frac1{12}\text{ pool per minute},
+$$
+
+so the pool fills in $\boxed{12}$ minutes.
 
 </details>

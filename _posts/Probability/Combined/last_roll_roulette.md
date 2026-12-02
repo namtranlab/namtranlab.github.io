@@ -6,7 +6,7 @@ A fair six-sided die is rolled repeatedly until the running total reaches or exc
 
 Assume rolls are independent.
 
-Asked at: Optiver.
+Asked at: Optiver, SIG.
 Difficulty: Hard.
 
 ## Hint

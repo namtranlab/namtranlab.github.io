@@ -6,8 +6,10 @@ You can bet on a football match. Team Alpha pays odds of 2:1, so a winning stake
 
 Assume you may bet on all three outcomes at once, and returns include the stake.
 
-Asked at: Optiver.
-Difficulty: Medium.
+**Variant (SIG):** A stock will either double or halve in value by tomorrow. You can also bet with a friend at 1:1 odds on its direction. Let $A$ and $B$ be the smallest whole-dollar amounts you invest in the stock and bet on it falling, so that your profit is the same either way. What is that profit? (Two SIG questions ask this in slightly different words.)
+
+Asked at: Optiver, SIG.
+Difficulty: Medium (main question medium, SIG variant medium).
 
 ## Hint
 
@@ -15,6 +17,7 @@ Difficulty: Medium.
 2. Find the smallest whole numbers with $3A=4B=11C$.
 3. Subtract the total stake. Is the profit positive?
 4. As a check, add up the implied probabilities $\frac13+\frac14+\frac1{11}$. What does a sum below 1 mean?
+5. **Variant:** Write your profit if the stock doubles and if it halves, then set them equal.
 
 Try these steps before revealing the solution.
 
@@ -60,5 +63,15 @@ A sum below 1 means the odds are too generous overall, and spreading stakes in p
 ### 5. Interpret the result
 
 Bookmakers normally set odds whose implied probabilities add to more than 1, their margin. When they add to less than 1, betting on every outcome in the right proportions is risk-free, and the guaranteed return on the 89 staked is about 48%.
+
+### 6. Variant: hedging a stock with an even-odds bet
+
+If the stock doubles, the investment gains $A$ and the bet loses $B$; if it halves, the investment loses $\frac A2$ and the bet wins $B$. Equal profits require
+
+$$
+A-B=B-\frac A2\quad\Longleftrightarrow\quad B=\frac34A,
+$$
+
+so the smallest whole amounts are $A=4$ and $B=3$, and the profit is $4-3=\boxed{1}$ in either case. A riskless profit exists because the stock’s moves are lopsided (+100% or −50%) while the bet pays even odds.
 
 </details>

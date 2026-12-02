@@ -9,7 +9,7 @@ Answer each of the following:
 
 Assume all the light items weigh the same, the scale has no weights of its own, and the number of weighings must suffice in the worst case.
 
-Asked at: Citadel, Optiver.
+Asked at: Citadel, Optiver, SIG.
 Difficulty: Medium (part 1 easy, part 2 medium).
 
 ## Hint
