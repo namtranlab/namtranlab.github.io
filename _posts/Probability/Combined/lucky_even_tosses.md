@@ -6,14 +6,19 @@ A fair six-sided die is rolled repeatedly until the running total of all rolls i
 
 Assume the rolls are independent.
 
-Asked at: Citadel.
-Difficulty: Easy.
+**Variant (IMC):** How many rolls of a fair six-sided die are needed on average to see the first odd number?
+
+**Variant (IMC):** How many rolls of a fair 12-sided die are needed on average to see the first odd number?
+
+Asked at: Citadel, IMC.
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 ## Hint
 
 1. Only the parity of the total matters. What is the chance that the first roll makes the total even?
 2. If the total is odd, what does the next roll need to be to make it even? How likely is that?
 3. Combine the two cases using conditioning or a geometric waiting time.
+4. **Variants:** Each roll is odd with probability $\frac12$ on both dice.
 
 Try these steps before revealing the solution.
 
@@ -39,5 +44,9 @@ $$
 ### 4. Interpret the result
 
 Every roll, the first included, ends the game with probability $\frac12$: the first because the total starts at 0, which is even, and later ones because an odd roll flips an odd total to even. So the number of rolls is geometric with success probability $\frac12$, whose mean is 2.
+
+### 5. Variants: waiting for an odd roll
+
+Each roll is odd with probability $\frac12$, so the wait is geometric with mean $\boxed{2}$ on either die.
 
 </details>

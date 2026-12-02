@@ -9,14 +9,17 @@ A fair six-sided die is rolled repeatedly until the first 6 appears. Answer each
 
 Assume the rolls are independent.
 
-Asked at: Citadel.
-Difficulty: Medium (part 1 medium, part 2 medium).
+**Variant (Two Sigma):** You roll a fair die until a number other than 1 appears, and you are paid that final number. What is the expected payout?
+
+Asked at: Citadel, Two Sigma.
+Difficulty: Medium (part 1 medium, part 2 medium, new-firm variants easy).
 
 ## Hint
 
 1. Rolls showing 1 through 4 do not affect either question. Ignore them and look only at rolls that show a 5 or a 6.
 2. Among those rolls, how likely is a 5 compared with a 6?
 3. The number of 5s before the first 6 is now a familiar distribution. Find its mean and the probability of the value 4.
+4. **Variants:** Ignore the rolls of 1. What is the distribution of the final roll?
 
 Try these steps before revealing the solution.
 
@@ -65,5 +68,9 @@ $$
 ### 5. Interpret the result
 
 The game lasts 6 rolls on average, and five sixths of those rolls are not 6s, so about 5 rolls come before the 6. Each of these is a 5 with probability $\frac15$, which gives an expected count of 1, matching Step 3. Throwing away irrelevant outcomes turns a six-sided problem into a coin-flip problem.
+
+### 6. Variant: the first roll that is not 1
+
+Given that a roll is not 1, it is uniform on 2 to 6, so the payout averages $\frac{2+3+4+5+6}5=\boxed{4}$.
 
 </details>

@@ -8,13 +8,16 @@ Assume the 2 socks are drawn without replacement, and every pair of socks is equ
 
 A related note, Pigeonhole Guarantees, asks how many socks guarantee a match, rather than the chance of one.
 
-Asked at: Citadel.
-Difficulty: Easy.
+**Variant (Old Mission):** A drawer has 3 red socks and $n$ blue socks. The probability of drawing two red socks in a row without replacement is $\frac12$. Find $n$.
+
+Asked at: Citadel, Old Mission.
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 ## Hint
 
 1. Draw the socks one at a time. After the first sock, how many socks remain, and how many of them match it?
 2. Alternatively, count all ways to choose 2 of the 20 socks and the number of matching choices.
+3. **Variants:** Write the probability of two reds in terms of $n$ and solve.
 
 Try these steps before revealing the solution.
 
@@ -42,5 +45,9 @@ $$
 ### 3. Interpret the result
 
 The first sock never matters; only the second sock has to find the single match among those left. With many colors, a random pair rarely matches, which is why the guaranteed-match question in Pigeonhole Guarantees needs a pigeonhole argument rather than probability.
+
+### 4. Variant: finding the number of blue socks
+
+$\frac3{n+3}\cdot\frac2{n+2}=\frac12$ gives $(n+3)(n+2)=12$, so $n=\boxed{1}$.
 
 </details>

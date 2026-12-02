@@ -4,7 +4,7 @@
 
 Seven individuals, each with a unique age, are seated at random around a circular table with seven seats. Find the probability that they position themselves in order of increasing age, disregarding the direction.
 
-Asked at: Jane Street, Optiver.
+Asked at: Jane Street, Optiver, Worldquant, Belvedere Trading, Goldman Sachs, IMC.
 Difficulty: Easy.
 
 ## Hint

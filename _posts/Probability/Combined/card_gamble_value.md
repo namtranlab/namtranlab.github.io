@@ -13,6 +13,8 @@ Difficulty: Easy.
 2. Separate the cards into those for which you take the fixed payment and those for which you take the card’s number.
 3. Each card is equally likely. Average the payouts under your optimal choices to find the fair entry price.
 
+Try these steps before revealing the solution.
+
 ## Result
 
 <details>

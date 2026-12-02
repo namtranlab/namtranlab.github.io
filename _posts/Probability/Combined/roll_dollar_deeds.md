@@ -11,8 +11,10 @@ Answer each of the following:
 
 Assume all draws and rolls are uniformly random.
 
-Asked at: Optiver.
-Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy).
+**Variant (Belvedere Trading):** Three fair dice are rolled. What is the expected value of the product of the three numbers?
+
+Asked at: Optiver, Belvedere Trading, Old Mission.
+Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy, new-firm variants easy).
 
 ## Hint
 
@@ -20,6 +22,7 @@ Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy).
 2. **Hearts:** Find the average rank, then add the extra value contributed by hearts.
 3. **Linearity:** For several draws, add the expected value of each draw. Does it matter whether draws are with or without replacement?
 4. **Bills:** Each bill is left behind with the same probability. Use linearity on the bills that are taken, or on the one that is not.
+5. **Variants:** For independent variables, the expectation of a product is the product of the expectations.
 
 Try these steps before revealing the solution.
 
@@ -80,5 +83,9 @@ $$
 ### 6. Interpret the result
 
 All four parts are linearity of expectation. The fair price of a game is its expected payout, and expected totals add up item by item, so there is no need to list the many possible combinations of cards or bills.
+
+### 7. Variant: the product of three dice
+
+By independence, $\mathbb E[XYZ]=3.5^3=\boxed{42.875}$.
 
 </details>

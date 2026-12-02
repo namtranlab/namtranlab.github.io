@@ -5,9 +5,9 @@
 Find $\mathbb E|X-Y|$ in each case, where $X$ and $Y$ are independent:
 
 1. $X$ and $Y$ are rolls of a fair six-sided die. (Jane Street)
-2. $X$ and $Y$ are rolls of a fair 30-sided die numbered 1 to 30. (Jane Street)
+2. $X$ and $Y$ are rolls of a fair 30-sided die numbered 1 to 30. (Jane Street, DRW)
 3. $X\sim N(0,1)$ and $Y\sim N(0,4)$. (Citadel)
-4. $X$ and $Y$ are uniform on $(3,4)$. (Citadel)
+4. $X$ and $Y$ are uniform on $(3,4)$. (Citadel, DRW, Worldquant)
 
 Assume $N(\mu,\sigma^2)$ has mean $\mu$ and variance $\sigma^2$.
 

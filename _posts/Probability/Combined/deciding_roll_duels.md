@@ -11,7 +11,9 @@ In each game, some rolls decide the outcome and the rest are rerolled. Answer ea
 
 Assume all rolls are independent.
 
-Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 medium).
+**Variant (Two Sigma):** Two dice are rolled repeatedly. What is the probability that a sum of 5 appears before a sum of 2?
+
+Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 medium, new-firm variants easy).
 
 ## Hint
 
@@ -19,6 +21,7 @@ Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 medium).
 2. **Ignore rerolls:** A reroll changes nothing. Given that a roll is decisive, what is the chance of each result?
 3. **Expected value:** In part 2, write the expected value using the conditional probabilities and solve for $x$.
 4. **Earnings before stopping:** In part 4, how many rolls are made on average, and what fraction of them earn? Wald’s identity applies.
+5. **Variants:** Only rolls totaling 5 or 2 decide. Count their outcomes.
 
 Try these steps before revealing the solution.
 
@@ -77,5 +80,9 @@ $$
 ### 6. Interpret the result
 
 Rerolls make these games longer but never change who is favored. The answers depend only on counting outcomes: 18 against 6, 1 against 10, 6 against 15, and 28 earning outcomes for every 10 ending ones.
+
+### 7. Variant: sum 5 before sum 2
+
+A sum of 5 has 4 outcomes and a sum of 2 has 1, so $P=\frac4{4+1}=\boxed{\frac45}$.
 
 </details>

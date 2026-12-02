@@ -10,14 +10,17 @@ $$
 
 Assume the expression means the limit of the sequence $a_1=\sqrt2$, $a_{n+1}=\sqrt{2+a_n}$.
 
-Asked at: Citadel.
-Difficulty: Easy.
+**Variant (Squarepoint Capital):** The infinite power tower $x^{x^{x^{\cdots}}}$ equals 2. What is $x$?
+
+Asked at: Citadel, Squarepoint Capital.
+Difficulty: Medium (main question easy, new-firm variants medium).
 
 ## Hint
 
 1. If the limit $x$ exists, the expression under the outer root is again $x$. Write an equation for $x$.
 2. Solve it, and decide which root is the right one.
 3. Why does the limit exist? Show the sequence is increasing and bounded above.
+4. **Variants:** As with the nested root, the tower contains itself: write an equation for its value.
 
 Try these steps before revealing the solution.
 
@@ -49,5 +52,9 @@ The sequence starts at $a_1=\sqrt2<2$. If $a_n<2$, then $a_{n+1}=\sqrt{2+a_n}<\s
 ### 4. Interpret the result
 
 The equation in Step 1 is only valid once we know a limit exists; that is why Step 3 matters. A nice check: $a_n=2\cos\frac\pi{2^{n+1}}$, which follows from $2+2\cos\theta=4\cos^2\frac\theta2$, and this tends to $2\cos0=2$.
+
+### 5. Variant: an infinite power tower
+
+If the tower equals 2, then $x^2=2$, because the exponent is the tower itself. So $x=\boxed{\sqrt2}$, and one can check that the towers $\sqrt2,\sqrt2^{\sqrt2},\ldots$ increase to 2.
 
 </details>

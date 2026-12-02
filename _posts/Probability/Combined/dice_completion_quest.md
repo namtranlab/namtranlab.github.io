@@ -11,8 +11,10 @@ Rolls that give the first appearance of a face may also be followed by its secon
 
 Assume the rolls are independent.
 
-Asked at: Jane Street.
-Difficulty: Hard (part 1 medium, part 2 hard).
+**Variant (Goldman Sachs):** A walk on 10 vertices moves to a uniformly random vertex (possibly the same one) at each step. What is the expected number of moves to visit every vertex, to the nearest whole number?
+
+Asked at: Jane Street, Goldman Sachs.
+Difficulty: Hard (part 1 medium, part 2 hard, new-firm variants medium).
 
 ## Hint
 
@@ -26,6 +28,7 @@ $$
 $$
 
 and compute $P(T\le k)$ for the whole sequence of $k$ rolls at once.
+5. **Variants:** The starting vertex is already visited. Each move is a uniform coupon from 10, so this is the coupon collector problem with 9 coupons still missing.
 
 Try these steps before revealing the solution.
 
@@ -109,5 +112,15 @@ which matches the recursion. For target 1, a face only needs one appearance, so 
 ### 6. Interpret the result
 
 Collecting a second copy of every face costs only about 9.4 extra rolls on average, not another 14.7. Most second appearances happen “for free” while you are still waiting for the rare missing faces.
+
+### 7. Variant: covering a complete graph
+
+With $j$ vertices unvisited, a move finds a new one with probability $\frac j{10}$. So
+
+$$
+\mathbb E=\sum_{j=1}^9\frac{10}j=10H_9\approx28.3,
+$$
+
+which rounds to $\boxed{28}$.
 
 </details>

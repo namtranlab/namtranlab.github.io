@@ -4,20 +4,25 @@
 
 Answer each of the following:
 
-1. Which game gives a better chance: rolling one die 4 times and needing at least one 6, or rolling two dice 24 times and needing at least one double 6? Answer 1, 2, or 3 if equal. (Jane Street)
-2. An archer hits with probability $\frac34$ per shot. What is the probability of at least one hit in 3 shots? (Citadel)
-3. Three darts land uniformly on a dartboard of radius 3 ft. What is the probability that at least one lands within 1 ft of the center? (Citadel)
+1. Which game gives a better chance: rolling one die 4 times and needing at least one 6, or rolling two dice 24 times and needing at least one double 6? Answer 1, 2, or 3 if equal. (Jane Street, Goldman Sachs)
+2. An archer hits with probability $\frac34$ per shot. What is the probability of at least one hit in 3 shots? (Citadel, Belvedere Trading)
+3. Three darts land uniformly on a dartboard of radius 3 ft. What is the probability that at least one lands within 1 ft of the center? (Citadel, Belvedere Trading, DRW)
 4. Alex rolls two dice $n$ times. What is the largest $n$ for which the probability of a total of 4 or less on at least one roll is below 0.5? (Citadel)
 
 Assume all attempts are independent.
 
-Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy).
+**Variant (IMC):** A bag holds 6 marbles of different colors, including blue and green. You draw 4 times with replacement. What is the probability of seeing at least one blue and at least one green?
+
+**Variant (Old Mission):** At a college, 30% of students major in English, 45% in History and 15% in both. What percentage major in neither?
+
+Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy, new-firm variants easy).
 
 ## Hint
 
 1. **Complement:** “At least once” is the complement of “never”. With success probability $s$ per attempt, what is the probability of never succeeding in $n$ attempts?
 2. **Single-attempt probabilities:** Find $s$ in each part: a 6, a double 6, a hit, landing in the inner circle (use areas), a total of 4 or less.
 3. **Comparing:** Compute $1-(1-s)^n$ for each case. In part 4, test small $n$.
+4. **Variants:** “At least one of each” and “neither” call for inclusion-exclusion on the complements.
 
 Try these steps before revealing the solution.
 
@@ -68,5 +73,15 @@ Six of the 36 outcomes total 4 or less, so $s=\frac16$. Then $1-\left(\frac56\ri
 ### 6. Why the dice games are not equal
 
 Multiplying, $4\times\frac16=24\times\frac1{36}=\frac23$, suggests the dice games are equal. That product is the expected **number** of successes, which counts games with several successes more than once. The complement rule gives the probability of at least one, and there the games differ. This is the Chevalier de Méré’s historical puzzle.
+
+### 7. Variants: inclusion-exclusion
+
+**Blue and green.** Missing blue has probability $\left(\frac56\right)^4$, missing green the same, and missing both $\left(\frac46\right)^4$:
+
+$$
+1-2\left(\frac56\right)^4+\left(\frac46\right)^4=\boxed{\frac{151}{648}}\approx23.3\%.
+$$
+
+**Majors.** $30\%+45\%-15\%=60\%$ major in at least one subject, so $\boxed{40\%}$ major in neither.
 
 </details>

@@ -6,7 +6,7 @@ You roll 5 fair six-sided dice and add the highest 3 results. What is the probab
 
 Assume the dice are independent.
 
-Asked at: Jane Street.
+Asked at: Jane Street, Two Sigma.
 Difficulty: Medium.
 
 ## Hint

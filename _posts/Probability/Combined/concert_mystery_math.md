@@ -6,7 +6,7 @@ Of the people attending a concert, $\frac5{12}$ are adults. A bus carrying 50 mo
 
 Assume the numbers of attendees and adults are whole numbers at both times, and the bus carries between 0 and 50 adults.
 
-Asked at: Jane Street.
+Asked at: Jane Street, Two Sigma.
 Difficulty: Medium.
 
 ## Hint

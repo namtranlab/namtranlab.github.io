@@ -6,7 +6,7 @@ There are 25 horses, each with a different constant speed. A race can include at
 
 Assume speeds never change, so a faster horse always beats a slower one.
 
-Asked at: Jane Street.
+Asked at: Jane Street, Goldman Sachs, Transmarket Group.
 Difficulty: Medium.
 
 ## Hint

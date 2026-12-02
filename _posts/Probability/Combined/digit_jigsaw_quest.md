@@ -6,8 +6,10 @@ Find the smallest positive integer whose digits multiply to exactly 10000.
 
 Assume ordinary decimal notation. The product is taken over all digits of the number.
 
-Asked at: Jane Street.
-Difficulty: Easy.
+**Variant (Two Sigma):** How many 10-digit numbers have only prime digits (2, 3, 5 or 7) whose product is exactly 100000?
+
+Asked at: Jane Street, Two Sigma.
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 ## Hint
 
@@ -15,6 +17,7 @@ Difficulty: Easy.
 2. Each factor of 5 must come from a digit 5. How many 5s are needed?
 3. Combine the factors of 2 into as few digits as possible, because a number with fewer digits is smaller.
 4. Among the possible digit sets of minimum size, arrange the digits in increasing order and compare.
+5. **Variants:** Factor $100000=2^55^5$. Which prime digits can appear, and how many of each?
 
 Try these steps before revealing the solution.
 
@@ -73,5 +76,9 @@ $$
 ### 6. Why fewer digits come first
 
 It can be tempting to prefer small digits such as 2, 2, 2, 2, giving 22225555. But that number has 8 digits, and any 6-digit number is smaller. **Minimize the number of digits first**, then make the leading digits as small as possible.
+
+### 7. Variant: prime digits with a fixed product
+
+$100000=2^5\cdot5^5$, so the digits are five 2s and five 5s (3 and 7 cannot appear). The number of arrangements is $\binom{10}5=\boxed{252}$.
 
 </details>

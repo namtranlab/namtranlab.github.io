@@ -6,11 +6,17 @@ Answer each of the following:
 
 1. Using two standard six-sided dice, how can you generate one of 15 equally likely outcomes? (Jane Street)
 2. Using only a fair six-sided die, generate a uniform integer from 1 to 10 by turning rolls into binary digits, accepting the number if it is in range and otherwise repeating. Why is every outcome equally likely, and how many rolls does it take on average? (Jane Street)
-3. To simulate an event of probability $\frac13$, toss a fair coin twice: HH means the event happens, HT or TH means it does not, and TT means start over. What is the expected number of tosses? (Optiver)
+3. To simulate an event of probability $\frac13$, toss a fair coin twice: HH means the event happens, HT or TH means it does not, and TT means start over. What is the expected number of tosses? (Optiver, Akuna Capital, Goldman Sachs, Worldquant)
 
 Assume all rolls and tosses are independent, and you may repeat as often as needed.
 
-Difficulty: Medium (part 1 medium, part 2 medium, part 3 easy).
+**Variant (Akuna Capital):** Using only fair coin flips, how can you simulate an event with probability $\frac25$?
+
+**Variant (Akuna Capital):** How can you generate a uniformly random point inside an equilateral triangle without rejection sampling?
+
+**Variant (Squarepoint Capital):** Numbers 1 to 100 arrive one at a time in random order. After each one, a stored value $X$ must be uniformly distributed over the numbers seen so far. Give an algorithm and prove it works.
+
+Difficulty: Medium (part 1 medium, part 2 medium, part 3 easy, new-firm variants medium).
 
 ## Hint
 
@@ -18,6 +24,7 @@ Difficulty: Medium (part 1 medium, part 2 medium, part 3 easy).
 2. **Uniformity:** Given acceptance, every accepted value has the same probability. Why?
 3. **Bits from a die:** Which property of a roll is a fair 0 or 1? How many bits cover 10 values?
 4. **Cost:** The number of attempts is geometric. Multiply its mean by the cost of one attempt.
+5. **Variants:** For $\frac25$, find a uniform choice among a set whose size is a multiple of 5. For the triangle, start from a parallelogram. For the stream, decide whether the $n$th number replaces the stored one.
 
 Try these steps before revealing the solution.
 
@@ -61,5 +68,13 @@ $$
 ### 5. Interpret the result
 
 Rejection sampling buys exact probabilities with extra randomness. The waste is the rejected fraction, so good methods accept as large a share of each attempt as possible, and use as much of each roll’s information as possible.
+
+### 6. Variants: three more sampling tricks
+
+**Probability $\frac25$.** Flip 3 coins for 8 equally likely outcomes. Call 2 of them “yes”, 3 “no”, and flip again on the other 3. Given a decision, $P(\text{yes})=\frac25$.
+
+**Point in a triangle.** With vertices $A$, $B$, $C$, draw $u,v$ uniform on $(0,1)$. If $u+v>1$, replace them by $1-u$ and $1-v$; this folds the parallelogram onto the triangle, keeping the density uniform. Output $A+u(B-A)+v(C-A)$.
+
+**Reservoir sampling.** Store the first number. When the $n$th number arrives, replace the stored value with probability $\frac1n$. By induction, before step $n$ each earlier number is stored with probability $\frac1{n-1}$; it survives step $n$ with probability $1-\frac1n$, giving $\frac1{n-1}\cdot\frac{n-1}n=\frac1n$, and the new number is stored with probability $\frac1n$ too.
 
 </details>

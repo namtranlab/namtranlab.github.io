@@ -10,8 +10,10 @@ Answer each of the following:
 
 Assume points are chosen independently and uniformly. In part 2, the table is stable exactly when the center of the disc lies strictly inside the triangle formed by the three legs.
 
-Asked at: Citadel.
-Difficulty: Hard (part 1 medium, part 2 medium, part 3 hard).
+**Variant (Squarepoint Capital):** $n=100$ points are chosen uniformly on a circle. The probability that all lie on some semicircle is $\frac a{b^c}$ with $b$ as small as possible. Find $a+b+c$.
+
+Asked at: Citadel, Squarepoint Capital.
+Difficulty: Hard (part 1 medium, part 2 medium, part 3 hard, new-firm variants medium).
 
 ## Hint
 
@@ -19,6 +21,7 @@ Difficulty: Hard (part 1 medium, part 2 medium, part 3 hard).
 2. **Table:** When does the triangle of three points on a circle contain the center? Relate this to part 1.
 3. **Sphere:** Choose each point by first choosing a random line through the center and then one of its two endpoints. For three fixed lines and a fixed fourth point, how many of the 8 endpoint choices give a tetrahedron containing the center?
 4. **Check in two dimensions:** The same trick with 2 lines and a fixed third point should reproduce part 2.
+5. **Variants:** Generalize the leading-point argument: each of the $n$ points leads with probability $\left(\frac12\right)^{n-1}$.
 
 Try these steps before revealing the solution.
 
@@ -76,5 +79,9 @@ $$
 ### 6. Check the method in two dimensions
 
 On a circle, fix 2 random lines and a third point. Of the $2^2=4$ endpoint choices, exactly one gives a triangle containing the center, so the probability is $\frac14$, matching part 2. In general, $n+1$ random points on the sphere in $\mathbb R^n$ surround the center with probability $\frac1{2^n}$.
+
+### 7. Variant: 100 points
+
+The leading-point events are disjoint, so $P=\frac n{2^{n-1}}=\frac{100}{2^{99}}=\frac{25}{2^{97}}$, giving $a+b+c=25+2+97=\boxed{124}$.
 
 </details>

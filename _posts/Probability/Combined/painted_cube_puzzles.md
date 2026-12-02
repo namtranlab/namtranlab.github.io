@@ -13,7 +13,7 @@ A large cube has its outer surface painted and is cut into unit cubes. Answer ea
 
 Assume every unit cube is equally likely to be picked, a roll shows each face with probability $\frac16$, and in part 1 each face is equally likely to be the one left unseen.
 
-**Variant (SIG):** A random unit cube is taken from a painted $10\times10\times10$ cube. What is the expected number of painted faces on it? Answer the same question for a painted $10\times20\times30$ box cut into 6000 unit cubes.
+**Variant (SIG, Five Rings, Hudson River Trading):** A random unit cube is taken from a painted $10\times10\times10$ cube. What is the expected number of painted faces on it? Answer the same question for a painted $10\times20\times30$ box cut into 6000 unit cubes.
 
 Difficulty: Medium (part 1 medium, part 2 easy, part 3 easy, part 4 medium, part 5 easy, part 6 easy, SIG variant easy).
 

@@ -9,8 +9,10 @@ Answer each of the following:
 
 Assume a triangle needs strictly positive area, so each side must be shorter than the sum of the other two.
 
-Asked at: Citadel.
-Difficulty: Medium (part 1 easy, part 2 medium).
+**Variant (Goldman Sachs):** $X$, $Y$ and $Z$ are independent and uniform on $(0,1)$. What is the probability that they can be the side lengths of a triangle?
+
+Asked at: Citadel, Goldman Sachs, Worldquant.
+Difficulty: Medium (part 1 easy, part 2 medium, new-firm variants medium).
 
 ## Hint
 
@@ -18,6 +20,7 @@ Difficulty: Medium (part 1 easy, part 2 medium).
 2. **Bread:** Let the cut be at $x$. Write the three triangle inequalities for $x$, $8-x$ and $5$, and find the allowed interval of $x$.
 3. **Rod:** It is easier to compute the probability that some piece has length at least $\frac12$. Can two pieces do this at once?
 4. **Rod:** Find the probability that a particular piece is at least $\frac12$, then use symmetry.
+5. **Variants:** The triangle fails when the largest side is at least the sum of the other two. By symmetry, compute this for one side being the largest and multiply by 3.
 
 Try these steps before revealing the solution.
 
@@ -76,5 +79,15 @@ A simulation with 400,000 rods gives about 0.250.
 ### 6. Interpret the result
 
 The bread version is much more favorable, $\frac58$ against $\frac14$, because one side is fixed at a middling length of 5 and only one random cut can go wrong. With two random cuts, it is common for one piece to be too long.
+
+### 7. Variant: three independent sides
+
+The event $Z\ge X+Y$ has probability $\int_0^1\frac{z^2}2\,dz=\frac16$, and the three such events are disjoint, so
+
+$$
+P(\text{triangle})=1-3\times\frac16=\boxed{\frac12}.
+$$
+
+A simulation gives about 0.500.
 
 </details>

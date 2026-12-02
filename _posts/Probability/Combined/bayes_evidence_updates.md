@@ -5,16 +5,22 @@
 Answer each of the following:
 
 1. Of 1000 coins, 999 are fair and 1 is double-headed. A random coin is flipped 10 times and shows heads every time. What is the probability that it is the double-headed coin? (Jane Street, Optiver)
-2. The same question with 100 coins: 99 fair and 1 double-headed. (Jane Street, Citadel, SIG)
-3. A bag has 98 fair coins, one double-headed coin and one double-tailed coin. A random coin is tossed once and lands heads. What is the probability that it is the double-headed coin? (Jane Street, Citadel, SIG)
+2. The same question with 100 coins: 99 fair and 1 double-headed. (Jane Street, Citadel, SIG, Akuna Capital, Five Rings, Hudson River Trading, Transmarket Group, Two Sigma)
+3. A bag has 98 fair coins, one double-headed coin and one double-tailed coin. A random coin is tossed once and lands heads. What is the probability that it is the double-headed coin? (Jane Street, Citadel, SIG, DRW, Five Rings, Hudson River Trading, Transmarket Group, Two Sigma, Worldquant)
 4. You pick a fair four-sided die or a fair six-sided die with equal probability and roll a 2. What is the probability that you picked the four-sided die? (Jane Street)
 5. Of all students, 45% do not use a prep service, 30% are light users and 25% are heavy users. Heavy users are twice as likely as light users to get an offer, and light users twice as likely as non-users. Given an offer, what is the probability that the student is a heavy user? (Citadel)
 
 Assume random choices are uniform and flips and rolls are independent.
 
-**Variant (SIG):** Three pancakes are burnt on both sides, on one side, and on neither side. One is placed on top at random, with a random side up, and the visible side is burnt. What is the probability that its other side is also burnt? (Two SIG questions ask this in slightly different words.)
+**Variant (SIG, Goldman Sachs, Hudson River Trading):** Three pancakes are burnt on both sides, on one side, and on neither side. One is placed on top at random, with a random side up, and the visible side is burnt. What is the probability that its other side is also burnt? (Two SIG questions ask this in slightly different words.)
 
-Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 easy, part 5 medium, SIG variant medium).
+**Variant (Goldman Sachs, IMC):** A room has 2 boys and 3 girls. A baby of unknown gender, equally likely boy or girl, is added. A baby chosen at random is a boy. What is the probability that the added baby is a boy?
+
+**Variant (Goldman Sachs):** Of three coins, one is double-headed, one double-tailed and one fair. A random coin is flipped and shows heads. If the same coin is flipped again, what is the probability of heads?
+
+**Variant (DRW):** Urn 1 has four 1-chips and six 10-chips; urn 2 has three 1-chips and seven 10-chips. You pick an urn at random and draw a 1-chip. You may draw a second chip from the same urn or the other one, and are paid its value. What is the expected payout under the best choice?
+
+Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 easy, part 5 medium, SIG variant medium, new-firm variants medium).
 
 ## Hint
 
@@ -23,6 +29,7 @@ Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 easy, pa
 3. **Total probability:** Add prior times likelihood over all hypotheses to get the probability of the evidence.
 4. **Update:** The posterior of a hypothesis is its share of that total. Unknown constants, such as a base offer rate, often cancel.
 5. **Variant:** As in part 3, count sides rather than pancakes. How many burnt sides could be showing?
+6. **Variants:** Update the hypothesis first (which baby, which coin, which urn), then average the next outcome over the posterior.
 
 Try these steps before revealing the solution.
 
@@ -98,5 +105,13 @@ P(\text{other side burnt}\mid\text{burnt side showing})=\boxed{\frac23}.
 $$
 
 The tempting answer $\frac12$ treats the two possible pancakes as equally likely. They are not: the double-burnt pancake shows a burnt side twice as often.
+
+### 8. Variants: predicting after an update
+
+**Babies.** A boy is drawn with probability $\frac36$ if the new baby is a boy and $\frac26$ if not, so $P(\text{boy added}\mid\text{boy drawn})=\frac{3/6}{3/6+2/6}=\boxed{\frac35}$.
+
+**Coins.** After heads, the coin is double-headed with probability $\frac23$ and fair with probability $\frac13$, so the next flip is heads with probability $\frac23\cdot1+\frac13\cdot\frac12=\boxed{\frac56}$.
+
+**Urns.** A 1-chip means urn 1 with probability $\frac{0.4}{0.4+0.3}=\frac47$. Staying gives $\frac47\cdot\frac{63}9+\frac37\cdot\frac{72}9=\frac{52}7\approx7.43$; switching gives $\frac47\cdot7.3+\frac37\cdot6.4\approx6.91$. Stay: $\boxed{\frac{52}7}$.
 
 </details>

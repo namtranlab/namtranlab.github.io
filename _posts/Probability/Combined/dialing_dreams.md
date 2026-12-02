@@ -10,8 +10,10 @@ Answer each of the following:
 
 Assume in part 2 that codes run from 000 to 999, so a leading 0 is allowed, and “not odd” means the last digit is even.
 
-Asked at: Citadel.
-Difficulty: Medium (part 1 easy, part 2 medium, part 3 medium).
+**Variant (Five Rings):** How many non-negative integer solutions does $6\le x_1+x_2+x_3+x_4+x_5\le10$ have?
+
+Asked at: Citadel, Five Rings.
+Difficulty: Medium (part 1 easy, part 2 medium, part 3 medium, new-firm variants medium).
 
 ## Hint
 
@@ -19,6 +21,7 @@ Difficulty: Medium (part 1 easy, part 2 medium, part 3 medium).
 2. **Safe code:** Count codes with no 6 and an even last digit, then subtract those whose three digits are all different.
 3. **Digit sum:** Pad numbers below 100000 to five digits with leading zeros. Counting digit strings that sum to 9 is a stars and bars problem.
 4. **Digit sum:** Does the upper limit of 9 per digit ever bind here? Check 100000 separately.
+5. **Variants:** Count solutions with sum exactly $s$ by stars and bars, then add for $s=6$ to 10, or add a sixth slack variable.
 
 Try these steps before revealing the solution.
 
@@ -88,5 +91,13 @@ $$
 ### 5. Interpret the result
 
 All three parts are counting with the multiplication principle. The safe code shows the value of the complement: “at least one repeat” is awkward to count directly but easy as “all minus all-different”. The digit-sum count works because a fixed total turns digits into indistinguishable units shared among positions.
+
+### 6. Variant: a range of sums
+
+Exactly $s$ has $\binom{s+4}4$ solutions, and adding a slack variable shows that a sum of at most $m$ has $\binom{m+5}5$. So the count is
+
+$$
+\binom{15}5-\binom{10}5=3003-252=\boxed{2751}.
+$$
 
 </details>

@@ -12,8 +12,14 @@ Assume the dice are independent.
 
 **Variant (SIG):** Three fair dice are rolled. What is the expected value of the median?
 
-Asked at: Citadel, SIG.
-Difficulty: Medium (part 1 medium, part 2 medium, part 3 easy, SIG variant medium).
+**Variant (DRW):** Two fair dice are rolled. What is the expected value of the larger number?
+
+**Variant (Squarepoint Capital):** Two fair dice are rolled. What is the probability that the larger number is 4?
+
+**Variant (IMC):** Three numbers are drawn independently and uniformly from $(0,1)$. What is the probability that their median is below $\frac23$?
+
+Asked at: Citadel, SIG, DRW, Squarepoint Capital, IMC.
+Difficulty: Medium (part 1 medium, part 2 medium, part 3 easy, SIG variant medium, new-firm variants medium).
 
 ## Hint
 
@@ -21,6 +27,7 @@ Difficulty: Medium (part 1 medium, part 2 medium, part 3 easy, SIG variant mediu
 2. **Smallest value:** For a variable taking values 1 to 6, use the tail-sum formula $\mathbb E[M]=\sum_{k=1}^6P(M\ge k)$. When is the minimum at least $k$?
 3. **Range of 4:** The pair (lowest, highest) must be $(1,5)$ or $(2,6)$. For each pair, count outcomes with all dice between them and both endpoints used, by inclusion-exclusion.
 4. **Variant:** Replace every die value $x$ by $7-x$. What happens to the median?
+5. **Variants:** Use $P(\max\le k)=\left(\frac k6\right)^2$. For the median of three uniforms, count how many of the three fall below $\frac23$.
 
 Try these steps before revealing the solution.
 
@@ -82,5 +89,17 @@ $$
 $$
 
 Unlike the minimum, the median is pulled neither up nor down.
+
+### 7. Variants: more order statistics
+
+**Expected maximum of two dice.** $\sum_{k=1}^6P(\max\ge k)=\sum_k\left[1-\left(\frac{k-1}6\right)^2\right]=\boxed{\frac{161}{36}}\approx4.47$.
+
+**Maximum equal to 4.** $\frac{4^2-3^2}{36}=\boxed{\frac7{36}}$.
+
+**Median below $\frac23$.** At least two of the three numbers must be below $\frac23$:
+
+$$
+3\left(\frac23\right)^2\frac13+\left(\frac23\right)^3=\frac{12}{27}+\frac8{27}=\boxed{\frac{20}{27}}.
+$$
 
 </details>

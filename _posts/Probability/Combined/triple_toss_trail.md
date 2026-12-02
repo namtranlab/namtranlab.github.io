@@ -6,8 +6,10 @@ A fair coin is tossed 5 times. What is the probability of getting exactly 3 head
 
 Assume the tosses are independent. “Exactly 3 heads in a row” means a run of exactly 3 heads, bounded by tails or by the start or end of the sequence. A run of 4 or 5 heads does not count. The answer for “at least 3 heads in a row” is also given.
 
-Asked at: Jane Street, SIG.
-Difficulty: Easy.
+**Variant (Transmarket Group):** A die is rolled 5 times. What is the probability of at least three 1s in a row?
+
+Asked at: Jane Street, SIG, Transmarket Group, Old Mission.
+Difficulty: Medium (main question easy, new-firm variants medium).
 
 ## Hint
 
@@ -15,6 +17,7 @@ Difficulty: Easy.
 2. For each starting position, what must the tosses just before and just after the run be?
 3. Fill in any remaining tosses freely and count. Check that no sequence is counted twice.
 4. For “at least 3 in a row”, also count runs of 4 and 5 heads.
+5. **Variants:** Treat “1” as success with probability $\frac16$, and place a run of at least 3 starting at position 1, 2 or 3 without double counting.
 
 Try these steps before revealing the solution.
 
@@ -61,5 +64,15 @@ $$
 ### 4. Interpret the result
 
 The two readings differ by the 3 sequences with longer runs. The word “exactly” matters, so it is worth stating which reading you use. In an interview, giving both answers shows that you noticed the ambiguity.
+
+### 5. Variant: three 1s in a row on a die
+
+Counting the 7,776 outcomes directly, 96 contain a run of at least three 1s, so
+
+$$
+P=\frac{96}{7776}=\boxed{\frac1{81}}.
+$$
+
+(By first run start: positions 1 to 3 give $\frac1{216}$; a run starting at 2 needs a non-1 first, $\frac56\cdot\frac1{216}$; starting at 3 needs a non-1 second, $\frac56\cdot\frac1{216}$, overlapping nothing. Total $\frac{1+\frac56+\frac56}{216}=\frac1{81}$.)
 
 </details>

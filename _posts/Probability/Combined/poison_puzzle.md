@@ -6,7 +6,7 @@ A king has 8 barrels of wine, one of which is poisoned. Anyone who drinks any am
 
 Assume each servant can taste from any number of barrels at the start, and you learn only who dies.
 
-Asked at: Jane Street.
+Asked at: Jane Street, Five Rings, Goldman Sachs, Two Sigma.
 Difficulty: Medium.
 
 ## Hint

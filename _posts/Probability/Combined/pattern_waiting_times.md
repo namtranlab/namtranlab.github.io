@@ -4,14 +4,26 @@
 
 A fair six-sided die is rolled repeatedly. On average, how many rolls are needed to see each pattern?
 
-1. Two 6s in a row. (Citadel)
+1. Two 6s in a row. (Citadel, Belvedere Trading)
 2. A 5 immediately followed by a 6. (Optiver)
 
 Assume rolls are independent, and the count includes the roll that completes the pattern.
 
-**Variant (SIG):** A fair coin is flipped repeatedly. You win if HTH appears before HHT; otherwise your companion wins. What is the probability that your companion wins?
+**Variant (SIG, Akuna Capital, Worldquant):** A fair coin is flipped repeatedly. You win if HTH appears before HHT; otherwise your companion wins. What is the probability that your companion wins?
 
-Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium).
+**Variant (Goldman Sachs):** A fair coin is flipped until $n$ consecutive flips are all heads or all tails. What is the expected number of flips?
+
+**Variant (Akuna Capital):** How many flips of a fair coin are needed on average to see two heads in a row?
+
+**Variant (IMC, Worldquant):** How many flips are needed on average to see three heads in a row?
+
+**Variant (Goldman Sachs):** How many flips are needed on average to see five heads in a row?
+
+**Variant (Two Sigma):** A die is rolled until a chosen pair of numbers appears consecutively, and you are paid the number of rolls. Should you choose 4 then 5 (option 1), 4 then 4 (option 2), or does it not matter (option 3)?
+
+**Variant (IMC):** A coin is flipped until two heads or two tails appear in a row. What is the probability that the number of flips is even?
+
+Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium, new-firm variants medium).
 
 ## Hint
 
@@ -19,6 +31,7 @@ Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium).
 2. From the “first symbol just rolled” state, what does each possible roll do? In particular, what happens if the next roll is the first symbol again?
 3. Write equations for the expected remaining rolls from each state and solve.
 4. **Variant:** Once two heads in a row have appeared, can HTH still come first? Track the states “just saw H” and “just saw HT”.
+5. **Variants:** For $k$ heads in a row, each extra head doubles the wait plus a little. For “any $n$ in a row”, after the first flip every flip either extends or restarts the run.
 
 Try these steps before revealing the solution.
 
@@ -79,5 +92,15 @@ p=\frac12\cdot1+\frac12\left(\frac12\cdot0+\frac12p\right)\quad\Longrightarrow\q
 $$
 
 Chased alone, HHT takes 8 flips on average and HTH takes 10, because HTH overlaps with itself. But a race is decided by how the two patterns overlap with **each other**, not by their separate waiting times: in some races, the pattern with the longer waiting time is the favorite.
+
+### 7. Variants: runs of heads
+
+**$k$ heads in a row.** The same state argument as part 1 gives $2^{k+1}-2$: $\boxed{6}$ for HH, $\boxed{14}$ for HHH, $\boxed{62}$ for five heads.
+
+**$n$ of the same side.** After the first flip, each flip matches the previous one with probability $\frac12$, which is like waiting for $n-1$ “matches” in a row: $1+(2^n-2)=\boxed{2^n-1}$.
+
+**Die patterns.** 4-then-5 takes 36 rolls on average and 4-then-4 takes 42, as in parts 1 and 2. Since the reward is the number of rolls, choose option $\boxed{2}$.
+
+**Even number of flips.** The game ends on flip $k\ge2$ with probability $\left(\frac12\right)^{k-1}$, so $P(\text{even})=\frac12+\frac18+\cdots=\boxed{\frac23}$.
 
 </details>

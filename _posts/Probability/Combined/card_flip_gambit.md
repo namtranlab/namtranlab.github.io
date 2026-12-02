@@ -4,8 +4,10 @@
 
 You are participating in a card game at a casino involving a standard deck of 52 cards arranged face down. Each round, you flip over two cards; if both cards are black, they go to the dealer’s collection, if both are red, they go to your collection, otherwise, they are discarded. This continues for 26 rounds until all the cards are used. If your collection has more cards, you earn 10. Otherwise, if you lose or tie, you receive nothing. What is the fair value of playing this game?
 
-Asked at: Jane Street.
-Difficulty: Easy.
+**Variant (Squarepoint Capital):** A shuffled deck is dealt in pairs. Two reds score a point for you, two blacks a point for your opponent, mixed pairs are discarded. Whoever has more points at the end wins 1 from the other. What is the expected value of the game?
+
+Asked at: Jane Street, Squarepoint Capital.
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 ## Hint
 
@@ -13,6 +15,7 @@ Difficulty: Easy.
 2. Each discarded mixed pair removes one red card and one black card. How does this affect the balance between the two colors?
 3. Let $R$, $B$, and $M$ count red-red, black-black, and mixed pairs. Write an equation counting all red cards and another counting all black cards.
 4. Compare the equations to determine whether your collection can ever exceed the dealer’s. Then calculate the expected payout.
+5. **Variants:** Use the same balance argument as the main question.
 
 Try these steps before revealing the solution.
 
@@ -72,5 +75,9 @@ $$
 $$
 
 The fair entry price, defined as the expected payout, is therefore **0**.
+
+### 5. Variant: winner takes 1
+
+The red-red and black-black counts are always equal, so every game is a tie and the expected value is $\boxed{0}$.
 
 </details>

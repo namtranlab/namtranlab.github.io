@@ -8,8 +8,14 @@ Assume the dice are independent, so all 36 ordered outcomes are equally likely.
 
 **Variant (SIG):** Two fair dice are rolled. What is the probability that their sum is divisible by 6?
 
-Asked at: Optiver, SIG.
-Difficulty: Easy (main question easy, SIG variant easy).
+**Variant (Two Sigma):** 100 fair 100-sided dice are rolled. What is the probability that their total is divisible by 100?
+
+**Variant (Two Sigma):** 9 fair dice are rolled. What is the probability that the product is a multiple of 4?
+
+**Variant (Five Rings):** Two fair dice are rolled. What is the probability that their sum is at least their product?
+
+Asked at: Optiver, SIG, Two Sigma, Five Rings.
+Difficulty: Medium (main question easy, SIG variant easy, new-firm variants medium).
 
 ## Hint
 
@@ -17,6 +23,7 @@ Difficulty: Easy (main question easy, SIG variant easy).
 2. Count the outcomes whose product has no factor 2, and those with no factor 3.
 3. Use inclusion-exclusion to count the outcomes missing at least one of the factors.
 4. **Variant:** Which sums from 2 to 12 are multiples of 6, and how many outcomes give each?
+5. **Variants:** For divisibility of a sum, fix all dice but one. For a product to miss a factor 4, either every die is odd or exactly one die contributes a single factor 2.
 
 Try these steps before revealing the solution.
 
@@ -58,5 +65,17 @@ P=\frac{6}{36}=\boxed{\frac16}.
 $$
 
 Equivalently, whatever the first die shows, exactly one value of the second die makes the sum a multiple of 6.
+
+### 7. Variants: more two-dice and many-dice counts
+
+**Sum divisible by 100.** Whatever the other 99 dice show, exactly one value of the last die makes the total a multiple of 100: $\boxed{\frac1{100}}$.
+
+**Product a multiple of 4.** The product misses a factor 4 when all 9 dice are odd, probability $\left(\frac12\right)^9$, or when exactly one die is 2 or 6 and the rest are odd, probability $9\cdot\frac13\cdot\left(\frac12\right)^8$. So
+
+$$
+P=1-\frac1{512}-\frac{9}{768}=\boxed{\frac{505}{512}}.
+$$
+
+**Sum at least product.** $a+b\ge ab$ exactly when $(a-1)(b-1)\le1$: whenever a die shows 1 (11 outcomes), or $(2,2)$. That is 12 outcomes: $\boxed{\frac13}$.
 
 </details>

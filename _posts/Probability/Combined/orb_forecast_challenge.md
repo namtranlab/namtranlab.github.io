@@ -6,7 +6,7 @@ A bag holds 4 orbs: 2 blue and 2 red. You draw them one at a time without replac
 
 Assume each remaining orb is equally likely to be drawn next, and you see each orb’s color after it is drawn.
 
-Asked at: Jane Street.
+Asked at: Jane Street, Five Rings.
 Difficulty: Medium.
 
 ## Hint

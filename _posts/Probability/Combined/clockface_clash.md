@@ -9,7 +9,7 @@ Find the angle, in degrees, between the hour and minute hands of a standard cloc
 
 Assume both hands move continuously at constant speeds, and report the smaller of the two angles the hands make, so the answer lies between 0° and 180°.
 
-Asked at: Jane Street, Optiver.
+Asked at: Jane Street, Optiver, Akuna Capital, Belvedere Trading, DRW, Old Mission.
 Difficulty: Easy (part 1 easy, part 2 easy).
 
 ## Hint

@@ -9,8 +9,12 @@ Answer each of the following:
 
 Assume all the light items weigh the same, the scale has no weights of its own, and the number of weighings must suffice in the worst case.
 
-Asked at: Citadel, Optiver, SIG.
-Difficulty: Medium (part 1 easy, part 2 medium).
+**Variant (Belvedere Trading):** Of 18 beans, one is heavier. What is the least number of weighings that guarantees finding it?
+
+**Variant (Worldquant):** Of 12 identical-looking spheres, one is heavier **or** lighter, you do not know which. Using a balance three times, find the odd sphere and whether it is heavier or lighter.
+
+Asked at: Citadel, Optiver, SIG, Belvedere Trading, Worldquant, IMC.
+Difficulty: Hard (part 1 easy, part 2 medium, new-firm variants hard).
 
 ## Hint
 
@@ -18,6 +22,7 @@ Difficulty: Medium (part 1 easy, part 2 medium).
 2. **Strategy:** Instead of splitting into two halves, split into three groups and weigh two of them. What does each result tell you?
 3. **Eight beans:** Find a first weighing that leaves at most 3 candidates in every case.
 4. **General $n$:** Combine the counting bound with the three-group strategy to get a formula with a logarithm.
+5. **Variants:** For 18 beans, compare with $3^k$. For the 12 spheres there are 24 possibilities and $3^3=27$ outcomes, so each weighing must keep the remaining cases balanced.
 
 Try these steps before revealing the solution.
 
@@ -76,5 +81,17 @@ $$
 ### 6. Why halving is not optimal
 
 Splitting into two halves uses only two of the scale’s three outcomes, since a balance can never happen. That wastes information: 8 beans would need 3 weighings by halving, against 2 with three groups.
+
+### 7. Variants: more weighing puzzles
+
+**18 beans.** $3^2=9<18\le27$, so $\boxed{3}$ weighings.
+
+**12 spheres, heavier or lighter.** Number them 1 to 12. Weigh 1 to 4 against 5 to 8.
+
+- **Balance:** the odd sphere is among 9 to 12. Weigh 9, 10, 11 against 1, 2, 3 (known good). If it balances, 12 is odd: weigh it against 1 to see heavier or lighter. If 9 to 11 go down (or up), the odd one is among them and is heavy (or light): weigh 9 against 10; the heavier (or lighter) one is odd, and a balance means 11.
+- **Left side heavier:** either one of 1 to 4 is heavy or one of 5 to 8 is light. Weigh 1, 2, 5 against 3, 6, 9. If the left is heavier, the culprit is 1 or 2 heavy, or 6 light: weigh 1 against 2. If the right is heavier, it is 3 heavy or 5 light: weigh 3 against 9. If it balances, it is 4 heavy, or 7 or 8 light: weigh 7 against 8.
+- **Right side heavier:** symmetric to the previous case.
+
+Every one of the 24 possibilities is identified in three weighings, which is $\boxed{\text{possible}}$, as the count $24\le27$ allows.
 
 </details>

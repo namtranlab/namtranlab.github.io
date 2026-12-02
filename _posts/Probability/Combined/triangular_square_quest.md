@@ -6,8 +6,12 @@ A right triangle has legs of length 15 and 10. What is the largest possible area
 
 Assume the square may be placed in any position and orientation.
 
-Asked at: Citadel.
-Difficulty: Medium.
+**Variant (Squarepoint Capital):** Two circles share a center. A chord of the outer circle of length 8 is tangent to the inner circle. What is the area between the circles?
+
+**Variant (Transmarket Group):** An ant walks on the surface of a unit cube from one corner to the opposite corner. If $d$ is the shortest path length, find $d^2$.
+
+Asked at: Citadel, Squarepoint Capital, Transmarket Group.
+Difficulty: Medium (main question medium, new-firm variants easy).
 
 ## Hint
 
@@ -15,6 +19,7 @@ Difficulty: Medium.
 2. **Corner square:** Place the right angle at the origin with legs along the axes. The square’s far corner $(s,s)$ must lie on the hypotenuse. Write the hypotenuse’s equation.
 3. **Hypotenuse square:** Use similar triangles with the altitude $h$ to the hypotenuse $c$. A square standing on the hypotenuse has side $\frac{ch}{c+h}$.
 4. Compare the two areas.
+5. **Variants:** For the annulus, draw the radius to the tangent point. For the ant, unfold two faces into a flat $1\times2$ rectangle.
 
 Try these steps before revealing the solution.
 
@@ -60,5 +65,11 @@ $$
 ### 5. Interpret the result
 
 For any right triangle with legs $a$ and $b$, the corner square has side $\frac{ab}{a+b}$, and the square on the hypotenuse has side $\frac{ab}{c+h}$. Since $c+h>a+b$, which follows from $(c+h)^2=c^2+2ab+h^2>(a+b)^2$, the corner square always wins.
+
+### 6. Variants: two quick geometry facts
+
+**Annulus.** The radius to the tangent point is perpendicular to the chord and bisects it, so $R^2-r^2=4^2$, and the area is $\pi(R^2-r^2)=\boxed{16\pi}$, without knowing either radius.
+
+**Ant on a cube.** Unfolding two adjacent faces gives a $1\times2$ rectangle whose diagonal is the shortest path: $d^2=1^2+2^2=\boxed{5}$.
 
 </details>

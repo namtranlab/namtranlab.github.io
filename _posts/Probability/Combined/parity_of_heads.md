@@ -14,7 +14,9 @@ Answer each of the following:
 
 Assume everything is independent. In part 7, if no die is rolled the total is 0, which is even.
 
-Difficulty: Hard (part 1 easy, part 2 easy, part 3 medium, part 4 medium, part 5 hard, part 6 medium, part 7 medium).
+**Variant (Hudson River Trading):** A die is rolled until the first 6. What is the probability that the total of all the rolls is even?
+
+Difficulty: Hard (part 1 easy, part 2 easy, part 3 medium, part 4 medium, part 5 hard, part 6 medium, part 7 medium, new-firm variants hard).
 
 ## Hint
 
@@ -22,6 +24,7 @@ Difficulty: Hard (part 1 easy, part 2 easy, part 3 medium, part 4 medium, part 5
 2. **Small check:** For four coins, count the sequences with 0, 2 or 4 heads.
 3. **General probabilities:** Look at $\mathbb E[(-1)^H]$, where $H$ is the number of heads. Write it as a product using independence, and relate it to $P(\text{even})-P(\text{odd})$.
 4. **Random number of dice:** In part 7, condition on the number of heads. Which case has no fair die at all?
+5. **Variants:** The final 6 does not change parity. The earlier rolls are a random number of rolls, each from 1 to 5. Use the $\mathbb E[(-1)^S]$ trick from part 5.
 
 Try these steps before revealing the solution.
 
@@ -77,5 +80,15 @@ $$
 ### 6. Interpret the result
 
 Parity is extremely fragile: a single independent fair component makes it a fair coin flip, regardless of everything else. Answers below $\frac12$, as in part 7, come only from cases with no fair component at all.
+
+### 7. Variant: parity of a total before a 6
+
+Each earlier roll is uniform on 1 to 5, so $\mathbb E[(-1)^X]=\frac{2-3}5=-\frac15$. With $K$ earlier rolls, $P(K=k)=\left(\frac56\right)^k\frac16$, so
+
+$$
+P(\text{even})=\frac12+\frac12\sum_{k\ge0}\left(\frac56\right)^k\frac16\left(-\frac15\right)^k=\frac12+\frac1{12}\cdot\frac1{1+\frac16}=\boxed{\frac47}.
+$$
+
+A simulation gives about 0.571.
 
 </details>

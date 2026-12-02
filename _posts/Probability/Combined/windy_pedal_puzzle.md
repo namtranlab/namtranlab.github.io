@@ -6,8 +6,12 @@ A cyclist rides 1 mile in 3 minutes with the wind behind him, and in 4 minutes a
 
 Assume the wind adds a fixed amount to his speed when it helps and subtracts the same amount when it opposes him, and his own effort is the same in all cases.
 
-Asked at: Jane Street.
-Difficulty: Easy.
+**Variant (Belvedere Trading):** A car drives one lap at 100 mph and a second lap at 200 mph. What is its average speed over both laps?
+
+**Variant (Transmarket Group):** A driver does a one-mile lap at 30 mph. How fast must the second lap be to average 60 mph over both laps? Answer $-1$ if it is impossible.
+
+Asked at: Jane Street, Belvedere Trading, Transmarket Group.
+Difficulty: Medium (main question easy, new-firm variants medium).
 
 ## Hint
 
@@ -15,6 +19,7 @@ Difficulty: Easy.
 2. Let $v$ be his still-air speed and $w$ the wind’s effect. Write two equations.
 3. Solve for $v$, then convert back into the time for 1 mile.
 4. Is the answer the average of 3 and 4 minutes? Why not?
+5. **Variants:** Average speed is total distance over total time. How much time does a 60 mph average over two miles allow?
 
 Try these steps before revealing the solution.
 
@@ -64,5 +69,11 @@ Averaging the times instead gives 3.5 minutes, which corresponds to about 17.14 
 $$
 \frac{2\times3\times4}{3+4}=\frac{24}7.
 $$
+
+### 6. Variants: averaging speeds over laps
+
+**100 and 200 mph.** Equal distances give the harmonic mean: $\frac{2\cdot100\cdot200}{300}=\boxed{\frac{400}3}\approx133.3$ mph, not 150.
+
+**Averaging 60 mph.** Two miles at 60 mph take 2 minutes, but the first lap at 30 mph already took 2 minutes. No finite speed works: $\boxed{-1}$.
 
 </details>

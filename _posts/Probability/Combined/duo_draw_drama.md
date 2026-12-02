@@ -6,14 +6,17 @@ Marissa has a pack of 40 cards: four cards each of the numbers 1 through 10. A m
 
 Assume the 2 cards are drawn without replacement and all pairs of remaining cards are equally likely.
 
-Asked at: Citadel.
-Difficulty: Medium.
+**Variant (Old Mission):** What is the probability that the first two cards of a shuffled deck have the same rank?
+
+Asked at: Citadel, Old Mission.
+Difficulty: Medium (main question medium, new-firm variants easy).
 
 ## Hint
 
 1. After the first pair is removed, how many cards remain, and how many of each number?
 2. Count the matching pairs available: from numbers with 4 cards left, and from the number with only 2 left.
 3. Divide by the total number of ways to draw 2 of the remaining cards.
+4. **Variants:** After the first card, how many of the remaining 51 match its rank?
 
 Try these steps before revealing the solution.
 
@@ -53,5 +56,9 @@ $$
 ### 5. Interpret the result
 
 It is tempting to think that removing a pair makes another match less likely. In fact it is slightly **more** likely: from a full pack the probability is $\frac3{39}\approx7.69\%$, against $\frac{55}{703}\approx7.82\%$ here. Only one number loses matching cards, while the other nine numbers keep all four cards in a smaller pack.
+
+### 6. Variant: a pair off the top
+
+Whatever the first card, 3 of the remaining 51 match it: $\frac3{51}=\boxed{\frac1{17}}$.
 
 </details>

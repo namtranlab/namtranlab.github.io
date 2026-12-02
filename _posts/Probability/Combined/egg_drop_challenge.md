@@ -6,8 +6,10 @@ You have two identical eggs and a building with 100 floors. You want to find the
 
 Assume an egg that survives can be reused, a broken egg cannot, the critical floor could be any of the floors (or none), and the eggs behave identically.
 
-Asked at: Optiver.
-Difficulty: Hard.
+**Variant (Akuna Capital, Transmarket Group, Worldquant):** With 3 eggs and at most 9 drops, what is the largest number of floors $n$ for which you can always find the critical floor?
+
+Asked at: Optiver, Akuna Capital, Transmarket Group, Worldquant.
+Difficulty: Hard (main question hard, new-firm variants hard).
 
 ## Hint
 
@@ -15,6 +17,7 @@ Difficulty: Hard.
 2. With two eggs and at most $d$ drops, if the first egg breaks on the first drop, how many floors below can the second egg check?
 3. Find how many floors $d$ drops can cover in total, and find the smallest $d$ that covers 100.
 4. Describe the floors for the first egg’s drops.
+5. **Variants:** With $e$ eggs and $d$ drops, the floors you can handle satisfy $f(d,e)=1+f(d-1,e-1)+f(d-1,e)$ for the dropped floor, the floors below and the floors above.
 
 Try these steps before revealing the solution.
 
@@ -50,5 +53,15 @@ Drop the first egg from floors 14, 27, 39, 50, 60, 69, 77, 84, 90, 95, 99, 100, 
 ### 5. Why equal steps are worse
 
 Dropping every 10 floors seems natural, but it can take 10 drops for the first egg plus 9 for the second, 19 in total. Shrinking the steps balances the worst cases: each extra drop of the first egg is paid for by one fewer floor to check with the second.
+
+### 6. Variant: three eggs
+
+The number of floors that $d$ drops and $e$ eggs can handle is $\sum_{i=1}^e\binom di$. With 3 eggs and 9 drops,
+
+$$
+\binom91+\binom92+\binom93=9+36+84=\boxed{129}.
+$$
+
+With 2 eggs this formula gives $\frac{d(d+1)}2$, matching Step 2.
 
 </details>

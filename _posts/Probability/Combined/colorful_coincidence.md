@@ -6,14 +6,17 @@ You have three fair six-sided dice: two blue and one red. You roll all three. Wh
 
 Assume the dice are independent.
 
-Asked at: Citadel.
-Difficulty: Easy.
+**Variant (Belvedere Trading):** A die is rolled, a 38-slot roulette wheel (0, 00 and 1 to 36) is spun, and a card is drawn, with aces as 1. What is the probability that all three show the same number?
+
+Asked at: Citadel, Belvedere Trading.
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 ## Hint
 
 1. Roll the red die first and treat its value as fixed. What is the chance that a given blue die matches it?
 2. “Exactly one” means one blue die matches and the other does not. How many ways can this happen?
 3. Multiply the probabilities for one arrangement, then account for which blue die is the matching one.
+4. **Variants:** Only the numbers 1 to 6 are possible on the die. For each, multiply the chances on the wheel and the card.
 
 Try these steps before revealing the solution.
 
@@ -49,5 +52,9 @@ P(0)=\frac{25}{36},\qquad P(1)=\frac{10}{36},\qquad P(2)=\frac1{36},
 $$
 
 which add to 1. The case of both blue dice matching is easy to forget, and it must be excluded for “exactly one”.
+
+### 5. Variant: die, wheel and card
+
+For each $k$ from 1 to 6: $\frac16\cdot\frac1{38}\cdot\frac4{52}$. Adding six terms gives $\frac1{38}\cdot\frac1{13}=\boxed{\frac1{494}}$.
 
 </details>

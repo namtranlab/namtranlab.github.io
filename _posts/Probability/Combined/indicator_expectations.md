@@ -11,7 +11,19 @@ Assume rolls are independent, and in part 2 every pairing of the 18 people is eq
 
 **Variant (SIG):** $A$ ones and $B$ zeros are arranged in a uniformly random order. A cluster is a maximal run of adjacent 1s; for example, 1, 1, 0, 1 has 2 clusters. What is the expected number of clusters?
 
-Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium).
+**Variant (Akuna Capital, Goldman Sachs, Squarepoint Capital):** 25 squares in a row are each colored black or white with equal probability. A connected component is a maximal run of one color; for example, BBWBWWWBBW has 6. What is the expected number of components?
+
+**Variant (Squarepoint Capital):** 100 cars with independent uniform random speeds are lined up in random order. A block is a place where a faster car is directly behind a slower one. What is the expected number of blocks?
+
+**Variant (Hudson River Trading):** 20 people of different, continuously distributed heights stand in a row. A person’s head is visible from the front if they are taller than everyone in front of them. What is the expected number of visible heads, to the nearest tenth?
+
+**Variant (IMC):** A bowl holds 100 noodles. Repeatedly pick two free noodle ends at random and tie them together, until no free ends remain. What is the expected number of loops, to the nearest whole number?
+
+**Variant (DRW):** $X$ letters are put into $X$ envelopes at random, one per envelope. What is the expected number of letters in the correct envelope?
+
+**Variant (Squarepoint Capital):** Let $b(n)$ be the expected number of days of the year on which exactly one of $n$ people has a birthday. Two values of $n$ maximize $b(n)$. What is their sum?
+
+Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium, new-firm variants medium).
 
 ## Hint
 
@@ -19,6 +31,7 @@ Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium).
 2. Find the probability that a single indicator equals 1. For a door, what is the chance that it is never rolled? For a couple, who is one spouse’s partner?
 3. Use linearity of expectation. Do you need the indicators to be independent?
 4. **Variant:** Count each cluster by its first 1. When does a particular 1 start a cluster?
+5. **Variants:** In each part, find one indicator per position, person, tie or day, and the probability that it equals 1. Do not worry about dependence.
 
 Try these steps before revealing the solution.
 
@@ -75,5 +88,19 @@ $$
 $$
 
 For example, 5 ones and 7 zeros give $\frac{10}3$, which an exhaustive count confirms.
+
+### 7. Variants: more indicator counts
+
+**Color components.** A new component starts at square 1 and at each of the 24 later squares whose color differs from the previous one, each with probability $\frac12$: $1+\frac{24}2=\boxed{13}$.
+
+**Car blocks.** Each of the 99 adjacent pairs is a block with probability $\frac12$: $\boxed{49.5}$.
+
+**Visible heads.** Person $k$ is the tallest of the first $k$ with probability $\frac1k$: $H_{20}=\sum_{k=1}^{20}\frac1k\approx\boxed{3.6}$.
+
+**Noodle loops.** With $k$ noodles left there are $2k$ ends; after picking one end, the other end of the same noodle is chosen with probability $\frac1{2k-1}$, which closes a loop. So the expected number of loops is $\sum_{k=1}^{100}\frac1{2k-1}\approx3.28$, about $\boxed{3}$.
+
+**Letters.** Each letter is correct with probability $\frac1X$, so the expected number is $\boxed{1}$, for every $X$.
+
+**Unique birthdays.** $b(n)=n\left(\frac{364}{365}\right)^{n-1}$, and $\frac{b(n+1)}{b(n)}=\frac{n+1}n\cdot\frac{364}{365}\ge1$ exactly when $n\le364$. So $b(364)=b(365)$ is the maximum, and the sum is $\boxed{729}$.
 
 </details>

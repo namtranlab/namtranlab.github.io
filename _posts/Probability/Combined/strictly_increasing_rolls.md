@@ -4,14 +4,18 @@
 
 Answer each of the following:
 
-1. A fair six-sided die is rolled three times. What is the probability that the results are strictly increasing? (Jane Street)
+1. A fair six-sided die is rolled three times. What is the probability that the results are strictly increasing? (Jane Street, Belvedere Trading)
 2. A fair 10-sided die, numbered 1 to 10, is rolled 5 times. The probability that the results are strictly increasing is $\frac x{10^5}$. Find $x$. (Optiver)
 
 Assume rolls are independent.
 
 **Variant (SIG):** A deck has 83 cards numbered 1 to 83. After a shuffle, the top 5 cards pay $x$ if they are in strictly increasing or strictly decreasing order, and entry costs 1. What value of $x$ makes the game fair? Also, if you draw 4 cards from a deck numbered 1 to 100 without replacement, what is the probability that they come out in increasing order?
 
-Difficulty: Easy (part 1 easy, part 2 easy, SIG variant easy).
+**Variant (Two Sigma):** A fair die is rolled twice. What is the probability that the first roll is strictly less than the second?
+
+**Variant (Belvedere Trading, DRW):** A 40-sided die and a 60-sided die are rolled. What is the probability that the 60-sided die shows a strictly larger number?
+
+Difficulty: Easy (part 1 easy, part 2 easy, SIG variant easy, new-firm variants easy).
 
 ## Hint
 
@@ -19,6 +23,7 @@ Difficulty: Easy (part 1 easy, part 2 easy, SIG variant easy).
 2. A strictly increasing sequence uses all different values. How many sets of $k$ different values can be chosen from $n$?
 3. For each such set, how many of its orderings are strictly increasing?
 4. **Variant:** Cards drawn without replacement are always different. What fraction of the orderings of a fixed set of cards is increasing? Decreasing?
+5. **Variants:** For two equal dice, use symmetry and the probability of a tie. For different dice, condition on the smaller die’s value.
 
 Try these steps before revealing the solution.
 
@@ -69,5 +74,15 @@ P(\text{5 cards monotone})=\frac2{5!}=\frac1{60},\qquad P(\text{4 cards increasi
 $$
 
 The game is fair when the expected payout $\frac x{60}$ equals the entry fee of 1, so $x=\boxed{60}$.
+
+### 7. Variants: comparing two dice
+
+**Two rolls.** Ties have probability $\frac16$, and the two strict orders are equally likely: $\frac12\left(1-\frac16\right)=\boxed{\frac5{12}}$.
+
+**40 against 60 sides.** Given the 40-sided die shows $k$, the 60-sided die is larger with probability $\frac{60-k}{60}$. Averaging over $k$,
+
+$$
+P=\frac{60-20.5}{60}=\boxed{\frac{79}{120}}\approx65.8\%.
+$$
 
 </details>

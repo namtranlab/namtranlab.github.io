@@ -9,7 +9,9 @@ In each game a roll of 6 ends the game with nothing. Find the optimal strategy a
 
 Assume rolls are independent and you decide after seeing each roll.
 
-Difficulty: Hard (part 1 hard, part 2 medium).
+**Variant (Two Sigma):** You roll a die until a 5 or a 6. On a 5 you collect the total of the earlier rolls; on a 6 you get nothing. You may also cash out at any time with your current total. With optimal play, what is the expected payout, to two decimals?
+
+Difficulty: Hard (part 1 hard, part 2 medium, new-firm variants hard).
 
 ## Hint
 
@@ -17,6 +19,7 @@ Difficulty: Hard (part 1 hard, part 2 medium).
 2. **Why one step is enough:** Once stopping is better, can continuing ever lead back to a position where rolling is better?
 3. **Last roll only:** The game looks the same before every roll, so it has one value $V$. After a roll $k\le5$, you take $\max(k,V)$. Write an equation for $V$.
 4. **Solve:** Guess which rolls to keep, solve for $V$, and check the guess.
+5. **Variants:** With total $s$, compare cashing out with one more roll: a 1 to 4 adds to $s$, a 5 pays $s$ anyway, and a 6 loses it.
 
 Try these steps before revealing the solution.
 
@@ -76,5 +79,15 @@ With $V=3$, a roll of 3 is exactly as good as continuing, and keeping it gives t
 ### 5. Interpret the result
 
 In part 1 the risk grows with what you hold: a 6 wipes out the whole total, so you stop once the expected gain of 2.5 no longer covers the expected loss $\frac s6$. In part 2 the value of the game, 3, is also the keeping threshold: you keep a roll exactly when it is worth at least as much as starting over.
+
+### 6. Variant: cashing out before a 6
+
+One more roll keeps $s$ plus the roll on 1 to 4, pays $s$ on a 5, and loses $s$ on a 6:
+
+$$
+\mathbb E[\text{after one roll}]=\frac{4s+10}6+\frac s6=\frac{5s+10}6,
+$$
+
+which beats $s$ exactly when $s<10$. So roll while the total is below 10, and cash out at 10 or more. Evaluating this rule exactly, as in part 1, gives $\boxed{3.03}$.
 
 </details>

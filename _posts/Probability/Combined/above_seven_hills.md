@@ -9,14 +9,17 @@ Answer each of the following:
 
 Assume $n$ is a positive integer.
 
-Asked at: Optiver.
-Difficulty: Easy (part 1 easy, part 2 easy).
+**Variant (Old Mission):** In 2000 a Big Mac cost 89 cents. With a 20-dollar bill, you can buy $x$ Big Macs and have $y$ cents left over. Compute $xy$.
+
+Asked at: Optiver, Old Mission.
+Difficulty: Easy (part 1 easy, part 2 easy, new-firm variants easy).
 
 ## Hint
 
 1. Divide the target by 77. What does the quotient tell you about which multiples lie below and above the target?
 2. Do the division by hand: $77=7\times11$, so you can divide by 7 and then by 11, or use $77\times9=693$ to get started.
 3. Round the quotient up, then check the multiple just below the target to show it falls short.
+4. **Variants:** Twenty dollars is 2000 cents. Divide with remainder.
 
 Try these steps before revealing the solution.
 
@@ -65,5 +68,9 @@ The previous multiple, 69993, is 7 short.
 ### 5. Interpret the result
 
 Both answers follow from the remainder: the target exceeds a multiple of 77 by the remainder $r$, so you need $77-r$ more to reach the next multiple. In part 1, $77-70=7$ gives 700007; in part 2, $77-7=70$ gives 70070. A quick check is that 700007 and 70070 are both divisible by 7 and by 11.
+
+### 6. Variant: division with remainder
+
+$2000=89\times22+42$, so $x=22$, $y=42$ and $xy=\boxed{924}$.
 
 </details>

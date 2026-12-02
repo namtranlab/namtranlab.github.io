@@ -197,8 +197,10 @@ Answer each of the following:
 
 Assume $$n$$ is a positive integer.
 
-Asked at: Optiver.
-Difficulty: Easy (part 1 easy, part 2 easy).
+**Variant (Old Mission):** In 2000 a Big Mac cost 89 cents. With a 20-dollar bill, you can buy $$x$$ Big Macs and have $$y$$ cents left over. Compute $$xy$$.
+
+Asked at: Optiver, Old Mission.
+Difficulty: Easy (part 1 easy, part 2 easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -211,6 +213,7 @@ Difficulty: Easy (part 1 easy, part 2 easy).
 1. Divide the target by 77. What does the quotient tell you about which multiples lie below and above the target?
 2. Do the division by hand: $$77=7\times11$$, so you can divide by 7 and then by 11, or use $$77\times9=693$$ to get started.
 3. Round the quotient up, then check the multiple just below the target to show it falls short.
+4. **Variants:** Twenty dollars is 2000 cents. Divide with remainder.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -257,6 +260,10 @@ The previous multiple, 69993, is 7 short.
 
 Both answers follow from the remainder: the target exceeds a multiple of 77 by the remainder $$r$$, so you need $$77-r$$ more to reach the next multiple. In part 1, $$77-70=7$$ gives 700007; in part 2, $$77-7=70$$ gives 70070. A quick check is that 700007 and 70070 are both divisible by 7 and by 11.
 
+#### 6. Variant: division with remainder {#fc-above-seven-hills-s6}
+
+$$2000=89\times22+42$$, so $$x=22$$, $$y=42$$ and $$xy=\boxed{924}$$.
+
 </div>
 </div>
 
@@ -267,7 +274,7 @@ Both answers follow from the remainder: the target exceeds a multiple of 77 by t
 
 Seven individuals, each with a unique age, are seated at random around a circular table with seven seats. Find the probability that they position themselves in order of increasing age, disregarding the direction.
 
-Asked at: Jane Street, Optiver.
+Asked at: Jane Street, Optiver, Worldquant, Belvedere Trading, Goldman Sachs, IMC.
 Difficulty: Easy.
 
 </div>
@@ -373,14 +380,18 @@ $$
 
 Answer each of the following:
 
-1. Which game gives a better chance: rolling one die 4 times and needing at least one 6, or rolling two dice 24 times and needing at least one double 6? Answer 1, 2, or 3 if equal. (Jane Street)
-2. An archer hits with probability $$\frac34$$ per shot. What is the probability of at least one hit in 3 shots? (Citadel)
-3. Three darts land uniformly on a dartboard of radius 3 ft. What is the probability that at least one lands within 1 ft of the center? (Citadel)
+1. Which game gives a better chance: rolling one die 4 times and needing at least one 6, or rolling two dice 24 times and needing at least one double 6? Answer 1, 2, or 3 if equal. (Jane Street, Goldman Sachs)
+2. An archer hits with probability $$\frac34$$ per shot. What is the probability of at least one hit in 3 shots? (Citadel, Belvedere Trading)
+3. Three darts land uniformly on a dartboard of radius 3 ft. What is the probability that at least one lands within 1 ft of the center? (Citadel, Belvedere Trading, DRW)
 4. Alex rolls two dice $$n$$ times. What is the largest $$n$$ for which the probability of a total of 4 or less on at least one roll is below 0.5? (Citadel)
 
 Assume all attempts are independent.
 
-Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy).
+**Variant (IMC):** A bag holds 6 marbles of different colors, including blue and green. You draw 4 times with replacement. What is the probability of seeing at least one blue and at least one green?
+
+**Variant (Old Mission):** At a college, 30% of students major in English, 45% in History and 15% in both. What percentage major in neither?
+
+Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -393,6 +404,7 @@ Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy).
 1. **Complement:** “At least once” is the complement of “never”. With success probability $$s$$ per attempt, what is the probability of never succeeding in $$n$$ attempts?
 2. **Single-attempt probabilities:** Find $$s$$ in each part: a 6, a double 6, a hit, landing in the inner circle (use areas), a total of 4 or less.
 3. **Comparing:** Compute $$1-(1-s)^n$$ for each case. In part 4, test small $$n$$.
+4. **Variants:** “At least one of each” and “neither” call for inclusion-exclusion on the complements.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -440,6 +452,16 @@ Six of the 36 outcomes total 4 or less, so $$s=\frac16$$. Then $$1-\left(\frac56
 #### 6. Why the dice games are not equal {#fc-at-least-once-odds-s6}
 
 Multiplying, $$4\times\frac16=24\times\frac1{36}=\frac23$$, suggests the dice games are equal. That product is the expected **number** of successes, which counts games with several successes more than once. The complement rule gives the probability of at least one, and there the games differ. This is the Chevalier de Méré’s historical puzzle.
+
+#### 7. Variants: inclusion-exclusion {#fc-at-least-once-odds-s7}
+
+**Blue and green.** Missing blue has probability $$\left(\frac56\right)^4$$, missing green the same, and missing both $$\left(\frac46\right)^4$$:
+
+$$
+1-2\left(\frac56\right)^4+\left(\frac46\right)^4=\boxed{\frac{151}{648}}\approx23.3\%.
+$$
+
+**Majors.** $$30\%+45\%-15\%=60\%$$ major in at least one subject, so $$\boxed{40\%}$$ major in neither.
 
 </div>
 </div>
@@ -515,63 +537,8 @@ $$
 </div>
 
 
-<div class="fc-card" id="binary-sibling-puzzle" data-title="Binary Sibling Puzzle" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 5</span><span class="fc-title">Binary Sibling Puzzle</span></div>
-<div class="fc-question" markdown="1">
-
-A family has two children. You are told that at least one of them is a girl. What is the probability that the other child is a boy?
-
-Assume each child is a boy or a girl with probability $$\frac12$$, independently, and the information is “at least one is a girl”, without saying which child.
-
-Asked at: Optiver.
-Difficulty: Easy.
-
-</div>
-<div class="fc-actions">
-<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
-<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
-</div>
-<div class="fc-hint" markdown="1">
-<div class="fc-label">Hints</div>
-
-1. List the equally likely gender combinations for an older and a younger child.
-2. Which combinations are ruled out by the information?
-3. Among those left, in how many is there a boy?
-
-</div>
-<div class="fc-solution" markdown="1">
-<div class="fc-label">Solution</div>
-
-#### 1. List the possibilities {#fc-binary-sibling-puzzle-s1}
-
-For (older, younger), the four equally likely cases are
-
-$$
-GG,\quad GB,\quad BG,\quad BB.
-$$
-
-#### 2. Apply the information {#fc-binary-sibling-puzzle-s2}
-
-“At least one is a girl” rules out only $$BB$$. Three equally likely cases remain: $$GG$$, $$GB$$, $$BG$$.
-
-#### 3. Calculate the probability {#fc-binary-sibling-puzzle-s3}
-
-“The other child is a boy” means the family has one girl and one boy, which holds in $$GB$$ and $$BG$$:
-
-$$
-P=\boxed{\frac23}.
-$$
-
-#### 4. Why the answer is not 1/2 {#fc-binary-sibling-puzzle-s4}
-
-The tempting answer, $$\frac12$$, would be right if you were told that a **specific** child is a girl, for example “the older child is a girl”. Then only $$GG$$ and $$GB$$ remain, and the other child is a boy with probability $$\frac12$$. “At least one” is weaker information: it does not identify which child, so the mixed families $$GB$$ and $$BG$$ both stay in play.
-
-</div>
-</div>
-
-
 <div class="fc-card" id="binomial-head-counts" data-title="Binomial Head Counts" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 6</span><span class="fc-title">Binomial Head Counts</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 5</span><span class="fc-title">Binomial Head Counts</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
@@ -583,7 +550,13 @@ Answer each of the following:
 
 Assume all flips and rolls are independent, and 1 is not prime.
 
-Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy).
+**Variant (DRW):** A fair coin is tossed 3 times. What is the probability of exactly two heads?
+
+**Variant (Goldman Sachs):** A fair coin is tossed 4 times. What is the probability of the sequence HTHT?
+
+**Variant (Old Mission):** What is the probability that 4 tosses all show the same side?
+
+Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -597,6 +570,7 @@ Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy).
 2. **Binomial probability:** With success probability $$p$$, each such sequence has probability $$p^k(1-p)^{n-k}$$.
 3. **Prime dice:** Which faces are prime? What is the success probability?
 4. **Prime product:** A product is prime only if one factor is prime and the others are 1. Count those outcomes directly.
+5. **Variants:** A specific sequence of $$n$$ fair tosses has probability $$2^{-n}$$; count the sequences you want.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -653,12 +627,18 @@ $$
 
 Parts 1 to 3 are the same binomial count with different $$n$$ and $$k$$; a die with half its faces prime behaves exactly like a fair coin. Part 4 is the reminder that a prime product is a very special event, not “each factor is prime”.
 
+#### 7. Variants: small binomial counts {#fc-binomial-head-counts-s7}
+
+- **Two heads in three:** $$\binom32/8=\boxed{\frac38}$$.
+- **HTHT:** one sequence of 16: $$\boxed{\frac1{16}}$$.
+- **All four the same:** HHHH or TTTT: $$\frac2{16}=\boxed{\frac18}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="canoe-clock-conundrum" data-title="Canoe Clock Conundrum" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 7</span><span class="fc-title">Canoe Clock Conundrum</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 6</span><span class="fc-title">Canoe Clock Conundrum</span></div>
 <div class="fc-question" markdown="1">
 
 Friends paddle upstream from their campsite for 3 hours, then turn and paddle downstream for 5 hours, ending 32 miles downstream of the campsite. The next day they paddle upstream from that point back to the campsite, arriving at 7:00 pm (1900). The river flows at 2 mph, and they row at a constant $$x$$ mph in still water, so they move at $$x-2$$ upstream and $$x+2$$ downstream. At what time did they leave on the return journey? Give the answer in military time (for example, 4:30 pm is 1630).
@@ -721,13 +701,15 @@ The key step is to use the **net** displacement: the 3 hours upstream partly can
 
 
 <div class="fc-card" id="card-flip-gambit" data-title="Card Flip Gambit" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 8</span><span class="fc-title">Card Flip Gambit</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 7</span><span class="fc-title">Card Flip Gambit</span></div>
 <div class="fc-question" markdown="1">
 
 You are participating in a card game at a casino involving a standard deck of 52 cards arranged face down. Each round, you flip over two cards; if both cards are black, they go to the dealer’s collection, if both are red, they go to your collection, otherwise, they are discarded. This continues for 26 rounds until all the cards are used. If your collection has more cards, you earn 10. Otherwise, if you lose or tie, you receive nothing. What is the fair value of playing this game?
 
-Asked at: Jane Street.
-Difficulty: Easy.
+**Variant (Squarepoint Capital):** A shuffled deck is dealt in pairs. Two reds score a point for you, two blacks a point for your opponent, mixed pairs are discarded. Whoever has more points at the end wins 1 from the other. What is the expected value of the game?
+
+Asked at: Jane Street, Squarepoint Capital.
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -741,6 +723,7 @@ Difficulty: Easy.
 2. Each discarded mixed pair removes one red card and one black card. How does this affect the balance between the two colors?
 3. Let $$R$$, $$B$$, and $$M$$ count red-red, black-black, and mixed pairs. Write an equation counting all red cards and another counting all black cards.
 4. Compare the equations to determine whether your collection can ever exceed the dealer’s. Then calculate the expected payout.
+5. **Variants:** Use the same balance argument as the main question.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -798,12 +781,16 @@ $$
 
 The fair entry price, defined as the expected payout, is therefore **0**.
 
+#### 5. Variant: winner takes 1 {#fc-card-flip-gambit-s5}
+
+The red-red and black-black counts are always equal, so every game is a tie and the expected value is $$\boxed{0}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="card-gamble-value" data-title="Card Gamble Value" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 9</span><span class="fc-title">Card Gamble Value</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 8</span><span class="fc-title">Card Gamble Value</span></div>
 <div class="fc-question" markdown="1">
 
 You have ten cards, each numbered from 1 to 10, placed face down. You randomly pick one card and see its number. You can either receive a payment of 3.50 or take the card’s number as your payout. What is the fair value for participating in this game?
@@ -867,7 +854,7 @@ $$
 
 
 <div class="fc-card" id="cheesecake-geometry" data-title="Cheesecake Geometry" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 10</span><span class="fc-title">Cheesecake Geometry</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 9</span><span class="fc-title">Cheesecake Geometry</span></div>
 <div class="fc-question" markdown="1">
 
 How can a round cheesecake be cut with exactly three straight cuts to produce eight identical pieces?
@@ -922,7 +909,7 @@ The trick is to stop thinking of the cake as a flat disc. A horizontal plane mee
 
 
 <div class="fc-card" id="cinema-seat-shuffle" data-title="Cinema Seat Shuffle" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 11</span><span class="fc-title">Cinema Seat Shuffle</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 10</span><span class="fc-title">Cinema Seat Shuffle</span></div>
 <div class="fc-question" markdown="1">
 
 You take 10 students, 5 boys and 5 girls, to the cinema, where they sit in one row of 10 seats. No two children of the same gender may sit next to each other. In how many different ways can the students be seated?
@@ -977,7 +964,7 @@ Out of $$10!=3628800$$ unrestricted seatings, only $$\frac{28800}{3628800}=\frac
 
 
 <div class="fc-card" id="circular-puzzle-quandary" data-title="Circular Puzzle Quandary" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 12</span><span class="fc-title">Circular Puzzle Quandary</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 11</span><span class="fc-title">Circular Puzzle Quandary</span></div>
 <div class="fc-question" markdown="1">
 
 Five people labeled 1, 2, 3, 4, 5 sit at a round table with 5 chairs. Person 4 sits directly to the right of 2, and 2 sits directly to the right of 5. Person 1 does not sit next to 2 or 5. Who sits directly to the left of 5?
@@ -1036,7 +1023,7 @@ The arrangement is forced up to rotation: the two “right of” conditions fix 
 
 
 <div class="fc-card" id="clockface-clash" data-title="Clockface Clash" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 13</span><span class="fc-title">Clockface Clash</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 12</span><span class="fc-title">Clockface Clash</span></div>
 <div class="fc-question" markdown="1">
 
 Find the angle, in degrees, between the hour and minute hands of a standard clock at each of the following times:
@@ -1046,7 +1033,7 @@ Find the angle, in degrees, between the hour and minute hands of a standard cloc
 
 Assume both hands move continuously at constant speeds, and report the smaller of the two angles the hands make, so the answer lies between 0° and 180°.
 
-Asked at: Jane Street, Optiver.
+Asked at: Jane Street, Optiver, Akuna Capital, Belvedere Trading, DRW, Old Mission.
 Difficulty: Easy (part 1 easy, part 2 easy).
 
 </div>
@@ -1137,14 +1124,14 @@ The same shortcut works for both parts: when the minute hand points exactly at t
 
 
 <div class="fc-card" id="clockhand-reunion" data-title="Clockhand Reunion" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 14</span><span class="fc-title">Clockhand Reunion</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 13</span><span class="fc-title">Clockhand Reunion</span></div>
 <div class="fc-question" markdown="1">
 
 It is 12:00, and the hour and minute hands of a clock coincide. After how many hours will they coincide again? Give a fractional answer if necessary.
 
 Assume both hands move continuously at constant speeds.
 
-Asked at: Jane Street.
+Asked at: Jane Street, IMC, Squarepoint Capital.
 Difficulty: Easy.
 
 </div>
@@ -1218,15 +1205,17 @@ The hands meet slightly after 1:05, not at 1:05 exactly, because the hour hand h
 
 
 <div class="fc-card" id="colorful-coincidence" data-title="Colorful Coincidence" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 15</span><span class="fc-title">Colorful Coincidence</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 14</span><span class="fc-title">Colorful Coincidence</span></div>
 <div class="fc-question" markdown="1">
 
 You have three fair six-sided dice: two blue and one red. You roll all three. What is the probability that exactly one of the blue dice shows the same number as the red die?
 
 Assume the dice are independent.
 
-Asked at: Citadel.
-Difficulty: Easy.
+**Variant (Belvedere Trading):** A die is rolled, a 38-slot roulette wheel (0, 00 and 1 to 36) is spun, and a card is drawn, with aces as 1. What is the probability that all three show the same number?
+
+Asked at: Citadel, Belvedere Trading.
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -1239,6 +1228,7 @@ Difficulty: Easy.
 1. Roll the red die first and treat its value as fixed. What is the chance that a given blue die matches it?
 2. “Exactly one” means one blue die matches and the other does not. How many ways can this happen?
 3. Multiply the probabilities for one arrangement, then account for which blue die is the matching one.
+4. **Variants:** Only the numbers 1 to 6 are possible on the die. For each, multiply the chances on the wheel and the card.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -1272,20 +1262,26 @@ $$
 
 which add to 1. The case of both blue dice matching is easy to forget, and it must be excluded for “exactly one”.
 
+#### 5. Variant: die, wheel and card {#fc-colorful-coincidence-s5}
+
+For each $$k$$ from 1 to 6: $$\frac16\cdot\frac1{38}\cdot\frac4{52}$$. Adding six terms gives $$\frac1{38}\cdot\frac1{13}=\boxed{\frac1{494}}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="conflicted-companions" data-title="Conflicted Companions" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 16</span><span class="fc-title">Conflicted Companions</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 15</span><span class="fc-title">Conflicted Companions</span></div>
 <div class="fc-question" markdown="1">
 
 Jimmy has 8 friends and will invite 5 of them to a party. Two of the friends refuse to attend together. How many different groups of guests can he invite?
 
 Assume a group is an unordered set of 5 friends, and the two who dislike each other cannot both be in it.
 
-Asked at: Optiver.
-Difficulty: Easy.
+**Variant (IMC):** Kaushik has 7 nesting dolls of different sizes. An arrangement nests at least 2 of them, each inside the next larger one. How many arrangements are possible?
+
+Asked at: Optiver, IMC.
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -1298,6 +1294,7 @@ Difficulty: Easy.
 1. How many groups of 5 can be chosen from 8 with no restriction?
 2. Count the groups that contain both of the quarrelling friends.
 3. Subtract.
+4. **Variants:** Once you choose which dolls to use, is the nesting order forced?
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -1327,160 +1324,26 @@ $$
 
 Invite neither of the two: $$\binom65=6$$ groups. Invite exactly one of them: $$2\times\binom64=30$$ groups. The total is $$6+30=36$$.
 
-</div>
-</div>
+#### 5. Variant: nesting dolls {#fc-conflicted-companions-s5}
 
-
-<div class="fc-card" id="counting-ones-challenge" data-title="Counting Ones Challenge" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 17</span><span class="fc-title">Counting Ones Challenge</span></div>
-<div class="fc-question" markdown="1">
-
-How many times does the digit 1 appear when you write out all the integers from 1 through 1000?
-
-Assume the numbers are written in ordinary decimal notation, without leading zeros, and every occurrence of the digit counts (so 11 contributes two 1s).
-
-Asked at: Jane Street.
-Difficulty: Easy.
-
-</div>
-<div class="fc-actions">
-<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
-<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
-</div>
-<div class="fc-hint" markdown="1">
-<div class="fc-label">Hints</div>
-
-1. Handle 1000 separately and focus on 1 through 999.
-2. Pad every number from 0 to 999 with leading zeros to exactly three digits. Do the added zeros change the count of 1s?
-3. In the padded list, how often does each digit appear in the units position? In the tens and hundreds positions?
-
-</div>
-<div class="fc-solution" markdown="1">
-<div class="fc-label">Solution</div>
-
-#### 1. Pad the numbers to three digits {#fc-counting-ones-challenge-s1}
-
-Write each number from 0 to 999 as a three-digit string: 000, 001, …, 999. Leading zeros add only 0s, and including 0 adds no 1s, so the count of 1s from 1 to 999 is unchanged.
-
-#### 2. Count by position {#fc-counting-ones-challenge-s2}
-
-The 1,000 strings 000 through 999 are every possible choice of three digits. Fix the units position: each of the 10 digits appears there in exactly
-
-$$
-\frac{1000}{10}=100
-$$
-
-strings, because the other two positions can be anything. The same holds for the tens and hundreds positions.
-
-Therefore, the digit 1 appears 100 times in each of the three positions:
-
-$$
-3\times100=300.
-$$
-
-#### 3. Add the last number {#fc-counting-ones-challenge-s3}
-
-The number 1000 contains one more 1. The total is
-
-$$
-300+1=\boxed{301}.
-$$
-
-#### 4. Verify with a smaller case {#fc-counting-ones-challenge-s4}
-
-From 1 through 100, the same method gives $$2\times10=20$$ ones for 1 through 99, plus one for 100, which is 21. Listing them directly: 1, 10, 11 (two), 12 through 19, and 21, 31, …, 91 give $$1+1+2+8+8=20$$, plus 100 gives 21.
-
-#### 5. Interpret the result {#fc-counting-ones-challenge-s5}
-
-Counting **by position** avoids the usual pitfall of counting numbers that contain a 1. That approach undercounts, because numbers such as 11, 111 and 101 contain more than one 1.
-
-</div>
-</div>
-
-
-<div class="fc-card" id="covariance-conundrum" data-title="Covariance Conundrum" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 18</span><span class="fc-title">Covariance Conundrum</span></div>
-<div class="fc-question" markdown="1">
-
-Answer each of the following:
-
-1. Random variables $$X$$ and $$Y$$ have standard deviations $$\sigma_X=4$$, $$\sigma_Y=7$$ and $$\sigma_{X+Y}=11$$. Determine the correlation $$\rho(X,Y)$$.
-2. A pizza restaurant has 25 workers who make pizzas independently. The number of pizzas each worker makes in a day has standard deviation 60. What is the standard deviation of the restaurant’s total daily output?
-
-Assume all variances are finite. In part 2, the workers’ outputs are independent.
-
-Asked at: Citadel.
-Difficulty: Easy (part 1 easy, part 2 easy).
-
-</div>
-<div class="fc-actions">
-<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
-<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
-</div>
-<div class="fc-hint" markdown="1">
-<div class="fc-label">Hints</div>
-
-1. **Variance of a sum:** Write $$\operatorname{Var}(X+Y)$$ in terms of $$\operatorname{Var}(X)$$, $$\operatorname{Var}(Y)$$ and the covariance. Express the covariance using $$\rho$$.
-2. **Correlation:** Substitute the given values and solve for $$\rho$$. What does the answer say about how $$X$$ and $$Y$$ are related?
-3. **Pizza:** For independent variables, which quantities add: standard deviations or variances?
-
-</div>
-<div class="fc-solution" markdown="1">
-<div class="fc-label">Solution</div>
-
-| Part | Answer |
-|---|---:|
-| 1. Correlation | $$\rho=1$$ |
-| 2. Standard deviation of total output | $$300$$ |
-
-#### 1. Reminder: the variance of a sum {#fc-covariance-conundrum-s1}
-
-For any two random variables with finite variances,
-
-$$
-\boxed{\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\rho\,\sigma_X\sigma_Y},
-$$
-
-since $$\operatorname{Cov}(X,Y)=\rho\,\sigma_X\sigma_Y$$.
-
-#### 2. Solve for the correlation {#fc-covariance-conundrum-s2}
-
-Substituting the values,
-
-$$
-11^2=4^2+7^2+2\rho\times4\times7\quad\Longrightarrow\quad121=65+56\rho\quad\Longrightarrow\quad\rho=\boxed{1}.
-$$
-
-#### 3. Interpret part 1 {#fc-covariance-conundrum-s3}
-
-$$\sigma_{X+Y}=11=4+7=\sigma_X+\sigma_Y$$. Standard deviations add exactly only when the variables are perfectly positively correlated, so $$Y$$ is an increasing linear function of $$X$$ (plus a constant), namely $$Y=\frac74X+c$$.
-
-#### 4. Solve part 2 {#fc-covariance-conundrum-s4}
-
-The 25 outputs are independent, so their covariances are zero and the variances add:
-
-$$
-\operatorname{Var}(\text{total})=25\times60^2,\qquad \sigma_{\text{total}}=\sqrt{25}\times60=\boxed{300}.
-$$
-
-#### 5. Why standard deviations do not simply add {#fc-covariance-conundrum-s5}
-
-Adding standard deviations, $$25\times60=1500$$, would be correct only if all workers rose and fell together, the perfectly correlated case of part 1. Independent fluctuations partly cancel, so the total spread grows like $$\sqrt n$$ rather than $$n$$.
+The nesting order is forced by size, so an arrangement is a subset of at least 2 dolls: $$2^7-1-7=\boxed{120}$$.
 
 </div>
 </div>
 
 
 <div class="fc-card" id="dark-deck-dilemma" data-title="Dark Deck Dilemma" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 19</span><span class="fc-title">Dark Deck Dilemma</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 16</span><span class="fc-title">Dark Deck Dilemma</span></div>
 <div class="fc-question" markdown="1">
 
 You may choose one of two decks. The first has 13 red and 13 black cards; the second has 26 red and 26 black cards. You draw two cards from the chosen deck without replacement, and you win if both are black. Which deck should you choose?
 
 Assume each deck is well shuffled.
 
-Asked at: Citadel.
-Difficulty: Easy.
+**Variant (Old Mission):** A bag has 6 red and 10 blue jellybeans. A child draws 4 one at a time without replacement. What is the probability that the first two are red and the last two blue?
+
+Asked at: Citadel, Old Mission.
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -1493,6 +1356,7 @@ Difficulty: Easy.
 1. For each deck, find the probability that the first card is black, then that the second is black given the first was.
 2. Both decks are half black. Where does the difference come from?
 3. Compare the two products.
+4. **Variants:** Multiply the conditional probabilities draw by draw.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -1526,12 +1390,18 @@ $$
 
 The first card is black with probability $$\frac12$$ in both decks. The difference is in the second draw: removing one black card hurts more in a small deck, $$\frac{12}{25}=0.48$$, than in a large one, $$\frac{25}{51}\approx0.49$$. As the deck grows, the probability rises toward $$\frac14$$, the value for drawing with replacement.
 
+#### 5. Variant: a specific order without replacement {#fc-dark-deck-dilemma-s5}
+
+$$
+\frac6{16}\cdot\frac5{15}\cdot\frac{10}{14}\cdot\frac9{13}=\boxed{\frac{45}{728}}\approx6.2\%.
+$$
+
 </div>
 </div>
 
 
 <div class="fc-card" id="dice-bet-dilemma" data-title="Dice Bet Dilemma" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 20</span><span class="fc-title">Dice Bet Dilemma</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 17</span><span class="fc-title">Dice Bet Dilemma</span></div>
 <div class="fc-question" markdown="1">
 
 A fair six-sided die is rolled, and you may bet on even or odd. For each 4 staked on even, you get back 6 if the result is even. For each 6 staked on odd, you get back 9 if the result is odd. Under the best strategy, how much should you stake?
@@ -1540,8 +1410,10 @@ Assume “get back” is the total returned, including your stake, and you may a
 
 **Variant (SIG):** A number $$n$$ is chosen uniformly from 2 to 10. You win $$n$$ if it is prime and lose $$\frac n2$$ if it is not. How much would you pay to play? Answer 0 if you would not play.
 
-Asked at: Optiver, SIG.
-Difficulty: Easy (main question easy, SIG variant easy).
+**Variant (Old Mission):** Two fair coins are tossed. You win 2 if exactly one shows heads and lose 7 if both show heads. What is your expected gain per play?
+
+Asked at: Optiver, SIG, Old Mission.
+Difficulty: Easy (main question easy, SIG variant easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -1555,6 +1427,7 @@ Difficulty: Easy (main question easy, SIG variant easy).
 2. Could betting on both even and odd together guarantee a profit?
 3. If every bet loses money on average, what is the best stake?
 4. **Variant:** Compute the expected payoff. Would paying anything make sense if it is negative?
+5. **Variants:** Exactly one head has probability $$\frac12$$ and two heads $$\frac14$$.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -1604,12 +1477,16 @@ $$
 
 so you should pay $$\boxed{0}$$ and not play.
 
+#### 7. Variant: a coin bet {#fc-dice-bet-dilemma-s7}
+
+$$\mathbb E=\frac12\times2-\frac14\times7=\boxed{-0.75}$$, a losing game.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="dice-deja-vu" data-title="Dice Deja Vu" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 21</span><span class="fc-title">Dice Deja Vu</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 18</span><span class="fc-title">Dice Deja Vu</span></div>
 <div class="fc-question" markdown="1">
 
 Two fair six-sided dice are rolled and the results noted. Both dice are then rolled again. What is the probability that the second roll gives the same results as the first?
@@ -1667,67 +1544,8 @@ The first roll does not matter when the dice are distinguishable, so the answer 
 </div>
 
 
-<div class="fc-card" id="dice-ladder-expectation" data-title="Dice Ladder Expectation" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 22</span><span class="fc-title">Dice Ladder Expectation</span></div>
-<div class="fc-question" markdown="1">
-
-Ab rolls a fair six-sided die and gets $$k$$. He then rolls a fair die with $$6+k$$ sides, numbered $$1,2,\ldots,6+k$$. What is the expected value of his second roll?
-
-Assume both dice are fair.
-
-Asked at: Citadel.
-Difficulty: Easy.
-
-</div>
-<div class="fc-actions">
-<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
-<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
-</div>
-<div class="fc-hint" markdown="1">
-<div class="fc-label">Hints</div>
-
-1. If the first roll is $$k$$, what is the expected value of a fair die with $$6+k$$ sides?
-2. Use the law of total expectation: average the conditional expectation over the first roll.
-3. The conditional expectation is linear in $$k$$, so you only need $$\mathbb E[k]$$.
-
-</div>
-<div class="fc-solution" markdown="1">
-<div class="fc-label">Solution</div>
-
-#### 1. Find the conditional expectation {#fc-dice-ladder-expectation-s1}
-
-A fair die numbered 1 to $$m$$ has mean $$\frac{m+1}2$$. With $$m=6+k$$,
-
-$$
-\mathbb E[\text{second roll}\mid k]=\frac{7+k}2.
-$$
-
-#### 2. Reminder: the law of total expectation {#fc-dice-ladder-expectation-s2}
-
-$$
-\boxed{\mathbb E[Y]=\mathbb E\bigl[\mathbb E[Y\mid K]\bigr]}.
-$$
-
-The overall average is the average of the conditional averages.
-
-#### 3. Calculate the answer {#fc-dice-ladder-expectation-s3}
-
-Since the conditional expectation is linear in $$k$$ and $$\mathbb E[k]=3.5$$,
-
-$$
-\mathbb E[\text{second roll}]=\frac{7+3.5}2=\boxed{\frac{21}4=5.25}.
-$$
-
-#### 4. Interpret the result {#fc-dice-ladder-expectation-s4}
-
-The second die has on average $$6+3.5=9.5$$ sides, and its mean is the mean of a die with that many sides, $$\frac{9.5+1}2$$. Averaging over the first roll only needs its mean here because the conditional expectation is linear in $$k$$.
-
-</div>
-</div>
-
-
 <div class="fc-card" id="dice-redux-quandary" data-title="Dice Redux Quandary" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 23</span><span class="fc-title">Dice Redux Quandary</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 19</span><span class="fc-title">Dice Redux Quandary</span></div>
 <div class="fc-question" markdown="1">
 
 A fair six-sided die shows the numbers 1 through 6. The number on one randomly chosen face is reduced by 1. What is the probability of rolling an even number with the altered die?
@@ -1785,7 +1603,7 @@ Without the convention that 0 is even, reducing the face 1 would create a face t
 
 
 <div class="fc-card" id="dicey-dilemma" data-title="Dicey Dilemma" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 24</span><span class="fc-title">Dicey Dilemma</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 20</span><span class="fc-title">Dicey Dilemma</span></div>
 <div class="fc-question" markdown="1">
 
 You are offered a choice: either roll one fair six-sided die and receive the square of the result, or roll two fair six-sided dice and receive the product of their results. Which option has the higher expected payout, and by how much?
@@ -1857,84 +1675,18 @@ This is a general fact: for any random variable with non-zero variance, $$\mathb
 </div>
 
 
-<div class="fc-card" id="dicey-multiples" data-title="Dicey Multiples" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 25</span><span class="fc-title">Dicey Multiples</span></div>
-<div class="fc-question" markdown="1">
-
-Two fair six-sided dice are rolled. What is the probability that the product of the two numbers is a multiple of 6?
-
-Assume the dice are independent, so all 36 ordered outcomes are equally likely.
-
-**Variant (SIG):** Two fair dice are rolled. What is the probability that their sum is divisible by 6?
-
-Asked at: Optiver, SIG.
-Difficulty: Easy (main question easy, SIG variant easy).
-
-</div>
-<div class="fc-actions">
-<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
-<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
-</div>
-<div class="fc-hint" markdown="1">
-<div class="fc-label">Hints</div>
-
-1. A number is a multiple of 6 exactly when it has a factor 2 and a factor 3.
-2. Count the outcomes whose product has no factor 2, and those with no factor 3.
-3. Use inclusion-exclusion to count the outcomes missing at least one of the factors.
-4. **Variant:** Which sums from 2 to 12 are multiples of 6, and how many outcomes give each?
-
-</div>
-<div class="fc-solution" markdown="1">
-<div class="fc-label">Solution</div>
-
-#### 1. Count products without a factor 2 {#fc-dicey-multiples-s1}
-
-The product is odd exactly when both dice are odd: $$3\times3=9$$ outcomes.
-
-#### 2. Count products without a factor 3 {#fc-dicey-multiples-s2}
-
-Neither die may be 3 or 6, so both come from $$\{1,2,4,5\}$$: $$4\times4=16$$ outcomes.
-
-#### 3. Count products without either factor {#fc-dicey-multiples-s3}
-
-Both dice from $$\{1,5\}$$: $$2\times2=4$$ outcomes.
-
-#### 4. Apply inclusion-exclusion {#fc-dicey-multiples-s4}
-
-The outcomes missing a factor 2 or a factor 3 number $$9+16-4=21$$. So the multiples of 6 number $$36-21=15$$:
-
-$$
-P(\text{multiple of }6)=\frac{15}{36}=\boxed{\frac5{12}\approx41.67\%}.
-$$
-
-#### 5. Interpret the result {#fc-dicey-multiples-s5}
-
-The answer also equals $$P(\text{factor }2)\times P(\text{factor }3)=\frac34\times\frac59=\frac5{12}$$. This is not a coincidence: for a fair die, a face’s remainder mod 2 and its remainder mod 3 are independent, since the six faces 1 to 6 cover every combination of the two remainders exactly once. So “the product is even” and “the product is a multiple of 3” are independent events.
-
-#### 6. Variant: a sum divisible by 6 {#fc-dicey-multiples-s6}
-
-The sum is 6 in 5 outcomes and 12 in 1 outcome:
-
-$$
-P=\frac{6}{36}=\boxed{\frac16}.
-$$
-
-Equivalently, whatever the first die shows, exactly one value of the second die makes the sum a multiple of 6.
-
-</div>
-</div>
-
-
 <div class="fc-card" id="digit-jigsaw-quest" data-title="Digit Jigsaw Quest" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 26</span><span class="fc-title">Digit Jigsaw Quest</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 21</span><span class="fc-title">Digit Jigsaw Quest</span></div>
 <div class="fc-question" markdown="1">
 
 Find the smallest positive integer whose digits multiply to exactly 10000.
 
 Assume ordinary decimal notation. The product is taken over all digits of the number.
 
-Asked at: Jane Street.
-Difficulty: Easy.
+**Variant (Two Sigma):** How many 10-digit numbers have only prime digits (2, 3, 5 or 7) whose product is exactly 100000?
+
+Asked at: Jane Street, Two Sigma.
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -1948,6 +1700,7 @@ Difficulty: Easy.
 2. Each factor of 5 must come from a digit 5. How many 5s are needed?
 3. Combine the factors of 2 into as few digits as possible, because a number with fewer digits is smaller.
 4. Among the possible digit sets of minimum size, arrange the digits in increasing order and compare.
+5. **Variants:** Factor $$100000=2^55^5$$. Which prime digits can appear, and how many of each?
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -2004,20 +1757,26 @@ $$
 
 It can be tempting to prefer small digits such as 2, 2, 2, 2, giving 22225555. But that number has 8 digits, and any 6-digit number is smaller. **Minimize the number of digits first**, then make the leading digits as small as possible.
 
+#### 7. Variant: prime digits with a fixed product {#fc-digit-jigsaw-quest-s7}
+
+$$100000=2^5\cdot5^5$$, so the digits are five 2s and five 5s (3 and 7 cannot appear). The number of arrangements is $$\binom{10}5=\boxed{252}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="divisor-hunt" data-title="Divisor Hunt" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 27</span><span class="fc-title">Divisor Hunt</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 22</span><span class="fc-title">Divisor Hunt</span></div>
 <div class="fc-question" markdown="1">
 
 The number 20 has exactly 6 positive divisors. Using the same idea, find the number of positive divisors of 2160.
 
 Assume divisors include 1 and the number itself.
 
-Asked at: Citadel.
-Difficulty: Easy.
+**Variant (Two Sigma):** A positive divisor of $$10^{99}$$ is chosen at random. What is the probability that it is a multiple of $$10^{80}$$?
+
+Asked at: Citadel, Two Sigma.
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -2030,6 +1789,7 @@ Difficulty: Easy.
 1. Factor 20 into primes and list its divisors. How does each divisor relate to the prime factorization?
 2. A divisor chooses an exponent for each prime, from 0 up to the exponent in the number. How many choices are there for each prime?
 3. Factor 2160 and multiply the numbers of choices.
+4. **Variants:** A divisor of $$10^{99}=2^{99}5^{99}$$ is $$2^a5^b$$. Which exponents make it a multiple of $$10^{80}$$?
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -2065,12 +1825,16 @@ $$
 
 The count depends only on the exponents, not on the primes themselves. This is why highly divisible numbers, such as 2160, use many small primes with moderate exponents.
 
+#### 6. Variant: divisors of a power of 10 {#fc-divisor-hunt-s6}
+
+Divisors are $$2^a5^b$$ with $$0\le a,b\le99$$: $$100^2$$ of them. Multiples of $$10^{80}$$ need $$a,b\ge80$$: $$20^2$$ of them. So $$P=\frac{400}{10000}=\boxed{\frac1{25}}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="duel-mowers-dash" data-title="Duel Mowers Dash" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 28</span><span class="fc-title">Duel Mowers Dash</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 23</span><span class="fc-title">Duel Mowers Dash</span></div>
 <div class="fc-question" markdown="1">
 
 Mr. Rabbit can mow a lawn in 1 hour, while Mr. Turtle takes 1 hour and 15 minutes. How long, in minutes, will it take them to mow one lawn working together?
@@ -2079,8 +1843,14 @@ Assume each works at a constant rate, and working together their rates add.
 
 **Variant (SIG):** One hose fills a pool in 20 minutes and another in 10 minutes; an open drain empties a full pool in 15 minutes. With both hoses running and the drain open, how long does it take to fill the pool?
 
-Asked at: Jane Street, SIG.
-Difficulty: Easy (main question easy, SIG variant easy).
+**Variant (Transmarket Group):** Two identical candles burn completely in 2 hours and 1 hour. At what time should both be lit so that at 4 pm one is exactly twice as long as the other? Give military time.
+
+**Variant (Transmarket Group):** Alice and Bob alone would build a pipe in 120 and 100 minutes. They work together for 40 minutes, then Charlie joins and the three finish 10 minutes later. How long would Charlie take alone?
+
+**Variant (Squarepoint Capital):** Two trains 30 miles apart approach each other at 20 and 40 mph. A bird flies back and forth between them at 10 mph until they meet. How far does the bird fly?
+
+Asked at: Jane Street, SIG, Transmarket Group, Squarepoint Capital.
+Difficulty: Easy (main question easy, SIG variant easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -2094,6 +1864,7 @@ Difficulty: Easy (main question easy, SIG variant easy).
 2. What fraction of the lawn does each mow per minute?
 3. Add the rates, then take the reciprocal to find the time for one whole lawn.
 4. **Variant:** Treat the drain as a negative rate and add all three rates.
+5. **Variants:** Work with rates and remaining fractions. For the bird, do not follow its path: find how long it flies.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -2137,152 +1908,31 @@ $$
 
 so the pool fills in $$\boxed{12}$$ minutes.
 
-</div>
-</div>
+#### 7. Variants: more rate problems {#fc-duel-mowers-dash-s7}
 
+**Candles.** After $$t$$ hours the slow candle has $$1-\frac t2$$ of its length left and the fast one $$1-t$$. Twice as long means $$1-\frac t2=2(1-t)$$, so $$t=\frac23$$ hour, 40 minutes. Light them at $$\boxed{1520}$$.
 
-<div class="fc-card" id="endless-square-roots" data-title="Endless Square Roots" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 29</span><span class="fc-title">Endless Square Roots</span></div>
-<div class="fc-question" markdown="1">
+**Pipe.** In 50 minutes Alice and Bob do $$50\left(\frac1{120}+\frac1{100}\right)=\frac{11}{12}$$ of the job, so Charlie does $$\frac1{12}$$ in 10 minutes: alone he needs $$\boxed{120}$$ minutes.
 
-Find the value of the infinitely nested radical
-
-$$
-\sqrt{2+\sqrt{2+\sqrt{2+\cdots}}}.
-$$
-
-Assume the expression means the limit of the sequence $$a_1=\sqrt2$$, $$a_{n+1}=\sqrt{2+a_n}$$.
-
-Asked at: Citadel.
-Difficulty: Easy.
-
-</div>
-<div class="fc-actions">
-<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
-<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
-</div>
-<div class="fc-hint" markdown="1">
-<div class="fc-label">Hints</div>
-
-1. If the limit $$x$$ exists, the expression under the outer root is again $$x$$. Write an equation for $$x$$.
-2. Solve it, and decide which root is the right one.
-3. Why does the limit exist? Show the sequence is increasing and bounded above.
-
-</div>
-<div class="fc-solution" markdown="1">
-<div class="fc-label">Solution</div>
-
-#### 1. Set up the self-similar equation {#fc-endless-square-roots-s1}
-
-If the limit is $$x$$, then the part under the first square root is the same expression again, so
-
-$$
-x=\sqrt{2+x}.
-$$
-
-#### 2. Solve the equation {#fc-endless-square-roots-s2}
-
-Squaring gives $$x^2-x-2=0$$, so $$(x-2)(x+1)=0$$. The value must be positive, so
-
-$$
-x=\boxed{2}.
-$$
-
-#### 3. Why the limit exists {#fc-endless-square-roots-s3}
-
-The sequence starts at $$a_1=\sqrt2<2$$. If $$a_n<2$$, then $$a_{n+1}=\sqrt{2+a_n}<\sqrt4=2$$, so every term is below 2. If $$a_n<2$$, then $$a_n^2<a_n+2$$, so $$a_n<\sqrt{2+a_n}=a_{n+1}$$, and the sequence increases. An increasing sequence that is bounded above converges, so Step 1 is justified.
-
-#### 4. Interpret the result {#fc-endless-square-roots-s4}
-
-The equation in Step 1 is only valid once we know a limit exists; that is why Step 3 matters. A nice check: $$a_n=2\cos\frac\pi{2^{n+1}}$$, which follows from $$2+2\cos\theta=4\cos^2\frac\theta2$$, and this tends to $$2\cos0=2$$.
-
-</div>
-</div>
-
-
-<div class="fc-card" id="equal-growth-riddle" data-title="Equal Growth Riddle" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 30</span><span class="fc-title">Equal Growth Riddle</span></div>
-<div class="fc-question" markdown="1">
-
-A circle’s radius grows from 0 at a steady positive rate. At what radius are the rates of change of the circle’s circumference and area equal?
-
-Assume rates are measured with respect to time, in a fixed unit of length, and the radius grows at a constant rate $$r'>0$$.
-
-**Variant (SIG):** A ripple’s radius grows at 2 feet per second. How fast is its area growing after 10 seconds? The answer is $$k\pi$$ square feet per second; find $$k$$.
-
-Asked at: Citadel, SIG.
-Difficulty: Easy (main question easy, SIG variant easy).
-
-</div>
-<div class="fc-actions">
-<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
-<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
-</div>
-<div class="fc-hint" markdown="1">
-<div class="fc-label">Hints</div>
-
-1. Write the circumference and the area as functions of the radius $$r$$.
-2. Differentiate both with respect to time using the chain rule.
-3. Set the two rates equal and solve for $$r$$.
-4. **Variant:** Find the radius after 10 seconds, then use $$\frac{dA}{dt}=2\pi r\,r'$$.
-
-</div>
-<div class="fc-solution" markdown="1">
-<div class="fc-label">Solution</div>
-
-#### 1. Write the formulas {#fc-equal-growth-riddle-s1}
-
-$$
-C=2\pi r,\qquad A=\pi r^2.
-$$
-
-#### 2. Differentiate with respect to time {#fc-equal-growth-riddle-s2}
-
-By the chain rule,
-
-$$
-\frac{dC}{dt}=2\pi r',\qquad \frac{dA}{dt}=2\pi r\,r'.
-$$
-
-#### 3. Set the rates equal {#fc-equal-growth-riddle-s3}
-
-$$
-2\pi r'=2\pi r\,r'.
-$$
-
-Since $$r'>0$$, divide by $$2\pi r'$$:
-
-$$
-r=\boxed{1}.
-$$
-
-#### 4. Interpret the result {#fc-equal-growth-riddle-s4}
-
-The area grows at a rate equal to the circumference times $$r'$$, because a thin ring of width $$dr$$ has area about $$C\,dr$$. So the two rates differ by a factor of $$r$$, and they agree when $$r=1$$. The answer depends on the unit of length: the circumference and area have different units, so “equal rates” compares only the numbers.
-
-#### 5. Variant: a growing ripple {#fc-equal-growth-riddle-s5}
-
-After 10 seconds the radius is $$r=20$$ feet, so
-
-$$
-\frac{dA}{dt}=2\pi\times20\times2=80\pi,\qquad k=\boxed{80}.
-$$
+**Bird.** The trains close at 60 mph and meet after half an hour, so the bird flies $$10\times\frac12=\boxed{5}$$ miles. (The classic version has a bird faster than the trains; the shortcut works either way.)
 
 </div>
 </div>
 
 
 <div class="fc-card" id="factorial-zero-quest" data-title="Factorial Zero Quest" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 31</span><span class="fc-title">Factorial Zero Quest</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 24</span><span class="fc-title">Factorial Zero Quest</span></div>
 <div class="fc-question" markdown="1">
 
 How many zeros does $$100!$$ end with?
 
 Assume ordinary decimal notation.
 
-Asked at: SIG.
+**Variant (Five Rings):** How many trailing zeros does $$142!$$ have when written in binary?
 
-Difficulty: Easy.
+Asked at: SIG, Five Rings, Akuna Capital.
+
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -2295,6 +1945,7 @@ Difficulty: Easy.
 1. Each trailing zero is a factor of $$10=2\times5$$. Which of the two prime factors is scarcer in $$100!$$?
 2. Count the multiples of 5 up to 100. Do some numbers contribute more than one factor of 5?
 3. Add the counts for 5 and 25.
+4. **Variants:** In binary, a trailing zero is a factor of 2. Apply Legendre’s formula with $$p=2$$.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -2324,12 +1975,20 @@ $$
 
 The common mistake is to count only the 20 multiples of 5 and miss the extra factor in 25, 50, 75 and 100.
 
+#### 5. Variant: trailing zeros in binary {#fc-factorial-zero-quest-s5}
+
+Trailing zeros in base 2 count the factors of 2:
+
+$$
+71+35+17+8+4+2+1=\boxed{138}.
+$$
+
 </div>
 </div>
 
 
 <div class="fc-card" id="fair-door-hunt" data-title="Fair Door Hunt" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 32</span><span class="fc-title">Fair Door Hunt</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 25</span><span class="fc-title">Fair Door Hunt</span></div>
 <div class="fc-question" markdown="1">
 
 On a game show, a prize of 200 is behind one of 7 doors, and the other 6 doors are empty. You do not know which door hides the prize. You open doors at random, one at a time, until you find the money, and each door you open costs $$x$$. What value of $$x$$ makes the game fair?
@@ -2386,7 +2045,7 @@ If each pick were a fresh random door, possibly one already opened, then $$N$$ w
 
 
 <div class="fc-card" id="fishy-mathematics" data-title="Fishy Mathematics" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 33</span><span class="fc-title">Fishy Mathematics</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 26</span><span class="fc-title">Fishy Mathematics</span></div>
 <div class="fc-question" markdown="1">
 
 You catch 50 fish from a pond, tag them and release them. The next day you catch 40 fish and find that 10 of them are tagged. Estimate the total number of fish in the pond.
@@ -2436,15 +2095,17 @@ This is the capture-recapture (Lincoln-Petersen) estimate used by ecologists. It
 
 
 <div class="fc-card" id="handshake-hoopla" data-title="Handshake Hoopla" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 34</span><span class="fc-title">Handshake Hoopla</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 27</span><span class="fc-title">Handshake Hoopla</span></div>
 <div class="fc-question" markdown="1">
 
 Ten people sit around a circle. Every pair of different people shakes hands exactly once. How many handshakes take place in total?
 
 Assume a handshake involves exactly two people and is counted once.
 
-Asked at: Citadel.
-Difficulty: Easy.
+**Variant (Five Rings):** 100 people each shake hands with every other person once. How many handshakes are there?
+
+Asked at: Citadel, Five Rings.
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -2457,6 +2118,7 @@ Difficulty: Easy.
 1. Does the circular seating matter?
 2. Each handshake corresponds to a pair of people. How many pairs can be chosen from 10?
 3. Check by counting from each person’s point of view, then correcting for double counting.
+4. **Variants:** Use $$\binom n2$$.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -2482,12 +2144,16 @@ Each of the 10 people shakes 9 hands, giving $$10\times9=90$$. Every handshake h
 
 The general answer for $$n$$ people is $$\binom n2=\frac{n(n-1)}2$$. The circle would matter only if people shook hands with their neighbors alone, in which case there would be 10 handshakes.
 
+#### 5. Variant: 100 people {#fc-handshake-hoopla-s5}
+
+$$\binom{100}2=\boxed{4950}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="height-harmony" data-title="Height Harmony" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 35</span><span class="fc-title">Height Harmony</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 28</span><span class="fc-title">Height Harmony</span></div>
 <div class="fc-question" markdown="1">
 
 Ten students of different heights line up in a row for a photograph. The two tallest must stand in the two central positions, and the others must be arranged so that heights decrease moving outward from the center on each side. How many arrangements are possible?
@@ -2543,8 +2209,56 @@ Order constraints turn arrangement problems into selection problems: once you de
 </div>
 
 
+<div class="fc-card" id="illuminated-insight" data-title="Illuminated Insight" data-deck="easy" data-deck-label="Easy">
+<div class="fc-head"><span class="fc-badge">Easy 29</span><span class="fc-title">Illuminated Insight</span></div>
+<div class="fc-question" markdown="1">
+
+100 lamps start off. Person 1 toggles every lamp, person 2 toggles every second lamp, person 3 every third lamp, and so on, up to person 100, who toggles only lamp 100. How many lamps are on at the end?
+
+Assume person $$k$$ toggles lamps $$k,2k,3k,\ldots$$
+
+Asked at: Two Sigma.
+
+Difficulty: Easy.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Lamp $$n$$ is toggled once for each divisor of $$n$$. When does it end up on?
+2. Divisors usually come in pairs $$(d,\frac nd)$$. When can a number have an odd number of divisors?
+3. Count those numbers up to 100.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Count toggles {#fc-illuminated-insight-s1}
+
+Lamp $$n$$ is toggled by person $$d$$ exactly when $$d$$ divides $$n$$, so it ends up on when $$n$$ has an odd number of divisors.
+
+#### 2. Which numbers have an odd number of divisors {#fc-illuminated-insight-s2}
+
+Divisors pair up as $$d$$ and $$\frac nd$$, except when $$d=\frac nd$$, that is, when $$n$$ is a perfect square. So exactly the perfect squares have an odd number of divisors.
+
+#### 3. Count the squares {#fc-illuminated-insight-s3}
+
+The squares up to 100 are $$1,4,\ldots,100$$:
+
+$$
+\boxed{10}\text{ lamps are on}.
+$$
+
+</div>
+</div>
+
+
 <div class="fc-card" id="leggy-livestock-logic" data-title="Leggy Livestock Logic" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 36</span><span class="fc-title">Leggy Livestock Logic</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 30</span><span class="fc-title">Leggy Livestock Logic</span></div>
 <div class="fc-question" markdown="1">
 
 A group of chickens (2 legs each), cows (4 legs each) and spiders (8 legs each) has 440 legs in total. There are twice as many chickens as cows, and twice as many spiders as chickens. How many spiders are there?
@@ -2595,7 +2309,7 @@ $$
 
 
 <div class="fc-card" id="lilypad-countdown" data-title="Lilypad Countdown" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 37</span><span class="fc-title">Lilypad Countdown</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 31</span><span class="fc-title">Lilypad Countdown</span></div>
 <div class="fc-question" markdown="1">
 
 A pond starts with one lilypad at time $$t=0$$. The number of lilypads doubles every minute: 2 at $$t=1$$, 4 at $$t=2$$, 8 at $$t=3$$, and so on. At $$t=60$$ the pond is completely covered. What fraction of the pond is still uncovered at $$t=58$$?
@@ -2657,15 +2371,19 @@ $$
 
 
 <div class="fc-card" id="lucky-even-tosses" data-title="Lucky Even Tosses" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 38</span><span class="fc-title">Lucky Even Tosses</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 32</span><span class="fc-title">Lucky Even Tosses</span></div>
 <div class="fc-question" markdown="1">
 
 A fair six-sided die is rolled repeatedly until the running total of all rolls is even. What is the expected number of rolls?
 
 Assume the rolls are independent.
 
-Asked at: Citadel.
-Difficulty: Easy.
+**Variant (IMC):** How many rolls of a fair six-sided die are needed on average to see the first odd number?
+
+**Variant (IMC):** How many rolls of a fair 12-sided die are needed on average to see the first odd number?
+
+Asked at: Citadel, IMC.
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -2678,6 +2396,7 @@ Difficulty: Easy.
 1. Only the parity of the total matters. What is the chance that the first roll makes the total even?
 2. If the total is odd, what does the next roll need to be to make it even? How likely is that?
 3. Combine the two cases using conditioning or a geometric waiting time.
+4. **Variants:** Each roll is odd with probability $$\frac12$$ on both dice.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -2701,12 +2420,16 @@ $$
 
 Every roll, the first included, ends the game with probability $$\frac12$$: the first because the total starts at 0, which is even, and later ones because an odd roll flips an odd total to even. So the number of rolls is geometric with success probability $$\frac12$$, whose mean is 2.
 
+#### 5. Variants: waiting for an odd roll {#fc-lucky-even-tosses-s5}
+
+Each roll is odd with probability $$\frac12$$, so the wait is geometric with mean $$\boxed{2}$$ on either die.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="million-hunt-challenge" data-title="Million Hunt Challenge" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 39</span><span class="fc-title">Million Hunt Challenge</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 33</span><span class="fc-title">Million Hunt Challenge</span></div>
 <div class="fc-question" markdown="1">
 
 On a game show, one of 3 doors hides a million and the other two are empty. You may spin a wheel twice. On each spin, independently, the wheel reveals the prize door with probability $$\frac35$$ and otherwise tells you nothing. If neither spin reveals the door, you guess at random. What is the probability that you find the million?
@@ -2755,7 +2478,7 @@ The two spins do most of the work: they reveal the door 84% of the time. The ran
 
 
 <div class="fc-card" id="passenger-puzzle-roll" data-title="Passenger Puzzle Roll" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 40</span><span class="fc-title">Passenger Puzzle Roll</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 34</span><span class="fc-title">Passenger Puzzle Roll</span></div>
 <div class="fc-question" markdown="1">
 
 Two fair six-sided dice are rolled, and their results are multiplied. What is the probability that the product is a perfect square?
@@ -2820,88 +2543,8 @@ Equal pairs give a square in 6 of the 36 outcomes, which would suggest $$\frac16
 </div>
 
 
-<div class="fc-card" id="pigeonhole-guarantees" data-title="Pigeonhole Guarantees" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 41</span><span class="fc-title">Pigeonhole Guarantees</span></div>
-<div class="fc-question" markdown="1">
-
-Answer each of the following:
-
-1. What is the smallest number of people that guarantees five of them share a birth month? (Jane Street)
-2. What is the smallest number of people that guarantees two of them share a birth month? (Jane Street)
-3. A drawer holds 2 black, 4 blue and 5 grey socks. Picking without looking, what is the smallest number of socks that guarantees a matching pair? (Jane Street)
-
-Assume the answer must work for every possible outcome, not just on average.
-
-A related note, Sock Pair Puzzle, asks for the probability that two random socks match instead.
-
-Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy).
-
-</div>
-<div class="fc-actions">
-<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
-<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
-</div>
-<div class="fc-hint" markdown="1">
-<div class="fc-label">Hints</div>
-
-1. Sort the people or socks into groups: months or colors. How many groups are there?
-2. Find the largest number that can still avoid the condition: how many can each group hold without triggering it?
-3. One more than that number forces the condition. This is the pigeonhole principle.
-
-</div>
-<div class="fc-solution" markdown="1">
-<div class="fc-label">Solution</div>
-
-| Part | Answer |
-|---|---:|
-| 1. Five sharing a month | $$49$$ |
-| 2. Two sharing a month | $$13$$ |
-| 3. A matching pair of socks | $$4$$ |
-
-#### 1. Reminder: the pigeonhole principle {#fc-pigeonhole-guarantees-s1}
-
-If more than $$g(k-1)$$ items are placed into $$g$$ groups, some group contains at least $$k$$ items. So the smallest number that guarantees $$k$$ in one group is
-
-$$
-\boxed{g(k-1)+1}.
-$$
-
-#### 2. Five people in one month {#fc-pigeonhole-guarantees-s2}
-
-With 12 months, 48 people can be spread four per month without five sharing. One more forces it:
-
-$$
-12\times4+1=\boxed{49}.
-$$
-
-#### 3. Two people in one month {#fc-pigeonhole-guarantees-s3}
-
-Twelve people can have different birth months, so 12 is not enough:
-
-$$
-12\times1+1=\boxed{13}.
-$$
-
-#### 4. A matching pair of socks {#fc-pigeonhole-guarantees-s4}
-
-There are 3 colors. One sock of each color avoids a pair, so 3 is not enough:
-
-$$
-3\times1+1=\boxed{4}.
-$$
-
-The numbers of socks of each color do not matter, as long as every color has at least two.
-
-#### 5. Interpret the result {#fc-pigeonhole-guarantees-s5}
-
-These are guarantees, not probabilities. Two random people share a birth month fairly often, but only 13 people make it certain. The worst case is always to spread the items as evenly as possible.
-
-</div>
-</div>
-
-
 <div class="fc-card" id="power-surprise" data-title="Power Surprise" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 42</span><span class="fc-title">Power Surprise</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 35</span><span class="fc-title">Power Surprise</span></div>
 <div class="fc-question" markdown="1">
 
 Given the function $$f(x)=x^x$$, find its derivative with respect to $$x$$.
@@ -2976,7 +2619,7 @@ The derivative is zero when $$\ln x=-1$$, that is, at $$x=\frac1e$$. This is whe
 
 
 <div class="fc-card" id="prime-dice-quest" data-title="Prime Dice Quest" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 43</span><span class="fc-title">Prime Dice Quest</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 36</span><span class="fc-title">Prime Dice Quest</span></div>
 <div class="fc-question" markdown="1">
 
 You roll two six-sided dice whose faces are labeled with the first 6 prime numbers: 2, 3, 5, 7, 11, and 13. What is the probability that the sum of the two top faces is prime?
@@ -3037,7 +2680,7 @@ Parity does most of the work: 25 of the 36 outcomes pair two odd primes and are 
 
 
 <div class="fc-card" id="prime-pair-puzzle" data-title="Prime Pair Puzzle" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 44</span><span class="fc-title">Prime Pair Puzzle</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 37</span><span class="fc-title">Prime Pair Puzzle</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
@@ -3113,69 +2756,8 @@ The two parts look different but share the same ratio, $$\frac kn=\frac14$$. Par
 </div>
 
 
-<div class="fc-card" id="regression-sum-magic" data-title="Regression Sum Magic" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 45</span><span class="fc-title">Regression Sum Magic</span></div>
-<div class="fc-question" markdown="1">
-
-Random variables $$X$$ and $$Y$$ have $$\mathbb E[X]=6$$, $$\operatorname{Var}(X)=2$$, $$\mathbb E[Y]=8$$, $$\operatorname{Var}(Y)=10$$ and $$\operatorname{Cov}(X,Y)=0$$. Fit the simple linear regression $$Y=aX+b$$ by least squares. Find $$a+b$$.
-
-Assume the population (theoretical) least-squares line, which minimizes $$\mathbb E[(Y-aX-b)^2]$$.
-
-Asked at: Optiver.
-Difficulty: Easy.
-
-</div>
-<div class="fc-actions">
-<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
-<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
-</div>
-<div class="fc-hint" markdown="1">
-<div class="fc-label">Hints</div>
-
-1. Recall the formulas for the least-squares slope and intercept in terms of means, variance and covariance.
-2. What is the slope when the covariance is zero?
-3. The fitted line always passes through the point of means. Use this to find $$b$$.
-
-</div>
-<div class="fc-solution" markdown="1">
-<div class="fc-label">Solution</div>
-
-#### 1. Reminder: the least-squares line {#fc-regression-sum-magic-s1}
-
-Minimizing $$\mathbb E[(Y-aX-b)^2]$$ gives
-
-$$
-\boxed{a=\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)},\qquad b=\mathbb E[Y]-a\,\mathbb E[X]}.
-$$
-
-#### 2. Compute the slope {#fc-regression-sum-magic-s2}
-
-$$
-a=\frac02=0.
-$$
-
-#### 3. Compute the intercept {#fc-regression-sum-magic-s3}
-
-$$
-b=8-0\times6=8.
-$$
-
-#### 4. State the answer {#fc-regression-sum-magic-s4}
-
-$$
-a+b=\boxed{8}.
-$$
-
-#### 5. Interpret the result {#fc-regression-sum-magic-s5}
-
-With zero covariance, $$X$$ carries no linear information about $$Y$$, so the best linear prediction of $$Y$$ is just its mean, 8. The variances of $$X$$ and $$Y$$ do not enter the answer at all; they are there to distract.
-
-</div>
-</div>
-
-
 <div class="fc-card" id="river-rush-riddle" data-title="River Rush Riddle" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 46</span><span class="fc-title">River Rush Riddle</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 38</span><span class="fc-title">River Rush Riddle</span></div>
 <div class="fc-question" markdown="1">
 
 You are in a river of unknown width and current speed. If you stay still in the water and do not swim, it takes you 6 seconds to reach the other side. If you swim with the current at 3 feet per second, it takes 4 seconds. What is the width of the river, in feet?
@@ -3243,73 +2825,8 @@ In a real river, the current flows **along** the banks and cannot carry you acro
 </div>
 
 
-<div class="fc-card" id="roadside-roulette" data-title="Roadside Roulette" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 47</span><span class="fc-title">Roadside Roulette</span></div>
-<div class="fc-question" markdown="1">
-
-Sitting beside a road, you note that on average 1 car passes every 20 minutes. What is the probability that exactly one car passes during a given 5-minute interval?
-
-Assume cars arrive independently at a constant average rate, so the number of cars in any interval follows a Poisson distribution.
-
-Asked at: Jane Street.
-Difficulty: Easy.
-
-</div>
-<div class="fc-actions">
-<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
-<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
-</div>
-<div class="fc-hint" markdown="1">
-<div class="fc-label">Hints</div>
-
-1. Convert the rate to the expected number of cars in a 5-minute interval.
-2. Write the Poisson probability of exactly $$k$$ arrivals when the mean is $$\mu$$.
-3. Substitute $$k=1$$ and your value of $$\mu$$.
-
-</div>
-<div class="fc-solution" markdown="1">
-<div class="fc-label">Solution</div>
-
-#### 1. Find the mean number of cars {#fc-roadside-roulette-s1}
-
-One car per 20 minutes is a rate of $$\frac1{20}$$ cars per minute. In 5 minutes, the expected number of cars is
-
-$$
-\mu=5\times\frac1{20}=\frac14.
-$$
-
-#### 2. Reminder: the Poisson distribution {#fc-roadside-roulette-s2}
-
-If arrivals occur independently at a constant rate, the number $$N$$ in an interval with mean $$\mu$$ satisfies
-
-$$
-\boxed{P(N=k)=\frac{\mu^ke^{-\mu}}{k!}},\qquad k=0,1,2,\ldots
-$$
-
-#### 3. Calculate the probability {#fc-roadside-roulette-s3}
-
-$$
-P(N=1)=\frac14e^{-1/4}=\boxed{\frac1{4e^{1/4}}\approx19.47\%}.
-$$
-
-#### 4. Compare with the other outcomes {#fc-roadside-roulette-s4}
-
-$$
-P(N=0)=e^{-1/4}\approx77.88\%,\qquad P(N\ge2)=1-e^{-1/4}\left(1+\frac14\right)\approx2.65\%.
-$$
-
-The three probabilities add to 1.
-
-#### 5. Why the answer is not 1/4 {#fc-roadside-roulette-s5}
-
-The expected number of cars is $$\frac14$$, but that is not the probability of exactly one car. The expectation also counts the small chance of two or more cars, so $$P(N=1)$$ is a little smaller than $$\frac14$$. For a rare event in a short interval, $$P(N=1)\approx\mu$$ is a good approximation, and the exact Poisson formula refines it.
-
-</div>
-</div>
-
-
 <div class="fc-card" id="roll-dollar-deeds" data-title="Roll Dollar Deeds" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 48</span><span class="fc-title">Roll Dollar Deeds</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 39</span><span class="fc-title">Roll Dollar Deeds</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
@@ -3321,8 +2838,10 @@ Answer each of the following:
 
 Assume all draws and rolls are uniformly random.
 
-Asked at: Optiver.
-Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy).
+**Variant (Belvedere Trading):** Three fair dice are rolled. What is the expected value of the product of the three numbers?
+
+Asked at: Optiver, Belvedere Trading, Old Mission.
+Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -3336,6 +2855,7 @@ Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy).
 2. **Hearts:** Find the average rank, then add the extra value contributed by hearts.
 3. **Linearity:** For several draws, add the expected value of each draw. Does it matter whether draws are with or without replacement?
 4. **Bills:** Each bill is left behind with the same probability. Use linearity on the bills that are taken, or on the one that is not.
+5. **Variants:** For independent variables, the expectation of a product is the product of the expectations.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -3394,12 +2914,16 @@ $$
 
 All four parts are linearity of expectation. The fair price of a game is its expected payout, and expected totals add up item by item, so there is no need to list the many possible combinations of cards or bills.
 
+#### 7. Variant: the product of three dice {#fc-roll-dollar-deeds-s7}
+
+By independence, $$\mathbb E[XYZ]=3.5^3=\boxed{42.875}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="sock-pair-puzzle" data-title="Sock Pair Puzzle" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 49</span><span class="fc-title">Sock Pair Puzzle</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 40</span><span class="fc-title">Sock Pair Puzzle</span></div>
 <div class="fc-question" markdown="1">
 
 A drawer holds 10 pairs of socks, each pair a different color. You pick 2 socks at random. What is the probability that they are the same color?
@@ -3408,8 +2932,10 @@ Assume the 2 socks are drawn without replacement, and every pair of socks is equ
 
 A related note, Pigeonhole Guarantees, asks how many socks guarantee a match, rather than the chance of one.
 
-Asked at: Citadel.
-Difficulty: Easy.
+**Variant (Old Mission):** A drawer has 3 red socks and $$n$$ blue socks. The probability of drawing two red socks in a row without replacement is $$\frac12$$. Find $$n$$.
+
+Asked at: Citadel, Old Mission.
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -3421,6 +2947,7 @@ Difficulty: Easy.
 
 1. Draw the socks one at a time. After the first sock, how many socks remain, and how many of them match it?
 2. Alternatively, count all ways to choose 2 of the 20 socks and the number of matching choices.
+3. **Variants:** Write the probability of two reds in terms of $$n$$ and solve.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -3446,24 +2973,32 @@ $$
 
 The first sock never matters; only the second sock has to find the single match among those left. With many colors, a random pair rarely matches, which is why the guaranteed-match question in Pigeonhole Guarantees needs a pigeonhole argument rather than probability.
 
+#### 4. Variant: finding the number of blue socks {#fc-sock-pair-puzzle-s4}
+
+$$\frac3{n+3}\cdot\frac2{n+2}=\frac12$$ gives $$(n+3)(n+2)=12$$, so $$n=\boxed{1}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="strictly-increasing-rolls" data-title="Strictly Increasing Rolls" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 50</span><span class="fc-title">Strictly Increasing Rolls</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 41</span><span class="fc-title">Strictly Increasing Rolls</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
 
-1. A fair six-sided die is rolled three times. What is the probability that the results are strictly increasing? (Jane Street)
+1. A fair six-sided die is rolled three times. What is the probability that the results are strictly increasing? (Jane Street, Belvedere Trading)
 2. A fair 10-sided die, numbered 1 to 10, is rolled 5 times. The probability that the results are strictly increasing is $$\frac x{10^5}$$. Find $$x$$. (Optiver)
 
 Assume rolls are independent.
 
 **Variant (SIG):** A deck has 83 cards numbered 1 to 83. After a shuffle, the top 5 cards pay $$x$$ if they are in strictly increasing or strictly decreasing order, and entry costs 1. What value of $$x$$ makes the game fair? Also, if you draw 4 cards from a deck numbered 1 to 100 without replacement, what is the probability that they come out in increasing order?
 
-Difficulty: Easy (part 1 easy, part 2 easy, SIG variant easy).
+**Variant (Two Sigma):** A fair die is rolled twice. What is the probability that the first roll is strictly less than the second?
+
+**Variant (Belvedere Trading, DRW):** A 40-sided die and a 60-sided die are rolled. What is the probability that the 60-sided die shows a strictly larger number?
+
+Difficulty: Easy (part 1 easy, part 2 easy, SIG variant easy, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -3477,6 +3012,7 @@ Difficulty: Easy (part 1 easy, part 2 easy, SIG variant easy).
 2. A strictly increasing sequence uses all different values. How many sets of $$k$$ different values can be chosen from $$n$$?
 3. For each such set, how many of its orderings are strictly increasing?
 4. **Variant:** Cards drawn without replacement are always different. What fraction of the orderings of a fixed set of cards is increasing? Decreasing?
+5. **Variants:** For two equal dice, use symmetry and the probability of a tie. For different dice, condition on the smaller die’s value.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -3525,12 +3061,22 @@ $$
 
 The game is fair when the expected payout $$\frac x{60}$$ equals the entry fee of 1, so $$x=\boxed{60}$$.
 
+#### 7. Variants: comparing two dice {#fc-strictly-increasing-rolls-s7}
+
+**Two rolls.** Ties have probability $$\frac16$$, and the two strict orders are equally likely: $$\frac12\left(1-\frac16\right)=\boxed{\frac5{12}}$$.
+
+**40 against 60 sides.** Given the 40-sided die shows $$k$$, the 60-sided die is larger with probability $$\frac{60-k}{60}$$. Averaging over $$k$$,
+
+$$
+P=\frac{60-20.5}{60}=\boxed{\frac{79}{120}}\approx65.8\%.
+$$
+
 </div>
 </div>
 
 
 <div class="fc-card" id="tardy-pair-probability" data-title="Tardy Pair Probability" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 51</span><span class="fc-title">Tardy Pair Probability</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 42</span><span class="fc-title">Tardy Pair Probability</span></div>
 <div class="fc-question" markdown="1">
 
 Three people, A, B and C, are late independently. A and B are each late with probability $$\frac12$$, and C with probability $$\frac13$$. What is the probability that exactly two of them are late?
@@ -3579,55 +3125,8 @@ The cases are disjoint, so their probabilities add. Because the probabilities di
 </div>
 
 
-<div class="fc-card" id="target-tower-takedown" data-title="Target Tower Takedown" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 52</span><span class="fc-title">Target Tower Takedown</span></div>
-<div class="fc-question" markdown="1">
-
-An archer faces 4 columns of identical targets stacked vertically, with 2, 3, 3 and 4 targets. Each shot, the archer picks a column that still has targets and hits its lowest remaining target. In how many different orders can the archer hit all the targets?
-
-Assume every shot hits, and orders differ in which column is chosen at each shot.
-
-Asked at: Optiver.
-Difficulty: Easy.
-
-</div>
-<div class="fc-actions">
-<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
-<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
-</div>
-<div class="fc-hint" markdown="1">
-<div class="fc-label">Hints</div>
-
-1. Within a column, is the order of its targets free or forced?
-2. So an order of shots is determined by which column is chosen at each of the 12 shots. How many times is each column chosen?
-3. Count arrangements of a word with repeated letters.
-
-</div>
-<div class="fc-solution" markdown="1">
-<div class="fc-label">Solution</div>
-
-#### 1. Reduce to choosing columns {#fc-target-tower-takedown-s1}
-
-Each column must be hit from the bottom up, so the order within a column is forced. A complete sequence is determined by the column chosen at each of the 12 shots.
-
-#### 2. Count the arrangements {#fc-target-tower-takedown-s2}
-
-Label the columns $$W$$, $$X$$, $$Y$$, $$Z$$. A sequence is an arrangement of the letters $$WWXXXYYYZZZZ$$: 2, 3, 3 and 4 copies. The number of distinct arrangements is the multinomial coefficient
-
-$$
-\frac{12!}{2!\,3!\,3!\,4!}=\frac{479001600}{2\times6\times6\times24}=\boxed{277200}.
-$$
-
-#### 3. Interpret the result {#fc-target-tower-takedown-s3}
-
-Forced orders inside each column turn a sequencing problem into a counting-letters problem. The answer is the same as the number of ways to interleave four fixed sequences of lengths 2, 3, 3 and 4.
-
-</div>
-</div>
-
-
 <div class="fc-card" id="triangular-ant-trek" data-title="Triangular Ant Trek" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 53</span><span class="fc-title">Triangular Ant Trek</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 43</span><span class="fc-title">Triangular Ant Trek</span></div>
 <div class="fc-question" markdown="1">
 
 Three ants sit on an equilateral triangle, one at each corner. Each ant independently picks a direction, clockwise or counterclockwise, and walks along the edges at the same speed. What is the probability that no two ants collide?
@@ -3676,7 +3175,7 @@ The argument works for any polygon: with $$n$$ ants on the corners of an $$n$$-g
 
 
 <div class="fc-card" id="triple-ten-toss" data-title="Triple Ten Toss" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 54</span><span class="fc-title">Triple Ten Toss</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 44</span><span class="fc-title">Triple Ten Toss</span></div>
 <div class="fc-question" markdown="1">
 
 What is the probability of rolling a total of 10 with three fair six-sided dice?
@@ -3750,79 +3249,8 @@ Totals of three dice range from 3 to 18 and are symmetric about 10.5, so 10 and 
 </div>
 
 
-<div class="fc-card" id="triple-toss-trail" data-title="Triple Toss Trail" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 55</span><span class="fc-title">Triple Toss Trail</span></div>
-<div class="fc-question" markdown="1">
-
-A fair coin is tossed 5 times. What is the probability of getting exactly 3 heads in a row at some point during the 5 tosses?
-
-Assume the tosses are independent. “Exactly 3 heads in a row” means a run of exactly 3 heads, bounded by tails or by the start or end of the sequence. A run of 4 or 5 heads does not count. The answer for “at least 3 heads in a row” is also given.
-
-Asked at: Jane Street, SIG.
-Difficulty: Easy.
-
-</div>
-<div class="fc-actions">
-<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
-<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
-</div>
-<div class="fc-hint" markdown="1">
-<div class="fc-label">Hints</div>
-
-1. There are $$2^5=32$$ equally likely sequences. Where can a run of exactly 3 heads start?
-2. For each starting position, what must the tosses just before and just after the run be?
-3. Fill in any remaining tosses freely and count. Check that no sequence is counted twice.
-4. For “at least 3 in a row”, also count runs of 4 and 5 heads.
-
-</div>
-<div class="fc-solution" markdown="1">
-<div class="fc-label">Solution</div>
-
-| Reading | Favorable sequences | Probability |
-|---|---:|---:|
-| Run of exactly 3 heads | 5 | $$\frac5{32}$$ |
-| Run of at least 3 heads | 8 | $$\frac14$$ |
-
-#### 1. Place a run of exactly 3 heads {#fc-triple-toss-trail-s1}
-
-A run of 3 heads occupies positions 1 through 3, 2 through 4, or 3 through 5. For it to be exactly 3 long, any toss directly before or after it must be tails.
-
-- **Positions 1 through 3:** HHHT followed by either toss: HHHTH, HHHTT. That is 2 sequences.
-- **Positions 2 through 4:** THHHT. That is 1 sequence.
-- **Positions 3 through 5:** either toss, then THHH: HTHHH, TTHHH. That is 2 sequences.
-
-Two separate runs of 3 would need at least $$3+1+3=7$$ tosses, so no sequence is counted twice. The total is 5.
-
-#### 2. Calculate the probability {#fc-triple-toss-trail-s2}
-
-$$
-P(\text{a run of exactly 3 heads})=\boxed{\frac5{32}\approx15.63\%}.
-$$
-
-#### 3. Count runs of at least 3 heads {#fc-triple-toss-trail-s3}
-
-A run of at least 3 heads adds the sequences with a run of 4 or 5:
-
-$$
-\text{HHHHT},\quad\text{THHHH},\quad\text{HHHHH}.
-$$
-
-That gives $$5+3=8$$ sequences, so
-
-$$
-P(\text{at least 3 heads in a row})=\frac8{32}=\boxed{\frac14}.
-$$
-
-#### 4. Interpret the result {#fc-triple-toss-trail-s4}
-
-The two readings differ by the 3 sequences with longer runs. The word “exactly” matters, so it is worth stating which reading you use. In an interview, giving both answers shows that you noticed the ambiguity.
-
-</div>
-</div>
-
-
 <div class="fc-card" id="weighted-dice-duet" data-title="Weighted Dice Duet" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 56</span><span class="fc-title">Weighted Dice Duet</span></div>
+<div class="fc-head"><span class="fc-badge">Easy 45</span><span class="fc-title">Weighted Dice Duet</span></div>
 <div class="fc-question" markdown="1">
 
 A six-sided die is weighted so that the probability of rolling a face with $$n$$ dots is proportional to $$n$$. The die is rolled twice. What is the probability that the two results add up to 7?
@@ -3878,80 +3306,6 @@ A fair die gives $$\frac16\approx16.67\%$$. Weighting toward high faces makes th
 </div>
 
 
-<div class="fc-card" id="windy-pedal-puzzle" data-title="Windy Pedal Puzzle" data-deck="easy" data-deck-label="Easy">
-<div class="fc-head"><span class="fc-badge">Easy 57</span><span class="fc-title">Windy Pedal Puzzle</span></div>
-<div class="fc-question" markdown="1">
-
-A cyclist rides 1 mile in 3 minutes with the wind behind him, and in 4 minutes against the wind. How long does he take to ride 1 mile with no wind, and at what speed?
-
-Assume the wind adds a fixed amount to his speed when it helps and subtracts the same amount when it opposes him, and his own effort is the same in all cases.
-
-Asked at: Jane Street.
-Difficulty: Easy.
-
-</div>
-<div class="fc-actions">
-<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
-<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
-</div>
-<div class="fc-hint" markdown="1">
-<div class="fc-label">Hints</div>
-
-1. Convert both times into speeds.
-2. Let $$v$$ be his still-air speed and $$w$$ the wind’s effect. Write two equations.
-3. Solve for $$v$$, then convert back into the time for 1 mile.
-4. Is the answer the average of 3 and 4 minutes? Why not?
-
-</div>
-<div class="fc-solution" markdown="1">
-<div class="fc-label">Solution</div>
-
-#### 1. Convert times into speeds {#fc-windy-pedal-puzzle-s1}
-
-One mile in 3 minutes is $$\frac13$$ mile per minute, or 20 miles per hour. One mile in 4 minutes is 15 miles per hour.
-
-#### 2. Set up the equations {#fc-windy-pedal-puzzle-s2}
-
-With still-air speed $$v$$ and wind effect $$w$$,
-
-$$
-v+w=20,\qquad v-w=15.
-$$
-
-#### 3. Solve for the still-air speed {#fc-windy-pedal-puzzle-s3}
-
-Adding the equations,
-
-$$
-2v=35\quad\Longrightarrow\quad v=17.5\text{ miles per hour}.
-$$
-
-#### 4. Convert back into a time {#fc-windy-pedal-puzzle-s4}
-
-$$
-t=\frac{1\text{ mile}}{17.5\text{ miles per hour}}=\frac2{35}\text{ hour}=\boxed{\frac{24}7\text{ minutes}\approx3\text{ min }26\text{ s}},
-$$
-
-at a speed of 17.5 miles per hour.
-
-#### 5. Why the answer is not 3.5 minutes {#fc-windy-pedal-puzzle-s5}
-
-The wind changes **speed** by a fixed amount, so it is the speeds that average:
-
-$$
-v=\frac{20+15}2.
-$$
-
-Averaging the times instead gives 3.5 minutes, which corresponds to about 17.14 miles per hour, a different answer. The correct time is the harmonic mean of the two times:
-
-$$
-\frac{2\times3\times4}{3+4}=\frac{24}7.
-$$
-
-</div>
-</div>
-
-
 <div class="fc-card" id="absolute-gap-expectations" data-title="Absolute Gap Expectations" data-deck="medium" data-deck-label="Medium">
 <div class="fc-head"><span class="fc-badge">Medium 1</span><span class="fc-title">Absolute Gap Expectations</span></div>
 <div class="fc-question" markdown="1">
@@ -3959,9 +3313,9 @@ $$
 Find $$\mathbb E\vert X-Y\vert $$ in each case, where $$X$$ and $$Y$$ are independent:
 
 1. $$X$$ and $$Y$$ are rolls of a fair six-sided die. (Jane Street)
-2. $$X$$ and $$Y$$ are rolls of a fair 30-sided die numbered 1 to 30. (Jane Street)
+2. $$X$$ and $$Y$$ are rolls of a fair 30-sided die numbered 1 to 30. (Jane Street, DRW)
 3. $$X\sim N(0,1)$$ and $$Y\sim N(0,4)$$. (Citadel)
-4. $$X$$ and $$Y$$ are uniform on $$(3,4)$$. (Citadel)
+4. $$X$$ and $$Y$$ are uniform on $$(3,4)$$. (Citadel, DRW, Worldquant)
 
 Assume $$N(\mu,\sigma^2)$$ has mean $$\mu$$ and variance $$\sigma^2$$.
 
@@ -4195,7 +3549,9 @@ Treat part 1 as an abstract probability puzzle. Assume all turns are independent
 
 **Variant (SIG):** (a) Two players alternately roll a fair die and keep a running total; whoever first makes the total a multiple of 7 wins. You may choose to go first or second. What is your winning probability with the better choice? (b) Player 1 wins on a roll of 1 or 2; otherwise Player 2 rolls and wins on 3 to 6; otherwise the game repeats. What is the larger of the two players’ winning probabilities? (The source of (a) says “a factor of 7”, read here as a multiple of 7.)
 
-Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium).
+**Variant (Squarepoint Capital):** Player A flips a coin with heads probability $$p$$; player B flips a fair coin. A goes first, they alternate, and the first heads wins. If both players are equally likely to win, what is $$p$$?
+
+Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -4209,6 +3565,7 @@ Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium).
 2. If both fail, the game is back where it started. Write an equation for the first player’s winning probability.
 3. In part 1, “winning” means your companion is the one who fires the bullet. Which player is “succeeding” on each turn?
 4. **Variant:** In (a), can the very first roll make the total a multiple of 7? After that, how many faces work on each roll?
+5. **Variants:** Set the first player’s winning probability equal to $$\frac12$$ and solve for $$p$$.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -4263,12 +3620,75 @@ so choose to go second.
 
 (b) With $$a=\frac13$$ and $$b=\frac23$$, the formula gives $$p_1=\frac{1/3}{1-\frac23\cdot\frac13}=\frac37$$ and $$p_2=\frac47$$, so the larger is $$\boxed{\frac47}$$.
 
+#### 7. Variant: a fair game with an unfair coin {#fc-alternating-first-success-s7}
+
+$$\frac{p}{1-(1-p)\frac12}=\frac12$$ gives $$\frac{2p}{1+p}=\frac12$$, so $$p=\boxed{\frac13}$$. Going first is worth exactly the difference between a $$\frac13$$ coin and a fair one.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="approaching-infinity" data-title="Approaching Infinity" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 4</span><span class="fc-title">Approaching Infinity</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following:
+
+1. What is the limit of $$\left(1+\frac1n\right)^n$$ as $$n\to\infty$$? (Squarepoint Capital)
+2. 100 is invested at 1% interest compounded daily. To the nearest dollar, what is it worth after 15 days, and after 100 days? (Five Rings)
+3. How can you quickly approximate $$\sqrt{110}$$ by hand? (Belvedere Trading)
+4. Can an irrational number raised to an irrational power be rational? (Squarepoint Capital)
+
+Assume part 2 means multiplying by 1.01 each day.
+
+Difficulty: Medium (part 1 easy, part 2 easy, part 3 easy, part 4 medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Limit:** This is one of the standard definitions of a famous constant.
+2. **Compounding:** Use $$(1.01)^n\approx e^{n\ln1.01}$$, with $$\ln1.01\approx0.00995$$.
+3. **Square root:** Start from $$\sqrt{100}=10$$ and use the tangent line, or one step of Newton’s method.
+4. **Irrational powers:** Consider $$\sqrt2^{\sqrt2}$$. Whether it is rational or not, you can finish the argument.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---|
+| 1. Limit | $$e\approx2.718$$ |
+| 2. Compounding | $$116$$ after 15 days, $$270$$ after 100 days |
+| 3. $$\sqrt{110}$$ | $$\approx10.5$$, refined to $$10.488$$ |
+| 4. Irrational power | yes |
+
+#### 1. The limit {#fc-approaching-infinity-s1}
+
+$$\left(1+\frac1n\right)^n\to\boxed{e}$$; taking logarithms, $$n\ln\left(1+\frac1n\right)\to1$$.
+
+#### 2. Compounding {#fc-approaching-infinity-s2}
+
+$$100\times1.01^{15}\approx100e^{0.149}\approx\boxed{116}$$ and $$100\times1.01^{100}\approx100e^{0.995}\approx\boxed{270}$$.
+
+#### 3. The square root {#fc-approaching-infinity-s3}
+
+The tangent line at 100 gives $$\sqrt{110}\approx10+\frac{10}{2\cdot10}=10.5$$. One Newton step improves it: $$\frac12\left(10.5+\frac{110}{10.5}\right)\approx\boxed{10.488}$$, against the true $$10.4881$$.
+
+#### 4. Irrational to an irrational power {#fc-approaching-infinity-s4}
+
+Let $$a=\sqrt2^{\sqrt2}$$. If $$a$$ is rational, we are done. If not, then $$a^{\sqrt2}=\sqrt2^{\sqrt2\cdot\sqrt2}=\sqrt2^2=2$$ is rational, with irrational base $$a$$ and exponent $$\sqrt2$$. Either way, $$\boxed{\text{yes}}$$. (In fact $$\sqrt2^{\sqrt2}$$ is irrational, but the proof does not need that.)
+
 </div>
 </div>
 
 
 <div class="fc-card" id="auction-gamble" data-title="Auction Gamble" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 4</span><span class="fc-title">Auction Gamble</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 5</span><span class="fc-title">Auction Gamble</span></div>
 <div class="fc-question" markdown="1">
 
 A painting’s value is uniformly distributed between 0 and 100,000, and you do not know it. You make one offer. If your offer is higher than the value, you buy the painting at your offer and sell it to a museum for 1.5 times its value. Otherwise nothing happens. What offer maximizes your expected profit? If no offer can make a profit, offer 0.
@@ -4328,22 +3748,28 @@ This is the winner’s curse. Your offer is accepted only when the painting is w
 
 
 <div class="fc-card" id="bayes-evidence-updates" data-title="Bayes Evidence Updates" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 5</span><span class="fc-title">Bayes Evidence Updates</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 6</span><span class="fc-title">Bayes Evidence Updates</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
 
 1. Of 1000 coins, 999 are fair and 1 is double-headed. A random coin is flipped 10 times and shows heads every time. What is the probability that it is the double-headed coin? (Jane Street, Optiver)
-2. The same question with 100 coins: 99 fair and 1 double-headed. (Jane Street, Citadel, SIG)
-3. A bag has 98 fair coins, one double-headed coin and one double-tailed coin. A random coin is tossed once and lands heads. What is the probability that it is the double-headed coin? (Jane Street, Citadel, SIG)
+2. The same question with 100 coins: 99 fair and 1 double-headed. (Jane Street, Citadel, SIG, Akuna Capital, Five Rings, Hudson River Trading, Transmarket Group, Two Sigma)
+3. A bag has 98 fair coins, one double-headed coin and one double-tailed coin. A random coin is tossed once and lands heads. What is the probability that it is the double-headed coin? (Jane Street, Citadel, SIG, DRW, Five Rings, Hudson River Trading, Transmarket Group, Two Sigma, Worldquant)
 4. You pick a fair four-sided die or a fair six-sided die with equal probability and roll a 2. What is the probability that you picked the four-sided die? (Jane Street)
 5. Of all students, 45% do not use a prep service, 30% are light users and 25% are heavy users. Heavy users are twice as likely as light users to get an offer, and light users twice as likely as non-users. Given an offer, what is the probability that the student is a heavy user? (Citadel)
 
 Assume random choices are uniform and flips and rolls are independent.
 
-**Variant (SIG):** Three pancakes are burnt on both sides, on one side, and on neither side. One is placed on top at random, with a random side up, and the visible side is burnt. What is the probability that its other side is also burnt? (Two SIG questions ask this in slightly different words.)
+**Variant (SIG, Goldman Sachs, Hudson River Trading):** Three pancakes are burnt on both sides, on one side, and on neither side. One is placed on top at random, with a random side up, and the visible side is burnt. What is the probability that its other side is also burnt? (Two SIG questions ask this in slightly different words.)
 
-Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 easy, part 5 medium, SIG variant medium).
+**Variant (Goldman Sachs, IMC):** A room has 2 boys and 3 girls. A baby of unknown gender, equally likely boy or girl, is added. A baby chosen at random is a boy. What is the probability that the added baby is a boy?
+
+**Variant (Goldman Sachs):** Of three coins, one is double-headed, one double-tailed and one fair. A random coin is flipped and shows heads. If the same coin is flipped again, what is the probability of heads?
+
+**Variant (DRW):** Urn 1 has four 1-chips and six 10-chips; urn 2 has three 1-chips and seven 10-chips. You pick an urn at random and draw a 1-chip. You may draw a second chip from the same urn or the other one, and are paid its value. What is the expected payout under the best choice?
+
+Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 easy, part 5 medium, SIG variant medium, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -4358,6 +3784,7 @@ Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 easy, pa
 3. **Total probability:** Add prior times likelihood over all hypotheses to get the probability of the evidence.
 4. **Update:** The posterior of a hypothesis is its share of that total. Unknown constants, such as a base offer rate, often cancel.
 5. **Variant:** As in part 3, count sides rather than pancakes. How many burnt sides could be showing?
+6. **Variants:** Update the hypothesis first (which baby, which coin, which urn), then average the next outcome over the posterior.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -4431,91 +3858,13 @@ $$
 
 The tempting answer $$\frac12$$ treats the two possible pancakes as equally likely. They are not: the double-burnt pancake shows a burnt side twice as often.
 
-</div>
-</div>
+#### 8. Variants: predicting after an update {#fc-bayes-evidence-updates-s8}
 
+**Babies.** A boy is drawn with probability $$\frac36$$ if the new baby is a boy and $$\frac26$$ if not, so $$P(\text{boy added}\mid\text{boy drawn})=\frac{3/6}{3/6+2/6}=\boxed{\frac35}$$.
 
-<div class="fc-card" id="bean-weight-quest" data-title="Bean Weight Quest" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 6</span><span class="fc-title">Bean Weight Quest</span></div>
-<div class="fc-question" markdown="1">
+**Coins.** After heads, the coin is double-headed with probability $$\frac23$$ and fair with probability $$\frac13$$, so the next flip is heads with probability $$\frac23\cdot1+\frac13\cdot\frac12=\boxed{\frac56}$$.
 
-Answer each of the following:
-
-1. There are 8 beans, one slightly heavier than the others. What is the least number of weighings on a balance scale needed to identify the heavier bean?
-2. There are 14 identical-looking spheres, one strictly heavier than the others. Using a balance scale that shows whether the left side is heavier, the right side is heavier, or the sides balance, what is the least number of weighings needed to be certain of finding the heavier sphere? Give a general formula for $$n$$ spheres.
-
-Assume all the light items weigh the same, the scale has no weights of its own, and the number of weighings must suffice in the worst case.
-
-Asked at: Citadel, Optiver, SIG.
-Difficulty: Medium (part 1 easy, part 2 medium).
-
-</div>
-<div class="fc-actions">
-<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
-<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
-</div>
-<div class="fc-hint" markdown="1">
-<div class="fc-label">Hints</div>
-
-1. **Outcomes per weighing:** How many different results can a single weighing give? How many candidates can $$k$$ weighings distinguish?
-2. **Strategy:** Instead of splitting into two halves, split into three groups and weigh two of them. What does each result tell you?
-3. **Eight beans:** Find a first weighing that leaves at most 3 candidates in every case.
-4. **General $$n$$:** Combine the counting bound with the three-group strategy to get a formula with a logarithm.
-
-</div>
-<div class="fc-solution" markdown="1">
-<div class="fc-label">Solution</div>
-
-| Part | Items | Weighings |
-|---|---:|---:|
-| 1 | 8 | 2 |
-| 2 | 14 | 3 |
-| General | $$n$$ | $$\lceil\log_3n\rceil$$ |
-
-#### 1. Count what one weighing can tell you {#fc-bean-weight-quest-s1}
-
-A weighing has 3 possible results: left heavier, right heavier, or balance. So $$k$$ weighings have at most $$3^k$$ result patterns, and each pattern can point to at most one candidate. To identify the heavy item among $$n$$ candidates we need
-
-$$
-3^k\ge n.
-$$
-
-#### 2. Use three groups, not two {#fc-bean-weight-quest-s2}
-
-Split the candidates into three groups and put two equal-sized groups on the scale. If one side is heavier, the heavy item is there. If they balance, it is in the group left off. Either way, about a third of the candidates remain.
-
-#### 3. Solve for 8 beans {#fc-bean-weight-quest-s3}
-
-Weigh 3 beans against 3 beans:
-
-- **One side heavier:** the heavy bean is among those 3. Weigh 1 against 1. The heavier side is the answer, and a balance means it is the third bean.
-- **Balance:** the heavy bean is among the 2 left off. Weigh them against each other.
-
-This always works in 2 weighings. One weighing is not enough, because $$3^1=3<8$$. Therefore,
-
-$$
-\boxed{2\text{ weighings}}.
-$$
-
-#### 4. Solve for 14 spheres {#fc-bean-weight-quest-s4}
-
-Two weighings distinguish at most $$3^2=9<14$$ candidates, so at least 3 are needed. Three suffice: weigh 5 against 5, leaving 4 aside. The heavy sphere is then among at most 5 candidates. Weigh 2 against 2 to leave at most 2, and a final weighing settles it. Therefore,
-
-$$
-\boxed{3\text{ weighings}}.
-$$
-
-#### 5. State the general formula {#fc-bean-weight-quest-s5}
-
-The counting bound needs $$3^k\ge n$$, and the three-group strategy achieves it by keeping at most $$\lceil n/3\rceil$$ candidates each time. So the minimum is
-
-$$
-\boxed{\lceil\log_3n\rceil}.
-$$
-
-#### 6. Why halving is not optimal {#fc-bean-weight-quest-s6}
-
-Splitting into two halves uses only two of the scale’s three outcomes, since a balance can never happen. That wastes information: 8 beans would need 3 weighings by halving, against 2 with three groups.
+**Urns.** A 1-chip means urn 1 with probability $$\frac{0.4}{0.4+0.3}=\frac47$$. Staying gives $$\frac47\cdot\frac{63}9+\frac37\cdot\frac{72}9=\frac{52}7\approx7.43$$; switching gives $$\frac47\cdot7.3+\frac37\cdot6.4\approx6.91$$. Stay: $$\boxed{\frac{52}7}$$.
 
 </div>
 </div>
@@ -4609,7 +3958,7 @@ You can repeatedly bet on a game you win with probability 75%, at even odds (1:1
 
 Assume bets are independent and “optimal” means maximizing the long-run growth rate of your bankroll, which is the Kelly criterion.
 
-Asked at: SIG.
+Asked at: SIG, IMC, Old Mission.
 
 Difficulty: Medium.
 
@@ -4665,8 +4014,85 @@ Betting everything maximizes the expected wealth after one bet but loses everyth
 </div>
 
 
+<div class="fc-card" id="binary-sibling-puzzle" data-title="Binary Sibling Puzzle" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 9</span><span class="fc-title">Binary Sibling Puzzle</span></div>
+<div class="fc-question" markdown="1">
+
+A family has two children. You are told that at least one of them is a girl. What is the probability that the other child is a boy?
+
+Assume each child is a boy or a girl with probability $$\frac12$$, independently, and the information is “at least one is a girl”, without saying which child.
+
+**Variant (Two Sigma):** Parents with at least one girl attend a meeting. Jane has two children. What is the probability that both are girls?
+
+**Variant (Old Mission):** Two dice total 8. What is the probability that one of them shows a 6?
+
+**Variant (Akuna Capital):** Three coins are tossed and at least one is heads. What is the probability of exactly two heads?
+
+**Variant (Old Mission):** Five coins are tossed and exactly 3 are heads. What is the probability that the sequence is THHTH?
+
+**Variant (Two Sigma):** Three dice are rolled and at least two show even numbers. What is the probability that the total is at most 7?
+
+**Variant (Old Mission):** The time to eat a slice of pizza is uniform between 1 and 5 minutes. After 2 minutes the slice is not finished. What is the probability it is finished in the next minute?
+
+Asked at: Optiver, Two Sigma, Old Mission, Akuna Capital.
+Difficulty: Medium (main question easy, new-firm variants medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. List the equally likely gender combinations for an older and a younger child.
+2. Which combinations are ruled out by the information?
+3. Among those left, in how many is there a boy?
+4. **Variants:** In every case, list or measure the outcomes that satisfy the condition, then find the fraction that also satisfies the question.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. List the possibilities {#fc-binary-sibling-puzzle-s1}
+
+For (older, younger), the four equally likely cases are
+
+$$
+GG,\quad GB,\quad BG,\quad BB.
+$$
+
+#### 2. Apply the information {#fc-binary-sibling-puzzle-s2}
+
+“At least one is a girl” rules out only $$BB$$. Three equally likely cases remain: $$GG$$, $$GB$$, $$BG$$.
+
+#### 3. Calculate the probability {#fc-binary-sibling-puzzle-s3}
+
+“The other child is a boy” means the family has one girl and one boy, which holds in $$GB$$ and $$BG$$:
+
+$$
+P=\boxed{\frac23}.
+$$
+
+#### 4. Why the answer is not 1/2 {#fc-binary-sibling-puzzle-s4}
+
+The tempting answer, $$\frac12$$, would be right if you were told that a **specific** child is a girl, for example “the older child is a girl”. Then only $$GG$$ and $$GB$$ remain, and the other child is a boy with probability $$\frac12$$. “At least one” is weaker information: it does not identify which child, so the mixed families $$GB$$ and $$BG$$ both stay in play.
+
+#### 5. Variants: conditioning by counting {#fc-binary-sibling-puzzle-s5}
+
+- **Both girls:** of GG, GB, BG, only GG: $$\boxed{\frac13}$$.
+- **Sum 8:** $$(2,6),(3,5),(4,4),(5,3),(6,2)$$, two of which contain a 6: $$\boxed{\frac25}$$.
+- **Exactly two heads:** 3 of the 7 sequences with a head: $$\boxed{\frac37}$$.
+- **THHTH:** all $$\binom53=10$$ sequences with 3 heads are equally likely: $$\boxed{\frac1{10}}$$.
+- **Three dice:** 108 outcomes have at least two even dice, and 13 of them total 7 or less: $$\boxed{\frac{13}{108}}$$.
+- **Pizza:** given more than 2 minutes, the time is uniform on $$(2,5)$$, so finishing by 3 has probability $$\boxed{\frac13}$$.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="blue-overload-quest" data-title="Blue Overload Quest" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 9</span><span class="fc-title">Blue Overload Quest</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 10</span><span class="fc-title">Blue Overload Quest</span></div>
 <div class="fc-question" markdown="1">
 
 A basket holds 2 red orbs and 1 blue orb. On each turn, one orb is drawn at random and replaced by a blue orb, whatever its color. What is the expected number of draws until all the orbs are blue?
@@ -4733,7 +4159,7 @@ $$
 
 
 <div class="fc-card" id="bread-slice-triangles" data-title="Bread Slice Triangles" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 10</span><span class="fc-title">Bread Slice Triangles</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 11</span><span class="fc-title">Bread Slice Triangles</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
@@ -4743,8 +4169,10 @@ Answer each of the following:
 
 Assume a triangle needs strictly positive area, so each side must be shorter than the sum of the other two.
 
-Asked at: Citadel.
-Difficulty: Medium (part 1 easy, part 2 medium).
+**Variant (Goldman Sachs):** $$X$$, $$Y$$ and $$Z$$ are independent and uniform on $$(0,1)$$. What is the probability that they can be the side lengths of a triangle?
+
+Asked at: Citadel, Goldman Sachs, Worldquant.
+Difficulty: Medium (part 1 easy, part 2 medium, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -4758,6 +4186,7 @@ Difficulty: Medium (part 1 easy, part 2 medium).
 2. **Bread:** Let the cut be at $$x$$. Write the three triangle inequalities for $$x$$, $$8-x$$ and $$5$$, and find the allowed interval of $$x$$.
 3. **Rod:** It is easier to compute the probability that some piece has length at least $$\frac12$$. Can two pieces do this at once?
 4. **Rod:** Find the probability that a particular piece is at least $$\frac12$$, then use symmetry.
+5. **Variants:** The triangle fails when the largest side is at least the sum of the other two. By symmetry, compute this for one side being the largest and multiply by 3.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -4814,12 +4243,22 @@ A simulation with 400,000 rods gives about 0.250.
 
 The bread version is much more favorable, $$\frac58$$ against $$\frac14$$, because one side is fixed at a middling length of 5 and only one random cut can go wrong. With two random cuts, it is common for one piece to be too long.
 
+#### 7. Variant: three independent sides {#fc-bread-slice-triangles-s7}
+
+The event $$Z\ge X+Y$$ has probability $$\int_0^1\frac{z^2}2\,dz=\frac16$$, and the three such events are disjoint, so
+
+$$
+P(\text{triangle})=1-3\times\frac16=\boxed{\frac12}.
+$$
+
+A simulation gives about 0.500.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="bullet-logic-roulette" data-title="Bullet Logic Roulette" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 11</span><span class="fc-title">Bullet Logic Roulette</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 12</span><span class="fc-title">Bullet Logic Roulette</span></div>
 <div class="fc-question" markdown="1">
 
 You and a companion are engaged in a game of Russian Roulette. The revolver has six chambers, with two bullets placed next to each other. At the start, the cylinder is spun randomly. Your companion takes the first turn and survives. You then decide whether to spin the cylinder again or leave it as is before your turn. What is the probability difference in your survival between choosing to spin and not to spin the cylinder?
@@ -4900,7 +4339,7 @@ In this model, the survival probability without another spin is higher by $$8\fr
 
 
 <div class="fc-card" id="card-chaos" data-title="Card Chaos" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 12</span><span class="fc-title">Card Chaos</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 13</span><span class="fc-title">Card Chaos</span></div>
 <div class="fc-question" markdown="1">
 
 There are 2 containers and 100 different cards labeled 1 through 100. Each card is placed into one of the two containers, chosen uniformly at random. What is the expected value of the smallest card in the container that holds card 100? The answer has the form $$a(1-a^{-b})$$ for integers $$a$$ and $$b$$. Compute $$ab$$.
@@ -4963,7 +4402,7 @@ The minimum is card 1 with probability $$\frac12$$, card 2 with probability $$\f
 
 
 <div class="fc-card" id="card-select-strategy" data-title="Card Select Strategy" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 13</span><span class="fc-title">Card Select Strategy</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 14</span><span class="fc-title">Card Select Strategy</span></div>
 <div class="fc-question" markdown="1">
 
 A deck of 100 cards numbered 1 through 100 is shuffled and dealt one card at a time. For each card you choose to keep it or discard it, and each discard costs 1. At the end you are paid the average value of the cards you kept, minus your discard costs. What is the optimal strategy, and what are the expected earnings?
@@ -5028,15 +4467,17 @@ Discarding one card can raise the average by at most about half a point, but it 
 
 
 <div class="fc-card" id="chance-meeting" data-title="Chance Meeting" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 14</span><span class="fc-title">Chance Meeting</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 15</span><span class="fc-title">Chance Meeting</span></div>
 <div class="fc-question" markdown="1">
 
 Two quants plan to meet for dinner. Each arrives at a uniformly random time between 8:00 pm and 9:00 pm, independently of the other, waits exactly 10 minutes, and then leaves if the other has not arrived. What is the probability that they meet?
 
 Assume arrival times are independent and uniform on the hour, and they meet exactly when their arrival times differ by at most 10 minutes. Someone arriving after 8:50 pm still waits the full 10 minutes, even past 9:00 pm.
 
-Asked at: Citadel, SIG.
-Difficulty: Medium.
+**Variant (Five Rings):** $$X$$ and $$Y$$ are independent and uniform on $$(0,1)$$. Find $$P\left(X-Y>\frac12\;\middle\vert \;X+Y<1\right)$$.
+
+Asked at: Citadel, SIG, Five Rings, Belvedere Trading.
+Difficulty: Medium (main question medium, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -5049,6 +4490,7 @@ Difficulty: Medium.
 1. Measure arrival times in hours after 8:00 pm, so each is uniform on $$[0,1]$$. Write the meeting condition as an inequality.
 2. Represent the pair of arrival times as a point in the unit square. Which region corresponds to a meeting?
 3. The complement consists of two triangles in the corners. Compute their area and subtract from 1.
+4. **Variants:** Draw both regions in the unit square and compare areas.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -5086,20 +4528,86 @@ $$
 
 Each person is present for only $$\frac16$$ of the hour, yet the chance of meeting is almost twice that. Either person can be the one who waits, which doubles the window: the band has width $$\frac16$$ on each side of the diagonal. In general, with waiting time $$w$$ as a fraction of the window, the answer is $$1-(1-w)^2$$.
 
+#### 6. Variant: conditioning in the unit square {#fc-chance-meeting-s6}
+
+$$X+Y<1$$ is a triangle of area $$\frac12$$. Inside it, $$X-Y>\frac12$$ is the triangle with corners $$\left(\frac12,0\right)$$, $$(1,0)$$, $$\left(\frac34,\frac14\right)$$, of area $$\frac1{16}$$. So $$P=\frac{1/16}{1/2}=\boxed{\frac18}$$.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="change-conundrum" data-title="Change Conundrum" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 16</span><span class="fc-title">Change Conundrum</span></div>
+<div class="fc-question" markdown="1">
+
+Brian has exactly 60 cents in nickels (5 cents), dimes (10 cents) and quarters (25 cents). Let $$N$$ be the number of coins. For some $$N$$, the total and $$N$$ determine exactly how many of each coin he has; for others, two or more combinations are possible. What is the smallest $$N$$ for which the total and $$N$$ are not enough to identify the coins?
+
+Assume Brian has at least one coin and any of the three types may be absent.
+
+Asked at: IMC.
+
+Difficulty: Medium.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Let $$n$$, $$d$$, $$q$$ be the numbers of nickels, dimes and quarters. Write the two equations for the total value and the number of coins.
+2. The number of quarters is 0, 1 or 2. For each, list the possible $$(n,d)$$.
+3. Group the combinations by $$N=n+d+q$$ and find the smallest $$N$$ that appears twice.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. List all combinations {#fc-change-conundrum-s1}
+
+Solving $$5n+10d+25q=60$$:
+
+| $$N$$ | Combinations $$(n,d,q)$$ |
+|---:|---|
+| 3 | $$(0,1,2)$$ |
+| 4 | $$(2,0,2)$$ |
+| 5 | $$(1,3,1)$$ |
+| 6 | $$(0,6,0)$$, $$(3,2,1)$$ |
+| 7 | $$(2,5,0)$$, $$(5,1,1)$$ |
+| 8 | $$(4,4,0)$$, $$(7,0,1)$$ |
+| 9 to 12 | one each |
+
+#### 2. Find the first repeat {#fc-change-conundrum-s2}
+
+$$N=3,4,5$$ each have one combination, and no combination uses 1 or 2 coins. The first $$N$$ with two combinations is
+
+$$
+\boxed{6}:\ \text{six dimes, or three nickels, two dimes and a quarter}.
+$$
+
+#### 3. Interpret the result {#fc-change-conundrum-s3}
+
+Two combinations with the same value and the same number of coins must differ by a trade that keeps both. The smallest such trade is 4 dimes for 3 nickels and 1 quarter: both are 40 cents in 4 coins. Six dimes is the first combination that contains 4 dimes to trade, which is why the ambiguity starts at $$N=6$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="chasing-aces" data-title="Chasing Aces" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 15</span><span class="fc-title">Chasing Aces</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 17</span><span class="fc-title">Chasing Aces</span></div>
 <div class="fc-question" markdown="1">
 
 On average, how many cards must be turned over from a standard 52-card deck to see the first ace?
 
 Assume the deck is well shuffled, and the count includes the ace itself.
 
-Asked at: Optiver.
-Difficulty: Medium.
+**Variant (Two Sigma):** A deck of 52 cards is split into a 39-card deck and a 13-card deck. You and a friend each take one deck and turn cards until the first ace; fewer cards wins. A deck with no ace loses, and ties have no winner. Which deck should you choose: answer 13, 39, or $$-1$$ if it makes no difference?
+
+**Variant (Worldquant):** A basket holds 4 green and 50 red apples. Apples are removed one at a time, without replacement, until all 4 green apples are out. What is the expected number of apples left in the basket?
+
+Asked at: Optiver, Two Sigma, Worldquant, Akuna Capital, Hudson River Trading, IMC.
+Difficulty: Medium (main question medium, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -5112,6 +4620,7 @@ Difficulty: Medium.
 1. The 4 aces split the 48 other cards into 5 groups: before the first ace, between aces, and after the last ace.
 2. By symmetry, how many non-aces does each group hold on average?
 3. Add the ace itself.
+4. **Variants:** Use the gap idea again: the special cards split the others into equally sized gaps on average. For the split deck, also ask how likely the small deck is to have no ace at all.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -5143,19 +4652,25 @@ $$
 
 In general, with $$n$$ cards of which $$k$$ are special, the first special card is at position $$\frac{n+1}{k+1}$$ on average. The tempting answer $$\frac{52}4=13$$ treats the aces as evenly spaced with one at the end of each block, which ignores the extra gap at the end of the deck.
 
+#### 5. Variants: gaps between special cards {#fc-chasing-aces-s5}
+
+**Apples.** The 4 green apples split the 50 red ones into 5 gaps of $$\frac{50}5=10$$ on average. The apples left after the last green one are exactly the last gap, so on average $$\boxed{10}$$ apples remain.
+
+**Split deck.** An exact count over all placements of the 4 aces gives: the 39-card deck wins with probability $$\frac{10622}{20825}\approx51.0\%$$, the 13-card deck with $$\frac{9472}{20825}\approx45.5\%$$, and ties happen $$\approx3.5\%$$ of the time. Choose $$\boxed{39}$$. The small deck often finds an ace quickly, but it has no ace at all with probability $$\binom{39}4/\binom{52}4\approx30\%$$, and then it loses automatically.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="coin-clash" data-title="Coin Clash" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 16</span><span class="fc-title">Coin Clash</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 18</span><span class="fc-title">Coin Clash</span></div>
 <div class="fc-question" markdown="1">
 
 Emilia has $$n+1$$ fair coins, while Ron has $$n$$ fair coins. Both flip all of their coins. What is the probability that Emilia flips more heads than Ron?
 
 Assume all flips are independent and $$n\ge0$$ is an integer.
 
-Asked at: Jane Street, Citadel, SIG.
+Asked at: Jane Street, Citadel, SIG, Goldman Sachs, Hudson River Trading, Worldquant.
 Difficulty: Medium.
 
 </div>
@@ -5223,7 +4738,7 @@ The answer does not depend on $$n$$. Another way to see it: Emilia has more head
 
 
 <div class="fc-card" id="coin-dice-quest" data-title="Coin Dice Quest" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 17</span><span class="fc-title">Coin Dice Quest</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 19</span><span class="fc-title">Coin Dice Quest</span></div>
 <div class="fc-question" markdown="1">
 
 A fair coin is tossed until the first head appears. If the first head comes on toss $$n$$, a fair six-sided die is then rolled $$n$$ times. What is the probability that at least one 1 appears among the die rolls?
@@ -5284,7 +4799,7 @@ On average the die is rolled twice, and two rolls give a 1 with probability $$1-
 
 
 <div class="fc-card" id="coin-flip-balance" data-title="Coin Flip Balance" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 18</span><span class="fc-title">Coin Flip Balance</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 20</span><span class="fc-title">Coin Flip Balance</span></div>
 <div class="fc-question" markdown="1">
 
 Alice and Bob each choose the probability of heads for their own coin, then both flip. If both show heads, Alice pays Bob 6. If both show tails, Alice pays Bob 4. Otherwise, Bob pays Alice 5. Alice must announce her probability $$p_1$$ before Bob chooses his $$p_2$$. Answer each of the following:
@@ -5371,15 +4886,71 @@ Alice can protect herself only by choosing $$p_1$$ in a very narrow window aroun
 </div>
 
 
+<div class="fc-card" id="coin-stratagem" data-title="Coin Stratagem" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 21</span><span class="fc-title">Coin Stratagem</span></div>
+<div class="fc-question" markdown="1">
+
+Two players take turns placing identical coins inside a fixed circular table. Coins may not overlap or stick out over the edge. The player who cannot place a coin loses. If you move first, do you have a winning strategy?
+
+Assume coins can be placed anywhere that satisfies the rules, and the table is large enough for at least one coin.
+
+Asked at: Worldquant.
+
+Difficulty: Medium.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. The table has a symmetry that maps every legal position to another one. Which point is fixed by it?
+2. If you could always copy your opponent’s move, would you ever be the one unable to move?
+3. What should your first move be so that copying is always possible?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Make the first move in the center {#fc-coin-stratagem-s1}
+
+Place your first coin exactly at the center of the table.
+
+#### 2. Mirror every move {#fc-coin-stratagem-s2}
+
+Whenever your opponent places a coin at a point $$P$$, place yours at the point opposite $$P$$ through the center.
+
+#### 3. Why the mirror move is always legal {#fc-coin-stratagem-s3}
+
+After each of your turns, the coins are symmetric about the center. If your opponent’s coin at $$P$$ is legal, its mirror image lies inside the table too, since the table is symmetric. It cannot overlap your opponent’s new coin, because a coin overlapping its own mirror image would have to cover the center, which is already taken. It cannot overlap any older coin either, because then the opponent’s coin would overlap that coin’s mirror image.
+
+#### 4. State the answer {#fc-coin-stratagem-s4}
+
+You always have a move after your opponent moves, so your opponent is the one who runs out first:
+
+$$
+\boxed{\text{yes: take the center, then mirror every move}}.
+$$
+
+#### 5. Interpret the result {#fc-coin-stratagem-s5}
+
+Symmetry strategies work whenever the board has a symmetry with a single fixed point that the first player can occupy. The same idea wins many “last player to move” games.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="concert-mystery-math" data-title="Concert Mystery Math" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 19</span><span class="fc-title">Concert Mystery Math</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 22</span><span class="fc-title">Concert Mystery Math</span></div>
 <div class="fc-question" markdown="1">
 
 Of the people attending a concert, $$\frac5{12}$$ are adults. A bus carrying 50 more people arrives. Now $$\frac{11}{25}$$ of the attendees are adults. What is the minimum number of adults who could have been at the concert before the bus arrived?
 
 Assume the numbers of attendees and adults are whole numbers at both times, and the bus carries between 0 and 50 adults.
 
-Asked at: Jane Street.
+Asked at: Jane Street, Two Sigma.
 Difficulty: Medium.
 
 </div>
@@ -5462,8 +5033,185 @@ Both fractions match, so 125 is achievable, and no smaller multiple of 300 exist
 </div>
 
 
+<div class="fc-card" id="counting-ones-challenge" data-title="Counting Ones Challenge" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 23</span><span class="fc-title">Counting Ones Challenge</span></div>
+<div class="fc-question" markdown="1">
+
+How many times does the digit 1 appear when you write out all the integers from 1 through 1000?
+
+Assume the numbers are written in ordinary decimal notation, without leading zeros, and every occurrence of the digit counts (so 11 contributes two 1s).
+
+**Variant (IMC):** How many positive integers up to 100000 contain two adjacent digits 1 somewhere in their decimal form?
+
+**Variant (Akuna Capital):** What is the sum of all integers from 1 to 100 that contain neither the digit 7 nor the digit 8?
+
+**Variant (Two Sigma):** What is the total of all the digits of all the numbers from 1 to 1,000,000? For example, 46 contributes $$4+6=10$$.
+
+Asked at: Jane Street, IMC, Akuna Capital, Two Sigma.
+Difficulty: Medium (main question easy, new-firm variants medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Handle 1000 separately and focus on 1 through 999.
+2. Pad every number from 0 to 999 with leading zeros to exactly three digits. Do the added zeros change the count of 1s?
+3. In the padded list, how often does each digit appear in the units position? In the tens and hundreds positions?
+4. **Variants:** Pad numbers with leading zeros so every position behaves the same. For the adjacent 1s, count strings that **avoid** “11” with a short recursion and subtract.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Pad the numbers to three digits {#fc-counting-ones-challenge-s1}
+
+Write each number from 0 to 999 as a three-digit string: 000, 001, …, 999. Leading zeros add only 0s, and including 0 adds no 1s, so the count of 1s from 1 to 999 is unchanged.
+
+#### 2. Count by position {#fc-counting-ones-challenge-s2}
+
+The 1,000 strings 000 through 999 are every possible choice of three digits. Fix the units position: each of the 10 digits appears there in exactly
+
+$$
+\frac{1000}{10}=100
+$$
+
+strings, because the other two positions can be anything. The same holds for the tens and hundreds positions.
+
+Therefore, the digit 1 appears 100 times in each of the three positions:
+
+$$
+3\times100=300.
+$$
+
+#### 3. Add the last number {#fc-counting-ones-challenge-s3}
+
+The number 1000 contains one more 1. The total is
+
+$$
+300+1=\boxed{301}.
+$$
+
+#### 4. Verify with a smaller case {#fc-counting-ones-challenge-s4}
+
+From 1 through 100, the same method gives $$2\times10=20$$ ones for 1 through 99, plus one for 100, which is 21. Listing them directly: 1, 10, 11 (two), 12 through 19, and 21, 31, …, 91 give $$1+1+2+8+8=20$$, plus 100 gives 21.
+
+#### 5. Interpret the result {#fc-counting-ones-challenge-s5}
+
+Counting **by position** avoids the usual pitfall of counting numbers that contain a 1. That approach undercounts, because numbers such as 11, 111 and 101 contain more than one 1.
+
+#### 6. Variants: digit counting by position {#fc-counting-ones-challenge-s6}
+
+**Digit sum to 1,000,000.** The strings 000000 to 999999 use each digit 100,000 times in each of 6 positions, so the digits add up to $$6\times45\times100000=27000000$$. The number 1,000,000 adds 1: $$\boxed{27000001}$$.
+
+**Avoiding 7 and 8.** Among 00 to 99, both digits come from the 8 allowed digits $$\{0,1,2,3,4,5,6,9\}$$, which add up to 30. Each allowed digit appears 8 times in each position, so the sum is $$8\times30\times10+8\times30=2640$$. Adding 100 gives $$\boxed{2740}$$.
+
+**Two adjacent 1s.** Let $$a_n$$ count digit strings of length $$n$$ with no “11”. A string ends in a non-1 digit (9 ways, any valid prefix) or in a 1 preceded by a non-1, giving $$a_n=9a_{n-1}+9a_{n-2}$$ with $$a_0=1$$, $$a_1=10$$. Then $$a_5=96309$$, so 3,691 of the strings 00000 to 99999 contain “11”; 100000 does not. The answer is $$\boxed{3691}$$.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="covariance-conundrum" data-title="Covariance Conundrum" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 24</span><span class="fc-title">Covariance Conundrum</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following:
+
+1. Random variables $$X$$ and $$Y$$ have standard deviations $$\sigma_X=4$$, $$\sigma_Y=7$$ and $$\sigma_{X+Y}=11$$. Determine the correlation $$\rho(X,Y)$$.
+2. A pizza restaurant has 25 workers who make pizzas independently. The number of pizzas each worker makes in a day has standard deviation 60. What is the standard deviation of the restaurant’s total daily output?
+
+Assume all variances are finite. In part 2, the workers’ outputs are independent.
+
+**Variant (Five Rings, Transmarket Group):** $$X$$ and $$Y$$ have correlation 1 and $$\sigma_Y<\sigma_X$$. Find the correlation between $$X+Y$$ and $$X-Y$$.
+
+**Variant (Transmarket Group):** $$\operatorname{Var}(X)=9$$, $$\operatorname{Var}(Y)=16$$ and $$\rho(X,Y)=-\frac38$$. Find the standard deviation of $$X+Y$$.
+
+**Variant (Akuna Capital):** $$\operatorname{Var}(X_1)=24$$ and $$\operatorname{Var}(X_2)=6$$ (the means are $$-3$$ and 7). What is the largest possible $$\operatorname{Cov}(X_1,X_2)$$?
+
+**Variant (Five Rings):** $$X$$ and $$Y$$ have standard deviations 1 and 3, and $$X+Y$$ has standard deviation 4. Find their correlation.
+
+**Variant (Transmarket Group):** $$X$$ and $$Y$$ both have variance 16. Find $$\operatorname{Corr}(X+Y,X-Y)$$.
+
+**Variant (Squarepoint Capital):** A fair die is rolled $$n$$ times. Let $$X$$ count the 1s and $$Y$$ the 5s. Find $$\operatorname{Corr}(X,Y)$$.
+
+Asked at: Citadel, Five Rings, Transmarket Group, Akuna Capital, Squarepoint Capital.
+Difficulty: Medium (part 1 easy, part 2 easy, new-firm variants medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Variance of a sum:** Write $$\operatorname{Var}(X+Y)$$ in terms of $$\operatorname{Var}(X)$$, $$\operatorname{Var}(Y)$$ and the covariance. Express the covariance using $$\rho$$.
+2. **Correlation:** Substitute the given values and solve for $$\rho$$. What does the answer say about how $$X$$ and $$Y$$ are related?
+3. **Pizza:** For independent variables, which quantities add: standard deviations or variances?
+4. **Variants:** Use $$\operatorname{Cov}(X+Y,X-Y)=\operatorname{Var}X-\operatorname{Var}Y$$, the variance-of-a-sum formula, and $$\vert \operatorname{Cov}\vert \le\sigma_X\sigma_Y$$. For the dice counts, write each count as a sum of per-roll indicators.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. Correlation | $$\rho=1$$ |
+| 2. Standard deviation of total output | $$300$$ |
+
+#### 1. Reminder: the variance of a sum {#fc-covariance-conundrum-s1}
+
+For any two random variables with finite variances,
+
+$$
+\boxed{\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\rho\,\sigma_X\sigma_Y},
+$$
+
+since $$\operatorname{Cov}(X,Y)=\rho\,\sigma_X\sigma_Y$$.
+
+#### 2. Solve for the correlation {#fc-covariance-conundrum-s2}
+
+Substituting the values,
+
+$$
+11^2=4^2+7^2+2\rho\times4\times7\quad\Longrightarrow\quad121=65+56\rho\quad\Longrightarrow\quad\rho=\boxed{1}.
+$$
+
+#### 3. Interpret part 1 {#fc-covariance-conundrum-s3}
+
+$$\sigma_{X+Y}=11=4+7=\sigma_X+\sigma_Y$$. Standard deviations add exactly only when the variables are perfectly positively correlated, so $$Y$$ is an increasing linear function of $$X$$ (plus a constant), namely $$Y=\frac74X+c$$.
+
+#### 4. Solve part 2 {#fc-covariance-conundrum-s4}
+
+The 25 outputs are independent, so their covariances are zero and the variances add:
+
+$$
+\operatorname{Var}(\text{total})=25\times60^2,\qquad \sigma_{\text{total}}=\sqrt{25}\times60=\boxed{300}.
+$$
+
+#### 5. Why standard deviations do not simply add {#fc-covariance-conundrum-s5}
+
+Adding standard deviations, $$25\times60=1500$$, would be correct only if all workers rose and fell together, the perfectly correlated case of part 1. Independent fluctuations partly cancel, so the total spread grows like $$\sqrt n$$ rather than $$n$$.
+
+#### 6. Variants: six correlation questions {#fc-covariance-conundrum-s6}
+
+- **Correlation 1:** $$Y=aX+b$$ with $$0<a<1$$, so $$X+Y$$ and $$X-Y$$ are both increasing functions of $$X$$: correlation $$\boxed{1}$$.
+- **Negative correlation:** $$9+16+2\left(-\frac38\right)(3)(4)=16$$, so the standard deviation is $$\boxed{4}$$.
+- **Largest covariance:** $$\sqrt{24\times6}=\boxed{12}$$, reached when the variables are perfectly correlated; the means do not matter.
+- **Standard deviations 1, 3, 4:** $$16=1+9+2\rho\cdot3$$ gives $$\rho=\boxed{1}$$, as in part 1.
+- **Equal variances:** $$\operatorname{Cov}(X+Y,X-Y)=16-16=0$$, so the correlation is $$\boxed{0}$$.
+- **Dice counts:** on one roll, the indicators of “1” and “5” have covariance $$0-\frac1{36}$$; summed over $$n$$ rolls, $$\operatorname{Cov}(X,Y)=-\frac n{36}$$ and $$\operatorname{Var}X=\operatorname{Var}Y=\frac{5n}{36}$$, so $$\operatorname{Corr}=\boxed{-\frac15}$$.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="crash-watch-probability" data-title="Crash Watch Probability" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 20</span><span class="fc-title">Crash Watch Probability</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 25</span><span class="fc-title">Crash Watch Probability</span></div>
 <div class="fc-question" markdown="1">
 
 You are at a bus station watching traffic. The probability of seeing at least one collision during a 60-minute period is $$\frac34$$. What is the probability of seeing at least one collision during a 30-minute period?
@@ -5539,8 +5287,71 @@ Halving the probability, $$\frac12\times\frac34=\frac38$$, treats probability as
 </div>
 
 
+<div class="fc-card" id="cube-painting-permutations" data-title="Cube Painting Permutations" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 26</span><span class="fc-title">Cube Painting Permutations</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following:
+
+1. Each face of a cube gets a different one of 6 colors. How many distinct colorings are there, counting rotations of the cube as the same? (Goldman Sachs; Two Sigma asks the same about numbering a die)
+2. A bracelet has 6 equally spaced positions for 3 red and 3 blue beads. How many distinct bracelets are there, counting rotations (but not reflections) as the same? (Old Mission)
+3. The 6 faces of a cube get 6 different colors at random. What is the probability that the red, green and blue faces meet at one corner? (Two Sigma)
+4. Each corner of a cube is colored with one of two colors so that corners joined by an edge always differ. How many such colorings are there? (IMC)
+
+Assume in part 4 that the corners are labeled, so rotations count as different.
+
+Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 easy).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Rotations of a cube:** A cube has 24 rotations. When all colors differ, no rotation except the identity fixes a coloring.
+2. **Bracelets:** Use Burnside’s lemma: average the number of colorings fixed by each of the 6 rotations.
+3. **Meeting at a corner:** Three faces meet at a corner exactly when no two of them are opposite.
+4. **Corners:** The cube’s corners split into two sets of 4 with no edges inside a set.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. Six-color cube | $$30$$ |
+| 2. Bracelets | $$4$$ |
+| 3. Red, green, blue at a corner | $$\frac25$$ |
+| 4. Corner colorings | $$2$$ |
+
+#### 1. Six different colors {#fc-cube-painting-permutations-s1}
+
+There are $$6!=720$$ colorings of the labeled faces. Each is fixed only by the identity, so each distinct coloring appears $$24$$ times: $$\frac{720}{24}=\boxed{30}$$.
+
+#### 2. Bracelets by Burnside’s lemma {#fc-cube-painting-permutations-s2}
+
+The identity fixes $$\binom63=20$$ arrangements. Rotations by 2 or 4 positions split the beads into two cycles of 3, fixing 2 arrangements each. Rotations by 1, 3 or 5 positions fix none with 3 of each color. So the count is $$\frac{20+2+2}6=\boxed{4}$$.
+
+#### 3. Three colors at a corner {#fc-cube-painting-permutations-s3}
+
+The cube’s faces form 3 opposite pairs. Given red’s face, green avoids its opposite with probability $$\frac45$$; then blue must avoid both opposites, with probability $$\frac24$$:
+
+$$
+P=\frac45\cdot\frac12=\boxed{\frac25}.
+$$
+
+#### 4. Corners with neighbors differing {#fc-cube-painting-permutations-s4}
+
+The cube’s corners split into two sets of 4 (like a checkerboard), and every edge joins the two sets. Each set must be one color and the sets must differ: $$\boxed{2}$$ colorings.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="deciding-roll-duels" data-title="Deciding Roll Duels" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 21</span><span class="fc-title">Deciding Roll Duels</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 27</span><span class="fc-title">Deciding Roll Duels</span></div>
 <div class="fc-question" markdown="1">
 
 In each game, some rolls decide the outcome and the rest are rerolled. Answer each of the following:
@@ -5552,7 +5363,9 @@ In each game, some rolls decide the outcome and the rest are rerolled. Answer ea
 
 Assume all rolls are independent.
 
-Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 medium).
+**Variant (Two Sigma):** Two dice are rolled repeatedly. What is the probability that a sum of 5 appears before a sum of 2?
+
+Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 medium, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -5566,6 +5379,7 @@ Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, part 4 medium).
 2. **Ignore rerolls:** A reroll changes nothing. Given that a roll is decisive, what is the chance of each result?
 3. **Expected value:** In part 2, write the expected value using the conditional probabilities and solve for $$x$$.
 4. **Earnings before stopping:** In part 4, how many rolls are made on average, and what fraction of them earn? Wald’s identity applies.
+5. **Variants:** Only rolls totaling 5 or 2 decide. Count their outcomes.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -5622,12 +5436,16 @@ $$
 
 Rerolls make these games longer but never change who is favored. The answers depend only on counting outcomes: 18 against 6, 1 against 10, 6 against 15, and 28 earning outcomes for every 10 ending ones.
 
+#### 7. Variant: sum 5 before sum 2 {#fc-deciding-roll-duels-s7}
+
+A sum of 5 has 4 outcomes and a sum of 2 has 1, so $$P=\frac4{4+1}=\boxed{\frac45}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="dialing-dreams" data-title="Dialing Dreams" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 22</span><span class="fc-title">Dialing Dreams</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 28</span><span class="fc-title">Dialing Dreams</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
@@ -5638,8 +5456,10 @@ Answer each of the following:
 
 Assume in part 2 that codes run from 000 to 999, so a leading 0 is allowed, and “not odd” means the last digit is even.
 
-Asked at: Citadel.
-Difficulty: Medium (part 1 easy, part 2 medium, part 3 medium).
+**Variant (Five Rings):** How many non-negative integer solutions does $$6\le x_1+x_2+x_3+x_4+x_5\le10$$ have?
+
+Asked at: Citadel, Five Rings.
+Difficulty: Medium (part 1 easy, part 2 medium, part 3 medium, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -5653,6 +5473,7 @@ Difficulty: Medium (part 1 easy, part 2 medium, part 3 medium).
 2. **Safe code:** Count codes with no 6 and an even last digit, then subtract those whose three digits are all different.
 3. **Digit sum:** Pad numbers below 100000 to five digits with leading zeros. Counting digit strings that sum to 9 is a stars and bars problem.
 4. **Digit sum:** Does the upper limit of 9 per digit ever bind here? Check 100000 separately.
+5. **Variants:** Count solutions with sum exactly $$s$$ by stars and bars, then add for $$s=6$$ to 10, or add a sixth slack variable.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -5720,12 +5541,70 @@ $$
 
 All three parts are counting with the multiplication principle. The safe code shows the value of the complement: “at least one repeat” is awkward to count directly but easy as “all minus all-different”. The digit-sum count works because a fixed total turns digits into indistinguishable units shared among positions.
 
+#### 6. Variant: a range of sums {#fc-dialing-dreams-s6}
+
+Exactly $$s$$ has $$\binom{s+4}4$$ solutions, and adding a slack variable shows that a sum of at most $$m$$ has $$\binom{m+5}5$$. So the count is
+
+$$
+\binom{15}5-\binom{10}5=3003-252=\boxed{2751}.
+$$
+
+</div>
+</div>
+
+
+<div class="fc-card" id="dice-deja-vu-2" data-title="Dice Deja Vu 2" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 29</span><span class="fc-title">Dice Deja Vu 2</span></div>
+<div class="fc-question" markdown="1">
+
+You keep rolling a fair 100-sided die. On average, how many rolls does it take until a value appears that has appeared before?
+
+Assume the count includes the repeating roll.
+
+Asked at: Squarepoint Capital.
+
+Difficulty: Medium.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Let $$T$$ be the roll that shows the first repeat. Use $$\mathbb E[T]=\sum_{k\ge0}P(T>k)$$.
+2. $$T>k$$ means the first $$k$$ rolls are all different. What is that probability?
+3. Add the terms numerically; they shrink quickly after about 20.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Tail probabilities {#fc-dice-deja-vu-2-s1}
+
+The first $$k$$ rolls are all different with probability
+
+$$
+P(T>k)=\frac{100\cdot99\cdots(100-k+1)}{100^k}.
+$$
+
+#### 2. Sum the tails {#fc-dice-deja-vu-2-s2}
+
+$$
+\mathbb E[T]=\sum_{k=0}^{100}\frac{100!}{(100-k)!\,100^k}\approx\boxed{13.2}.
+$$
+
+#### 3. Interpret the result {#fc-dice-deja-vu-2-s3}
+
+This is the birthday problem: with only 100 faces, a repeat comes after about 13 rolls, close to $$\sqrt{\frac{\pi\cdot100}2}+\frac23\approx13.2$$. Repeats arrive much sooner than the 100 faces suggest, because each new roll can match any of the earlier ones.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="dice-delight" data-title="Dice Delight" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 23</span><span class="fc-title">Dice Delight</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 30</span><span class="fc-title">Dice Delight</span></div>
 <div class="fc-question" markdown="1">
 
 A six-sided die has faces 1 through 6 with probabilities $$\frac16$$, $$\frac15-x$$, $$\frac1{10}+2x$$, $$\frac15-x$$, $$\frac16$$ and $$\frac16$$. Find the value of $$x$$ that maximizes the probability of a total of 7 when the die is rolled twice.
@@ -5798,7 +5677,7 @@ The optimum makes the die fair. For a total of 7, each pair $$(k,7-k)$$ contribu
 
 
 <div class="fc-card" id="dice-dilemma" data-title="Dice Dilemma" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 24</span><span class="fc-title">Dice Dilemma</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 31</span><span class="fc-title">Dice Dilemma</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
@@ -5808,8 +5687,16 @@ Answer each of the following:
 
 Assume all rolls are independent.
 
-Asked at: Citadel.
-Difficulty: Medium (part 1 medium, part 2 medium).
+**Variant (Akuna Capital):** A die has faces 1, 2, 3, 1, 2, 3. You collect the value of every roll, and stop as soon as two consecutive rolls show the same value. What is the expected total collected?
+
+**Variant (DRW, Hudson River Trading):** You roll a die, then keep rolling until you get a value different from the first roll. You are paid the total of all rolls. What is the fair value?
+
+**Variant (DRW):** You roll a die; on 1, 2 or 3 the game ends and you are paid your total including that roll; on 4, 5 or 6 the value is added and you roll again. What is the expected payout?
+
+**Variant (Two Sigma):** On 1, 2 or 3 you gain 1 and roll again; on 4 or 5 you keep your earnings and stop; on 6 you lose everything and stop. What is the most you should pay to play?
+
+Asked at: Citadel, Akuna Capital, DRW, Hudson River Trading, Two Sigma.
+Difficulty: Medium (part 1 medium, part 2 medium, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -5823,6 +5710,7 @@ Difficulty: Medium (part 1 medium, part 2 medium).
 2. **Payout game:** Given that the game has ended, is the final roll being a 5 independent of the earlier rolls? Use this to split the expectation.
 3. **Sprouts:** Let $$S$$ be the total eaten. Condition on the first roll to write an equation for $$\mathbb E[S]$$.
 4. **Sprouts:** Alternatively, find the expected number of rolls and use Wald’s identity. Why does Wald’s identity fit part 2 but not part 1 directly?
+5. **Variants:** Count rolls with a geometric distribution and use Wald’s identity when every roll counts; when only some outcomes keep the money, use independence of the ending roll, as in part 1.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -5871,12 +5759,19 @@ $$
 
 The number of rolls $$T$$ is geometric with success probability $$\frac23$$, so $$\mathbb E[T]=\frac32$$. Wald’s identity gives $$\mathbb E[S]=\mathbb E[T]\times3.5=5.25$$. It applies here because **every** roll counts toward $$S$$. In part 1, only the earlier rolls count, and only when the game ends with a 5, so the independence argument of Step 2 is needed instead.
 
+#### 6. Variants: four more roll-until games {#fc-dice-dilemma-s6}
+
+- **Faces 1, 2, 3, 1, 2, 3.** After the first roll, each roll repeats the previous value with probability $$\frac13$$, so there are $$1+3=4$$ rolls on average. Every roll counts and averages 2, so by Wald’s identity the total averages $$4\times2=\boxed{8}$$.
+- **Until a different value.** Given a first roll $$a$$, the number of repeats of $$a$$ averages $$\frac15$$, and the final roll averages $$\frac{21-a}5$$. So $$\mathbb E=\mathbb E\left[a+\frac a5+\frac{21-a}5\right]=3.5+4.2=\boxed{7.7}$$.
+- **Stop on 1 to 3.** Every roll counts, and each roll ends the game with probability $$\frac12$$: $$\mathbb E=\frac{3.5}{1/2}=\boxed{7}$$, as in part 2.
+- **Gain 1 on 1 to 3.** The number of gains is geometric with mean 1, and independently the game ends with a keep (4 or 5) with probability $$\frac23$$: the game is worth $$\boxed{\frac23}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="dice-dilemma-delight" data-title="Dice Dilemma Delight" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 25</span><span class="fc-title">Dice Dilemma Delight</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 32</span><span class="fc-title">Dice Dilemma Delight</span></div>
 <div class="fc-question" markdown="1">
 
 You can choose between two games, each costing 4 to enter. In the first, you roll one fair six-sided die and are paid its value. In the second, you roll 100 fair six-sided dice and are paid the average of their values. Which choice is preferable?
@@ -5946,8 +5841,131 @@ Averaging removes risk without changing the mean. When the expected value is neg
 </div>
 
 
+<div class="fc-card" id="dice-ladder-expectation" data-title="Dice Ladder Expectation" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 33</span><span class="fc-title">Dice Ladder Expectation</span></div>
+<div class="fc-question" markdown="1">
+
+Ab rolls a fair six-sided die and gets $$k$$. He then rolls a fair die with $$6+k$$ sides, numbered $$1,2,\ldots,6+k$$. What is the expected value of his second roll?
+
+Assume both dice are fair.
+
+**Variant (Hudson River Trading):** You roll a die, remove the face you rolled, and roll again until one of the other five values appears. What is the expected total of the two counted rolls?
+
+**Variant (Five Rings):** You roll a die, and roll a second die only if the first shows 4 or less. What is the expected total of the dice rolled?
+
+**Variant (Two Sigma):** Francisco rolls a die, then keeps rolling until he gets a value at least as large as the first. Let $$N$$ be the number of additional rolls. Find $$\mathbb E N$$.
+
+**Variant (Two Sigma):** Roll one die and let $$N$$ be its value. Roll $$N$$ dice and let $$M$$ be their total. Roll $$M$$ dice and let $$S$$ be their total. Find $$\mathbb E S$$.
+
+Asked at: Citadel, Hudson River Trading, Five Rings, Two Sigma.
+Difficulty: Medium (main question easy, new-firm variants medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. If the first roll is $$k$$, what is the expected value of a fair die with $$6+k$$ sides?
+2. Use the law of total expectation: average the conditional expectation over the first roll.
+3. The conditional expectation is linear in $$k$$, so you only need $$\mathbb E[k]$$.
+4. **Variants:** Condition on the first roll and use the law of total expectation. For a total of a random number of dice, multiply the expected number of dice by 3.5.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Find the conditional expectation {#fc-dice-ladder-expectation-s1}
+
+A fair die numbered 1 to $$m$$ has mean $$\frac{m+1}2$$. With $$m=6+k$$,
+
+$$
+\mathbb E[\text{second roll}\mid k]=\frac{7+k}2.
+$$
+
+#### 2. Reminder: the law of total expectation {#fc-dice-ladder-expectation-s2}
+
+$$
+\boxed{\mathbb E[Y]=\mathbb E\bigl[\mathbb E[Y\mid K]\bigr]}.
+$$
+
+The overall average is the average of the conditional averages.
+
+#### 3. Calculate the answer {#fc-dice-ladder-expectation-s3}
+
+Since the conditional expectation is linear in $$k$$ and $$\mathbb E[k]=3.5$$,
+
+$$
+\mathbb E[\text{second roll}]=\frac{7+3.5}2=\boxed{\frac{21}4=5.25}.
+$$
+
+#### 4. Interpret the result {#fc-dice-ladder-expectation-s4}
+
+The second die has on average $$6+3.5=9.5$$ sides, and its mean is the mean of a die with that many sides, $$\frac{9.5+1}2$$. Averaging over the first roll only needs its mean here because the conditional expectation is linear in $$k$$.
+
+#### 5. Variants: conditioning on the first roll {#fc-dice-ladder-expectation-s5}
+
+- **Removed face.** Given a first roll $$a$$, the second is uniform on the other five faces, with mean $$\frac{21-a}5$$. Averaging, $$3.5+\frac{21-3.5}5=\boxed{7}$$.
+- **Second die on 4 or less.** $$3.5+\frac46\times3.5=\boxed{\frac{35}6}\approx5.83$$.
+- **Until at least the first.** Given a first roll $$a$$, each roll succeeds with probability $$\frac{7-a}6$$, so $$\mathbb E[N\mid a]=\frac6{7-a}$$, and $$\mathbb E N=\frac16\sum_{a=1}^6\frac6{7-a}=H_6=\boxed{\frac{49}{20}}=2.45$$.
+- **Three stages.** $$\mathbb E[M\mid N]=3.5N$$ and $$\mathbb E[S\mid M]=3.5M$$, so $$\mathbb E S=3.5^3=\boxed{42.875}$$.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="dice-mystery-solver" data-title="Dice Mystery Solver" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 34</span><span class="fc-title">Dice Mystery Solver</span></div>
+<div class="fc-question" markdown="1">
+
+You have a standard six-sided die and a second six-sided die whose faces are unreadable; its numbers need not be 1 to 6. Rolling both, every total from 1 to 12 is equally likely. What is the sum of the numbers on the unreadable die?
+
+Assume each face of each die is equally likely.
+
+Asked at: Two Sigma.
+
+Difficulty: Medium.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Each total from 1 to 12 must have probability $$\frac1{12}$$. How does the standard die split the totals into blocks?
+2. Which values must the second die take so that the totals 1 to 6 and 7 to 12 are each covered once?
+3. How many faces must show each value?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Find the needed values {#fc-dice-mystery-solver-s1}
+
+The standard die gives each of 1 to 6 with probability $$\frac16$$. Adding 0 gives totals 1 to 6, and adding 6 gives totals 7 to 12. If the second die shows 0 or 6, each with probability $$\frac12$$, every total from 1 to 12 has probability $$\frac16\cdot\frac12=\frac1{12}$$.
+
+#### 2. Why this is forced {#fc-dice-mystery-solver-s2}
+
+The smallest total, 1, needs the second die to show 0; the totals then cover a block of 6 consecutive values for each value of the second die, and to reach exactly 1 to 12 without overlap the other value must be 6, with both equally likely.
+
+#### 3. State the answer {#fc-dice-mystery-solver-s3}
+
+Three faces show 0 and three show 6:
+
+$$
+0+0+0+6+6+6=\boxed{18}.
+$$
+
+</div>
+</div>
+
+
 <div class="fc-card" id="dice-option-puzzle" data-title="Dice Option Puzzle" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 26</span><span class="fc-title">Dice Option Puzzle</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 35</span><span class="fc-title">Dice Option Puzzle</span></div>
 <div class="fc-question" markdown="1">
 
 The underlying is the product $$P$$ of two fair six-sided dice. Answer each of the following:
@@ -5958,9 +5976,9 @@ The underlying is the product $$P$$ of two fair six-sided dice. Answer each of t
 
 Assume a call with strike $$K$$ pays $$\max(P-K,0)$$, a put pays $$\max(K-P,0)$$, and fair value means expected payoff. In part 3 the source lists the faces as “1, 3, …, 12”, read here as 1 through 12.
 
-**Variant (SIG):** An oil company’s shares will be worth 100 if a well succeeds (probability 30%) and 20 if it fails. You hold an option to buy the shares for 50 tomorrow, after the result is known. What is the option worth?
+**Variant (SIG, Old Mission):** An oil company’s shares will be worth 100 if a well succeeds (probability 30%) and 20 if it fails. You hold an option to buy the shares for 50 tomorrow, after the result is known. What is the option worth?
 
-Asked at: Optiver, SIG.
+Asked at: Optiver, SIG, Old Mission, Transmarket Group.
 Difficulty: Medium (part 1 easy, part 2 medium, part 3 easy, SIG variant easy).
 
 </div>
@@ -6052,7 +6070,7 @@ ignoring interest.
 
 
 <div class="fc-card" id="dice-range-quest" data-title="Dice Range Quest" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 27</span><span class="fc-title">Dice Range Quest</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 36</span><span class="fc-title">Dice Range Quest</span></div>
 <div class="fc-question" markdown="1">
 
 You roll three fair six-sided dice. Answer each of the following:
@@ -6065,8 +6083,14 @@ Assume the dice are independent.
 
 **Variant (SIG):** Three fair dice are rolled. What is the expected value of the median?
 
-Asked at: Citadel, SIG.
-Difficulty: Medium (part 1 medium, part 2 medium, part 3 easy, SIG variant medium).
+**Variant (DRW):** Two fair dice are rolled. What is the expected value of the larger number?
+
+**Variant (Squarepoint Capital):** Two fair dice are rolled. What is the probability that the larger number is 4?
+
+**Variant (IMC):** Three numbers are drawn independently and uniformly from $$(0,1)$$. What is the probability that their median is below $$\frac23$$?
+
+Asked at: Citadel, SIG, DRW, Squarepoint Capital, IMC.
+Difficulty: Medium (part 1 medium, part 2 medium, part 3 easy, SIG variant medium, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -6080,6 +6104,7 @@ Difficulty: Medium (part 1 medium, part 2 medium, part 3 easy, SIG variant mediu
 2. **Smallest value:** For a variable taking values 1 to 6, use the tail-sum formula $$\mathbb E[M]=\sum_{k=1}^6P(M\ge k)$$. When is the minimum at least $$k$$?
 3. **Range of 4:** The pair (lowest, highest) must be $$(1,5)$$ or $$(2,6)$$. For each pair, count outcomes with all dice between them and both endpoints used, by inclusion-exclusion.
 4. **Variant:** Replace every die value $$x$$ by $$7-x$$. What happens to the median?
+5. **Variants:** Use $$P(\max\le k)=\left(\frac k6\right)^2$$. For the median of three uniforms, count how many of the three fall below $$\frac23$$.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -6139,19 +6164,31 @@ $$
 
 Unlike the minimum, the median is pulled neither up nor down.
 
+#### 7. Variants: more order statistics {#fc-dice-range-quest-s7}
+
+**Expected maximum of two dice.** $$\sum_{k=1}^6P(\max\ge k)=\sum_k\left[1-\left(\frac{k-1}6\right)^2\right]=\boxed{\frac{161}{36}}\approx4.47$$.
+
+**Maximum equal to 4.** $$\frac{4^2-3^2}{36}=\boxed{\frac7{36}}$$.
+
+**Median below $$\frac23$$.** At least two of the three numbers must be below $$\frac23$$:
+
+$$
+3\left(\frac23\right)^2\frac13+\left(\frac23\right)^3=\frac{12}{27}+\frac8{27}=\boxed{\frac{20}{27}}.
+$$
+
 </div>
 </div>
 
 
 <div class="fc-card" id="dice-triad-triumph" data-title="Dice Triad Triumph" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 28</span><span class="fc-title">Dice Triad Triumph</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 37</span><span class="fc-title">Dice Triad Triumph</span></div>
 <div class="fc-question" markdown="1">
 
 You roll 5 fair six-sided dice and add the highest 3 results. What is the probability that this total equals 18?
 
 Assume the dice are independent.
 
-Asked at: Jane Street.
+Asked at: Jane Street, Two Sigma.
 Difficulty: Medium.
 
 </div>
@@ -6209,8 +6246,153 @@ Rolling extra dice helps: with only 3 dice, the probability of 18 is $$\frac1{21
 </div>
 
 
+<div class="fc-card" id="dicey-multiples" data-title="Dicey Multiples" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 38</span><span class="fc-title">Dicey Multiples</span></div>
+<div class="fc-question" markdown="1">
+
+Two fair six-sided dice are rolled. What is the probability that the product of the two numbers is a multiple of 6?
+
+Assume the dice are independent, so all 36 ordered outcomes are equally likely.
+
+**Variant (SIG):** Two fair dice are rolled. What is the probability that their sum is divisible by 6?
+
+**Variant (Two Sigma):** 100 fair 100-sided dice are rolled. What is the probability that their total is divisible by 100?
+
+**Variant (Two Sigma):** 9 fair dice are rolled. What is the probability that the product is a multiple of 4?
+
+**Variant (Five Rings):** Two fair dice are rolled. What is the probability that their sum is at least their product?
+
+Asked at: Optiver, SIG, Two Sigma, Five Rings.
+Difficulty: Medium (main question easy, SIG variant easy, new-firm variants medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. A number is a multiple of 6 exactly when it has a factor 2 and a factor 3.
+2. Count the outcomes whose product has no factor 2, and those with no factor 3.
+3. Use inclusion-exclusion to count the outcomes missing at least one of the factors.
+4. **Variant:** Which sums from 2 to 12 are multiples of 6, and how many outcomes give each?
+5. **Variants:** For divisibility of a sum, fix all dice but one. For a product to miss a factor 4, either every die is odd or exactly one die contributes a single factor 2.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Count products without a factor 2 {#fc-dicey-multiples-s1}
+
+The product is odd exactly when both dice are odd: $$3\times3=9$$ outcomes.
+
+#### 2. Count products without a factor 3 {#fc-dicey-multiples-s2}
+
+Neither die may be 3 or 6, so both come from $$\{1,2,4,5\}$$: $$4\times4=16$$ outcomes.
+
+#### 3. Count products without either factor {#fc-dicey-multiples-s3}
+
+Both dice from $$\{1,5\}$$: $$2\times2=4$$ outcomes.
+
+#### 4. Apply inclusion-exclusion {#fc-dicey-multiples-s4}
+
+The outcomes missing a factor 2 or a factor 3 number $$9+16-4=21$$. So the multiples of 6 number $$36-21=15$$:
+
+$$
+P(\text{multiple of }6)=\frac{15}{36}=\boxed{\frac5{12}\approx41.67\%}.
+$$
+
+#### 5. Interpret the result {#fc-dicey-multiples-s5}
+
+The answer also equals $$P(\text{factor }2)\times P(\text{factor }3)=\frac34\times\frac59=\frac5{12}$$. This is not a coincidence: for a fair die, a face’s remainder mod 2 and its remainder mod 3 are independent, since the six faces 1 to 6 cover every combination of the two remainders exactly once. So “the product is even” and “the product is a multiple of 3” are independent events.
+
+#### 6. Variant: a sum divisible by 6 {#fc-dicey-multiples-s6}
+
+The sum is 6 in 5 outcomes and 12 in 1 outcome:
+
+$$
+P=\frac{6}{36}=\boxed{\frac16}.
+$$
+
+Equivalently, whatever the first die shows, exactly one value of the second die makes the sum a multiple of 6.
+
+#### 7. Variants: more two-dice and many-dice counts {#fc-dicey-multiples-s7}
+
+**Sum divisible by 100.** Whatever the other 99 dice show, exactly one value of the last die makes the total a multiple of 100: $$\boxed{\frac1{100}}$$.
+
+**Product a multiple of 4.** The product misses a factor 4 when all 9 dice are odd, probability $$\left(\frac12\right)^9$$, or when exactly one die is 2 or 6 and the rest are odd, probability $$9\cdot\frac13\cdot\left(\frac12\right)^8$$. So
+
+$$
+P=1-\frac1{512}-\frac{9}{768}=\boxed{\frac{505}{512}}.
+$$
+
+**Sum at least product.** $$a+b\ge ab$$ exactly when $$(a-1)(b-1)\le1$$: whenever a die shows 1 (11 outcomes), or $$(2,2)$$. That is 12 outcomes: $$\boxed{\frac13}$$.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="digit-dawn-probability" data-title="Digit Dawn Probability" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 39</span><span class="fc-title">Digit Dawn Probability</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following:
+
+1. Among the powers $$2^n$$, what fraction have leading digit 1? (Akuna Capital)
+2. How many digits does $$99^{99}$$ have? (Five Rings, Worldquant)
+
+Assume in part 1 that “probability” means the long-run fraction of $$n=1,2,3,\ldots$$
+
+Difficulty: Medium (part 1 medium, part 2 easy).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Number of digits:** A positive integer $$x$$ has $$\lfloor\log_{10}x\rfloor+1$$ digits. Compute $$99\log_{10}99$$.
+2. **Leading digit:** $$2^n$$ starts with 1 exactly when the fractional part of $$n\log_{10}2$$ lies in $$[0,\log_{10}2)$$.
+3. **Equidistribution:** Since $$\log_{10}2$$ is irrational, the fractional parts of $$n\log_{10}2$$ spread evenly over $$[0,1)$$.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. Leading digit 1 | $$\log_{10}2\approx30.1\%$$ |
+| 2. Digits of $$99^{99}$$ | $$198$$ |
+
+#### 1. Logarithms count digits {#fc-digit-dawn-probability-s1}
+
+$$x$$ has $$\lfloor\log_{10}x\rfloor+1$$ digits, and its leading digit is determined by the fractional part of $$\log_{10}x$$: the leading digit is 1 exactly when that fractional part is below $$\log_{10}2$$.
+
+#### 2. Digits of 99 to the 99 {#fc-digit-dawn-probability-s2}
+
+$$\log_{10}99=2+\log_{10}0.99\approx2-0.00436=1.99564$$, so $$99\log_{10}99\approx197.57$$ and $$99^{99}$$ has $$\boxed{198}$$ digits.
+
+#### 3. Leading digit of powers of 2 {#fc-digit-dawn-probability-s3}
+
+$$\log_{10}2^n=n\log_{10}2$$. Because $$\log_{10}2$$ is irrational, the fractional parts of $$n\log_{10}2$$ are equidistributed in $$[0,1)$$, so the fraction of $$n$$ with leading digit 1 is
+
+$$
+\boxed{\log_{10}2\approx0.301}.
+$$
+
+#### 4. Interpret the result {#fc-digit-dawn-probability-s4}
+
+This is Benford’s law: in many growing quantities, the leading digit $$d$$ appears with frequency $$\log_{10}\left(1+\frac1d\right)$$, so 1 leads about 30% of the time and 9 only about 5%.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="double-five-quest" data-title="Double Five Quest" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 29</span><span class="fc-title">Double Five Quest</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 40</span><span class="fc-title">Double Five Quest</span></div>
 <div class="fc-question" markdown="1">
 
 Jenny rolls a fair six-sided die repeatedly. She stops as soon as she has rolled two 5s (not necessarily in a row) or has rolled both a 4 and a 6. What is the probability that she stops because of the two 5s?
@@ -6268,15 +6450,17 @@ Each stopping rule needs two relevant rolls, yet two 5s lose more often than not
 
 
 <div class="fc-card" id="double-trouble-dice" data-title="Double Trouble Dice" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 30</span><span class="fc-title">Double Trouble Dice</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 41</span><span class="fc-title">Double Trouble Dice</span></div>
 <div class="fc-question" markdown="1">
 
 You roll a fair six-sided die. You may keep the roll and win its value in dollars, or roll again. If you roll again and the two rolls total at least 7, you lose an amount equal to your first roll; if the total is less than 7, you win the total of both rolls. Under the best strategy, what is the expected payout?
 
 Assume rolls are independent and the decision is made after seeing the first roll.
 
-Asked at: Optiver.
-Difficulty: Medium.
+**Variant (Two Sigma):** Same game, but if you roll again and the total is less than 7, you earn only the **second** roll (if the total is 7 or more you still pay your first roll). What is the expected value under optimal play?
+
+Asked at: Optiver, Two Sigma.
+Difficulty: Medium (main question medium, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -6289,6 +6473,7 @@ Difficulty: Medium.
 1. For a first roll $$x$$, which second rolls keep the total below 7?
 2. Write the expected payout of rolling again given $$x$$, counting the winning totals and the losses.
 3. Compare with keeping $$x$$ for each $$x$$, then average the better choice over the six first rolls.
+4. **Variants:** Recompute the value of rolling again for each first roll when only the second roll is paid.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -6323,20 +6508,100 @@ $$
 
 Rolling again is only worth it on a 1 or 2. A higher first roll both raises what you would give up and makes busting more likely, because more second rolls push the total to 7 or above. The option adds about 0.42 to the plain value of 3.5.
 
+#### 5. Variant: paid only the second roll {#fc-double-trouble-dice-s5}
+
+Rolling again after $$x$$ is worth $$\frac16\left[\sum_{y=1}^{6-x}y-x\cdot x\right]$$: $$\frac73$$ for $$x=1$$, $$1$$ for $$x=2$$, and negative for $$x\ge3$$. So roll again only on a 1:
+
+$$
+\mathbb E=\frac16\left(\frac73+2+3+4+5+6\right)=\boxed{\frac{67}{18}}\approx3.72.
+$$
+
+</div>
+</div>
+
+
+<div class="fc-card" id="dual-positivity-quandary" data-title="Dual Positivity Quandary" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 42</span><span class="fc-title">Dual Positivity Quandary</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following:
+
+1. $$X$$ and $$Y$$ are independent standard normals. Find $$P(X>0\text{ and }X+Y>0)$$. (Goldman Sachs, Squarepoint Capital)
+2. $$X$$ and $$Y$$ are independent standard normals. Find $$P(Y>4X)$$. (Five Rings, Hudson River Trading, Squarepoint Capital)
+3. $$X$$, $$Y$$, $$Z$$ are independent with distribution $$N(12,12)$$. Find $$P(X-Y>Z)$$. (Five Rings)
+4. $$X$$ is normal with mean 50 and variance 4. Find $$P(X>54)$$. (DRW)
+
+Assume $$N(\mu,\sigma^2)$$ has mean $$\mu$$ and variance $$\sigma^2$$.
+
+Difficulty: Medium (part 1 medium, part 2 easy, part 3 medium, part 4 easy).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Rotational symmetry:** The pair $$(X,Y)$$ of independent standard normals is rotation invariant, so the probability of a wedge through the origin is its angle divided by $$360^\circ$$.
+2. **Half-planes:** A condition like $$Y>4X$$ is a half-plane through the origin.
+3. **Linear combinations:** $$X-Y-Z$$ is normal. Find its mean and variance, then standardize.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. $$X>0$$ and $$X+Y>0$$ | $$\frac38$$ |
+| 2. $$Y>4X$$ | $$\frac12$$ |
+| 3. $$X-Y>Z$$ | $$\approx2.28\%$$ |
+| 4. $$X>54$$ | $$\approx2.28\%$$ |
+
+#### 1. Wedges for a symmetric pair {#fc-dual-positivity-quandary-s1}
+
+The density of $$(X,Y)$$ depends only on the distance from the origin, so any wedge with its tip at the origin has probability equal to its angle over $$360^\circ$$.
+
+#### 2. Part 1 {#fc-dual-positivity-quandary-s2}
+
+$$X>0$$ is the right half-plane, and $$X+Y>0$$ is the half-plane above the line $$Y=-X$$. Their intersection is a wedge from angle $$-45^\circ$$ to $$90^\circ$$, which is $$135^\circ$$:
+
+$$
+P=\frac{135}{360}=\boxed{\frac38}.
+$$
+
+A simulation gives about 0.374.
+
+#### 3. Part 2 {#fc-dual-positivity-quandary-s3}
+
+$$Y>4X$$ is a half-plane through the origin, so $$P=\boxed{\frac12}$$, whatever the slope.
+
+#### 4. Parts 3 and 4 {#fc-dual-positivity-quandary-s4}
+
+$$X-Y-Z$$ is normal with mean $$12-12-12=-12$$ and variance $$3\times12=36$$, so
+
+$$
+P(X-Y-Z>0)=P\left(Z_0>\frac{12}6\right)=P(Z_0>2)\approx\boxed{2.28\%},
+$$
+
+where $$Z_0$$ is standard normal. In part 4, $$54$$ is $$\frac{54-50}2=2$$ standard deviations above the mean, giving the same $$\boxed{2.28\%}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="duo-draw-drama" data-title="Duo Draw Drama" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 31</span><span class="fc-title">Duo Draw Drama</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 43</span><span class="fc-title">Duo Draw Drama</span></div>
 <div class="fc-question" markdown="1">
 
 Marissa has a pack of 40 cards: four cards each of the numbers 1 through 10. A matching pair (two cards with the same number) is removed from the pack. She then draws 2 more cards at random from the remaining cards. What is the probability that they also form a matching pair?
 
 Assume the 2 cards are drawn without replacement and all pairs of remaining cards are equally likely.
 
-Asked at: Citadel.
-Difficulty: Medium.
+**Variant (Old Mission):** What is the probability that the first two cards of a shuffled deck have the same rank?
+
+Asked at: Citadel, Old Mission.
+Difficulty: Medium (main question medium, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -6349,6 +6614,7 @@ Difficulty: Medium.
 1. After the first pair is removed, how many cards remain, and how many of each number?
 2. Count the matching pairs available: from numbers with 4 cards left, and from the number with only 2 left.
 3. Divide by the total number of ways to draw 2 of the remaining cards.
+4. **Variants:** After the first card, how many of the remaining 51 match its rank?
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -6386,12 +6652,165 @@ $$
 
 It is tempting to think that removing a pair makes another match less likely. In fact it is slightly **more** likely: from a full pack the probability is $$\frac3{39}\approx7.69\%$$, against $$\frac{55}{703}\approx7.82\%$$ here. Only one number loses matching cards, while the other nine numbers keep all four cards in a smaller pack.
 
+#### 6. Variant: a pair off the top {#fc-duo-draw-drama-s6}
+
+Whatever the first card, 3 of the remaining 51 match it: $$\frac3{51}=\boxed{\frac1{17}}$$.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="endless-square-roots" data-title="Endless Square Roots" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 44</span><span class="fc-title">Endless Square Roots</span></div>
+<div class="fc-question" markdown="1">
+
+Find the value of the infinitely nested radical
+
+$$
+\sqrt{2+\sqrt{2+\sqrt{2+\cdots}}}.
+$$
+
+Assume the expression means the limit of the sequence $$a_1=\sqrt2$$, $$a_{n+1}=\sqrt{2+a_n}$$.
+
+**Variant (Squarepoint Capital):** The infinite power tower $$x^{x^{x^{\cdots}}}$$ equals 2. What is $$x$$?
+
+Asked at: Citadel, Squarepoint Capital.
+Difficulty: Medium (main question easy, new-firm variants medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. If the limit $$x$$ exists, the expression under the outer root is again $$x$$. Write an equation for $$x$$.
+2. Solve it, and decide which root is the right one.
+3. Why does the limit exist? Show the sequence is increasing and bounded above.
+4. **Variants:** As with the nested root, the tower contains itself: write an equation for its value.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Set up the self-similar equation {#fc-endless-square-roots-s1}
+
+If the limit is $$x$$, then the part under the first square root is the same expression again, so
+
+$$
+x=\sqrt{2+x}.
+$$
+
+#### 2. Solve the equation {#fc-endless-square-roots-s2}
+
+Squaring gives $$x^2-x-2=0$$, so $$(x-2)(x+1)=0$$. The value must be positive, so
+
+$$
+x=\boxed{2}.
+$$
+
+#### 3. Why the limit exists {#fc-endless-square-roots-s3}
+
+The sequence starts at $$a_1=\sqrt2<2$$. If $$a_n<2$$, then $$a_{n+1}=\sqrt{2+a_n}<\sqrt4=2$$, so every term is below 2. If $$a_n<2$$, then $$a_n^2<a_n+2$$, so $$a_n<\sqrt{2+a_n}=a_{n+1}$$, and the sequence increases. An increasing sequence that is bounded above converges, so Step 1 is justified.
+
+#### 4. Interpret the result {#fc-endless-square-roots-s4}
+
+The equation in Step 1 is only valid once we know a limit exists; that is why Step 3 matters. A nice check: $$a_n=2\cos\frac\pi{2^{n+1}}$$, which follows from $$2+2\cos\theta=4\cos^2\frac\theta2$$, and this tends to $$2\cos0=2$$.
+
+#### 5. Variant: an infinite power tower {#fc-endless-square-roots-s5}
+
+If the tower equals 2, then $$x^2=2$$, because the exponent is the tower itself. So $$x=\boxed{\sqrt2}$$, and one can check that the towers $$\sqrt2,\sqrt2^{\sqrt2},\ldots$$ increase to 2.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="equal-growth-riddle" data-title="Equal Growth Riddle" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 45</span><span class="fc-title">Equal Growth Riddle</span></div>
+<div class="fc-question" markdown="1">
+
+A circle’s radius grows from 0 at a steady positive rate. At what radius are the rates of change of the circle’s circumference and area equal?
+
+Assume rates are measured with respect to time, in a fixed unit of length, and the radius grows at a constant rate $$r'>0$$.
+
+**Variant (SIG, Goldman Sachs, Transmarket Group):** A ripple’s radius grows at 2 feet per second. How fast is its area growing after 10 seconds? The answer is $$k\pi$$ square feet per second; find $$k$$.
+
+**Variant (Transmarket Group):** A 50-foot ladder slides down a wall, with its foot moving away at 4 feet per minute. How fast is the top falling when the foot is 30 feet from the wall?
+
+**Variant (Transmarket Group):** For the same ladder, how fast is the angle between the ladder and the ground decreasing at that moment, in radians per minute?
+
+Asked at: Citadel, SIG, Transmarket Group.
+Difficulty: Medium (main question easy, SIG variant easy, new-firm variants medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Write the circumference and the area as functions of the radius $$r$$.
+2. Differentiate both with respect to time using the chain rule.
+3. Set the two rates equal and solve for $$r$$.
+4. **Variant:** Find the radius after 10 seconds, then use $$\frac{dA}{dt}=2\pi r\,r'$$.
+5. **Variants:** Differentiate $$x^2+y^2=50^2$$ and $$\cos\theta=\frac x{50}$$ with respect to time.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Write the formulas {#fc-equal-growth-riddle-s1}
+
+$$
+C=2\pi r,\qquad A=\pi r^2.
+$$
+
+#### 2. Differentiate with respect to time {#fc-equal-growth-riddle-s2}
+
+By the chain rule,
+
+$$
+\frac{dC}{dt}=2\pi r',\qquad \frac{dA}{dt}=2\pi r\,r'.
+$$
+
+#### 3. Set the rates equal {#fc-equal-growth-riddle-s3}
+
+$$
+2\pi r'=2\pi r\,r'.
+$$
+
+Since $$r'>0$$, divide by $$2\pi r'$$:
+
+$$
+r=\boxed{1}.
+$$
+
+#### 4. Interpret the result {#fc-equal-growth-riddle-s4}
+
+The area grows at a rate equal to the circumference times $$r'$$, because a thin ring of width $$dr$$ has area about $$C\,dr$$. So the two rates differ by a factor of $$r$$, and they agree when $$r=1$$. The answer depends on the unit of length: the circumference and area have different units, so “equal rates” compares only the numbers.
+
+#### 5. Variant: a growing ripple {#fc-equal-growth-riddle-s5}
+
+After 10 seconds the radius is $$r=20$$ feet, so
+
+$$
+\frac{dA}{dt}=2\pi\times20\times2=80\pi,\qquad k=\boxed{80}.
+$$
+
+#### 6. Variants: the sliding ladder {#fc-equal-growth-riddle-s6}
+
+When $$x=30$$, $$y=40$$. Differentiating $$x^2+y^2=2500$$ gives $$x\,x'+y\,y'=0$$, so $$y'=-\frac{30}{40}\cdot4=-3$$: the top falls at $$\boxed{3}$$ feet per minute.
+
+From $$\cos\theta=\frac x{50}$$, $$-\sin\theta\,\theta'=\frac{x'}{50}$$, and $$\sin\theta=\frac{40}{50}$$, so $$\theta'=-\frac{4}{50\times0.8}=-0.1$$: the angle shrinks at $$\boxed{0.1}$$ radians per minute.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="equitable-odds-challenge" data-title="Equitable Odds Challenge" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 32</span><span class="fc-title">Equitable Odds Challenge</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 46</span><span class="fc-title">Equitable Odds Challenge</span></div>
 <div class="fc-question" markdown="1">
 
 You can bet on a football match. Team Alpha pays odds of 2:1, so a winning stake of 1 returns 3 (a net gain of 2). Team Beta pays 3:1 and a draw pays 10:1. Let $$A$$, $$B$$ and $$C$$ be the smallest whole-dollar stakes on Alpha, Beta and the draw that give the same profit whatever the result. What is that profit? If betting is unwise, the answer is 0.
@@ -6400,8 +6819,10 @@ Assume you may bet on all three outcomes at once, and returns include the stake.
 
 **Variant (SIG):** A stock will either double or halve in value by tomorrow. You can also bet with a friend at 1:1 odds on its direction. Let $$A$$ and $$B$$ be the smallest whole-dollar amounts you invest in the stock and bet on it falling, so that your profit is the same either way. What is that profit? (Two SIG questions ask this in slightly different words.)
 
-Asked at: Optiver, SIG.
-Difficulty: Medium (main question medium, SIG variant medium).
+**Variant (Goldman Sachs):** A Spanish bookmaker quotes odds of 3:2 for Spain to win a match, and a German bookmaker quotes 4:3 for Spain to win. How can you bet to lock in the best guaranteed return?
+
+Asked at: Optiver, SIG, Goldman Sachs.
+Difficulty: Medium (main question medium, SIG variant medium, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -6416,6 +6837,7 @@ Difficulty: Medium (main question medium, SIG variant medium).
 3. Subtract the total stake. Is the profit positive?
 4. As a check, add up the implied probabilities $$\frac13+\frac14+\frac1{11}$$. What does a sum below 1 mean?
 5. **Variant:** Write your profit if the stock doubles and if it halves, then set them equal.
+6. **Variants:** Turn each quote into an implied probability. Bet on Spain where it is cheaper and against Spain where that is cheaper, in proportion to the implied probabilities.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -6469,12 +6891,16 @@ $$
 
 so the smallest whole amounts are $$A=4$$ and $$B=3$$, and the profit is $$4-3=\boxed{1}$$ in either case. A riskless profit exists because the stock’s moves are lopsided (+100% or −50%) while the bet pays even odds.
 
+#### 7. Variant: two bookmakers {#fc-equitable-odds-challenge-s7}
+
+Read “odds $$a:b$$ for Spain” as an implied probability $$\frac a{a+b}$$: $$\frac35$$ in Spain and $$\frac47$$ in Germany. Bet **on** Spain in Germany (cost $$\frac47$$ per unit of payout) and **against** Spain in Spain (cost $$1-\frac35=\frac25$$ per unit of payout). Staking $$\frac47$$ and $$\frac25$$ returns 1 either way for a total stake of $$\frac{34}{35}$$, a guaranteed return of $$\frac1{34}\approx\boxed{2.9\%}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="fives-roulette" data-title="Fives Roulette" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 33</span><span class="fc-title">Fives Roulette</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 47</span><span class="fc-title">Fives Roulette</span></div>
 <div class="fc-question" markdown="1">
 
 A fair six-sided die is rolled repeatedly until the first 6 appears. Answer each of the following:
@@ -6484,8 +6910,10 @@ A fair six-sided die is rolled repeatedly until the first 6 appears. Answer each
 
 Assume the rolls are independent.
 
-Asked at: Citadel.
-Difficulty: Medium (part 1 medium, part 2 medium).
+**Variant (Two Sigma):** You roll a fair die until a number other than 1 appears, and you are paid that final number. What is the expected payout?
+
+Asked at: Citadel, Two Sigma.
+Difficulty: Medium (part 1 medium, part 2 medium, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -6498,6 +6926,7 @@ Difficulty: Medium (part 1 medium, part 2 medium).
 1. Rolls showing 1 through 4 do not affect either question. Ignore them and look only at rolls that show a 5 or a 6.
 2. Among those rolls, how likely is a 5 compared with a 6?
 3. The number of 5s before the first 6 is now a familiar distribution. Find its mean and the probability of the value 4.
+4. **Variants:** Ignore the rolls of 1. What is the distribution of the final roll?
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -6544,12 +6973,16 @@ $$
 
 The game lasts 6 rolls on average, and five sixths of those rolls are not 6s, so about 5 rolls come before the 6. Each of these is a 5 with probability $$\frac15$$, which gives an expected count of 1, matching Step 3. Throwing away irrelevant outcomes turns a six-sided problem into a coin-flip problem.
 
+#### 6. Variant: the first roll that is not 1 {#fc-fives-roulette-s6}
+
+Given that a roll is not 1, it is uniform on 2 to 6, so the payout averages $$\frac{2+3+4+5+6}5=\boxed{4}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="fraction-fibbing" data-title="Fraction Fibbing" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 34</span><span class="fc-title">Fraction Fibbing</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 48</span><span class="fc-title">Fraction Fibbing</span></div>
 <div class="fc-question" markdown="1">
 
 Find the next term in each sequence:
@@ -6628,8 +7061,116 @@ Sequence questions reward checking a few standard transformations: the denominat
 </div>
 
 
+<div class="fc-card" id="goat-gambit" data-title="Goat Gambit" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 49</span><span class="fc-title">Goat Gambit</span></div>
+<div class="fc-question" markdown="1">
+
+A car is behind one of three doors and goats are behind the other two. You pick a door. Answer each of the following:
+
+1. The host, who knows where the car is, opens another door to show a goat. What is your chance of winning the car if you switch? (IMC, Squarepoint Capital)
+2. Instead, a spectator who does **not** know where the car is opens one of the other doors at random, and it happens to show a goat. What is your chance of winning if you switch? (Squarepoint Capital)
+
+Assume the car is placed uniformly at random, and in part 1 the host always opens a goat door you did not pick.
+
+Difficulty: Medium (part 1 medium, part 2 medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Host:** Your first pick is right with probability $$\frac13$$. Does the host’s action change that?
+2. **Spectator:** List the equally likely cases (where the car is, which door is opened) and keep only those where a goat is shown.
+3. Compare the two situations: what information does each door opening carry?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Switching wins with |
+|---|---:|
+| 1. Knowing host | $$\frac23$$ |
+| 2. Ignorant spectator | $$\frac12$$ |
+
+#### 1. The knowing host {#fc-goat-gambit-s1}
+
+Your pick hides the car with probability $$\frac13$$. The host can always show a goat, so his action gives no information about your door. Switching wins whenever your first pick was wrong:
+
+$$
+P(\text{win by switching})=\boxed{\frac23}.
+$$
+
+#### 2. The ignorant spectator: list the cases {#fc-goat-gambit-s2}
+
+You hold door 1. The car is behind door 1, 2 or 3 (probability $$\frac13$$ each), and the spectator opens door 2 or 3 (probability $$\frac12$$ each): six equally likely cases. A goat is shown in four of them: car 1 with door 2 or 3 opened, car 2 with door 3 opened, and car 3 with door 2 opened.
+
+#### 3. The ignorant spectator: condition on a goat {#fc-goat-gambit-s3}
+
+In two of those four cases the car is behind your door, and in the other two it is behind the remaining closed door:
+
+$$
+P(\text{win by switching})=\boxed{\frac12}.
+$$
+
+#### 4. Interpret the result {#fc-goat-gambit-s4}
+
+The difference is information. The host’s choice is forced away from the car, which moves all the remaining probability onto the other closed door. The spectator’s choice is random, so seeing a goat only rules out the cases where the car was revealed, and the two closed doors stay equally likely.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="grid-collapse-probability" data-title="Grid Collapse Probability" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 50</span><span class="fc-title">Grid Collapse Probability</span></div>
+<div class="fc-question" markdown="1">
+
+16 cups stand in a $$4\times4$$ grid. When a ball lands in a cup, that cup’s whole row and column are removed. Each throw lands uniformly on one of the 16 original positions, even if that position has already been removed. What is the probability that all cups are removed in just 4 throws?
+
+Assume throws are independent; a throw landing on a removed position removes nothing.
+
+Asked at: IMC.
+
+Difficulty: Medium.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Each useful throw removes one row and one column. What must each of the 4 throws do?
+2. After $$j$$ useful throws, how many cups are left?
+3. Multiply the probabilities that each throw lands on a remaining cup.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Every throw must remove a new row and column {#fc-grid-collapse-probability-s1}
+
+Four throws can remove all 4 rows and 4 columns only if each throw lands on a cup that is still in play.
+
+#### 2. Count the remaining cups {#fc-grid-collapse-probability-s2}
+
+After $$j$$ useful throws, $$(4-j)^2$$ cups remain: 16, 9, 4, 1.
+
+#### 3. Calculate the probability {#fc-grid-collapse-probability-s3}
+
+$$
+\frac{16}{16}\cdot\frac9{16}\cdot\frac4{16}\cdot\frac1{16}=\frac{576}{65536}=\boxed{\frac9{1024}}\approx0.88\%.
+$$
+
+</div>
+</div>
+
+
 <div class="fc-card" id="hat-chaos-calculus" data-title="Hat Chaos Calculus" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 35</span><span class="fc-title">Hat Chaos Calculus</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 51</span><span class="fc-title">Hat Chaos Calculus</span></div>
 <div class="fc-question" markdown="1">
 
 $$N$$ people each leave a distinct hat in a common room. Each person then takes one hat at random. What is the probability that nobody gets their own hat back?
@@ -6700,8 +7241,58 @@ The answer converges extremely fast to $$\frac1e$$ and barely depends on $$N$$ o
 </div>
 
 
+<div class="fc-card" id="hefty-hundred-showdown" data-title="Hefty Hundred Showdown" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 52</span><span class="fc-title">Hefty Hundred Showdown</span></div>
+<div class="fc-question" markdown="1">
+
+Six weights of 101, 102, 103, 104, 105 and 106 are split at random into two groups of three, one on each side of a balance. What is the probability that the side holding the 106 weight is heavier? A second version uses weights of 201 to 206 grams; does the answer change?
+
+Assume every split into two groups of three is equally likely.
+
+Asked at: IMC.
+
+Difficulty: Medium.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. The side with 106 is decided by which two other weights join it. How many choices are there?
+2. That side is heavier when its total is more than half of the grand total. What does this require of the two other weights?
+3. What happens to the comparison if every weight is shifted by the same amount?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Count the splits {#fc-hefty-hundred-showdown-s1}
+
+The side with 106 gets two of the other five weights: $$\binom52=10$$ equally likely choices.
+
+#### 2. Find when that side is heavier {#fc-hefty-hundred-showdown-s2}
+
+The total is 621, so the side with 106 is heavier when its total exceeds 310.5, that is, when the two other weights add up to at least 205. Among pairs from 101 to 105, only $$101+102=203$$ and $$101+103=204$$ fall short.
+
+#### 3. Calculate the probability {#fc-hefty-hundred-showdown-s3}
+
+$$
+P=\frac{10-2}{10}=\boxed{\frac45}.
+$$
+
+#### 4. The 201 to 206 version {#fc-hefty-hundred-showdown-s4}
+
+Shifting every weight by 100 adds 300 to each side, so the comparison is unchanged and the answer is again $$\frac45$$.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="indicator-expectations" data-title="Indicator Expectations" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 36</span><span class="fc-title">Indicator Expectations</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 53</span><span class="fc-title">Indicator Expectations</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
@@ -6713,7 +7304,19 @@ Assume rolls are independent, and in part 2 every pairing of the 18 people is eq
 
 **Variant (SIG):** $$A$$ ones and $$B$$ zeros are arranged in a uniformly random order. A cluster is a maximal run of adjacent 1s; for example, 1, 1, 0, 1 has 2 clusters. What is the expected number of clusters?
 
-Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium).
+**Variant (Akuna Capital, Goldman Sachs, Squarepoint Capital):** 25 squares in a row are each colored black or white with equal probability. A connected component is a maximal run of one color; for example, BBWBWWWBBW has 6. What is the expected number of components?
+
+**Variant (Squarepoint Capital):** 100 cars with independent uniform random speeds are lined up in random order. A block is a place where a faster car is directly behind a slower one. What is the expected number of blocks?
+
+**Variant (Hudson River Trading):** 20 people of different, continuously distributed heights stand in a row. A person’s head is visible from the front if they are taller than everyone in front of them. What is the expected number of visible heads, to the nearest tenth?
+
+**Variant (IMC):** A bowl holds 100 noodles. Repeatedly pick two free noodle ends at random and tie them together, until no free ends remain. What is the expected number of loops, to the nearest whole number?
+
+**Variant (DRW):** $$X$$ letters are put into $$X$$ envelopes at random, one per envelope. What is the expected number of letters in the correct envelope?
+
+**Variant (Squarepoint Capital):** Let $$b(n)$$ be the expected number of days of the year on which exactly one of $$n$$ people has a birthday. Two values of $$n$$ maximize $$b(n)$$. What is their sum?
+
+Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -6727,6 +7330,7 @@ Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium).
 2. Find the probability that a single indicator equals 1. For a door, what is the chance that it is never rolled? For a couple, who is one spouse’s partner?
 3. Use linearity of expectation. Do you need the indicators to be independent?
 4. **Variant:** Count each cluster by its first 1. When does a particular 1 start a cluster?
+5. **Variants:** In each part, find one indicator per position, person, tie or day, and the probability that it equals 1. Do not worry about dependence.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -6781,12 +7385,84 @@ $$
 
 For example, 5 ones and 7 zeros give $$\frac{10}3$$, which an exhaustive count confirms.
 
+#### 7. Variants: more indicator counts {#fc-indicator-expectations-s7}
+
+**Color components.** A new component starts at square 1 and at each of the 24 later squares whose color differs from the previous one, each with probability $$\frac12$$: $$1+\frac{24}2=\boxed{13}$$.
+
+**Car blocks.** Each of the 99 adjacent pairs is a block with probability $$\frac12$$: $$\boxed{49.5}$$.
+
+**Visible heads.** Person $$k$$ is the tallest of the first $$k$$ with probability $$\frac1k$$: $$H_{20}=\sum_{k=1}^{20}\frac1k\approx\boxed{3.6}$$.
+
+**Noodle loops.** With $$k$$ noodles left there are $$2k$$ ends; after picking one end, the other end of the same noodle is chosen with probability $$\frac1{2k-1}$$, which closes a loop. So the expected number of loops is $$\sum_{k=1}^{100}\frac1{2k-1}\approx3.28$$, about $$\boxed{3}$$.
+
+**Letters.** Each letter is correct with probability $$\frac1X$$, so the expected number is $$\boxed{1}$$, for every $$X$$.
+
+**Unique birthdays.** $$b(n)=n\left(\frac{364}{365}\right)^{n-1}$$, and $$\frac{b(n+1)}{b(n)}=\frac{n+1}n\cdot\frac{364}{365}\ge1$$ exactly when $$n\le364$$. So $$b(364)=b(365)$$ is the maximum, and the sum is $$\boxed{729}$$.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="infinite-coin-toss" data-title="Infinite Coin Toss" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 54</span><span class="fc-title">Infinite Coin Toss</span></div>
+<div class="fc-question" markdown="1">
+
+A fair coin is tossed until the first heads, which comes on toss $$n$$. Answer each of the following:
+
+1. The payout is $$2^n$$. What is the fair value of the game? Answer $$-1$$ if it is infinite. (Akuna Capital, Belvedere Trading, Goldman Sachs, IMC, Squarepoint Capital)
+2. The payout is $$\min(64,2^n)$$. What is the expected payout? (Goldman Sachs)
+
+Assume tosses are independent.
+
+Difficulty: Medium (part 1 medium, part 2 easy).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. The first heads comes on toss $$n$$ with probability $$2^{-n}$$. What does each $$n$$ contribute to the expectation?
+2. **Uncapped:** Does the series converge?
+3. **Capped:** For which $$n$$ is the payout 64? Sum those terms separately.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. Uncapped payout | $$\infty$$, so $$-1$$ |
+| 2. Payout capped at 64 | $$7$$ |
+
+#### 1. The uncapped game {#fc-infinite-coin-toss-s1}
+
+Each $$n$$ contributes $$2^{-n}\cdot2^n=1$$, so
+
+$$
+\mathbb E=\sum_{n\ge1}1=\infty,\qquad\text{answer }\boxed{-1}.
+$$
+
+#### 2. The capped game {#fc-infinite-coin-toss-s2}
+
+For $$n\le6$$ the payout is $$2^n$$, contributing 1 each; for $$n\ge7$$ it is 64, contributing $$64\sum_{n\ge7}2^{-n}=64\cdot2^{-6}=1$$:
+
+$$
+\mathbb E=6+1=\boxed{7}.
+$$
+
+#### 3. Interpret the result {#fc-infinite-coin-toss-s3}
+
+This is the St. Petersburg paradox: the fair value is infinite, yet nobody would pay much to play. Any realistic cap on the payout makes the value small: each doubling of the cap adds only 1 to it.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="intersecting-lines-probability" data-title="Intersecting Lines Probability" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 37</span><span class="fc-title">Intersecting Lines Probability</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 55</span><span class="fc-title">Intersecting Lines Probability</span></div>
 <div class="fc-question" markdown="1">
 
 $$X_1,X_2,X_3,X_4$$ are independent and uniform on $$(0,1)$$. One segment joins $$X_1$$ and $$X_2$$, and another joins $$X_3$$ and $$X_4$$, both on the same line. What is the probability that the two segments intersect?
@@ -6843,14 +7519,14 @@ The segments fail to meet only when both endpoints of one segment are smaller th
 
 
 <div class="fc-card" id="lantern-bridge-dash" data-title="Lantern Bridge Dash" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 38</span><span class="fc-title">Lantern Bridge Dash</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 56</span><span class="fc-title">Lantern Bridge Dash</span></div>
 <div class="fc-question" markdown="1">
 
 David, Emma, Frank, and Grace must cross a river at night by a bridge that holds at most 2 people at a time. They have only 1 lantern, which must be carried on every crossing. A pair crosses at the pace of the slower person. David takes 10 minutes, Emma 5 minutes, Frank 2 minutes, and Grace 1 minute. What is the minimum total time for everyone to reach the other side?
 
 Assume the lantern cannot be thrown across, and each crossing takes the time of the slowest person on it.
 
-Asked at: Jane Street, SIG.
+Asked at: Jane Street, SIG, Belvedere Trading.
 Difficulty: Medium.
 
 </div>
@@ -6921,14 +7597,14 @@ The key idea is to pay for the two slow walkers only once, by sending them toget
 
 
 <div class="fc-card" id="letter-blitz-strategy" data-title="Letter Blitz Strategy" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 39</span><span class="fc-title">Letter Blitz Strategy</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 57</span><span class="fc-title">Letter Blitz Strategy</span></div>
 <div class="fc-question" markdown="1">
 
 You start with no letters. Each second you can do one action: type one letter, copy all the letters written so far, or paste the copied block. What is the fewest number of seconds needed to have at least 200 letters?
 
 Assume copying replaces the clipboard, pasting adds the whole clipboard, and the clipboard starts empty.
 
-Asked at: SIG.
+Asked at: SIG, Akuna Capital.
 
 Difficulty: Medium.
 
@@ -6982,15 +7658,17 @@ This is the “keyboard” or “copy-paste” problem: the best plan types a fe
 
 
 <div class="fc-card" id="light-isolation-puzzle" data-title="Light Isolation Puzzle" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 40</span><span class="fc-title">Light Isolation Puzzle</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 58</span><span class="fc-title">Light Isolation Puzzle</span></div>
 <div class="fc-question" markdown="1">
 
 A $$3\times3$$ grid of lamps has each lamp lit independently with probability $$\frac12$$. What is the probability that no two neighboring lamps (lamps in cells that share a side) are both lit?
 
 Assume lamps are independent, and diagonal neighbors do not count as neighbors.
 
-Asked at: Jane Street.
-Difficulty: Medium.
+**Variant (Five Rings):** A fair coin is tossed $$n$$ times, and no two heads appear in a row. Let $$p(n)$$ be the probability that the first toss was heads. Find $$p(10)$$.
+
+Asked at: Jane Street, Five Rings.
+Difficulty: Medium (main question medium, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -7003,6 +7681,7 @@ Difficulty: Medium.
 1. All $$2^9$$ patterns are equally likely, so the task is to count the valid patterns.
 2. Work row by row. List the patterns of a single row of 3 lamps with no two adjacent lamps lit.
 3. Two consecutive rows are compatible if no column has a lit lamp in both. Count compatible choices for each possible middle row.
+4. **Variants:** Count sequences with no two adjacent heads, like rows with no two adjacent lit lamps. Which Fibonacci numbers appear?
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -7056,19 +7735,77 @@ $$
 
 Each grid has 12 neighboring pairs, and each pair is lit together with probability $$\frac14$$. Requiring all 12 pairs to avoid that is restrictive, so only about one pattern in eight qualifies. The row-by-row method (a transfer-matrix count) extends to larger grids, where listing patterns directly becomes impossible.
 
+#### 7. Variant: no two heads in a row {#fc-light-isolation-puzzle-s7}
+
+Sequences of length $$n$$ with no “HH” number $$F_{n+2}$$ (Fibonacci, $$F_1=F_2=1$$). Those starting with H must continue with T, then any valid sequence of length $$n-2$$: $$F_n$$ of them. So
+
+$$
+p(n)=\frac{F_n}{F_{n+2}},\qquad p(10)=\boxed{\frac{55}{144}}.
+$$
+
+</div>
+</div>
+
+
+<div class="fc-card" id="light-shift-chance" data-title="Light Shift Chance" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 59</span><span class="fc-title">Light Shift Chance</span></div>
+<div class="fc-question" markdown="1">
+
+A traffic light cycles green (40 seconds), yellow (4 seconds), red (40 seconds), and back to green. What is the probability that the light changes color during a 4-second interval?
+
+Assume the interval starts at a uniformly random time in the cycle.
+
+Asked at: Transmarket Group.
+
+Difficulty: Medium.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. How long is one full cycle, and how many color changes does it contain?
+2. A 4-second interval contains a change if it starts within 4 seconds before a change. How much of the cycle is that?
+3. Check that no 4-second interval can contain two changes.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Describe the cycle {#fc-light-shift-chance-s1}
+
+The cycle lasts $$40+4+40=84$$ seconds and has 3 changes: green to yellow, yellow to red, red to green.
+
+#### 2. Measure the favorable start times {#fc-light-shift-chance-s2}
+
+An interval contains a given change exactly when it starts in the 4 seconds before it. The three 4-second windows do not overlap, since the changes are at least 4 seconds apart, so they cover $$3\times4=12$$ seconds.
+
+#### 3. Calculate the probability {#fc-light-shift-chance-s3}
+
+$$
+P=\frac{12}{84}=\boxed{\frac17}.
+$$
+
+#### 4. Interpret the result {#fc-light-shift-chance-s4}
+
+The short yellow phase does not change the count: every change, wherever it is, adds a 4-second window. (An interval starting exactly at the start of yellow touches two changes only at its endpoints, which has probability 0.)
+
 </div>
 </div>
 
 
 <div class="fc-card" id="line-division-puzzle" data-title="Line Division Puzzle" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 41</span><span class="fc-title">Line Division Puzzle</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 60</span><span class="fc-title">Line Division Puzzle</span></div>
 <div class="fc-question" markdown="1">
 
 What is the greatest number of regions into which 10 straight lines, no two parallel, can divide a plane? For example, one line divides the plane into 2 regions.
 
 Assume the maximum is reached by lines in general position: no two parallel and no three through a common point.
 
-Asked at: Jane Street.
+Asked at: Jane Street, Five Rings.
 Difficulty: Medium.
 
 </div>
@@ -7130,7 +7867,7 @@ The maximum also needs **no three lines through one point**. If three lines meet
 
 
 <div class="fc-card" id="logarithmic-wonderland" data-title="Logarithmic Wonderland" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 42</span><span class="fc-title">Logarithmic Wonderland</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 61</span><span class="fc-title">Logarithmic Wonderland</span></div>
 <div class="fc-question" markdown="1">
 
 Suppose $$\ln X\sim N(0,1)$$. Determine $$\ln(\mathbb E X)$$.
@@ -7188,8 +7925,58 @@ $$\mathbb E[\ln X]=\mathbb E[Z]=0$$, but the logarithm of an average is not the 
 </div>
 
 
+<div class="fc-card" id="marble-mirage" data-title="Marble Mirage" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 62</span><span class="fc-title">Marble Mirage</span></div>
+<div class="fc-question" markdown="1">
+
+You must split 50 red and 50 blue marbles between two drawers, with no drawer empty. A drawer is then chosen at random and a marble is drawn from it. How should you arrange the marbles to maximize the chance of drawing red, and what is that chance?
+
+Assume each drawer is chosen with probability $$\frac12$$ and each marble in it is equally likely.
+
+Asked at: Squarepoint Capital.
+
+Difficulty: Medium.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Each drawer contributes half of the total probability. Which drawer can you make a guaranteed red?
+2. What is the cheapest way to do that?
+3. Put everything else in the other drawer and compute.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Make one drawer a sure win {#fc-marble-mirage-s1}
+
+A drawer containing a single red marble gives red with probability 1, and it uses as few red marbles as possible.
+
+#### 2. Put the rest in the other drawer {#fc-marble-mirage-s2}
+
+The other drawer holds 49 red and 50 blue marbles, giving red with probability $$\frac{49}{99}$$.
+
+#### 3. Calculate the probability {#fc-marble-mirage-s3}
+
+$$
+P(\text{red})=\frac12\cdot1+\frac12\cdot\frac{49}{99}=\boxed{\frac{74}{99}}\approx74.7\%.
+$$
+
+#### 4. Why this is best {#fc-marble-mirage-s4}
+
+Whatever the split, each drawer adds half its red fraction. One drawer can reach red fraction 1 only by holding red marbles alone, and holding more than one red there only lowers the other drawer’s fraction. So the single red marble is optimal, much better than an even split, which gives $$\frac12$$.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="matching-count-odds" data-title="Matching Count Odds" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 43</span><span class="fc-title">Matching Count Odds</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 63</span><span class="fc-title">Matching Count Odds</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
@@ -7267,7 +8054,7 @@ A sum of products of binomial coefficients often collapses to a single one once 
 
 
 <div class="fc-card" id="max-stone-product" data-title="Max Stone Product" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 44</span><span class="fc-title">Max Stone Product</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 64</span><span class="fc-title">Max Stone Product</span></div>
 <div class="fc-question" markdown="1">
 
 Suppose you have 20 stones, and you can place these stones into groups of any size. For example, if you form 10 groups of size 2, the score is the product of the group sizes, namely $$2^{10}$$. Determine the maximum possible score by choosing the optimal grouping.
@@ -7405,16 +8192,18 @@ The two stacks of 2 could equally be one stack of 4. Either way, the remainder o
 
 
 <div class="fc-card" id="odd-first-charm" data-title="Odd First Charm" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 45</span><span class="fc-title">Odd First Charm</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 65</span><span class="fc-title">Odd First Charm</span></div>
 <div class="fc-question" markdown="1">
 
 You roll a fair six-sided die repeatedly. What is the probability that all of the odd numbers 1, 3 and 5 appear before any even number?
 
 Assume rolls are independent.
 
-Asked at: SIG.
+**Variant (IMC):** A die is rolled until the first odd number. What is the probability that 2, 4 and 6 have all appeared before it?
 
-Difficulty: Medium.
+Asked at: SIG, IMC.
+
+Difficulty: Medium (main question medium, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -7427,6 +8216,7 @@ Difficulty: Medium.
 1. Repeated faces do not change anything. Think about the order in which the six faces make their **first** appearance.
 2. Is every order of first appearances equally likely?
 3. In how many of those orders do the three odd faces come first?
+4. **Variants:** This is the mirror image of the main question: evens must fill the first three places in the order of first appearances.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -7454,19 +8244,23 @@ The first new face is odd with probability $$\frac36$$; then the next new face i
 
 Ignoring repeats turns an infinite process into a question about one random ordering. It is the same as asking that, in a shuffled list of three odd and three even cards, the odd cards come first.
 
+#### 5. Variant: evens before the first odd {#fc-odd-first-charm-s5}
+
+By the same first-appearance argument, the three even faces must come first: $$\frac{3!\,3!}{6!}=\boxed{\frac1{20}}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="orb-forecast-challenge" data-title="Orb Forecast Challenge" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 46</span><span class="fc-title">Orb Forecast Challenge</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 66</span><span class="fc-title">Orb Forecast Challenge</span></div>
 <div class="fc-question" markdown="1">
 
 A bag holds 4 orbs: 2 blue and 2 red. You draw them one at a time without replacement. Before each draw, you predict the color of the next orb, and you earn one dollar for each correct prediction. What is the expected value of your winnings under the best strategy?
 
 Assume each remaining orb is equally likely to be drawn next, and you see each orb’s color after it is drawn.
 
-Asked at: Jane Street.
+Asked at: Jane Street, Five Rings.
 Difficulty: Medium.
 
 </div>
@@ -7540,7 +8334,7 @@ Guessing at random would earn 2 on average, since each prediction is right with 
 
 
 <div class="fc-card" id="orbital-reunion" data-title="Orbital Reunion" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 47</span><span class="fc-title">Orbital Reunion</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 67</span><span class="fc-title">Orbital Reunion</span></div>
 <div class="fc-question" markdown="1">
 
 Three planets orbit a star in the same direction and in the same plane. The first completes an orbit every 40 years, the second every 60 years, and the third every 90 years. The three planets are currently in a straight line with the star. After how many years will all three next be aligned with the star again?
@@ -7625,7 +8419,7 @@ If “aligned” also allows planets on opposite sides of the star, two planets 
 
 
 <div class="fc-card" id="ordered-triple-comparison" data-title="Ordered Triple Comparison" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 48</span><span class="fc-title">Ordered Triple Comparison</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 68</span><span class="fc-title">Ordered Triple Comparison</span></div>
 <div class="fc-question" markdown="1">
 
 Two players A and B play a game. Player A randomly chooses 3 distinct integers from 1 to 9 and then arranges them in descending order to form an ordered triple. Player B does the same with 3 distinct integers chosen from 1 to 8. Determine the probability that the ordered triple produced by player A is strictly larger than that produced by player B. Solve this problem by hand.
@@ -7756,7 +8550,7 @@ $$
 
 
 <div class="fc-card" id="painted-cube-puzzles" data-title="Painted Cube Puzzles" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 49</span><span class="fc-title">Painted Cube Puzzles</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 69</span><span class="fc-title">Painted Cube Puzzles</span></div>
 <div class="fc-question" markdown="1">
 
 A large cube has its outer surface painted and is cut into unit cubes. Answer each of the following:
@@ -7770,7 +8564,7 @@ A large cube has its outer surface painted and is cut into unit cubes. Answer ea
 
 Assume every unit cube is equally likely to be picked, a roll shows each face with probability $$\frac16$$, and in part 1 each face is equally likely to be the one left unseen.
 
-**Variant (SIG):** A random unit cube is taken from a painted $$10\times10\times10$$ cube. What is the expected number of painted faces on it? Answer the same question for a painted $$10\times20\times30$$ box cut into 6000 unit cubes.
+**Variant (SIG, Five Rings, Hudson River Trading):** A random unit cube is taken from a painted $$10\times10\times10$$ cube. What is the expected number of painted faces on it? Answer the same question for a painted $$10\times20\times30$$ box cut into 6000 unit cubes.
 
 Difficulty: Medium (part 1 medium, part 2 easy, part 3 easy, part 4 medium, part 5 easy, part 6 easy, SIG variant easy).
 
@@ -7864,8 +8658,64 @@ $$
 </div>
 
 
+<div class="fc-card" id="paradox-puzzle-parade" data-title="Paradox Puzzle Parade" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 70</span><span class="fc-title">Paradox Puzzle Parade</span></div>
+<div class="fc-question" markdown="1">
+
+There are 100 statements. Statement 1 says “at most 0 of these statements are true”, statement 2 says “at most 1 of these statements are true”, and so on, up to statement 100, which says “at most 99 of these statements are true”. Which statements are true, and how many?
+
+Assume each statement is either true or false, consistently.
+
+Asked at: Squarepoint Capital.
+
+Difficulty: Medium.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Let $$k$$ be the number of true statements. When is statement $$i$$ true?
+2. Count the true statements in terms of $$k$$.
+3. Set that count equal to $$k$$.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. When is statement i true? {#fc-paradox-puzzle-parade-s1}
+
+Statement $$i$$ says “at most $$i-1$$ statements are true”, so it is true exactly when $$k\le i-1$$, that is, $$i\ge k+1$$.
+
+#### 2. Count the true statements {#fc-paradox-puzzle-parade-s2}
+
+The true statements are $$k+1,\ldots,100$$: there are $$100-k$$ of them.
+
+#### 3. Solve for consistency {#fc-paradox-puzzle-parade-s3}
+
+$$
+100-k=k\quad\Longrightarrow\quad k=50.
+$$
+
+So statements 51 to 100 are true and 1 to 50 are false:
+
+$$
+\boxed{50\text{ true statements: numbers 51 to 100}}.
+$$
+
+#### 4. Check {#fc-paradox-puzzle-parade-s4}
+
+With 50 true statements, statement 51 (“at most 50”) is true and statement 50 (“at most 49”) is false, as claimed.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="parity-dance" data-title="Parity Dance" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 50</span><span class="fc-title">Parity Dance</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 71</span><span class="fc-title">Parity Dance</span></div>
 <div class="fc-question" markdown="1">
 
 Start with the numbers 1 to 50. At each step, remove any two numbers and put back their absolute difference. Continue until one number remains. Is the final number odd or even?
@@ -7921,19 +8771,31 @@ The choices at each step change the final value but not its parity. Invariants l
 
 
 <div class="fc-card" id="pattern-waiting-times" data-title="Pattern Waiting Times" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 51</span><span class="fc-title">Pattern Waiting Times</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 72</span><span class="fc-title">Pattern Waiting Times</span></div>
 <div class="fc-question" markdown="1">
 
 A fair six-sided die is rolled repeatedly. On average, how many rolls are needed to see each pattern?
 
-1. Two 6s in a row. (Citadel)
+1. Two 6s in a row. (Citadel, Belvedere Trading)
 2. A 5 immediately followed by a 6. (Optiver)
 
 Assume rolls are independent, and the count includes the roll that completes the pattern.
 
-**Variant (SIG):** A fair coin is flipped repeatedly. You win if HTH appears before HHT; otherwise your companion wins. What is the probability that your companion wins?
+**Variant (SIG, Akuna Capital, Worldquant):** A fair coin is flipped repeatedly. You win if HTH appears before HHT; otherwise your companion wins. What is the probability that your companion wins?
 
-Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium).
+**Variant (Goldman Sachs):** A fair coin is flipped until $$n$$ consecutive flips are all heads or all tails. What is the expected number of flips?
+
+**Variant (Akuna Capital):** How many flips of a fair coin are needed on average to see two heads in a row?
+
+**Variant (IMC, Worldquant):** How many flips are needed on average to see three heads in a row?
+
+**Variant (Goldman Sachs):** How many flips are needed on average to see five heads in a row?
+
+**Variant (Two Sigma):** A die is rolled until a chosen pair of numbers appears consecutively, and you are paid the number of rolls. Should you choose 4 then 5 (option 1), 4 then 4 (option 2), or does it not matter (option 3)?
+
+**Variant (IMC):** A coin is flipped until two heads or two tails appear in a row. What is the probability that the number of flips is even?
+
+Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -7947,6 +8809,7 @@ Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium).
 2. From the “first symbol just rolled” state, what does each possible roll do? In particular, what happens if the next roll is the first symbol again?
 3. Write equations for the expected remaining rolls from each state and solve.
 4. **Variant:** Once two heads in a row have appeared, can HTH still come first? Track the states “just saw H” and “just saw HT”.
+5. **Variants:** For $$k$$ heads in a row, each extra head doubles the wait plus a little. For “any $$n$$ in a row”, after the first flip every flip either extends or restarts the run.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -8005,19 +8868,116 @@ $$
 
 Chased alone, HHT takes 8 flips on average and HTH takes 10, because HTH overlaps with itself. But a race is decided by how the two patterns overlap with **each other**, not by their separate waiting times: in some races, the pattern with the longer waiting time is the favorite.
 
+#### 7. Variants: runs of heads {#fc-pattern-waiting-times-s7}
+
+**$$k$$ heads in a row.** The same state argument as part 1 gives $$2^{k+1}-2$$: $$\boxed{6}$$ for HH, $$\boxed{14}$$ for HHH, $$\boxed{62}$$ for five heads.
+
+**$$n$$ of the same side.** After the first flip, each flip matches the previous one with probability $$\frac12$$, which is like waiting for $$n-1$$ “matches” in a row: $$1+(2^n-2)=\boxed{2^n-1}$$.
+
+**Die patterns.** 4-then-5 takes 36 rolls on average and 4-then-4 takes 42, as in parts 1 and 2. Since the reward is the number of rolls, choose option $$\boxed{2}$$.
+
+**Even number of flips.** The game ends on flip $$k\ge2$$ with probability $$\left(\frac12\right)^{k-1}$$, so $$P(\text{even})=\frac12+\frac18+\cdots=\boxed{\frac23}$$.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="pigeonhole-guarantees" data-title="Pigeonhole Guarantees" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 73</span><span class="fc-title">Pigeonhole Guarantees</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following:
+
+1. What is the smallest number of people that guarantees five of them share a birth month? (Jane Street)
+2. What is the smallest number of people that guarantees two of them share a birth month? (Jane Street)
+3. A drawer holds 2 black, 4 blue and 5 gray socks. Picking without looking, what is the smallest number of socks that guarantees a matching pair? (Jane Street, Transmarket Group)
+
+Assume the answer must work for every possible outcome, not just on average.
+
+A related note, Sock Pair Puzzle, asks for the probability that two random socks match instead.
+
+**Variant (Akuna Capital):** Each pair of six cities is joined by one of two kinds of transport. Show that some three cities are all joined by the same kind.
+
+Difficulty: Medium (part 1 easy, part 2 easy, part 3 easy, new-firm variants medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Sort the people or socks into groups: months or colors. How many groups are there?
+2. Find the largest number that can still avoid the condition: how many can each group hold without triggering it?
+3. One more than that number forces the condition. This is the pigeonhole principle.
+4. **Variants:** Pick one city. By pigeonhole, at least 3 of its 5 links have the same kind. Look at the links among those 3 cities.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. Five sharing a month | $$49$$ |
+| 2. Two sharing a month | $$13$$ |
+| 3. A matching pair of socks | $$4$$ |
+
+#### 1. Reminder: the pigeonhole principle {#fc-pigeonhole-guarantees-s1}
+
+If more than $$g(k-1)$$ items are placed into $$g$$ groups, some group contains at least $$k$$ items. So the smallest number that guarantees $$k$$ in one group is
+
+$$
+\boxed{g(k-1)+1}.
+$$
+
+#### 2. Five people in one month {#fc-pigeonhole-guarantees-s2}
+
+With 12 months, 48 people can be spread four per month without five sharing. One more forces it:
+
+$$
+12\times4+1=\boxed{49}.
+$$
+
+#### 3. Two people in one month {#fc-pigeonhole-guarantees-s3}
+
+Twelve people can have different birth months, so 12 is not enough:
+
+$$
+12\times1+1=\boxed{13}.
+$$
+
+#### 4. A matching pair of socks {#fc-pigeonhole-guarantees-s4}
+
+There are 3 colors. One sock of each color avoids a pair, so 3 is not enough:
+
+$$
+3\times1+1=\boxed{4}.
+$$
+
+The numbers of socks of each color do not matter, as long as every color has at least two.
+
+#### 5. Interpret the result {#fc-pigeonhole-guarantees-s5}
+
+These are guarantees, not probabilities. Two random people share a birth month fairly often, but only 13 people make it certain. The worst case is always to spread the items as evenly as possible.
+
+#### 6. Variant: three cities {#fc-pigeonhole-guarantees-s6}
+
+City $$A$$ has 5 links, so at least 3 share a kind, say kind 1, to cities $$B$$, $$C$$, $$D$$. If any link among $$B$$, $$C$$, $$D$$ is kind 1, it forms a kind-1 triangle with $$A$$. Otherwise all three links among $$B$$, $$C$$, $$D$$ are kind 2, a kind-2 triangle. Either way, $$\boxed{\text{a one-kind triangle exists}}$$. (Five cities are not enough, so 6 is the smallest number that works.)
+
 </div>
 </div>
 
 
 <div class="fc-card" id="poison-puzzle" data-title="Poison Puzzle" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 52</span><span class="fc-title">Poison Puzzle</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 74</span><span class="fc-title">Poison Puzzle</span></div>
 <div class="fc-question" markdown="1">
 
 A king has 8 barrels of wine, one of which is poisoned. Anyone who drinks any amount from the poisoned barrel dies exactly 1 month later. Three servants are willing to taste the wine. What is the least number of months needed to identify the poisoned barrel?
 
 Assume each servant can taste from any number of barrels at the start, and you learn only who dies.
 
-Asked at: Jane Street.
+Asked at: Jane Street, Five Rings, Goldman Sachs, Two Sigma.
 Difficulty: Medium.
 
 </div>
@@ -8078,19 +9038,155 @@ Each servant provides one yes-or-no answer, one binary digit. Three digits disti
 </div>
 
 
+<div class="fc-card" id="random-ant-trek" data-title="Random Ant Trek" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 75</span><span class="fc-title">Random Ant Trek</span></div>
+<div class="fc-question" markdown="1">
+
+An ant walks along the edges of a cube, choosing one of the three edges at its current corner uniformly at random at every step. Answer each of the following:
+
+1. Starting at a corner, what is the expected number of steps to reach the opposite corner? (Worldquant)
+2. What is the expected number of steps to return to the starting corner? (Worldquant)
+
+Assume steps are independent.
+
+Difficulty: Medium (part 1 medium, part 2 medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Distance states:** Group corners by their distance (0 to 3 edges) from the start. From each distance, where can one step take you?
+2. **To the opposite corner:** Write equations for the expected steps from distances 0, 1 and 2.
+3. **Return time:** For a random walk on a regular graph, the long-run time spent at each corner is equal. The expected return time is the reciprocal of that fraction.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. To the opposite corner | $$10$$ |
+| 2. Back to the start | $$8$$ |
+
+#### 1. Distance equations {#fc-random-ant-trek-s1}
+
+Let $$E_k$$ be the expected steps to the opposite corner from distance $$k$$. From 0 every step goes to distance 1; from 1, one edge goes back and two go forward; from 2, two edges go back and one finishes:
+
+$$
+E_0=1+E_1,\qquad E_1=1+\tfrac13E_0+\tfrac23E_2,\qquad E_2=1+\tfrac23E_1.
+$$
+
+#### 2. Solve part 1 {#fc-random-ant-trek-s2}
+
+Substituting gives $$E_1=9$$, $$E_2=7$$ and $$E_0=\boxed{10}$$.
+
+#### 3. Solve part 2 {#fc-random-ant-trek-s3}
+
+The cube’s graph is regular, so in the long run the ant spends a fraction $$\frac18$$ of its steps at each corner. The expected return time to a corner is the reciprocal: $$\boxed{8}$$.
+
+#### 4. Interpret the result {#fc-random-ant-trek-s4}
+
+Reaching the far corner takes longer than returning home, because the walk keeps drifting back toward the middle distances, while returning benefits from the start being one of only eight equally visited corners.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="regression-sum-magic" data-title="Regression Sum Magic" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 76</span><span class="fc-title">Regression Sum Magic</span></div>
+<div class="fc-question" markdown="1">
+
+Random variables $$X$$ and $$Y$$ have $$\mathbb E[X]=6$$, $$\operatorname{Var}(X)=2$$, $$\mathbb E[Y]=8$$, $$\operatorname{Var}(Y)=10$$ and $$\operatorname{Cov}(X,Y)=0$$. Fit the simple linear regression $$Y=aX+b$$ by least squares. Find $$a+b$$.
+
+Assume the population (theoretical) least-squares line, which minimizes $$\mathbb E[(Y-aX-b)^2]$$.
+
+**Variant (Squarepoint Capital):** Fit $$y=\beta_0+\beta_1x$$ by least squares to $$(-2,0),(-1,0),(0,1),(1,1),(2,3)$$. What is $$\beta_0+\beta_1$$, and what is the usual unbiased estimate of the error variance $$\sigma^2$$? (Two Squarepoint questions ask for these.)
+
+**Variant (Belvedere Trading):** Find the least-squares line through $$(0,4)$$, $$(2,4)$$ and $$(2,6)$$.
+
+Asked at: Optiver, Squarepoint Capital, Belvedere Trading.
+Difficulty: Medium (main question easy, new-firm variants medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Recall the formulas for the least-squares slope and intercept in terms of means, variance and covariance.
+2. What is the slope when the covariance is zero?
+3. The fitted line always passes through the point of means. Use this to find $$b$$.
+4. **Variants:** Use $$\beta_1=\frac{\sum(x-\bar x)(y-\bar y)}{\sum(x-\bar x)^2}$$ and $$\beta_0=\bar y-\beta_1\bar x$$. The unbiased error variance divides the residual sum of squares by $$n-2$$.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Reminder: the least-squares line {#fc-regression-sum-magic-s1}
+
+Minimizing $$\mathbb E[(Y-aX-b)^2]$$ gives
+
+$$
+\boxed{a=\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)},\qquad b=\mathbb E[Y]-a\,\mathbb E[X]}.
+$$
+
+#### 2. Compute the slope {#fc-regression-sum-magic-s2}
+
+$$
+a=\frac02=0.
+$$
+
+#### 3. Compute the intercept {#fc-regression-sum-magic-s3}
+
+$$
+b=8-0\times6=8.
+$$
+
+#### 4. State the answer {#fc-regression-sum-magic-s4}
+
+$$
+a+b=\boxed{8}.
+$$
+
+#### 5. Interpret the result {#fc-regression-sum-magic-s5}
+
+With zero covariance, $$X$$ carries no linear information about $$Y$$, so the best linear prediction of $$Y$$ is just its mean, 8. The variances of $$X$$ and $$Y$$ do not enter the answer at all; they are there to distract.
+
+#### 6. Variants: fitting lines to data {#fc-regression-sum-magic-s6}
+
+**Five points.** $$\bar x=0$$, $$\bar y=1$$, $$\sum x(y-\bar y)=7$$ and $$\sum x^2=10$$, so $$\beta_1=0.7$$ and $$\beta_0=1$$: $$\beta_0+\beta_1=\boxed{1.7}$$. The residuals $$0.4,-0.3,0,-0.7,0.6$$ have squares adding to 1.1, so $$\hat\sigma^2=\frac{1.1}{5-2}=\boxed{\frac{11}{30}}\approx0.37$$.
+
+**Three points.** $$\bar x=\frac43$$, $$\bar y=\frac{14}3$$, slope $$\frac{4/3}{8/3}=\frac12$$, intercept $$\frac{14}3-\frac12\cdot\frac43=4$$: $$\boxed{y=4+\frac x2}$$. The line passes through $$(0,4)$$ and the midpoint $$(2,5)$$ of the two points at $$x=2$$, as it must.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="rejection-sampling-tricks" data-title="Rejection Sampling Tricks" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 53</span><span class="fc-title">Rejection Sampling Tricks</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 77</span><span class="fc-title">Rejection Sampling Tricks</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
 
 1. Using two standard six-sided dice, how can you generate one of 15 equally likely outcomes? (Jane Street)
 2. Using only a fair six-sided die, generate a uniform integer from 1 to 10 by turning rolls into binary digits, accepting the number if it is in range and otherwise repeating. Why is every outcome equally likely, and how many rolls does it take on average? (Jane Street)
-3. To simulate an event of probability $$\frac13$$, toss a fair coin twice: HH means the event happens, HT or TH means it does not, and TT means start over. What is the expected number of tosses? (Optiver)
+3. To simulate an event of probability $$\frac13$$, toss a fair coin twice: HH means the event happens, HT or TH means it does not, and TT means start over. What is the expected number of tosses? (Optiver, Akuna Capital, Goldman Sachs, Worldquant)
 
 Assume all rolls and tosses are independent, and you may repeat as often as needed.
 
-Difficulty: Medium (part 1 medium, part 2 medium, part 3 easy).
+**Variant (Akuna Capital):** Using only fair coin flips, how can you simulate an event with probability $$\frac25$$?
+
+**Variant (Akuna Capital):** How can you generate a uniformly random point inside an equilateral triangle without rejection sampling?
+
+**Variant (Squarepoint Capital):** Numbers 1 to 100 arrive one at a time in random order. After each one, a stored value $$X$$ must be uniformly distributed over the numbers seen so far. Give an algorithm and prove it works.
+
+Difficulty: Medium (part 1 medium, part 2 medium, part 3 easy, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -8104,6 +9200,7 @@ Difficulty: Medium (part 1 medium, part 2 medium, part 3 easy).
 2. **Uniformity:** Given acceptance, every accepted value has the same probability. Why?
 3. **Bits from a die:** Which property of a roll is a fair 0 or 1? How many bits cover 10 values?
 4. **Cost:** The number of attempts is geometric. Multiply its mean by the cost of one attempt.
+5. **Variants:** For $$\frac25$$, find a uniform choice among a set whose size is a multiple of 5. For the triangle, start from a parallelogram. For the stream, decide whether the $$n$$th number replaces the stored one.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -8145,18 +9242,97 @@ $$
 
 Rejection sampling buys exact probabilities with extra randomness. The waste is the rejected fraction, so good methods accept as large a share of each attempt as possible, and use as much of each roll’s information as possible.
 
+#### 6. Variants: three more sampling tricks {#fc-rejection-sampling-tricks-s6}
+
+**Probability $$\frac25$$.** Flip 3 coins for 8 equally likely outcomes. Call 2 of them “yes”, 3 “no”, and flip again on the other 3. Given a decision, $$P(\text{yes})=\frac25$$.
+
+**Point in a triangle.** With vertices $$A$$, $$B$$, $$C$$, draw $$u,v$$ uniform on $$(0,1)$$. If $$u+v>1$$, replace them by $$1-u$$ and $$1-v$$; this folds the parallelogram onto the triangle, keeping the density uniform. Output $$A+u(B-A)+v(C-A)$$.
+
+**Reservoir sampling.** Store the first number. When the $$n$$th number arrives, replace the stored value with probability $$\frac1n$$. By induction, before step $$n$$ each earlier number is stored with probability $$\frac1{n-1}$$; it survives step $$n$$ with probability $$1-\frac1n$$, giving $$\frac1{n-1}\cdot\frac{n-1}n=\frac1n$$, and the new number is stored with probability $$\frac1n$$ too.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="remainder-riddles" data-title="Remainder Riddles" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 78</span><span class="fc-title">Remainder Riddles</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following:
+
+1. Find the smallest positive integer that leaves remainder $$n$$ when divided by $$n+1$$, for every $$n$$ from 1 to 9. (Two Sigma)
+2. Find the remainder of $$11^{2360}$$ divided by 50. (Belvedere Trading)
+3. Find $$15^{2021}\bmod17$$. (Belvedere Trading)
+4. For how many integers $$100\le k\le400$$ is $$k^k$$ a perfect square? (Worldquant)
+5. The integers $$a$$, $$a+k$$ and $$a+2k$$ have a prime product. Find $$a^2+k^2$$. (Belvedere Trading)
+6. Find the smallest positive integer ending in 4 such that moving the 4 to the front multiplies the number by 4. (Worldquant)
+
+Assume in part 5 that $$k>0$$, so the three integers increase.
+
+Difficulty: Medium (part 1 easy, part 2 medium, part 3 medium, part 4 medium, part 5 medium, part 6 medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Remainder $$n$$ mod $$n+1$$:** that means the number plus 1 is divisible by every $$n+1$$.
+2. **Powers mod $$m$$:** find a small power that equals 1 modulo $$m$$, then reduce the exponent.
+3. **Perfect squares:** $$k^k$$ is a square if $$k$$ is even, or if $$k$$ itself is a square.
+4. **Prime product:** two of the three factors must be $$\pm1$$. **Moving digits:** write the number as $$10m+4$$ and set up the equation.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. Remainders | $$2519$$ |
+| 2. $$11^{2360}\bmod50$$ | $$1$$ |
+| 3. $$15^{2021}\bmod17$$ | $$2$$ |
+| 4. Square $$k^k$$ | $$156$$ |
+| 5. $$a^2+k^2$$ | $$13$$ |
+| 6. Ending in 4 | $$102564$$ |
+
+#### 1. Remainders {#fc-remainder-riddles-s1}
+
+The number plus 1 is divisible by 2 to 10, so it is a multiple of $$\operatorname{lcm}(2,\ldots,10)=2520$$: the answer is $$\boxed{2519}$$.
+
+#### 2. A power mod 50 {#fc-remainder-riddles-s2}
+
+$$11^5=161051\equiv1\pmod{50}$$, and $$2360$$ is a multiple of 5, so $$11^{2360}\equiv\boxed{1}$$.
+
+#### 3. A power mod 17 {#fc-remainder-riddles-s3}
+
+$$15\equiv-2$$, and $$2^8\equiv1\pmod{17}$$. Since $$2021=8\cdot252+5$$, $$15^{2021}\equiv-2^5=-32\equiv\boxed{2}$$.
+
+#### 4. Square powers {#fc-remainder-riddles-s4}
+
+$$k^k$$ is a square when $$k$$ is even (151 values from 100 to 400) or when $$k$$ is an odd square ($$121,169,225,289,361$$): $$\boxed{156}$$.
+
+#### 5. A prime product {#fc-remainder-riddles-s5}
+
+For a prime product, two factors are $$\pm1$$ and the product is positive. With $$k>0$$, the only option is $$-3,-1,1$$, so $$a=-3$$, $$k=2$$ and $$a^2+k^2=\boxed{13}$$. (If $$k<0$$ were allowed, $$1,-1,-3$$ would give 5.)
+
+#### 6. Moving the last digit {#fc-remainder-riddles-s6}
+
+For a number $$10m+4$$ where $$m$$ has $$d$$ digits, moving the 4 to the front gives $$4\cdot10^d+m=4(10m+4)$$, so $$m=\frac{4\cdot10^d-16}{39}$$. The smallest $$d$$ that makes this an integer is $$d=5$$, giving $$m=10256$$ and the number $$\boxed{102564}$$; indeed $$410256=4\times102564$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="reroll-or-keep" data-title="Reroll Or Keep" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 54</span><span class="fc-title">Reroll Or Keep</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 79</span><span class="fc-title">Reroll Or Keep</span></div>
 <div class="fc-question" markdown="1">
 
 In each game you see a roll and then decide whether to keep it or roll again. Find the expected payout under the best strategy:
 
-1. A six-sided die pays its value. You may reroll once, and must keep the second result. (Jane Street, Citadel, Optiver, SIG)
-2. As in part 1, but you may reroll up to twice; a third roll, if taken, must be kept. (Optiver, SIG)
+1. A six-sided die pays its value. You may reroll once, and must keep the second result. (Jane Street, Citadel, Optiver, SIG, Akuna Capital, Belvedere Trading, DRW, Goldman Sachs, Hudson River Trading, Transmarket Group)
+2. As in part 1, but you may reroll up to twice; a third roll, if taken, must be kept. (Optiver, SIG, Akuna Capital, Belvedere Trading, DRW, Goldman Sachs, Hudson River Trading, Transmarket Group)
 3. A 100-sided die pays its value. You may pay 1 to reroll once and must keep the second result. (Jane Street)
 4. A six-sided die pays the face value if it is odd and double the face value if it is even. You may reroll once. (Citadel)
 5. Two six-sided dice pay the product of their values. You may pay 4 to reroll both once. (Citadel)
@@ -8254,8 +9430,148 @@ Every part is the same comparison: what you hold against what you expect from co
 </div>
 
 
+<div class="fc-card" id="ring-roulette" data-title="Ring Roulette" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 80</span><span class="fc-title">Ring Roulette</span></div>
+<div class="fc-question" markdown="1">
+
+A dartboard consists of circles of radius 1, 2 and 3, and darts land uniformly on the board. Answer each of the following:
+
+1. What is the probability that a dart lands in the middle ring, between radius 1 and 2? (Belvedere Trading)
+2. Three darts are thrown. What is the probability that each lands in a different region? (IMC)
+3. A point is chosen uniformly in the unit disk. What is its expected distance from the center? (Five Rings)
+
+Assume darts are independent and every dart hits the board.
+
+Difficulty: Medium (part 1 easy, part 2 medium, part 3 medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Areas:** With a uniform dart, a region’s probability is its share of the area. What are the areas of the three regions?
+2. **Different regions:** Count the orders in which three darts can occupy the three regions.
+3. **Distance:** The chance of being within distance $$r$$ of the center is $$r^2$$. Find the density of the distance and its mean.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. Middle ring | $$\frac13$$ |
+| 2. Three different regions | $$\frac{10}{81}$$ |
+| 3. Expected distance | $$\frac23$$ |
+
+#### 1. Region probabilities {#fc-ring-roulette-s1}
+
+The regions have areas in the ratio $$1:3:5$$ (that is, $$\pi$$, $$4\pi-\pi$$ and $$9\pi-4\pi$$), so their probabilities are $$\frac19$$, $$\frac39$$ and $$\frac59$$. The middle ring has probability $$\boxed{\frac13}$$.
+
+#### 2. Three different regions {#fc-ring-roulette-s2}
+
+Assign the three darts to the three regions in any of $$3!$$ orders:
+
+$$
+P=6\cdot\frac19\cdot\frac39\cdot\frac59=\frac{90}{729}=\boxed{\frac{10}{81}}.
+$$
+
+#### 3. Expected distance {#fc-ring-roulette-s3}
+
+The distance $$R$$ satisfies $$P(R\le r)=r^2$$, so its density is $$2r$$ and
+
+$$
+\mathbb E[R]=\int_0^1r\cdot2r\,dr=\boxed{\frac23}.
+$$
+
+#### 4. Interpret the result {#fc-ring-roulette-s4}
+
+Uniform points in a disk are pulled toward the rim, because outer rings have more area. That is why the expected distance is $$\frac23$$ rather than $$\frac12$$, and why the outer ring alone gets more than half the darts.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="roadside-roulette" data-title="Roadside Roulette" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 81</span><span class="fc-title">Roadside Roulette</span></div>
+<div class="fc-question" markdown="1">
+
+Sitting beside a road, you note that on average 1 car passes every 20 minutes. What is the probability that exactly one car passes during a given 5-minute interval?
+
+Assume cars arrive independently at a constant average rate, so the number of cars in any interval follows a Poisson distribution.
+
+**Variant (Two Sigma):** Clients arrive at two companies as independent Poisson processes with rates 6 and 10. Each client leaves excellent feedback with probability $$\frac16$$ and $$\frac15$$ respectively, and those clients receive a thank-you card. What is the expected time between thank-you cards?
+
+**Variant (Five Rings):** An atom decays at an average rate of 1 event per second. The probability that it survives the next 3 seconds is $$e^a$$. Find $$a$$.
+
+Asked at: Jane Street, Two Sigma, Five Rings.
+Difficulty: Medium (main question easy, new-firm variants medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Convert the rate to the expected number of cars in a 5-minute interval.
+2. Write the Poisson probability of exactly $$k$$ arrivals when the mean is $$\mu$$.
+3. Substitute $$k=1$$ and your value of $$\mu$$.
+4. **Variants:** Thinning a Poisson process keeps it Poisson with a reduced rate, and independent Poisson processes add. The time to the first event is exponential.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Find the mean number of cars {#fc-roadside-roulette-s1}
+
+One car per 20 minutes is a rate of $$\frac1{20}$$ cars per minute. In 5 minutes, the expected number of cars is
+
+$$
+\mu=5\times\frac1{20}=\frac14.
+$$
+
+#### 2. Reminder: the Poisson distribution {#fc-roadside-roulette-s2}
+
+If arrivals occur independently at a constant rate, the number $$N$$ in an interval with mean $$\mu$$ satisfies
+
+$$
+\boxed{P(N=k)=\frac{\mu^ke^{-\mu}}{k!}},\qquad k=0,1,2,\ldots
+$$
+
+#### 3. Calculate the probability {#fc-roadside-roulette-s3}
+
+$$
+P(N=1)=\frac14e^{-1/4}=\boxed{\frac1{4e^{1/4}}\approx19.47\%}.
+$$
+
+#### 4. Compare with the other outcomes {#fc-roadside-roulette-s4}
+
+$$
+P(N=0)=e^{-1/4}\approx77.88\%,\qquad P(N\ge2)=1-e^{-1/4}\left(1+\frac14\right)\approx2.65\%.
+$$
+
+The three probabilities add to 1.
+
+#### 5. Why the answer is not 1/4 {#fc-roadside-roulette-s5}
+
+The expected number of cars is $$\frac14$$, but that is not the probability of exactly one car. The expectation also counts the small chance of two or more cars, so $$P(N=1)$$ is a little smaller than $$\frac14$$. For a rare event in a short interval, $$P(N=1)\approx\mu$$ is a good approximation, and the exact Poisson formula refines it.
+
+#### 6. Variants: thinning and waiting times {#fc-roadside-roulette-s6}
+
+**Thank-you cards.** The card-earning clients form Poisson processes with rates $$6\cdot\frac16=1$$ and $$10\cdot\frac15=2$$; together they have rate 3, so the expected gap is $$\boxed{\frac13}$$.
+
+**Decay.** No event in 3 seconds at rate 1 has probability $$e^{-3}$$, so $$a=\boxed{-3}$$.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="royal-race-earnings" data-title="Royal Race Earnings" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 55</span><span class="fc-title">Royal Race Earnings</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 82</span><span class="fc-title">Royal Race Earnings</span></div>
 <div class="fc-question" markdown="1">
 
 Eve shuffles a standard 52-card deck. She wins 100 if the last queen in the deck comes before the last king. Her friend Jenny looks through the deck and tells Eve that exactly two queens come before the first king. Given this information, what are Eve’s expected winnings?
@@ -8311,7 +9627,7 @@ Without Jenny’s hint, the last of the 8 letters is equally likely to be Q or K
 
 
 <div class="fc-card" id="scissor-showdown" data-title="Scissor Showdown" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 56</span><span class="fc-title">Scissor Showdown</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 83</span><span class="fc-title">Scissor Showdown</span></div>
 <div class="fc-question" markdown="1">
 
 You play rock, paper, scissors against an opponent who cannot choose rock. Each win earns you one dollar, each loss costs you one dollar, and a tie changes nothing. With optimal play by both sides, what is your expected gain per round?
@@ -8391,76 +9707,15 @@ Losing one option hurts the opponent: in standard rock, paper, scissors the valu
 </div>
 
 
-<div class="fc-card" id="sheep-paradox" data-title="Sheep Paradox" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 57</span><span class="fc-title">Sheep Paradox</span></div>
-<div class="fc-question" markdown="1">
-
-On a magical grassland there are 100 tigers and 1 sheep. Tigers are perfectly logical and care first about their own survival; given that, they prefer eating a sheep to eating grass. At any moment, one tiger can eat one sheep, and a tiger that eats a sheep turns into a sheep itself. How many sheep remain?
-
-Assume every tiger knows the rules and that all tigers reason perfectly, and only one tiger can eat at a time.
-
-Asked at: Citadel.
-Difficulty: Medium.
-
-</div>
-<div class="fc-actions">
-<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
-<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
-</div>
-<div class="fc-hint" markdown="1">
-<div class="fc-label">Hints</div>
-
-1. Start small. With 1 tiger and 1 sheep, what happens?
-2. With 2 tigers and 1 sheep, what happens to a tiger that eats the sheep?
-3. Find the pattern: for $$n$$ tigers, does a tiger eat the sheep? Use what $$n-1$$ tigers would do.
-4. Apply the pattern to 100 tigers.
-
-</div>
-<div class="fc-solution" markdown="1">
-<div class="fc-label">Solution</div>
-
-#### 1. Solve the smallest case {#fc-sheep-paradox-s1}
-
-With 1 tiger, eating the sheep is safe: the tiger becomes a sheep, but there are no tigers left to eat it. So the tiger eats.
-
-#### 2. Solve two tigers {#fc-sheep-paradox-s2}
-
-If one of 2 tigers eats the sheep, it becomes a sheep facing 1 tiger, which will eat it by Step 1. So neither tiger eats, and the sheep survives.
-
-#### 3. Find the pattern {#fc-sheep-paradox-s3}
-
-A tiger that eats leaves $$n-1$$ tigers facing one sheep, itself. It is safe exactly when $$n-1$$ tigers would **not** eat. So
-
-- $$n$$ tigers eat when $$n-1$$ tigers would not;
-- $$n$$ tigers do not eat when $$n-1$$ tigers would.
-
-Starting from “1 tiger eats”, the answers alternate: tigers eat when $$n$$ is odd and hold back when $$n$$ is even.
-
-#### 4. Apply it to 100 tigers {#fc-sheep-paradox-s4}
-
-100 is even, so no tiger eats, and
-
-$$
-\boxed{1\text{ sheep remains}}.
-$$
-
-#### 5. Interpret the result {#fc-sheep-paradox-s5}
-
-This is backward induction: each case is decided by the case below it, so a large problem is solved by working up from the smallest one. The outcome flips with every extra tiger, which is why the answer depends only on whether the number of tigers is odd or even.
-
-</div>
-</div>
-
-
 <div class="fc-card" id="speedy-trio-quest" data-title="Speedy Trio Quest" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 58</span><span class="fc-title">Speedy Trio Quest</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 84</span><span class="fc-title">Speedy Trio Quest</span></div>
 <div class="fc-question" markdown="1">
 
 There are 25 horses, each with a different constant speed. A race can include at most 5 horses, and it shows only their finishing order, not their times. What is the fewest number of races needed to determine the 3 fastest horses, in order?
 
 Assume speeds never change, so a faster horse always beats a slower one.
 
-Asked at: Jane Street.
+Asked at: Jane Street, Goldman Sachs, Transmarket Group.
 Difficulty: Medium.
 
 </div>
@@ -8520,7 +9775,7 @@ Five races are needed just to race every horse once, since an unraced horse coul
 
 
 <div class="fc-card" id="square-lightbulb-game" data-title="Square Lightbulb Game" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 59</span><span class="fc-title">Square Lightbulb Game</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 85</span><span class="fc-title">Square Lightbulb Game</span></div>
 <div class="fc-question" markdown="1">
 
 Four lightbulbs sit at the corners A, B, C, D of a square, and all start on. A player walks around the square clockwise, A to B to C to D to A, and so on, starting at A. On each step, if the bulb being left is on, the player toggles the bulb at the next corner; if it is off, nothing changes. After 4 steps the bulbs are A on, B off, C on, D off. What is the configuration after the 1000th step? Solve it by hand.
@@ -8603,14 +9858,14 @@ Each lap is a linear map on the 16 possible configurations, working mod 2. It ne
 
 
 <div class="fc-card" id="stamp-sum-limit" data-title="Stamp Sum Limit" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 60</span><span class="fc-title">Stamp Sum Limit</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 86</span><span class="fc-title">Stamp Sum Limit</span></div>
 <div class="fc-question" markdown="1">
 
 You have an unlimited supply of stamps worth 5 and 21. What is the largest total value that cannot be made using these stamps?
 
 Assume totals are made by using non-negative whole numbers of each stamp.
 
-Asked at: Jane Street.
+Asked at: Jane Street, Goldman Sachs.
 Difficulty: Medium.
 
 </div>
@@ -8677,16 +9932,132 @@ Here $$5\times21-5-21=79$$, matching the direct argument.
 </div>
 
 
+<div class="fc-card" id="sum-pair-puzzle" data-title="Sum Pair Puzzle" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 87</span><span class="fc-title">Sum Pair Puzzle</span></div>
+<div class="fc-question" markdown="1">
+
+Five real numbers $$a\le b\le c\le d\le e$$, possibly repeated, have pairwise sums $$5,11,11,13,13,14,16,19,22,22$$. Find $$a^2+b^2+c^2+d^2+e^2$$.
+
+Assume the ten listed sums are exactly the sums of the ten pairs.
+
+Asked at: Five Rings.
+
+Difficulty: Medium.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Each number appears in 4 of the 10 pairs. What is $$a+b+c+d+e$$?
+2. The smallest sums are $$a+b$$ and $$a+c$$; the largest are $$d+e$$ and $$c+e$$. Use them with the total to find $$c$$.
+3. Find the rest, then check all ten sums.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Find the total {#fc-sum-pair-puzzle-s1}
+
+The ten sums add up to 146, and each number is counted 4 times, so $$a+b+c+d+e=\frac{146}4=36.5$$.
+
+#### 2. Find c {#fc-sum-pair-puzzle-s2}
+
+$$a+b=5$$ (the smallest sum) and $$d+e=22$$ (the largest), so $$c=36.5-5-22=9.5$$.
+
+#### 3. Find the others {#fc-sum-pair-puzzle-s3}
+
+$$a+c=11$$ gives $$a=1.5$$, so $$b=3.5$$. $$c+e=22$$ gives $$e=12.5$$, so $$d=9.5$$. The ten pairwise sums of $$1.5,3.5,9.5,9.5,12.5$$ match the list exactly.
+
+#### 4. Compute the answer {#fc-sum-pair-puzzle-s4}
+
+$$
+1.5^2+3.5^2+9.5^2+9.5^2+12.5^2=2.25+12.25+90.25+90.25+156.25=\boxed{351.25}.
+$$
+
+</div>
+</div>
+
+
+<div class="fc-card" id="target-tower-takedown" data-title="Target Tower Takedown" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 88</span><span class="fc-title">Target Tower Takedown</span></div>
+<div class="fc-question" markdown="1">
+
+An archer faces 4 columns of identical targets stacked vertically, with 2, 3, 3 and 4 targets. Each shot, the archer picks a column that still has targets and hits its lowest remaining target. In how many different orders can the archer hit all the targets?
+
+Assume every shot hits, and orders differ in which column is chosen at each shot.
+
+**Variant (IMC):** In how many distinct ways can 3 red, 7 blue and 9 green balls be arranged in a row?
+
+**Variant (Old Mission):** How many arrangements of the letters of MISSISSIPPI are palindromes?
+
+Asked at: Optiver, IMC, Old Mission.
+Difficulty: Medium (main question easy, new-firm variants medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Within a column, is the order of its targets free or forced?
+2. So an order of shots is determined by which column is chosen at each of the 12 shots. How many times is each column chosen?
+3. Count arrangements of a word with repeated letters.
+4. **Variants:** Arrangements of repeated letters are multinomial coefficients. For a palindrome, only the first half is free; which letter must sit in the middle?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Reduce to choosing columns {#fc-target-tower-takedown-s1}
+
+Each column must be hit from the bottom up, so the order within a column is forced. A complete sequence is determined by the column chosen at each of the 12 shots.
+
+#### 2. Count the arrangements {#fc-target-tower-takedown-s2}
+
+Label the columns $$W$$, $$X$$, $$Y$$, $$Z$$. A sequence is an arrangement of the letters $$WWXXXYYYZZZZ$$: 2, 3, 3 and 4 copies. The number of distinct arrangements is the multinomial coefficient
+
+$$
+\frac{12!}{2!\,3!\,3!\,4!}=\frac{479001600}{2\times6\times6\times24}=\boxed{277200}.
+$$
+
+#### 3. Interpret the result {#fc-target-tower-takedown-s3}
+
+Forced orders inside each column turn a sequencing problem into a counting-letters problem. The answer is the same as the number of ways to interleave four fixed sequences of lengths 2, 3, 3 and 4.
+
+#### 4. Variants: more multinomial counts {#fc-target-tower-takedown-s4}
+
+**Balls.** $$\dfrac{19!}{3!\,7!\,9!}=\boxed{11085360}$$.
+
+**Palindromes.** MISSISSIPPI has one M, four I, four S and two P. In a palindrome of length 11, every letter except the middle one is paired with its mirror image, so the letter with an odd count, M, sits in the middle. The first 5 positions then hold two I, two S and one P in any order:
+
+$$
+\frac{5!}{2!\,2!\,1!}=\boxed{30}.
+$$
+
+</div>
+</div>
+
+
 <div class="fc-card" id="triangular-square-quest" data-title="Triangular Square Quest" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 61</span><span class="fc-title">Triangular Square Quest</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 89</span><span class="fc-title">Triangular Square Quest</span></div>
 <div class="fc-question" markdown="1">
 
 A right triangle has legs of length 15 and 10. What is the largest possible area of a square that fits entirely inside the triangle?
 
 Assume the square may be placed in any position and orientation.
 
-Asked at: Citadel.
-Difficulty: Medium.
+**Variant (Squarepoint Capital):** Two circles share a center. A chord of the outer circle of length 8 is tangent to the inner circle. What is the area between the circles?
+
+**Variant (Transmarket Group):** An ant walks on the surface of a unit cube from one corner to the opposite corner. If $$d$$ is the shortest path length, find $$d^2$$.
+
+Asked at: Citadel, Squarepoint Capital, Transmarket Group.
+Difficulty: Medium (main question medium, new-firm variants easy).
 
 </div>
 <div class="fc-actions">
@@ -8700,6 +10071,7 @@ Difficulty: Medium.
 2. **Corner square:** Place the right angle at the origin with legs along the axes. The square’s far corner $$(s,s)$$ must lie on the hypotenuse. Write the hypotenuse’s equation.
 3. **Hypotenuse square:** Use similar triangles with the altitude $$h$$ to the hypotenuse $$c$$. A square standing on the hypotenuse has side $$\frac{ch}{c+h}$$.
 4. Compare the two areas.
+5. **Variants:** For the annulus, draw the radius to the tangent point. For the ant, unfold two faces into a flat $$1\times2$$ rectangle.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -8743,12 +10115,102 @@ $$
 
 For any right triangle with legs $$a$$ and $$b$$, the corner square has side $$\frac{ab}{a+b}$$, and the square on the hypotenuse has side $$\frac{ab}{c+h}$$. Since $$c+h>a+b$$, which follows from $$(c+h)^2=c^2+2ab+h^2>(a+b)^2$$, the corner square always wins.
 
+#### 6. Variants: two quick geometry facts {#fc-triangular-square-quest-s6}
+
+**Annulus.** The radius to the tangent point is perpendicular to the chord and bisects it, so $$R^2-r^2=4^2$$, and the area is $$\pi(R^2-r^2)=\boxed{16\pi}$$, without knowing either radius.
+
+**Ant on a cube.** Unfolding two adjacent faces gives a $$1\times2$$ rectangle whose diagonal is the shortest path: $$d^2=1^2+2^2=\boxed{5}$$.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="triple-toss-trail" data-title="Triple Toss Trail" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 90</span><span class="fc-title">Triple Toss Trail</span></div>
+<div class="fc-question" markdown="1">
+
+A fair coin is tossed 5 times. What is the probability of getting exactly 3 heads in a row at some point during the 5 tosses?
+
+Assume the tosses are independent. “Exactly 3 heads in a row” means a run of exactly 3 heads, bounded by tails or by the start or end of the sequence. A run of 4 or 5 heads does not count. The answer for “at least 3 heads in a row” is also given.
+
+**Variant (Transmarket Group):** A die is rolled 5 times. What is the probability of at least three 1s in a row?
+
+Asked at: Jane Street, SIG, Transmarket Group, Old Mission.
+Difficulty: Medium (main question easy, new-firm variants medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. There are $$2^5=32$$ equally likely sequences. Where can a run of exactly 3 heads start?
+2. For each starting position, what must the tosses just before and just after the run be?
+3. Fill in any remaining tosses freely and count. Check that no sequence is counted twice.
+4. For “at least 3 in a row”, also count runs of 4 and 5 heads.
+5. **Variants:** Treat “1” as success with probability $$\frac16$$, and place a run of at least 3 starting at position 1, 2 or 3 without double counting.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Reading | Favorable sequences | Probability |
+|---|---:|---:|
+| Run of exactly 3 heads | 5 | $$\frac5{32}$$ |
+| Run of at least 3 heads | 8 | $$\frac14$$ |
+
+#### 1. Place a run of exactly 3 heads {#fc-triple-toss-trail-s1}
+
+A run of 3 heads occupies positions 1 through 3, 2 through 4, or 3 through 5. For it to be exactly 3 long, any toss directly before or after it must be tails.
+
+- **Positions 1 through 3:** HHHT followed by either toss: HHHTH, HHHTT. That is 2 sequences.
+- **Positions 2 through 4:** THHHT. That is 1 sequence.
+- **Positions 3 through 5:** either toss, then THHH: HTHHH, TTHHH. That is 2 sequences.
+
+Two separate runs of 3 would need at least $$3+1+3=7$$ tosses, so no sequence is counted twice. The total is 5.
+
+#### 2. Calculate the probability {#fc-triple-toss-trail-s2}
+
+$$
+P(\text{a run of exactly 3 heads})=\boxed{\frac5{32}\approx15.63\%}.
+$$
+
+#### 3. Count runs of at least 3 heads {#fc-triple-toss-trail-s3}
+
+A run of at least 3 heads adds the sequences with a run of 4 or 5:
+
+$$
+\text{HHHHT},\quad\text{THHHH},\quad\text{HHHHH}.
+$$
+
+That gives $$5+3=8$$ sequences, so
+
+$$
+P(\text{at least 3 heads in a row})=\frac8{32}=\boxed{\frac14}.
+$$
+
+#### 4. Interpret the result {#fc-triple-toss-trail-s4}
+
+The two readings differ by the 3 sequences with longer runs. The word “exactly” matters, so it is worth stating which reading you use. In an interview, giving both answers shows that you noticed the ambiguity.
+
+#### 5. Variant: three 1s in a row on a die {#fc-triple-toss-trail-s5}
+
+Counting the 7,776 outcomes directly, 96 contain a run of at least three 1s, so
+
+$$
+P=\frac{96}{7776}=\boxed{\frac1{81}}.
+$$
+
+(By first run start: positions 1 to 3 give $$\frac1{216}$$; a run starting at 2 needs a non-1 first, $$\frac56\cdot\frac1{216}$$; starting at 3 needs a non-1 second, $$\frac56\cdot\frac1{216}$$, overlapping nothing. Total $$\frac{1+\frac56+\frac56}{216}=\frac1{81}$$.)
+
 </div>
 </div>
 
 
 <div class="fc-card" id="unhappy-countdown" data-title="Unhappy Countdown" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 62</span><span class="fc-title">Unhappy Countdown</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 91</span><span class="fc-title">Unhappy Countdown</span></div>
 <div class="fc-question" markdown="1">
 
 Each day is good (G) or bad (B). After a good day, the next day is good with probability $$\frac35$$. After a bad day, the next day is bad with probability $$\frac7{10}$$. Today is bad. What is the expected number of days until the next bad day?
@@ -8801,8 +10263,70 @@ Bad days are “sticky”: after a bad day, another bad day usually follows at o
 </div>
 
 
+<div class="fc-card" id="uniform-uncertainty" data-title="Uniform Uncertainty" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 92</span><span class="fc-title">Uniform Uncertainty</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following:
+
+1. $$X$$ is uniform on $$(0,1)$$. Find $$\operatorname{Var}(X)$$. (IMC)
+2. $$\operatorname{Var}(X)=25$$ and $$\mathbb E[X]=3$$. Find $$\mathbb E[X^2]$$. (Five Rings)
+3. A random permutation of $$1,\ldots,1000$$ has $$Y$$ fixed points and $$X$$ non-fixed points. Find $$\operatorname{Var}(Y-X)$$. (Worldquant)
+4. The entries of a $$2\times2$$ matrix $$A$$ are independent Bernoulli$$(0.5)$$. Find $$\mathbb E[\det(A-A^T)]$$. (Worldquant)
+
+Assume standard definitions.
+
+Difficulty: Medium (part 1 easy, part 2 easy, part 3 medium, part 4 medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Variance formula:** $$\operatorname{Var}(X)=\mathbb E[X^2]-(\mathbb E X)^2$$.
+2. **Fixed points:** $$X=1000-Y$$, so $$Y-X$$ is a linear function of $$Y$$. The number of fixed points has mean 1 and variance 1.
+3. **Matrix:** Write out $$A-A^T$$. Its determinant depends only on $$a_{12}-a_{21}$$.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. Variance of a uniform | $$\frac1{12}$$ |
+| 2. Second moment | $$34$$ |
+| 3. Fixed minus moved | $$4$$ |
+| 4. Expected determinant | $$\frac12$$ |
+
+#### 1. Uniform variance {#fc-uniform-uncertainty-s1}
+
+$$\mathbb E[X^2]=\int_0^1x^2\,dx=\frac13$$ and $$\mathbb E[X]=\frac12$$, so $$\operatorname{Var}(X)=\frac13-\frac14=\boxed{\frac1{12}}$$.
+
+#### 2. Second moment {#fc-uniform-uncertainty-s2}
+
+$$\mathbb E[X^2]=\operatorname{Var}(X)+(\mathbb E X)^2=25+9=\boxed{34}$$.
+
+#### 3. Fixed points {#fc-uniform-uncertainty-s3}
+
+With indicators $$I_i$$ for “$$i$$ is fixed”, $$\mathbb E[Y]=1$$ and $$\operatorname{Var}(Y)=n\cdot\frac1n\left(1-\frac1n\right)+n(n-1)\left(\frac1{n(n-1)}-\frac1{n^2}\right)=1$$. Since $$Y-X=2Y-1000$$,
+
+$$
+\operatorname{Var}(Y-X)=4\operatorname{Var}(Y)=\boxed{4}.
+$$
+
+#### 4. The antisymmetric matrix {#fc-uniform-uncertainty-s4}
+
+$$A-A^T=\begin{pmatrix}0&a_{12}-a_{21}\\a_{21}-a_{12}&0\end{pmatrix}$$, whose determinant is $$(a_{12}-a_{21})^2$$. That is 1 when the two entries differ, probability $$\frac12$$, and 0 otherwise: $$\boxed{\frac12}$$.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="unlinked-puzzle" data-title="Unlinked Puzzle" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 63</span><span class="fc-title">Unlinked Puzzle</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 93</span><span class="fc-title">Unlinked Puzzle</span></div>
 <div class="fc-question" markdown="1">
 
 If two random variables are uncorrelated, must they be independent? Give a counterexample.
@@ -8863,18 +10387,26 @@ Correlation detects only linear relationships. Here the relationship is a perfec
 
 
 <div class="fc-card" id="win-by-two" data-title="Win By Two" data-deck="medium" data-deck-label="Medium">
-<div class="fc-head"><span class="fc-badge">Medium 64</span><span class="fc-title">Win By Two</span></div>
+<div class="fc-head"><span class="fc-badge">Medium 94</span><span class="fc-title">Win By Two</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
 
 1. Alice and Bob start at 0 points. Alice wins each game with probability 30%; the winner gains a point and the loser loses one. The first to reach 2 points wins. What is the probability that Alice wins? (Citadel, Optiver)
-2. Player 1 has 1 unit and Player 2 has 2. On each flip, heads (probability $$\frac23$$) moves one unit from Player 2 to Player 1, and tails moves one unit the other way. What is the probability that Player 1 wins everything? (Citadel, Optiver, SIG)
-3. In tennis, Novak and Carlos are at 30-30 and Novak wins each point with probability 0.6. With the usual deuce and advantage rules, what is the probability that Novak wins the game? (Optiver)
+2. Player 1 has 1 unit and Player 2 has 2. On each flip, heads (probability $$\frac23$$) moves one unit from Player 2 to Player 1, and tails moves one unit the other way. What is the probability that Player 1 wins everything? (Citadel, Optiver, SIG, Old Mission, Squarepoint Capital)
+3. In tennis, Novak and Carlos are at 30-30 and Novak wins each point with probability 0.6. With the usual deuce and advantage rules, what is the probability that Novak wins the game? (Optiver, Goldman Sachs)
 
 Assume all games, flips and points are independent.
 
-Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium).
+**Variant (Five Rings, Goldman Sachs):** A symmetric random walk on the points 0 to 10 starts at 6 and stops at 0 or 10. What is the probability of reaching 10 first?
+
+**Variant (Akuna Capital, Five Rings, Goldman Sachs):** Vishnu has 1000 and Jason has 500. On each fair coin flip, one pays the other 1. What is the probability that Jason runs out first?
+
+**Variant (Five Rings):** A table tennis game is at 10-10 and must be won by 2 points. You win each point with probability 40%. What is your chance of winning?
+
+**Variant (IMC):** A dancer stands 3 cm from the left edge of a 20 cm platform and steps 10 cm left or right with equal probability, falling off once past either edge. What is the expected number of steps until it falls?
+
+Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -8887,6 +10419,7 @@ Difficulty: Medium (part 1 medium, part 2 medium, part 3 medium).
 1. **Pairs of points:** When a player must get two ahead, look at the next two points. Which pairs decide, and which return to a tie?
 2. **Tennis:** From 30-30, a split of the next two points leads to deuce. How does 30-30 compare with deuce?
 3. **Gambler’s ruin:** For part 2, let $$a_i$$ be Player 1’s winning chance with $$i$$ units. Condition on the next flip and use $$a_0=0$$, $$a_3=1$$.
+4. **Variants:** For a fair walk the probability of hitting a target is proportional to distance; for the table tennis game, use the win-by-two formula; for the platform, list the few positions the dancer can occupy.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -8941,6 +10474,99 @@ Part 2 is $$i=1$$, $$N=3$$, $$r=\frac12$$. Parts 1 and 3 are $$i=2$$, $$N=4$$: f
 #### 6. Interpret the result {#fc-win-by-two-s6}
 
 Needing a two-point margin amplifies any per-point edge: Alice wins 30% of games but only about 16% of matches, and Novak wins 60% of points but about 69% of games from 30-30.
+
+#### 7. Variants: more walks and margins {#fc-win-by-two-s7}
+
+**Fair walks.** With $$p=q$$, the chance of reaching $$N$$ before 0 from $$i$$ is $$\frac iN$$: from 6 out of 10 it is $$\boxed{\frac35}$$; Jason, holding 500 of the 1500 total, goes broke first with probability $$\boxed{\frac23}$$.
+
+**Table tennis.** $$\dfrac{0.4^2}{0.4^2+0.6^2}=\boxed{\frac4{13}}\approx30.8\%$$.
+
+**Platform.** The dancer can only be at 3 cm or 13 cm; from 3 a left step falls off, and from 13 a right step falls off. So $$E_3=1+\frac12E_{13}$$ and $$E_{13}=1+\frac12E_3$$, giving $$E_3=\boxed{2}$$ steps.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="windy-pedal-puzzle" data-title="Windy Pedal Puzzle" data-deck="medium" data-deck-label="Medium">
+<div class="fc-head"><span class="fc-badge">Medium 95</span><span class="fc-title">Windy Pedal Puzzle</span></div>
+<div class="fc-question" markdown="1">
+
+A cyclist rides 1 mile in 3 minutes with the wind behind him, and in 4 minutes against the wind. How long does he take to ride 1 mile with no wind, and at what speed?
+
+Assume the wind adds a fixed amount to his speed when it helps and subtracts the same amount when it opposes him, and his own effort is the same in all cases.
+
+**Variant (Belvedere Trading):** A car drives one lap at 100 mph and a second lap at 200 mph. What is its average speed over both laps?
+
+**Variant (Transmarket Group):** A driver does a one-mile lap at 30 mph. How fast must the second lap be to average 60 mph over both laps? Answer $$-1$$ if it is impossible.
+
+Asked at: Jane Street, Belvedere Trading, Transmarket Group.
+Difficulty: Medium (main question easy, new-firm variants medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Convert both times into speeds.
+2. Let $$v$$ be his still-air speed and $$w$$ the wind’s effect. Write two equations.
+3. Solve for $$v$$, then convert back into the time for 1 mile.
+4. Is the answer the average of 3 and 4 minutes? Why not?
+5. **Variants:** Average speed is total distance over total time. How much time does a 60 mph average over two miles allow?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Convert times into speeds {#fc-windy-pedal-puzzle-s1}
+
+One mile in 3 minutes is $$\frac13$$ mile per minute, or 20 miles per hour. One mile in 4 minutes is 15 miles per hour.
+
+#### 2. Set up the equations {#fc-windy-pedal-puzzle-s2}
+
+With still-air speed $$v$$ and wind effect $$w$$,
+
+$$
+v+w=20,\qquad v-w=15.
+$$
+
+#### 3. Solve for the still-air speed {#fc-windy-pedal-puzzle-s3}
+
+Adding the equations,
+
+$$
+2v=35\quad\Longrightarrow\quad v=17.5\text{ miles per hour}.
+$$
+
+#### 4. Convert back into a time {#fc-windy-pedal-puzzle-s4}
+
+$$
+t=\frac{1\text{ mile}}{17.5\text{ miles per hour}}=\frac2{35}\text{ hour}=\boxed{\frac{24}7\text{ minutes}\approx3\text{ min }26\text{ s}},
+$$
+
+at a speed of 17.5 miles per hour.
+
+#### 5. Why the answer is not 3.5 minutes {#fc-windy-pedal-puzzle-s5}
+
+The wind changes **speed** by a fixed amount, so it is the speeds that average:
+
+$$
+v=\frac{20+15}2.
+$$
+
+Averaging the times instead gives 3.5 minutes, which corresponds to about 17.14 miles per hour, a different answer. The correct time is the harmonic mean of the two times:
+
+$$
+\frac{2\times3\times4}{3+4}=\frac{24}7.
+$$
+
+#### 6. Variants: averaging speeds over laps {#fc-windy-pedal-puzzle-s6}
+
+**100 and 200 mph.** Equal distances give the harmonic mean: $$\frac{2\cdot100\cdot200}{300}=\boxed{\frac{400}3}\approx133.3$$ mph, not 150.
+
+**Averaging 60 mph.** Two miles at 60 mph take 2 minutes, but the first lap at 30 mph already took 2 minutes. No finite speed works: $$\boxed{-1}$$.
 
 </div>
 </div>
@@ -9147,8 +10773,111 @@ $$
 </div>
 
 
+<div class="fc-card" id="bean-weight-quest" data-title="Bean Weight Quest" data-deck="hard" data-deck-label="Hard">
+<div class="fc-head"><span class="fc-badge">Hard 2</span><span class="fc-title">Bean Weight Quest</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following:
+
+1. There are 8 beans, one slightly heavier than the others. What is the least number of weighings on a balance scale needed to identify the heavier bean?
+2. There are 14 identical-looking spheres, one strictly heavier than the others. Using a balance scale that shows whether the left side is heavier, the right side is heavier, or the sides balance, what is the least number of weighings needed to be certain of finding the heavier sphere? Give a general formula for $$n$$ spheres.
+
+Assume all the light items weigh the same, the scale has no weights of its own, and the number of weighings must suffice in the worst case.
+
+**Variant (Belvedere Trading):** Of 18 beans, one is heavier. What is the least number of weighings that guarantees finding it?
+
+**Variant (Worldquant):** Of 12 identical-looking spheres, one is heavier **or** lighter, you do not know which. Using a balance three times, find the odd sphere and whether it is heavier or lighter.
+
+Asked at: Citadel, Optiver, SIG, Belvedere Trading, Worldquant, IMC.
+Difficulty: Hard (part 1 easy, part 2 medium, new-firm variants hard).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Outcomes per weighing:** How many different results can a single weighing give? How many candidates can $$k$$ weighings distinguish?
+2. **Strategy:** Instead of splitting into two halves, split into three groups and weigh two of them. What does each result tell you?
+3. **Eight beans:** Find a first weighing that leaves at most 3 candidates in every case.
+4. **General $$n$$:** Combine the counting bound with the three-group strategy to get a formula with a logarithm.
+5. **Variants:** For 18 beans, compare with $$3^k$$. For the 12 spheres there are 24 possibilities and $$3^3=27$$ outcomes, so each weighing must keep the remaining cases balanced.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Items | Weighings |
+|---|---:|---:|
+| 1 | 8 | 2 |
+| 2 | 14 | 3 |
+| General | $$n$$ | $$\lceil\log_3n\rceil$$ |
+
+#### 1. Count what one weighing can tell you {#fc-bean-weight-quest-s1}
+
+A weighing has 3 possible results: left heavier, right heavier, or balance. So $$k$$ weighings have at most $$3^k$$ result patterns, and each pattern can point to at most one candidate. To identify the heavy item among $$n$$ candidates we need
+
+$$
+3^k\ge n.
+$$
+
+#### 2. Use three groups, not two {#fc-bean-weight-quest-s2}
+
+Split the candidates into three groups and put two equal-sized groups on the scale. If one side is heavier, the heavy item is there. If they balance, it is in the group left off. Either way, about a third of the candidates remain.
+
+#### 3. Solve for 8 beans {#fc-bean-weight-quest-s3}
+
+Weigh 3 beans against 3 beans:
+
+- **One side heavier:** the heavy bean is among those 3. Weigh 1 against 1. The heavier side is the answer, and a balance means it is the third bean.
+- **Balance:** the heavy bean is among the 2 left off. Weigh them against each other.
+
+This always works in 2 weighings. One weighing is not enough, because $$3^1=3<8$$. Therefore,
+
+$$
+\boxed{2\text{ weighings}}.
+$$
+
+#### 4. Solve for 14 spheres {#fc-bean-weight-quest-s4}
+
+Two weighings distinguish at most $$3^2=9<14$$ candidates, so at least 3 are needed. Three suffice: weigh 5 against 5, leaving 4 aside. The heavy sphere is then among at most 5 candidates. Weigh 2 against 2 to leave at most 2, and a final weighing settles it. Therefore,
+
+$$
+\boxed{3\text{ weighings}}.
+$$
+
+#### 5. State the general formula {#fc-bean-weight-quest-s5}
+
+The counting bound needs $$3^k\ge n$$, and the three-group strategy achieves it by keeping at most $$\lceil n/3\rceil$$ candidates each time. So the minimum is
+
+$$
+\boxed{\lceil\log_3n\rceil}.
+$$
+
+#### 6. Why halving is not optimal {#fc-bean-weight-quest-s6}
+
+Splitting into two halves uses only two of the scale’s three outcomes, since a balance can never happen. That wastes information: 8 beans would need 3 weighings by halving, against 2 with three groups.
+
+#### 7. Variants: more weighing puzzles {#fc-bean-weight-quest-s7}
+
+**18 beans.** $$3^2=9<18\le27$$, so $$\boxed{3}$$ weighings.
+
+**12 spheres, heavier or lighter.** Number them 1 to 12. Weigh 1 to 4 against 5 to 8.
+
+- **Balance:** the odd sphere is among 9 to 12. Weigh 9, 10, 11 against 1, 2, 3 (known good). If it balances, 12 is odd: weigh it against 1 to see heavier or lighter. If 9 to 11 go down (or up), the odd one is among them and is heavy (or light): weigh 9 against 10; the heavier (or lighter) one is odd, and a balance means 11.
+- **Left side heavier:** either one of 1 to 4 is heavy or one of 5 to 8 is light. Weigh 1, 2, 5 against 3, 6, 9. If the left is heavier, the culprit is 1 or 2 heavy, or 6 light: weigh 1 against 2. If the right is heavier, it is 3 heavy or 5 light: weigh 3 against 9. If it balances, it is 4 heavy, or 7 or 8 light: weigh 7 against 8.
+- **Right side heavier:** symmetric to the previous case.
+
+Every one of the 24 possibilities is identified in three weighings, which is $$\boxed{\text{possible}}$$, as the count $$24\le27$$ allows.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="bust-on-six" data-title="Bust On Six" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 2</span><span class="fc-title">Bust On Six</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 3</span><span class="fc-title">Bust On Six</span></div>
 <div class="fc-question" markdown="1">
 
 In each game a roll of 6 ends the game with nothing. Find the optimal strategy and its expected value:
@@ -9158,7 +10887,9 @@ In each game a roll of 6 ends the game with nothing. Find the optimal strategy a
 
 Assume rolls are independent and you decide after seeing each roll.
 
-Difficulty: Hard (part 1 hard, part 2 medium).
+**Variant (Two Sigma):** You roll a die until a 5 or a 6. On a 5 you collect the total of the earlier rolls; on a 6 you get nothing. You may also cash out at any time with your current total. With optimal play, what is the expected payout, to two decimals?
+
+Difficulty: Hard (part 1 hard, part 2 medium, new-firm variants hard).
 
 </div>
 <div class="fc-actions">
@@ -9172,6 +10903,7 @@ Difficulty: Hard (part 1 hard, part 2 medium).
 2. **Why one step is enough:** Once stopping is better, can continuing ever lead back to a position where rolling is better?
 3. **Last roll only:** The game looks the same before every roll, so it has one value $$V$$. After a roll $$k\le5$$, you take $$\max(k,V)$$. Write an equation for $$V$$.
 4. **Solve:** Guess which rolls to keep, solve for $$V$$, and check the guess.
+5. **Variants:** With total $$s$$, compare cashing out with one more roll: a 1 to 4 adds to $$s$$, a 5 pays $$s$$ anyway, and a 6 loses it.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -9229,12 +10961,22 @@ With $$V=3$$, a roll of 3 is exactly as good as continuing, and keeping it gives
 
 In part 1 the risk grows with what you hold: a 6 wipes out the whole total, so you stop once the expected gain of 2.5 no longer covers the expected loss $$\frac s6$$. In part 2 the value of the game, 3, is also the keeping threshold: you keep a roll exactly when it is worth at least as much as starting over.
 
+#### 6. Variant: cashing out before a 6 {#fc-bust-on-six-s6}
+
+One more roll keeps $$s$$ plus the roll on 1 to 4, pays $$s$$ on a 5, and loses $$s$$ on a 6:
+
+$$
+\mathbb E[\text{after one roll}]=\frac{4s+10}6+\frac s6=\frac{5s+10}6,
+$$
+
+which beats $$s$$ exactly when $$s<10$$. So roll while the total is below 10, and cash out at 10 or more. Evaluating this rule exactly, as in part 1, gives $$\boxed{3.03}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="card-flip-maximizer" data-title="Card Flip Maximizer" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 3</span><span class="fc-title">Card Flip Maximizer</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 4</span><span class="fc-title">Card Flip Maximizer</span></div>
 <div class="fc-question" markdown="1">
 
 Imagine you have a standard deck of 52 cards, with exactly 26 red cards and 26 black cards. One by one, you flip over cards without replacing them. Each red card adds +1 to your score, and each black card subtracts 1. At which moment should you stop flipping in order to achieve the greatest possible expected score?
@@ -9616,7 +11358,7 @@ $$
 
 
 <div class="fc-card" id="chance-boosting" data-title="Chance Boosting" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 4</span><span class="fc-title">Chance Boosting</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 5</span><span class="fc-title">Chance Boosting</span></div>
 <div class="fc-question" markdown="1">
 
 A uniform random number on $$(0,1)$$ is generated for free. You may then generate more uniform numbers, as many as you like, paying 0.02 for each extra number, and you may decide after seeing all previous values. Your reward is the largest number generated. What is the expected reward under the best strategy?
@@ -9696,7 +11438,7 @@ The threshold equals the net value of the game: at 0.8 you are exactly indiffere
 
 
 <div class="fc-card" id="circle-eviction-enigma" data-title="Circle Eviction Enigma" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 5</span><span class="fc-title">Circle Eviction Enigma</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 6</span><span class="fc-title">Circle Eviction Enigma</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
@@ -9773,7 +11515,7 @@ The rules look alike, but restarting each cycle changes which numbers are remove
 
 
 <div class="fc-card" id="circle-trio-gamble" data-title="Circle Trio Gamble" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 6</span><span class="fc-title">Circle Trio Gamble</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 7</span><span class="fc-title">Circle Trio Gamble</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
@@ -9784,8 +11526,10 @@ Answer each of the following:
 
 Assume points are chosen independently and uniformly. In part 2, the table is stable exactly when the center of the disc lies strictly inside the triangle formed by the three legs.
 
-Asked at: Citadel.
-Difficulty: Hard (part 1 medium, part 2 medium, part 3 hard).
+**Variant (Squarepoint Capital):** $$n=100$$ points are chosen uniformly on a circle. The probability that all lie on some semicircle is $$\frac a{b^c}$$ with $$b$$ as small as possible. Find $$a+b+c$$.
+
+Asked at: Citadel, Squarepoint Capital.
+Difficulty: Hard (part 1 medium, part 2 medium, part 3 hard, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -9799,6 +11543,7 @@ Difficulty: Hard (part 1 medium, part 2 medium, part 3 hard).
 2. **Table:** When does the triangle of three points on a circle contain the center? Relate this to part 1.
 3. **Sphere:** Choose each point by first choosing a random line through the center and then one of its two endpoints. For three fixed lines and a fixed fourth point, how many of the 8 endpoint choices give a tetrahedron containing the center?
 4. **Check in two dimensions:** The same trick with 2 lines and a fixed third point should reproduce part 2.
+5. **Variants:** Generalize the leading-point argument: each of the $$n$$ points leads with probability $$\left(\frac12\right)^{n-1}$$.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -9854,12 +11599,16 @@ $$
 
 On a circle, fix 2 random lines and a third point. Of the $$2^2=4$$ endpoint choices, exactly one gives a triangle containing the center, so the probability is $$\frac14$$, matching part 2. In general, $$n+1$$ random points on the sphere in $$\mathbb R^n$$ surround the center with probability $$\frac1{2^n}$$.
 
+#### 7. Variant: 100 points {#fc-circle-trio-gamble-s7}
+
+The leading-point events are disjoint, so $$P=\frac n{2^{n-1}}=\frac{100}{2^{99}}=\frac{25}{2^{97}}$$, giving $$a+b+c=25+2+97=\boxed{124}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="classical-rabbit-hop" data-title="Classical Rabbit Hop" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 7</span><span class="fc-title">Classical Rabbit Hop</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 8</span><span class="fc-title">Classical Rabbit Hop</span></div>
 <div class="fc-question" markdown="1">
 
 A rabbit sits on the floor in front of an infinite staircase. For a given stair number $$n$$, determine the number of ways the rabbit can reach the $$n^{th}$$ stair under each of the following conditions separately:
@@ -9871,8 +11620,16 @@ A rabbit sits on the floor in front of an infinite staircase. For a given stair 
 
 Assume $$n$$ is a positive integer, every jump moves upward by a positive integer number of stairs, and the rabbit starts at stair 0 and must land exactly on stair $$n$$. Different orders of jumps count as different ways.
 
-Asked at: Jane Street.
-Difficulty: Hard (part 1 medium, part 2 medium, part 3 medium, part 4 hard).
+**Variant (Five Rings):** A rabbit climbs a 10-step staircase and may jump any number of steps at a time. How many ways are there to reach the top? (This is part 1 with $$n=10$$.)
+
+**Variant (Five Rings):** The same rabbit must use an even number of jumps. How many ways are there?
+
+**Variant (Five Rings, Goldman Sachs):** The rabbit may only jump 2 or more steps at a time. How many ways are there?
+
+**Variant (Five Rings, Goldman Sachs):** The rabbit may jump only 1 or 2 steps at a time. How many ways are there?
+
+Asked at: Jane Street, Five Rings, Goldman Sachs.
+Difficulty: Hard (part 1 medium, part 2 medium, part 3 medium, part 4 hard, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -9886,6 +11643,7 @@ Difficulty: Hard (part 1 medium, part 2 medium, part 3 medium, part 4 hard).
 2. **Odd number of jumps:** Relate the number of jumps to the number of separators. Can you pair patterns with even and odd numbers of separators?
 3. **Odd-sized jumps:** Split paths according to whether their first jump is 1 or at least 3. Remove a first jump of 1, or reduce a larger odd first jump by 2, to obtain smaller problems.
 4. **Even number of even-sized jumps:** Try pairing paths by splitting a first jump $$k\ge2$$ into $$(1,k-1)$$, or reversing that operation. How does this affect the number of even-sized jumps?
+5. **Variants:** Use parts 1 and 2 with $$n=10$$. For restricted jump sizes, condition on the first jump to get a Fibonacci-type recursion.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -10006,12 +11764,20 @@ $$
 
 For $$n=1$$, the only path is $$(1)$$. It has zero even-sized jumps, so it qualifies and the answer is 1.
 
+#### 5. Variants: the 10-step staircase {#fc-classical-rabbit-hop-s5}
+
+**Any jumps:** $$2^9=\boxed{512}$$. **Even number of jumps:** half of them, $$\boxed{256}$$, by the pairing in part 2.
+
+**Jumps of 1 or 2:** $$c_n=c_{n-1}+c_{n-2}$$ with $$c_0=c_1=1$$, a Fibonacci sequence, so $$c_{10}=\boxed{89}$$.
+
+**Jumps of at least 2:** $$d_n=d_{n-1}+d_{n-2}$$ as well (either the first jump is exactly 2, or reduce a larger first jump by 1), with $$d_1=0$$, $$d_2=1$$, giving $$d_{10}=\boxed{34}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="coin-ratio-chase" data-title="Coin Ratio Chase" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 8</span><span class="fc-title">Coin Ratio Chase</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 9</span><span class="fc-title">Coin Ratio Chase</span></div>
 <div class="fc-question" markdown="1">
 
 You toss a fair coin repeatedly. After each toss you compute the ratio $$r$$ of heads to tosses so far. You stop the first time $$r$$ is strictly greater than $$\frac12$$ and record that ratio. What is the expected value of the recorded ratio?
@@ -10081,7 +11847,7 @@ Half the time the first toss is heads and the ratio is 1. Otherwise the game can
 
 
 <div class="fc-card" id="dice-completion-quest" data-title="Dice Completion Quest" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 9</span><span class="fc-title">Dice Completion Quest</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 10</span><span class="fc-title">Dice Completion Quest</span></div>
 <div class="fc-question" markdown="1">
 
 You repeatedly roll a fair six-sided die. Consider two targets:
@@ -10093,8 +11859,10 @@ Rolls that give the first appearance of a face may also be followed by its secon
 
 Assume the rolls are independent.
 
-Asked at: Jane Street.
-Difficulty: Hard (part 1 medium, part 2 hard).
+**Variant (Goldman Sachs):** A walk on 10 vertices moves to a uniformly random vertex (possibly the same one) at each step. What is the expected number of moves to visit every vertex, to the nearest whole number?
+
+Asked at: Jane Street, Goldman Sachs.
+Difficulty: Hard (part 1 medium, part 2 hard, new-firm variants medium).
 
 </div>
 <div class="fc-actions">
@@ -10114,6 +11882,7 @@ Difficulty: Hard (part 1 medium, part 2 hard).
    $$
 
    and compute $$P(T\le k)$$ for the whole sequence of $$k$$ rolls at once.
+5. **Variants:** The starting vertex is already visited. Each move is a uniform coupon from 10, so this is the coupon collector problem with 9 coupons still missing.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -10195,12 +11964,22 @@ which matches the recursion. For target 1, a face only needs one appearance, so 
 
 Collecting a second copy of every face costs only about 9.4 extra rolls on average, not another 14.7. Most second appearances happen “for free” while you are still waiting for the rare missing faces.
 
+#### 7. Variant: covering a complete graph {#fc-dice-completion-quest-s7}
+
+With $$j$$ vertices unvisited, a move finds a new one with probability $$\frac j{10}$$. So
+
+$$
+\mathbb E=\sum_{j=1}^9\frac{10}j=10H_9\approx28.3,
+$$
+
+which rounds to $$\boxed{28}$$.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="dice-duel-balance" data-title="Dice Duel Balance" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 10</span><span class="fc-title">Dice Duel Balance</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 11</span><span class="fc-title">Dice Duel Balance</span></div>
 <div class="fc-question" markdown="1">
 
 Alice rolls $$m$$ fair six-sided dice and Bob rolls $$n$$ fair eight-sided dice. Let $$S_m$$ be Alice’s total and $$T_n$$ Bob’s total. Find the product $$m^*n^*$$, where $$m^*$$ and $$n^*$$ are the smallest positive whole numbers such that $$P(S_{m^*}<T_{n^*})=P(S_{m^*}>T_{n^*})$$.
@@ -10266,7 +12045,7 @@ The condition sounds like a delicate balance between two complicated distributio
 
 
 <div class="fc-card" id="dice-duel-dynamics" data-title="Dice Duel Dynamics" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 11</span><span class="fc-title">Dice Duel Dynamics</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 12</span><span class="fc-title">Dice Duel Dynamics</span></div>
 <div class="fc-question" markdown="1">
 
 Four people each roll a fair six-sided die. The person with the highest roll teams up with the person with the lowest roll, and the two people with the middle rolls form the other team. The team with the larger combined total wins, and the payoff is the difference between the two totals. Determine the probability of each outcome (the highest-plus-lowest team wins, the middle team wins, or a tie) and the expected payoff.
@@ -10381,7 +12160,7 @@ The game is fair: each team wins equally often, and the expected signed payoff i
 
 
 <div class="fc-card" id="dice-paradox-puzzle" data-title="Dice Paradox Puzzle" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 12</span><span class="fc-title">Dice Paradox Puzzle</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 13</span><span class="fc-title">Dice Paradox Puzzle</span></div>
 <div class="fc-question" markdown="1">
 
 A six-sided die with faces 1 through 6 is weighted so that, for each of the numbers 2, 3, 4, 5 and 6, the probability of rolling that number once equals the probability of getting that number as the sum of two rolls. Let $$p_1$$ be the probability of rolling a 1. Then $$p_1$$ is the unique positive root of an equation $$\sum_{k=1}^6c_kp_1^k=1$$ for certain real coefficients $$c_1,\ldots,c_6$$. Determine $$\sum_{k=1}^6c_k$$.
@@ -10457,7 +12236,7 @@ The condition “one roll looks like the sum of two rolls” forces the face pro
 
 
 <div class="fc-card" id="dice-strategy-quest" data-title="Dice Strategy Quest" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 13</span><span class="fc-title">Dice Strategy Quest</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 14</span><span class="fc-title">Dice Strategy Quest</span></div>
 <div class="fc-question" markdown="1">
 
 A fair 20-sided die starts showing 1, and you have 100 moves. Each move is either **roll**, which replaces the top face with a uniform random number from 1 to 20, or **take**, which adds the top face to your score without changing it. Commit to a threshold $$n$$ from 1 to 20: keep rolling until the die shows at least $$n$$. The move that first reaches the threshold counts as both a roll and a take, and every remaining move takes the same value. So if the threshold is reached on roll $$R$$, you score that value $$101-R$$ times. Which threshold maximizes the expected total score, and what is that score?
@@ -10530,16 +12309,132 @@ Each extra roll spent searching costs one take of the final value, roughly 19 po
 </div>
 
 
+<div class="fc-card" id="drunken-seat-chaos" data-title="Drunken Seat Chaos" data-deck="hard" data-deck-label="Hard">
+<div class="fc-head"><span class="fc-badge">Hard 15</span><span class="fc-title">Drunken Seat Chaos</span></div>
+<div class="fc-question" markdown="1">
+
+100 passengers board a plane with 100 seats in order; passenger $$i$$ has a ticket for seat $$i$$. The first passenger is drunk and takes a uniformly random seat. Each later passenger takes their own seat if it is free, and otherwise a uniformly random free seat. You are the last passenger. What is the probability that you get your own seat?
+
+Assume all random choices are uniform over the free seats.
+
+Asked at: IMC.
+
+Difficulty: Hard.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Whenever someone is displaced and chooses at random, the process ends for good the moment someone takes seat 1 or seat 100. Why?
+2. At every random choice, compare the chance of taking seat 1 with the chance of taking seat 100.
+3. Which of the two seats is left for the last passenger?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Only seats 1 and 100 matter {#fc-drunken-seat-chaos-s1}
+
+If a displaced passenger takes seat 1, everyone after them finds their own seat free, and you get seat 100. If someone takes seat 100, you will end up in seat 1. Any other choice just displaces a later passenger, who chooses again.
+
+#### 2. The two seats are treated symmetrically {#fc-drunken-seat-chaos-s2}
+
+Every random choice is uniform over the free seats, and seats 1 and 100 are both free until one of them is taken. So at each random choice, seat 1 and seat 100 are equally likely to be picked.
+
+#### 3. State the answer {#fc-drunken-seat-chaos-s3}
+
+When you board, exactly one of seats 1 and 100 is free, and each is equally likely:
+
+$$
+P(\text{your own seat})=\boxed{\frac12}.
+$$
+
+#### 4. Interpret the result {#fc-drunken-seat-chaos-s4}
+
+The answer does not depend on the number of passengers (as long as there are at least 2). The long chain of displacements hides a simple race between two seats.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="duplicated-data-mystery" data-title="Duplicated Data Mystery" data-deck="hard" data-deck-label="Hard">
+<div class="fc-head"><span class="fc-badge">Hard 16</span><span class="fc-title">Duplicated Data Mystery</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following about ordinary least squares with an intercept:
+
+1. A regression has $$R^2=0.56$$. If every data point is duplicated and the regression is rerun, what is the new $$R^2$$? Answer $$-1$$ if it cannot be determined. (Squarepoint Capital, Two Sigma)
+2. A regression has $$R^2=0.48$$. If every value in every data point is doubled, for example $$(2,5)$$ becomes $$(4,10)$$, what is the new $$R^2$$? (Squarepoint Capital)
+3. Regressing $$y$$ on $$x_1$$ alone gives $$R^2=0.05$$, and on $$x_2$$ alone also $$0.05$$. What is the smallest upper bound on $$R^2$$ for regressing $$y$$ on both $$x_1$$ and $$x_2$$? (Squarepoint Capital)
+4. In the same setting, what is the greatest lower bound on $$R^2$$ for the regression on both? (Squarepoint Capital, Two Sigma)
+
+Assume all variables have non-zero variance.
+
+Difficulty: Hard (part 1 medium, part 2 easy, part 3 hard, part 4 medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Duplicating and scaling:** $$R^2$$ is a ratio of sums of squares. What happens to every sum of squares when each point appears twice, or when every value is doubled?
+2. **Adding a predictor:** Can the fit get worse when you add a predictor? What if $$x_2$$ is just a copy of $$x_1$$?
+3. **Upper bound:** Try $$x_1=y+w$$ and $$x_2=y-w$$ for a noise variable $$w$$ independent of $$y$$. What is $$x_1+x_2$$?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. Duplicated data | $$0.56$$ |
+| 2. Doubled values | $$0.48$$ |
+| 3. Upper bound with two predictors | $$1$$ |
+| 4. Lower bound with two predictors | $$0.05$$ |
+
+#### 1. Duplicating the data {#fc-duplicated-data-mystery-s1}
+
+Duplicating every point doubles every sum of squares, and the fitted line stays the same. $$R^2=1-\frac{SSE}{SST}$$ is a ratio, so it is unchanged: $$\boxed{0.56}$$.
+
+#### 2. Doubling every value {#fc-duplicated-data-mystery-s2}
+
+Doubling $$x$$ and $$y$$ scales the fit but not its quality: residuals and total deviations both double, so their squares grow by the same factor 4. $$R^2$$ is unchanged: $$\boxed{0.48}$$.
+
+#### 3. The lower bound {#fc-duplicated-data-mystery-s3}
+
+Adding a predictor can never increase the residual sum of squares, so $$R^2\ge0.05$$. It can stay at 0.05, for example when $$x_2=x_1$$. The greatest lower bound is $$\boxed{0.05}$$.
+
+#### 4. The upper bound {#fc-duplicated-data-mystery-s4}
+
+Let $$y$$ and $$w$$ be independent with $$\operatorname{Var}(w)=19\operatorname{Var}(y)$$, and set $$x_1=y+w$$, $$x_2=y-w$$. Each alone has squared correlation with $$y$$ equal to $$\frac{\operatorname{Var}y}{\operatorname{Var}y+\operatorname{Var}w}=0.05$$. But $$x_1+x_2=2y$$, so together they predict $$y$$ perfectly. The bound is $$\boxed{1}$$.
+
+#### 5. Interpret the result {#fc-duplicated-data-mystery-s5}
+
+Two weak predictors can be very strong together when their errors cancel. This is why individual $$R^2$$ values say little about a combined model.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="egg-drop-challenge" data-title="Egg Drop Challenge" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 14</span><span class="fc-title">Egg Drop Challenge</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 17</span><span class="fc-title">Egg Drop Challenge</span></div>
 <div class="fc-question" markdown="1">
 
 You have two identical eggs and a building with 100 floors. You want to find the highest floor from which an egg can be dropped without breaking. What is the smallest number of drops that guarantees finding it in the worst case?
 
 Assume an egg that survives can be reused, a broken egg cannot, the critical floor could be any of the floors (or none), and the eggs behave identically.
 
-Asked at: Optiver.
-Difficulty: Hard.
+**Variant (Akuna Capital, Transmarket Group, Worldquant):** With 3 eggs and at most 9 drops, what is the largest number of floors $$n$$ for which you can always find the critical floor?
+
+Asked at: Optiver, Akuna Capital, Transmarket Group, Worldquant.
+Difficulty: Hard (main question hard, new-firm variants hard).
 
 </div>
 <div class="fc-actions">
@@ -10553,6 +12448,7 @@ Difficulty: Hard.
 2. With two eggs and at most $$d$$ drops, if the first egg breaks on the first drop, how many floors below can the second egg check?
 3. Find how many floors $$d$$ drops can cover in total, and find the smallest $$d$$ that covers 100.
 4. Describe the floors for the first egg’s drops.
+5. **Variants:** With $$e$$ eggs and $$d$$ drops, the floors you can handle satisfy $$f(d,e)=1+f(d-1,e-1)+f(d-1,e)$$ for the dropped floor, the floors below and the floors above.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -10586,12 +12482,22 @@ Drop the first egg from floors 14, 27, 39, 50, 60, 69, 77, 84, 90, 95, 99, 100, 
 
 Dropping every 10 floors seems natural, but it can take 10 drops for the first egg plus 9 for the second, 19 in total. Shrinking the steps balances the worst cases: each extra drop of the first egg is paid for by one fewer floor to check with the second.
 
+#### 6. Variant: three eggs {#fc-egg-drop-challenge-s6}
+
+The number of floors that $$d$$ drops and $$e$$ eggs can handle is $$\sum_{i=1}^e\binom di$$. With 3 eggs and 9 drops,
+
+$$
+\binom91+\binom92+\binom93=9+36+84=\boxed{129}.
+$$
+
+With 2 eggs this formula gives $$\frac{d(d+1)}2$$, matching Step 2.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="even-quest-rolls" data-title="Even Quest Rolls" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 15</span><span class="fc-title">Even Quest Rolls</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 18</span><span class="fc-title">Even Quest Rolls</span></div>
 <div class="fc-question" markdown="1">
 
 You roll a fair six-sided die until you get a 6. Given that every roll was even, what is the expected number of rolls, including the 6?
@@ -10644,7 +12550,7 @@ The tempting argument says: given all rolls are even, each roll is 2, 4 or 6 wit
 
 
 <div class="fc-card" id="ferry-flux" data-title="Ferry Flux" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 16</span><span class="fc-title">Ferry Flux</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 19</span><span class="fc-title">Ferry Flux</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
@@ -10654,7 +12560,7 @@ Answer each of the following:
 
 Assume the number getting off at each stop is a whole number, so the count before each stop must be divisible by 4, and the starting count is a non-negative integer.
 
-Asked at: Jane Street, SIG.
+Asked at: Jane Street, SIG, IMC.
 Difficulty: Hard (part 1 medium, part 2 hard).
 
 </div>
@@ -10753,8 +12659,185 @@ The same argument shows how many stops a starting number can survive: surviving 
 </div>
 
 
+<div class="fc-card" id="flip-fate-fortune" data-title="Flip Fate Fortune" data-deck="hard" data-deck-label="Hard">
+<div class="fc-head"><span class="fc-badge">Hard 20</span><span class="fc-title">Flip Fate Fortune</span></div>
+<div class="fc-question" markdown="1">
+
+You start with 100 dollars. A fair coin is tossed 10 times. Each heads adds 1 dollar to your current amount; each tails replaces your current amount by its reciprocal. What is the expected amount after the ten tosses?
+
+Assume the tosses are independent.
+
+Asked at: Akuna Capital.
+
+Difficulty: Hard.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. What is the amount if there are no tails at all? How likely is that?
+2. After any tails, the amount is reset to a reciprocal, so it is small. What does the final amount depend on after the **last** tails?
+3. The exact value needs all $$2^{10}$$ sequences. Set up a short computation, or bound the answer by thinking about the last run of heads.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. The case with no tails {#fc-flip-fate-fortune-s1}
+
+Ten heads give $$110$$, with probability $$\frac1{1024}$$, contributing about 0.11.
+
+#### 2. What happens after the last tails {#fc-flip-fate-fortune-s2}
+
+The final amount is the reciprocal of the amount just before the last tails, plus 1 for each heads after it. If the amount before the last tails was large, its reciprocal is tiny; if it was itself a small reciprocal (for example two tails in a row), the reciprocal is large. So the answer depends on the whole sequence, not just the final run of heads.
+
+#### 3. Compute the exact expectation {#fc-flip-fate-fortune-s3}
+
+The reciprocals interact in a complicated way, so the reliable route is to evaluate all $$2^{10}$$ sequences exactly:
+
+```python
+from fractions import Fraction as F
+from itertools import product
+
+total = F(0)
+for flips in product((0, 1), repeat=10):     # 1 = heads, 0 = tails
+    v = F(100)
+    for h in flips:
+        v = v + 1 if h else 1 / v
+    total += v
+print(float(total / 1024))   # exact enumeration, not a simulation
+```
+
+This gives
+
+$$
+\mathbb E[\text{final amount}]\approx\boxed{10.81}.
+$$
+
+#### 4. Interpret the result {#fc-flip-fate-fortune-s4}
+
+The starting 100 dollars barely matters: the first tails turns it into $$\frac1{100}$$. A tails right after a long-ago tails, though, takes the reciprocal of a small number and can create a large amount, which is why the answer is well above the average length of the final run of heads.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="fueling-odyssey" data-title="Fueling Odyssey" data-deck="hard" data-deck-label="Hard">
+<div class="fc-head"><span class="fc-badge">Hard 21</span><span class="fc-title">Fueling Odyssey</span></div>
+<div class="fc-question" markdown="1">
+
+$$N$$ fuel caches lie around a circular route, each with a non-negative amount of fuel, and together they hold exactly enough fuel to drive one full lap. Show that there is a cache at which a traveler with an empty tank can start and complete the lap without running out of fuel.
+
+Assume the traveler picks up all the fuel at each cache as they pass it, and fuel use is proportional to distance.
+
+Asked at: Worldquant.
+
+Difficulty: Hard.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Pretend you may carry a negative amount of fuel. Start anywhere and track your fuel level around the whole lap. What is it at the end?
+2. Where along the lap is your fuel level at its lowest?
+3. What happens if you start the real trip at the cache right after that lowest point?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Allow negative fuel {#fc-fueling-odyssey-s1}
+
+Start at any cache with an empty tank and drive one full lap, allowing the fuel level to go negative. Since the total fuel equals the total need, the level returns to 0 at the end.
+
+#### 2. Find the lowest point {#fc-fueling-odyssey-s2}
+
+The fuel level, recorded just before each pickup, reaches a minimum value $$m\le0$$ at some cache $$C$$.
+
+#### 3. Start at the lowest point {#fc-fueling-odyssey-s3}
+
+Start the real trip at $$C$$, with an empty tank. Compared with the imaginary trip, your fuel level at every point is shifted up by $$-m$$, because you are effectively starting from the lowest level. Since $$m$$ was the minimum, every shifted level is at least $$m-m=0$$, so you never run out.
+
+#### 4. State the answer {#fc-fueling-odyssey-s4}
+
+$$
+\boxed{\text{start at the cache where the imaginary fuel level is lowest}}.
+$$
+
+#### 5. Interpret the result {#fc-fueling-odyssey-s5}
+
+The argument also gives an algorithm: one pass around the route finds the minimum, so the starting cache can be found in linear time. It is the classic “gas station” problem.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="glove-harmony-quandary" data-title="Glove Harmony Quandary" data-deck="hard" data-deck-label="Hard">
+<div class="fc-head"><span class="fc-badge">Hard 22</span><span class="fc-title">Glove Harmony Quandary</span></div>
+<div class="fc-question" markdown="1">
+
+You have 5 pairs of gloves numbered 1 to 5, ten gloves in all. They are paired up uniformly at random. What is the probability that in every pair, the two numbers differ by at most 1?
+
+Assume every way of splitting the 10 gloves into 5 pairs is equally likely.
+
+Asked at: Five Rings.
+
+Difficulty: Hard.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. How many ways are there to split 10 items into 5 pairs?
+2. Picture the numbers 1 to 5 in a line. A good pairing either keeps both gloves of a number together, or joins both gloves of $$k$$ with both gloves of $$k+1$$. Why can’t a single glove cross from $$k$$ to $$k+1$$?
+3. Count good pairings like tilings of a strip of length 5 by squares and dominoes, and remember how many ways a domino can be paired.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Count all pairings {#fc-glove-harmony-quandary-s1}
+
+The number of ways to split 10 gloves into pairs is $$9\times7\times5\times3\times1=945$$.
+
+#### 2. Describe the good pairings {#fc-glove-harmony-quandary-s2}
+
+Look at the boundary between numbers $$k$$ and $$k+1$$. The gloves numbered at most $$k$$ are $$2k$$, an even number, so an even number of pairs cross this boundary: 0 or 2. If 2 pairs cross, both gloves of $$k$$ are paired with both gloves of $$k+1$$ (2 ways). So a good pairing is a tiling of the numbers 1 to 5 by **monominoes** (a number paired with itself, 1 way) and **dominoes** (two adjacent numbers cross-paired, 2 ways).
+
+#### 3. Count the tilings {#fc-glove-harmony-quandary-s3}
+
+With $$T(n)$$ the weighted count for $$n$$ numbers, $$T(n)=T(n-1)+2T(n-2)$$, $$T(0)=T(1)=1$$:
+
+$$
+T(2)=3,\quad T(3)=5,\quad T(4)=11,\quad T(5)=21.
+$$
+
+An exhaustive check over all 945 pairings confirms 21.
+
+#### 4. Calculate the probability {#fc-glove-harmony-quandary-s4}
+
+$$
+P=\frac{21}{945}=\boxed{\frac1{45}}.
+$$
+
+</div>
+</div>
+
+
 <div class="fc-card" id="handshake-couples" data-title="Handshake Couples" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 17</span><span class="fc-title">Handshake Couples</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 23</span><span class="fc-title">Handshake Couples</span></div>
 <div class="fc-question" markdown="1">
 
 At a party of married couples, nobody shakes their own hand or their spouse’s, and each pair shakes hands at most once. Answer each of the following:
@@ -10817,7 +12900,7 @@ The answer is always half the maximum. The symmetry of “largest pairs with sma
 
 
 <div class="fc-card" id="heads-marathon" data-title="Heads Marathon" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 18</span><span class="fc-title">Heads Marathon</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 24</span><span class="fc-title">Heads Marathon</span></div>
 <div class="fc-question" markdown="1">
 
 Thirty people each flip their own fair coin 162 times. What is the expected value of the longest unbroken run of heads among all 30 people?
@@ -10930,7 +13013,7 @@ The longest run grows only logarithmically. Multiplying the number of flips by 3
 
 
 <div class="fc-card" id="high-rollers-expectation" data-title="High Rollers Expectation" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 19</span><span class="fc-title">High Rollers Expectation</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 25</span><span class="fc-title">High Rollers Expectation</span></div>
 <div class="fc-question" markdown="1">
 
 $$X$$ and $$Y$$ are identically distributed normal random variables. What is the expected value of $$X$$ given that $$X$$ is larger than $$Y$$?
@@ -10993,7 +13076,7 @@ $$\mathbb E[X\mid X>Y]$$ is the expected value of the larger of two independent 
 
 
 <div class="fc-card" id="king-flip-countdown" data-title="King Flip Countdown" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 20</span><span class="fc-title">King Flip Countdown</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 26</span><span class="fc-title">King Flip Countdown</span></div>
 <div class="fc-question" markdown="1">
 
 A dealer shuffles 10 standard decks together: 520 cards, with 40 of each rank. He turns cards over one at a time from the top, and the game ends when the fifth king appears. You win if your guess of the total number of cards turned over (including the fifth king) is closest to the actual number. What should you guess to maximize your chance of winning? Note that this is not the same as the expected value.
@@ -11067,7 +13150,7 @@ The distribution of $$N$$ is skewed to the right: small values are bounded below
 
 
 <div class="fc-card" id="last-roll-roulette" data-title="Last Roll Roulette" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 21</span><span class="fc-title">Last Roll Roulette</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 27</span><span class="fc-title">Last Roll Roulette</span></div>
 <div class="fc-question" markdown="1">
 
 A fair six-sided die is rolled repeatedly until the running total reaches or exceeds 1000. Which number is most likely to be the final roll?
@@ -11126,7 +13209,7 @@ This is the inspection paradox: the roll that crosses the line is more likely to
 
 
 <div class="fc-card" id="marble-mindgame" data-title="Marble Mindgame" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 22</span><span class="fc-title">Marble Mindgame</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 28</span><span class="fc-title">Marble Mindgame</span></div>
 <div class="fc-question" markdown="1">
 
 Players A and B each have 100 marbles and secretly put between 1 and 100 of them into a shared box. Two marbles are then drawn from the box with replacement. For each drawn marble belonging to A, A receives $$100-a$$, where $$a$$ is the number of marbles A put in. For each drawn marble belonging to B, B receives $$100-b$$ in the same way. If both players play optimally, what are A’s expected earnings?
@@ -11197,8 +13280,80 @@ Each player faces a trade-off: more marbles mean more draws but a smaller paymen
 </div>
 
 
+<div class="fc-card" id="match-madness" data-title="Match Madness" data-deck="hard" data-deck-label="Hard">
+<div class="fc-head"><span class="fc-badge">Hard 29</span><span class="fc-title">Match Madness</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following:
+
+1. In a single-elimination tournament of 8 teams, pairings in each round are random and every match is a coin flip. What is the probability that two given teams meet? (Five Rings)
+2. The same with 9 teams: when the number of teams left is odd, one random team gets a bye. What is the probability that two given teams meet? (Five Rings)
+3. 128 chess players of distinct ratings play a single-elimination bracket in which the higher rating always wins, with players placed in the bracket at random. What is the probability that the top two players meet in the final? (Five Rings)
+4. 50 players numbered 1 to 50 play table tennis on one table: two random players start, the loser leaves, and the winner faces a new random opponent each round. The higher number always wins. What is the probability that player 49 is still in after the first 10 rounds? (Five Rings)
+
+Assume all random choices are uniform.
+
+Difficulty: Hard (part 1 medium, part 2 medium, part 3 medium, part 4 hard).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Random tournaments:** Count the total number of matches, and use symmetry over all pairs of teams.
+2. **Seeded bracket:** The top two meet in the final exactly when they start in different halves.
+3. **King of the table:** Player 49 can only lose to player 50. When do they meet in the first 10 rounds?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---:|
+| 1. 8 teams | $$\frac14$$ |
+| 2. 9 teams | $$\frac29$$ |
+| 3. Top two meet in the final | $$\frac{64}{127}$$ |
+| 4. Player 49 survives 10 rounds | $$\frac{234}{245}\approx95.5\%$$ |
+
+#### 1. Symmetry over pairs {#fc-match-madness-s1}
+
+Every match eliminates one team, so $$n$$ teams play $$n-1$$ matches. Random pairings and coin-flip results treat all pairs of teams alike, and two teams meet at most once, so
+
+$$
+P(\text{meet})=\frac{n-1}{\binom n2}=\frac2n.
+$$
+
+#### 2. Parts 1 and 2 {#fc-match-madness-s2}
+
+With 8 teams, $$\frac28=\boxed{\frac14}$$; with 9 teams (random byes keep the symmetry), $$\frac29=\boxed{\frac29}$$. Simulations give 0.250 and 0.222.
+
+#### 3. The seeded bracket {#fc-match-madness-s3}
+
+The best player wins every match, and so does the second best except against the best. They meet in the final exactly when they start in different halves of the bracket. Given the best player’s spot, 64 of the other 127 spots are in the other half:
+
+$$
+P=\boxed{\frac{64}{127}}.
+$$
+
+#### 4. King of the table {#fc-match-madness-s4}
+
+After $$r$$ rounds, $$r+1$$ players have played, and the current winner is the best of them. Player 49 is eliminated in the first 10 rounds only if both 49 and 50 are among the first 11 players drawn, since whichever arrives first holds the table until the other comes. So
+
+$$
+P(\text{49 survives})=1-\frac{11\cdot10}{50\cdot49}=\boxed{\frac{234}{245}}.
+$$
+
+A simulation gives about 0.956.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="optimal-die-strategy" data-title="Optimal Die Strategy" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 23</span><span class="fc-title">Optimal Die Strategy</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 30</span><span class="fc-title">Optimal Die Strategy</span></div>
 <div class="fc-question" markdown="1">
 
 You have a 100-sided die where the number on the top face represents the dollar amount you win. You may reroll as many times as you want, but each additional roll costs one dollar. What strategy maximizes your net winnings?
@@ -11442,8 +13597,70 @@ The optimal strategy is to **keep the first roll of 87 or higher**, yielding exp
 </div>
 
 
+<div class="fc-card" id="option-magic" data-title="Option Magic" data-deck="hard" data-deck-label="Hard">
+<div class="fc-head"><span class="fc-badge">Hard 31</span><span class="fc-title">Option Magic</span></div>
+<div class="fc-question" markdown="1">
+
+Answer each of the following, assuming zero interest unless stated:
+
+1. Calls on the same stock and expiry cost 4 at strike 1000, 3.5 at strike 1010 and 2.75 at strike 1020. Find the arbitrage and the guaranteed profit. (Transmarket Group)
+2. A stock costs 10, and a call and a put with strike 4 cost 4 and 3. Bonds paying 1 at expiry are available. Give an arbitrage as “# stock + # call + # put + # bonds”. (Goldman Sachs)
+3. Under Black-Scholes, what is the value of an at-the-money call with expiry 1000 years on a stock priced 190? (Akuna Capital)
+
+Assume options are European, you can buy or sell any quantity, and there are no transaction costs.
+
+Difficulty: Hard (part 1 hard, part 2 hard, part 3 medium).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. **Butterfly:** Call prices must be convex in the strike. Check $$C(1000)+C(1020)\ge2C(1010)$$.
+2. **Put-call parity:** With zero rates, $$C-P=S-K$$. Which side is too cheap?
+3. **Long-dated call:** As $$T\to\infty$$, what happens to $$N(d_1)$$ and $$N(d_2)$$ in the Black-Scholes formula?
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+| Part | Answer |
+|---|---|
+| 1. Butterfly arbitrage | buy the 1000 and 1020 calls, sell two 1010 calls; profit $$0.25$$ |
+| 2. Parity arbitrage | $$-1$$ stock $$+1$$ call $$-1$$ put $$+4$$ bonds; profit $$5$$ |
+| 3. 1000-year call | $$\approx190$$ |
+
+#### 1. The butterfly {#fc-option-magic-s1}
+
+A long butterfly (long 1000 and 1020, short two 1010) pays at least 0 at expiry. Its cost is $$4+2.75-2\times3.5=-0.25$$: you are **paid** 0.25 to hold it. So the guaranteed profit is $$\boxed{0.25}$$ per share, more if the stock ends between 1000 and 1020.
+
+#### 2. Put-call parity {#fc-option-magic-s2}
+
+Parity requires $$C-P=S-K=6$$, but $$C-P=1$$: the call is too cheap relative to the put. Buy the call, sell the put, short the stock and buy 4 bonds. Cash today: $$-4+3+10-4=+5$$. At expiry: the call minus the put is worth $$S-4$$, the short stock costs $$S$$, and the bonds pay 4, totaling 0. So
+
+$$
+\boxed{-1\text{ stock}+1\text{ call}-1\text{ put}+4\text{ bonds}},\qquad\text{profit }5.
+$$
+
+#### 3. The 1000-year call {#fc-option-magic-s3}
+
+In $$C=S\,N(d_1)-Ke^{-rT}N(d_2)$$, as $$T\to\infty$$ with $$\sigma>0$$, $$d_1\to\infty$$ and $$d_2\to-\infty$$ (or $$Ke^{-rT}\to0$$ when $$r>0$$). So $$C\to S$$:
+
+$$
+C\approx\boxed{190}.
+$$
+
+A call can never be worth more than the stock, and over a very long horizon the strike becomes irrelevant.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="parity-of-heads" data-title="Parity Of Heads" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 24</span><span class="fc-title">Parity Of Heads</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 32</span><span class="fc-title">Parity Of Heads</span></div>
 <div class="fc-question" markdown="1">
 
 Answer each of the following:
@@ -11458,7 +13675,9 @@ Answer each of the following:
 
 Assume everything is independent. In part 7, if no die is rolled the total is 0, which is even.
 
-Difficulty: Hard (part 1 easy, part 2 easy, part 3 medium, part 4 medium, part 5 hard, part 6 medium, part 7 medium).
+**Variant (Hudson River Trading):** A die is rolled until the first 6. What is the probability that the total of all the rolls is even?
+
+Difficulty: Hard (part 1 easy, part 2 easy, part 3 medium, part 4 medium, part 5 hard, part 6 medium, part 7 medium, new-firm variants hard).
 
 </div>
 <div class="fc-actions">
@@ -11472,6 +13691,7 @@ Difficulty: Hard (part 1 easy, part 2 easy, part 3 medium, part 4 medium, part 5
 2. **Small check:** For four coins, count the sequences with 0, 2 or 4 heads.
 3. **General probabilities:** Look at $$\mathbb E[(-1)^H]$$, where $$H$$ is the number of heads. Write it as a product using independence, and relate it to $$P(\text{even})-P(\text{odd})$$.
 4. **Random number of dice:** In part 7, condition on the number of heads. Which case has no fair die at all?
+5. **Variants:** The final 6 does not change parity. The earlier rolls are a random number of rolls, each from 1 to 5. Use the $$\mathbb E[(-1)^S]$$ trick from part 5.
 
 </div>
 <div class="fc-solution" markdown="1">
@@ -11525,12 +13745,154 @@ $$
 
 Parity is extremely fragile: a single independent fair component makes it a fair coin flip, regardless of everything else. Answers below $$\frac12$$, as in part 7, come only from cases with no fair component at all.
 
+#### 7. Variant: parity of a total before a 6 {#fc-parity-of-heads-s7}
+
+Each earlier roll is uniform on 1 to 5, so $$\mathbb E[(-1)^X]=\frac{2-3}5=-\frac15$$. With $$K$$ earlier rolls, $$P(K=k)=\left(\frac56\right)^k\frac16$$, so
+
+$$
+P(\text{even})=\frac12+\frac12\sum_{k\ge0}\left(\frac56\right)^k\frac16\left(-\frac15\right)^k=\frac12+\frac1{12}\cdot\frac1{1+\frac16}=\boxed{\frac47}.
+$$
+
+A simulation gives about 0.571.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="sheep-paradox" data-title="Sheep Paradox" data-deck="hard" data-deck-label="Hard">
+<div class="fc-head"><span class="fc-badge">Hard 33</span><span class="fc-title">Sheep Paradox</span></div>
+<div class="fc-question" markdown="1">
+
+On a magical grassland there are 100 tigers and 1 sheep. Tigers are perfectly logical and care first about their own survival; given that, they prefer eating a sheep to eating grass. At any moment, one tiger can eat one sheep, and a tiger that eats a sheep turns into a sheep itself. How many sheep remain?
+
+Assume every tiger knows the rules and that all tigers reason perfectly, and only one tiger can eat at a time.
+
+**Variant (Goldman Sachs):** Five pirates of ranks 1 (lowest) to 5 share 100 coins. The highest-ranked pirate proposes a split; it passes with at least 50% of the votes, including his own, or he is thrown overboard and the next pirate proposes. Pirates value survival, then coins. How many coins does pirate 5 keep?
+
+Asked at: Citadel, Goldman Sachs.
+Difficulty: Hard (main question medium, new-firm variants hard).
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Start small. With 1 tiger and 1 sheep, what happens?
+2. With 2 tigers and 1 sheep, what happens to a tiger that eats the sheep?
+3. Find the pattern: for $$n$$ tigers, does a tiger eat the sheep? Use what $$n-1$$ tigers would do.
+4. Apply the pattern to 100 tigers.
+5. **Variants:** Work backward from one pirate. A proposer only needs to buy the votes of the pirates who would get nothing in the next round, paying each one coin more.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Solve the smallest case {#fc-sheep-paradox-s1}
+
+With 1 tiger, eating the sheep is safe: the tiger becomes a sheep, but there are no tigers left to eat it. So the tiger eats.
+
+#### 2. Solve two tigers {#fc-sheep-paradox-s2}
+
+If one of 2 tigers eats the sheep, it becomes a sheep facing 1 tiger, which will eat it by Step 1. So neither tiger eats, and the sheep survives.
+
+#### 3. Find the pattern {#fc-sheep-paradox-s3}
+
+A tiger that eats leaves $$n-1$$ tigers facing one sheep, itself. It is safe exactly when $$n-1$$ tigers would **not** eat. So
+
+- $$n$$ tigers eat when $$n-1$$ tigers would not;
+- $$n$$ tigers do not eat when $$n-1$$ tigers would.
+
+Starting from “1 tiger eats”, the answers alternate: tigers eat when $$n$$ is odd and hold back when $$n$$ is even.
+
+#### 4. Apply it to 100 tigers {#fc-sheep-paradox-s4}
+
+100 is even, so no tiger eats, and
+
+$$
+\boxed{1\text{ sheep remains}}.
+$$
+
+#### 5. Interpret the result {#fc-sheep-paradox-s5}
+
+This is backward induction: each case is decided by the case below it, so a large problem is solved by working up from the smallest one. The outcome flips with every extra tiger, which is why the answer depends only on whether the number of tigers is odd or even.
+
+#### 6. Variant: the pirate game {#fc-sheep-paradox-s6}
+
+Backward induction (ranks 1 to 5, “at least half” wins):
+
+| Pirates left | Split for ranks 1, 2, 3, 4, 5 |
+|---:|---|
+| 1 | 100 |
+| 2 | 0, 100 |
+| 3 | 1, 0, 99 |
+| 4 | 0, 1, 0, 99 |
+| 5 | 1, 0, 1, 0, 98 |
+
+Pirate 5 needs 3 votes: his own and those of pirates 1 and 3, who would get nothing otherwise, at one coin each. He keeps $$\boxed{98}$$.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="shuffling-ascent" data-title="Shuffling Ascent" data-deck="hard" data-deck-label="Hard">
+<div class="fc-head"><span class="fc-badge">Hard 34</span><span class="fc-title">Shuffling Ascent</span></div>
+<div class="fc-question" markdown="1">
+
+A 52-card deck has a particular card $$B$$ at the bottom. Each move takes the top card and inserts it at a uniformly random position in the deck. What is the expected number of moves until $$B$$ is first on top?
+
+Assume the source’s move is “take the top card and reinsert it in one of the 52 positions uniformly at random” (it may go back on top), and positions are numbered 1 (top) to 52 (bottom).
+
+Asked at: DRW.
+
+Difficulty: Hard.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Track $$B$$’s position $$i$$. Removing the top card moves $$B$$ up to $$i-1$$. When does the reinsertion push it back down?
+2. Find the probability that $$B$$ moves up one place in a single move.
+3. The time spent at each position is geometric. Add the expected times from position 52 to position 1.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. One move from position i {#fc-shuffling-ascent-s1}
+
+Removing the top card lifts $$B$$ to position $$i-1$$. The card is reinserted into one of 52 positions: if it goes above $$B$$, $$B$$ is pushed back to $$i$$; if it goes below $$B$$, $$B$$ stays at $$i-1$$. The positions below $$B$$ number $$52-(i-1)=53-i$$, so
+
+$$
+P(\text{B moves up})=\frac{53-i}{52}.
+$$
+
+#### 2. Expected time at each position {#fc-shuffling-ascent-s2}
+
+The number of moves to leave position $$i$$ is geometric with mean $$\frac{52}{53-i}$$.
+
+#### 3. Add the stages {#fc-shuffling-ascent-s3}
+
+$$
+\mathbb E[\text{moves}]=\sum_{i=2}^{52}\frac{52}{53-i}=52\sum_{j=1}^{51}\frac1j=52H_{51}\approx\boxed{235}.
+$$
+
+#### 4. Interpret the result {#fc-shuffling-ascent-s4}
+
+This is a coupon-collector sum in disguise: $$B$$ climbs quickly at first, when many positions lie below it, and slowly near the top, where only the bottom few positions help. If the move were defined differently, for example inserting among only the 51 positions below the top, the same method applies with different probabilities.
+
 </div>
 </div>
 
 
 <div class="fc-card" id="spherical-harmony" data-title="Spherical Harmony" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 25</span><span class="fc-title">Spherical Harmony</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 35</span><span class="fc-title">Spherical Harmony</span></div>
 <div class="fc-question" markdown="1">
 
 To draw a random point on the unit sphere in three dimensions, take three independent standard normal variables $$X_1,X_2,X_3$$ and divide by their length $$r=\sqrt{X_1^2+X_2^2+X_3^2}$$. Show that the point $$\left(\frac{X_1}r,\frac{X_2}r,\frac{X_3}r\right)$$ is uniformly distributed on the sphere, and find the variance of each coordinate.
@@ -11602,8 +13964,112 @@ The standard normal is the only distribution with independent coordinates that i
 </div>
 
 
+<div class="fc-card" id="stick-breaking-comparison" data-title="Stick Breaking Comparison" data-deck="hard" data-deck-label="Hard">
+<div class="fc-head"><span class="fc-badge">Hard 36</span><span class="fc-title">Stick Breaking Comparison</span></div>
+<div class="fc-question" markdown="1">
+
+You carry a stick of length 1 along a line of people. At each person, you break your stick at a uniformly random point, give that person one of the two pieces chosen at random, and keep the other. For a randomly chosen person who is not last, what is the probability that their piece is longer than the piece given to the next person?
+
+Assume all breaks and choices are independent.
+
+Asked at: IMC.
+
+Difficulty: Hard.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. If the break point is uniform and a random piece is given away, what is the distribution of the fraction given away?
+2. With $$L$$ in hand, person $$i$$ gets $$VL$$ and you keep $$(1-V)L$$; the next person gets $$V'(1-V)L$$. Why does $$L$$ not matter?
+3. Compute $$P\bigl(V>V'(1-V)\bigr)$$ by conditioning on $$V$$.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. The fraction given away is uniform {#fc-stick-breaking-comparison-s1}
+
+With a uniform break point $$U$$, the given piece is $$U$$ or $$1-U$$ with probability $$\frac12$$ each, and both are uniform. So each person receives a uniform fraction $$V$$ of the stick you hold, independently of the past.
+
+#### 2. Reduce to two uniforms {#fc-stick-breaking-comparison-s2}
+
+Person $$i$$ gets $$VL$$ and the next person gets $$V'(1-V)L$$, with $$V$$ and $$V'$$ independent uniforms. The length $$L$$ cancels, so the answer is the same for every person.
+
+#### 3. Condition on V {#fc-stick-breaking-comparison-s3}
+
+Given $$V=v$$, the event is $$V'<\frac v{1-v}$$, which is certain when $$v\ge\frac12$$:
+
+$$
+P=\int_0^{1/2}\frac v{1-v}\,dv+\frac12=\Bigl[-v-\ln(1-v)\Bigr]_0^{1/2}+\frac12=\boxed{\ln2}\approx0.693.
+$$
+
+A simulation gives about 0.694.
+
+#### 4. Interpret the result {#fc-stick-breaking-comparison-s4}
+
+Each person tends to get more than the next because the next person only shares in what is left. The answer is the same for everyone in the line, which is why choosing a random person does not change it.
+
+</div>
+</div>
+
+
+<div class="fc-card" id="sum-surpass-quest" data-title="Sum Surpass Quest" data-deck="hard" data-deck-label="Hard">
+<div class="fc-head"><span class="fc-badge">Hard 37</span><span class="fc-title">Sum Surpass Quest</span></div>
+<div class="fc-question" markdown="1">
+
+$$U_1,U_2,\ldots$$ are independent and uniform on $$(0,1)$$. Let $$T$$ be the first $$n$$ for which $$U_1+\cdots+U_n>1$$. Find $$\mathbb E[T]$$.
+
+Assume $$T$$ is defined as above; the source question names the stopping time without stating it, and this is the standard version.
+
+Asked at: Goldman Sachs.
+
+Difficulty: Hard.
+
+</div>
+<div class="fc-actions">
+<button type="button" class="fc-btn fc-hint-btn">Show hint</button>
+<button type="button" class="fc-btn fc-primary fc-sol-btn">Show solution</button>
+</div>
+<div class="fc-hint" markdown="1">
+<div class="fc-label">Hints</div>
+
+1. Use the tail-sum formula $$\mathbb E[T]=\sum_{n\ge0}P(T>n)$$.
+2. $$T>n$$ means $$U_1+\cdots+U_n\le1$$. What is the volume of that region of the unit cube?
+3. Sum the resulting series.
+
+</div>
+<div class="fc-solution" markdown="1">
+<div class="fc-label">Solution</div>
+
+#### 1. Rewrite the tail {#fc-sum-surpass-quest-s1}
+
+$$T>n$$ exactly when the first $$n$$ uniforms sum to at most 1.
+
+#### 2. Compute the probability {#fc-sum-surpass-quest-s2}
+
+The region $$\{u_i\ge0,\ u_1+\cdots+u_n\le1\}$$ is a simplex of volume $$\frac1{n!}$$, so $$P(T>n)=\frac1{n!}$$.
+
+#### 3. Sum the series {#fc-sum-surpass-quest-s3}
+
+$$
+\mathbb E[T]=\sum_{n\ge0}\frac1{n!}=\boxed{e}\approx2.718.
+$$
+
+#### 4. Interpret the result {#fc-sum-surpass-quest-s4}
+
+Two uniforms often already exceed 1, but sometimes three or more are needed, and the average is exactly $$e$$. This gives a famous way to estimate $$e$$ by simulation.
+
+</div>
+</div>
+
+
 <div class="fc-card" id="weighted-die-strategy" data-title="Weighted Die Strategy" data-deck="hard" data-deck-label="Hard">
-<div class="fc-head"><span class="fc-badge">Hard 26</span><span class="fc-title">Weighted Die Strategy</span></div>
+<div class="fc-head"><span class="fc-badge">Hard 38</span><span class="fc-title">Weighted Die Strategy</span></div>
 <div class="fc-question" markdown="1">
 
 Two players, A and B, play a game with a 12-sided die numbered 1 through 12. The probability of rolling 12 is 40%, while the remaining 11 numbers share the remaining 60% equally. Before the die is rolled, A chooses a number and then B chooses a different number. The player whose number is closer to the roll wins. If the roll is equidistant from the two choices, the die is rolled again. What numbers should A and B choose to maximize their probability of winning?

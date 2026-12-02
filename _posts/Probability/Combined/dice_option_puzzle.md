@@ -10,9 +10,9 @@ The underlying is the product $P$ of two fair six-sided dice. Answer each of the
 
 Assume a call with strike $K$ pays $\max(P-K,0)$, a put pays $\max(K-P,0)$, and fair value means expected payoff. In part 3 the source lists the faces as “1, 3, …, 12”, read here as 1 through 12.
 
-**Variant (SIG):** An oil company’s shares will be worth 100 if a well succeeds (probability 30%) and 20 if it fails. You hold an option to buy the shares for 50 tomorrow, after the result is known. What is the option worth?
+**Variant (SIG, Old Mission):** An oil company’s shares will be worth 100 if a well succeeds (probability 30%) and 20 if it fails. You hold an option to buy the shares for 50 tomorrow, after the result is known. What is the option worth?
 
-Asked at: Optiver, SIG.
+Asked at: Optiver, SIG, Old Mission, Transmarket Group.
 Difficulty: Medium (part 1 easy, part 2 medium, part 3 easy, SIG variant easy).
 
 ## Hint

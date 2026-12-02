@@ -8,8 +8,10 @@ Assume “get back” is the total returned, including your stake, and you may a
 
 **Variant (SIG):** A number $n$ is chosen uniformly from 2 to 10. You win $n$ if it is prime and lose $\frac n2$ if it is not. How much would you pay to play? Answer 0 if you would not play.
 
-Asked at: Optiver, SIG.
-Difficulty: Easy (main question easy, SIG variant easy).
+**Variant (Old Mission):** Two fair coins are tossed. You win 2 if exactly one shows heads and lose 7 if both show heads. What is your expected gain per play?
+
+Asked at: Optiver, SIG, Old Mission.
+Difficulty: Easy (main question easy, SIG variant easy, new-firm variants easy).
 
 ## Hint
 
@@ -17,6 +19,7 @@ Difficulty: Easy (main question easy, SIG variant easy).
 2. Could betting on both even and odd together guarantee a profit?
 3. If every bet loses money on average, what is the best stake?
 4. **Variant:** Compute the expected payoff. Would paying anything make sense if it is negative?
+5. **Variants:** Exactly one head has probability $\frac12$ and two heads $\frac14$.
 
 Try these steps before revealing the solution.
 
@@ -68,5 +71,9 @@ $$
 $$
 
 so you should pay $\boxed{0}$ and not play.
+
+### 7. Variant: a coin bet
+
+$\mathbb E=\frac12\times2-\frac14\times7=\boxed{-0.75}$, a losing game.
 
 </details>

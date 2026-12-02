@@ -6,15 +6,18 @@ You roll a fair six-sided die repeatedly. What is the probability that all of th
 
 Assume rolls are independent.
 
-Asked at: SIG.
+**Variant (IMC):** A die is rolled until the first odd number. What is the probability that 2, 4 and 6 have all appeared before it?
 
-Difficulty: Medium.
+Asked at: SIG, IMC.
+
+Difficulty: Medium (main question medium, new-firm variants medium).
 
 ## Hint
 
 1. Repeated faces do not change anything. Think about the order in which the six faces make their **first** appearance.
 2. Is every order of first appearances equally likely?
 3. In how many of those orders do the three odd faces come first?
+4. **Variants:** This is the mirror image of the main question: evens must fill the first three places in the order of first appearances.
 
 Try these steps before revealing the solution.
 
@@ -44,5 +47,9 @@ The first new face is odd with probability $\frac36$; then the next new face is 
 ### 4. Interpret the result
 
 Ignoring repeats turns an infinite process into a question about one random ordering. It is the same as asking that, in a shuffled list of three odd and three even cards, the odd cards come first.
+
+### 5. Variant: evens before the first odd
+
+By the same first-appearance argument, the three even faces must come first: $\frac{3!\,3!}{6!}=\boxed{\frac1{20}}$.
 
 </details>

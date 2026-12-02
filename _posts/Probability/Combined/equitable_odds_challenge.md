@@ -8,8 +8,10 @@ Assume you may bet on all three outcomes at once, and returns include the stake.
 
 **Variant (SIG):** A stock will either double or halve in value by tomorrow. You can also bet with a friend at 1:1 odds on its direction. Let $A$ and $B$ be the smallest whole-dollar amounts you invest in the stock and bet on it falling, so that your profit is the same either way. What is that profit? (Two SIG questions ask this in slightly different words.)
 
-Asked at: Optiver, SIG.
-Difficulty: Medium (main question medium, SIG variant medium).
+**Variant (Goldman Sachs):** A Spanish bookmaker quotes odds of 3:2 for Spain to win a match, and a German bookmaker quotes 4:3 for Spain to win. How can you bet to lock in the best guaranteed return?
+
+Asked at: Optiver, SIG, Goldman Sachs.
+Difficulty: Medium (main question medium, SIG variant medium, new-firm variants medium).
 
 ## Hint
 
@@ -18,6 +20,7 @@ Difficulty: Medium (main question medium, SIG variant medium).
 3. Subtract the total stake. Is the profit positive?
 4. As a check, add up the implied probabilities $\frac13+\frac14+\frac1{11}$. What does a sum below 1 mean?
 5. **Variant:** Write your profit if the stock doubles and if it halves, then set them equal.
+6. **Variants:** Turn each quote into an implied probability. Bet on Spain where it is cheaper and against Spain where that is cheaper, in proportion to the implied probabilities.
 
 Try these steps before revealing the solution.
 
@@ -73,5 +76,9 @@ A-B=B-\frac A2\quad\Longleftrightarrow\quad B=\frac34A,
 $$
 
 so the smallest whole amounts are $A=4$ and $B=3$, and the profit is $4-3=\boxed{1}$ in either case. A riskless profit exists because the stock’s moves are lopsided (+100% or −50%) while the bet pays even odds.
+
+### 7. Variant: two bookmakers
+
+Read “odds $a:b$ for Spain” as an implied probability $\frac a{a+b}$: $\frac35$ in Spain and $\frac47$ in Germany. Bet **on** Spain in Germany (cost $\frac47$ per unit of payout) and **against** Spain in Spain (cost $1-\frac35=\frac25$ per unit of payout). Staking $\frac47$ and $\frac25$ returns 1 either way for a total stake of $\frac{34}{35}$, a guaranteed return of $\frac1{34}\approx\boxed{2.9\%}$.
 
 </details>

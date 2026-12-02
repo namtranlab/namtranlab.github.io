@@ -6,8 +6,10 @@ On a magical grassland there are 100 tigers and 1 sheep. Tigers are perfectly lo
 
 Assume every tiger knows the rules and that all tigers reason perfectly, and only one tiger can eat at a time.
 
-Asked at: Citadel.
-Difficulty: Medium.
+**Variant (Goldman Sachs):** Five pirates of ranks 1 (lowest) to 5 share 100 coins. The highest-ranked pirate proposes a split; it passes with at least 50% of the votes, including his own, or he is thrown overboard and the next pirate proposes. Pirates value survival, then coins. How many coins does pirate 5 keep?
+
+Asked at: Citadel, Goldman Sachs.
+Difficulty: Hard (main question medium, new-firm variants hard).
 
 ## Hint
 
@@ -15,6 +17,7 @@ Difficulty: Medium.
 2. With 2 tigers and 1 sheep, what happens to a tiger that eats the sheep?
 3. Find the pattern: for $n$ tigers, does a tiger eat the sheep? Use what $n-1$ tigers would do.
 4. Apply the pattern to 100 tigers.
+5. **Variants:** Work backward from one pirate. A proposer only needs to buy the votes of the pirates who would get nothing in the next round, paying each one coin more.
 
 Try these steps before revealing the solution.
 
@@ -51,5 +54,19 @@ $$
 ### 5. Interpret the result
 
 This is backward induction: each case is decided by the case below it, so a large problem is solved by working up from the smallest one. The outcome flips with every extra tiger, which is why the answer depends only on whether the number of tigers is odd or even.
+
+### 6. Variant: the pirate game
+
+Backward induction (ranks 1 to 5, “at least half” wins):
+
+| Pirates left | Split for ranks 1, 2, 3, 4, 5 |
+|---:|---|
+| 1 | 100 |
+| 2 | 0, 100 |
+| 3 | 1, 0, 99 |
+| 4 | 0, 1, 0, 99 |
+| 5 | 1, 0, 1, 0, 98 |
+
+Pirate 5 needs 3 votes: his own and those of pirates 1 and 3, who would get nothing otherwise, at one coin each. He keeps $\boxed{98}$.
 
 </details>

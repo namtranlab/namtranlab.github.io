@@ -4,8 +4,8 @@
 
 In each game you see a roll and then decide whether to keep it or roll again. Find the expected payout under the best strategy:
 
-1. A six-sided die pays its value. You may reroll once, and must keep the second result. (Jane Street, Citadel, Optiver, SIG)
-2. As in part 1, but you may reroll up to twice; a third roll, if taken, must be kept. (Optiver, SIG)
+1. A six-sided die pays its value. You may reroll once, and must keep the second result. (Jane Street, Citadel, Optiver, SIG, Akuna Capital, Belvedere Trading, DRW, Goldman Sachs, Hudson River Trading, Transmarket Group)
+2. As in part 1, but you may reroll up to twice; a third roll, if taken, must be kept. (Optiver, SIG, Akuna Capital, Belvedere Trading, DRW, Goldman Sachs, Hudson River Trading, Transmarket Group)
 3. A 100-sided die pays its value. You may pay 1 to reroll once and must keep the second result. (Jane Street)
 4. A six-sided die pays the face value if it is odd and double the face value if it is even. You may reroll once. (Citadel)
 5. Two six-sided dice pay the product of their values. You may pay 4 to reroll both once. (Citadel)

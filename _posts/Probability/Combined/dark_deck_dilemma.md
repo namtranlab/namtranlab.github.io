@@ -6,14 +6,17 @@ You may choose one of two decks. The first has 13 red and 13 black cards; the se
 
 Assume each deck is well shuffled.
 
-Asked at: Citadel.
-Difficulty: Easy.
+**Variant (Old Mission):** A bag has 6 red and 10 blue jellybeans. A child draws 4 one at a time without replacement. What is the probability that the first two are red and the last two blue?
+
+Asked at: Citadel, Old Mission.
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 ## Hint
 
 1. For each deck, find the probability that the first card is black, then that the second is black given the first was.
 2. Both decks are half black. Where does the difference come from?
 3. Compare the two products.
+4. **Variants:** Multiply the conditional probabilities draw by draw.
 
 Try these steps before revealing the solution.
 
@@ -49,5 +52,11 @@ $$
 ### 4. Interpret the result
 
 The first card is black with probability $\frac12$ in both decks. The difference is in the second draw: removing one black card hurts more in a small deck, $\frac{12}{25}=0.48$, than in a large one, $\frac{25}{51}\approx0.49$. As the deck grows, the probability rises toward $\frac14$, the value for drawing with replacement.
+
+### 5. Variant: a specific order without replacement
+
+$$
+\frac6{16}\cdot\frac5{15}\cdot\frac{10}{14}\cdot\frac9{13}=\boxed{\frac{45}{728}}\approx6.2\%.
+$$
 
 </details>

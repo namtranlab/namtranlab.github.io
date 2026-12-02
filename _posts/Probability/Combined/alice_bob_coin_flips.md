@@ -22,7 +22,7 @@ $$
 
 5. Find the weighted average by multiplying each possible $k$ by its conditional probability and adding. To evaluate the series, try multiplying it by its common ratio and subtracting.
 
-Try working through these steps before revealing the solution.
+Try these steps before revealing the solution.
 
 ## Result
 

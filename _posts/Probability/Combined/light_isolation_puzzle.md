@@ -6,14 +6,17 @@ A $3\times3$ grid of lamps has each lamp lit independently with probability $\fr
 
 Assume lamps are independent, and diagonal neighbors do not count as neighbors.
 
-Asked at: Jane Street.
-Difficulty: Medium.
+**Variant (Five Rings):** A fair coin is tossed $n$ times, and no two heads appear in a row. Let $p(n)$ be the probability that the first toss was heads. Find $p(10)$.
+
+Asked at: Jane Street, Five Rings.
+Difficulty: Medium (main question medium, new-firm variants medium).
 
 ## Hint
 
 1. All $2^9$ patterns are equally likely, so the task is to count the valid patterns.
 2. Work row by row. List the patterns of a single row of 3 lamps with no two adjacent lamps lit.
 3. Two consecutive rows are compatible if no column has a lit lamp in both. Count compatible choices for each possible middle row.
+4. **Variants:** Count sequences with no two adjacent heads, like rows with no two adjacent lit lamps. Which Fibonacci numbers appear?
 
 Try these steps before revealing the solution.
 
@@ -69,5 +72,13 @@ $$
 ### 6. Interpret the result
 
 Each grid has 12 neighboring pairs, and each pair is lit together with probability $\frac14$. Requiring all 12 pairs to avoid that is restrictive, so only about one pattern in eight qualifies. The row-by-row method (a transfer-matrix count) extends to larger grids, where listing patterns directly becomes impossible.
+
+### 7. Variant: no two heads in a row
+
+Sequences of length $n$ with no “HH” number $F_{n+2}$ (Fibonacci, $F_1=F_2=1$). Those starting with H must continue with T, then any valid sequence of length $n-2$: $F_n$ of them. So
+
+$$
+p(n)=\frac{F_n}{F_{n+2}},\qquad p(10)=\boxed{\frac{55}{144}}.
+$$
 
 </details>

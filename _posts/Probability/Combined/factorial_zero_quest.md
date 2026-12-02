@@ -6,15 +6,18 @@ How many zeros does $100!$ end with?
 
 Assume ordinary decimal notation.
 
-Asked at: SIG.
+**Variant (Five Rings):** How many trailing zeros does $142!$ have when written in binary?
 
-Difficulty: Easy.
+Asked at: SIG, Five Rings, Akuna Capital.
+
+Difficulty: Easy (main question easy, new-firm variants easy).
 
 ## Hint
 
 1. Each trailing zero is a factor of $10=2\times5$. Which of the two prime factors is scarcer in $100!$?
 2. Count the multiples of 5 up to 100. Do some numbers contribute more than one factor of 5?
 3. Add the counts for 5 and 25.
+4. **Variants:** In binary, a trailing zero is a factor of 2. Apply Legendre’s formula with $p=2$.
 
 Try these steps before revealing the solution.
 
@@ -46,5 +49,13 @@ $$
 ### 4. Interpret the result
 
 The common mistake is to count only the 20 multiples of 5 and miss the extra factor in 25, 50, 75 and 100.
+
+### 5. Variant: trailing zeros in binary
+
+Trailing zeros in base 2 count the factors of 2:
+
+$$
+71+35+17+8+4+2+1=\boxed{138}.
+$$
 
 </details>

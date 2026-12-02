@@ -6,7 +6,7 @@ It is 12:00, and the hour and minute hands of a clock coincide. After how many h
 
 Assume both hands move continuously at constant speeds.
 
-Asked at: Jane Street.
+Asked at: Jane Street, IMC, Squarepoint Capital.
 Difficulty: Easy.
 
 ## Hint

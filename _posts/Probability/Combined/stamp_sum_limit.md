@@ -6,7 +6,7 @@ You have an unlimited supply of stamps worth 5 and 21. What is the largest total
 
 Assume totals are made by using non-negative whole numbers of each stamp.
 
-Asked at: Jane Street.
+Asked at: Jane Street, Goldman Sachs.
 Difficulty: Medium.
 
 ## Hint

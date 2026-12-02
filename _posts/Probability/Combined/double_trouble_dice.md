@@ -6,14 +6,17 @@ You roll a fair six-sided die. You may keep the roll and win its value in dollar
 
 Assume rolls are independent and the decision is made after seeing the first roll.
 
-Asked at: Optiver.
-Difficulty: Medium.
+**Variant (Two Sigma):** Same game, but if you roll again and the total is less than 7, you earn only the **second** roll (if the total is 7 or more you still pay your first roll). What is the expected value under optimal play?
+
+Asked at: Optiver, Two Sigma.
+Difficulty: Medium (main question medium, new-firm variants medium).
 
 ## Hint
 
 1. For a first roll $x$, which second rolls keep the total below 7?
 2. Write the expected payout of rolling again given $x$, counting the winning totals and the losses.
 3. Compare with keeping $x$ for each $x$, then average the better choice over the six first rolls.
+4. **Variants:** Recompute the value of rolling again for each first roll when only the second roll is paid.
 
 Try these steps before revealing the solution.
 
@@ -50,5 +53,13 @@ $$
 ### 4. Interpret the result
 
 Rolling again is only worth it on a 1 or 2. A higher first roll both raises what you would give up and makes busting more likely, because more second rolls push the total to 7 or above. The option adds about 0.42 to the plain value of 3.5.
+
+### 5. Variant: paid only the second roll
+
+Rolling again after $x$ is worth $\frac16\left[\sum_{y=1}^{6-x}y-x\cdot x\right]$: $\frac73$ for $x=1$, $1$ for $x=2$, and negative for $x\ge3$. So roll again only on a 1:
+
+$$
+\mathbb E=\frac16\left(\frac73+2+3+4+5+6\right)=\boxed{\frac{67}{18}}\approx3.72.
+$$
 
 </details>

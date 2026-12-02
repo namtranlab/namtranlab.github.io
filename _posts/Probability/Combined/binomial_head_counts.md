@@ -11,7 +11,13 @@ Answer each of the following:
 
 Assume all flips and rolls are independent, and 1 is not prime.
 
-Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy).
+**Variant (DRW):** A fair coin is tossed 3 times. What is the probability of exactly two heads?
+
+**Variant (Goldman Sachs):** A fair coin is tossed 4 times. What is the probability of the sequence HTHT?
+
+**Variant (Old Mission):** What is the probability that 4 tosses all show the same side?
+
+Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy, new-firm variants easy).
 
 ## Hint
 
@@ -19,6 +25,7 @@ Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy).
 2. **Binomial probability:** With success probability $p$, each such sequence has probability $p^k(1-p)^{n-k}$.
 3. **Prime dice:** Which faces are prime? What is the success probability?
 4. **Prime product:** A product is prime only if one factor is prime and the others are 1. Count those outcomes directly.
+5. **Variants:** A specific sequence of $n$ fair tosses has probability $2^{-n}$; count the sequences you want.
 
 Try these steps before revealing the solution.
 
@@ -77,5 +84,11 @@ $$
 ### 6. Interpret the result
 
 Parts 1 to 3 are the same binomial count with different $n$ and $k$; a die with half its faces prime behaves exactly like a fair coin. Part 4 is the reminder that a prime product is a very special event, not “each factor is prime”.
+
+### 7. Variants: small binomial counts
+
+- **Two heads in three:** $\binom32/8=\boxed{\frac38}$.
+- **HTHT:** one sequence of 16: $\boxed{\frac1{16}}$.
+- **All four the same:** HHHH or TTTT: $\frac2{16}=\boxed{\frac18}$.
 
 </details>

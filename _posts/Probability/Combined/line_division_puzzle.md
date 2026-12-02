@@ -6,7 +6,7 @@ What is the greatest number of regions into which 10 straight lines, no two para
 
 Assume the maximum is reached by lines in general position: no two parallel and no three through a common point.
 
-Asked at: Jane Street.
+Asked at: Jane Street, Five Rings.
 Difficulty: Medium.
 
 ## Hint
