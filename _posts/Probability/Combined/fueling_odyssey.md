@@ -1,4 +1,4 @@
-# Fueling Odyssey
+# Fuel Around Circuit
 
 ## Question
 
@@ -7,7 +7,6 @@ $N$ fuel caches lie around a circular route, each with a non-negative amount of 
 Assume the traveler picks up all the fuel at each cache as they pass it, and fuel use is proportional to distance.
 
 Asked at: Worldquant.
-
 Difficulty: Hard.
 
 ## Hint

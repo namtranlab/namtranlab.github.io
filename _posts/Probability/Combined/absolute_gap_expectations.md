@@ -1,4 +1,4 @@
-# Absolute Gap Expectations
+# Expected Absolute Difference
 
 ## Question
 

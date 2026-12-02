@@ -1,4 +1,4 @@
-# Ring Roulette
+# Dartboard Rings
 
 ## Question
 

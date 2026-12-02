@@ -1,10 +1,10 @@
-# Crash Watch Probability
+# Collision Watch
 
 ## Question
 
-You are at a bus station watching traffic. The probability of seeing at least one collision during a 60-minute period is $\frac34$. What is the probability of seeing at least one collision during a 30-minute period?
+From a bus station, the probability of seeing at least one collision in a 60-minute period is $\frac34$. What is the probability of seeing at least one collision in a 30-minute period?
 
-Assume collisions are equally likely at any moment, and what happens in non-overlapping time periods is independent. In other words, collisions follow a time-homogeneous process, such as a Poisson process.
+Assume collisions are equally likely at any moment and what happens in non-overlapping periods is independent, as in a Poisson process.
 
 Asked at: Jane Street, Optiver.
 Difficulty: Medium.

@@ -1,4 +1,4 @@
-# Remainder Riddles
+# Modular Arithmetic
 
 ## Question
 

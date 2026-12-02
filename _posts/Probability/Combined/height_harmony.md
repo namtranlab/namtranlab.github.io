@@ -1,4 +1,4 @@
-# Height Harmony
+# Photo Lineup
 
 ## Question
 

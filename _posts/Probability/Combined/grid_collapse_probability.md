@@ -1,4 +1,4 @@
-# Grid Collapse Probability
+# Clearing Cup Grid
 
 ## Question
 
@@ -7,7 +7,6 @@
 Assume throws are independent; a throw landing on a removed position removes nothing.
 
 Asked at: IMC.
-
 Difficulty: Medium.
 
 ## Hint

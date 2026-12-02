@@ -1,4 +1,4 @@
-# Light Shift Chance
+# Traffic Light Change
 
 ## Question
 
@@ -7,7 +7,6 @@ A traffic light cycles green (40 seconds), yellow (4 seconds), red (40 seconds),
 Assume the interval starts at a uniformly random time in the cycle.
 
 Asked at: Transmarket Group.
-
 Difficulty: Medium.
 
 ## Hint

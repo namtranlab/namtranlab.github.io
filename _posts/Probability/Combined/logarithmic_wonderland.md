@@ -1,10 +1,8 @@
-# Logarithmic Wonderland
+# Lognormal Mean
 
 ## Question
 
-Suppose $\ln X\sim N(0,1)$. Determine $\ln(\mathbb E X)$.
-
-Assume $N(0,1)$ is the standard normal distribution, so $X$ is lognormal.
+If $\ln X\sim N(0,1)$, what is $\ln(\mathbb E X)$?
 
 Asked at: Citadel.
 Difficulty: Medium.

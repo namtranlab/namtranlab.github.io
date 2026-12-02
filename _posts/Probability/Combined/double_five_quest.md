@@ -1,4 +1,4 @@
-# Double Five Quest
+# Two Fives First
 
 ## Question
 
@@ -7,7 +7,6 @@ Jenny rolls a fair six-sided die repeatedly. She stops as soon as she has rolled
 Assume rolls are independent.
 
 Asked at: SIG.
-
 Difficulty: Medium.
 
 ## Hint

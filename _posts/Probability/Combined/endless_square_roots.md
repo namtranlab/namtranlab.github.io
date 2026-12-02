@@ -1,4 +1,4 @@
-# Endless Square Roots
+# Infinite Nested Radicals
 
 ## Question
 

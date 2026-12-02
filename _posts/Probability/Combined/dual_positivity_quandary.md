@@ -1,4 +1,4 @@
-# Dual Positivity Quandary
+# Normal Probabilities
 
 ## Question
 

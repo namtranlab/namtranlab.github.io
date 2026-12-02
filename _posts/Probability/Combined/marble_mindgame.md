@@ -1,4 +1,4 @@
-# Marble Mindgame
+# Marble Box Game
 
 ## Question
 

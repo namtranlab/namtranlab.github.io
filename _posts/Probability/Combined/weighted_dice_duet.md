@@ -1,4 +1,4 @@
-# Weighted Dice Duet
+# Weighted Dice Seven
 
 ## Question
 

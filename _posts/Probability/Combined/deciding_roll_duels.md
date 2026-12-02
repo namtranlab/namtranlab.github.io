@@ -1,4 +1,4 @@
-# Deciding Roll Duels
+# Roll Until Decided
 
 ## Question
 

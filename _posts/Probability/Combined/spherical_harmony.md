@@ -1,4 +1,4 @@
-# Spherical Harmony
+# Uniform on Sphere
 
 ## Question
 

@@ -1,13 +1,12 @@
-# Glove Harmony Quandary
+# Close Glove Pairs
 
 ## Question
 
-You have 5 pairs of gloves numbered 1 to 5, ten gloves in all. They are paired up uniformly at random. What is the probability that in every pair, the two numbers differ by at most 1?
+You have 5 pairs of gloves, with both gloves of pair $k$ numbered $k$ for $k=1,\ldots,5$. The 10 gloves are paired up uniformly at random. What is the probability that the two numbers in every pair differ by at most 1?
 
 Assume every way of splitting the 10 gloves into 5 pairs is equally likely.
 
 Asked at: Five Rings.
-
 Difficulty: Hard.
 
 ## Hint

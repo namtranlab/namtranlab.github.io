@@ -1,10 +1,8 @@
-# Dicey Dilemma
+# Square or Product
 
 ## Question
 
-You are offered a choice: either roll one fair six-sided die and receive the square of the result, or roll two fair six-sided dice and receive the product of their results. Which option has the higher expected payout, and by how much?
-
-Assume the payout is the number obtained, the dice are independent in the second option, and “better” means higher expected payout.
+Which pays more on average: rolling one fair six-sided die and receiving the square of the result, or rolling two fair six-sided dice and receiving the product of the results? By how much?
 
 Asked at: Jane Street.
 Difficulty: Easy.

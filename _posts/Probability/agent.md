@@ -6,10 +6,10 @@ This guide sets the format and writing style for every puzzle post in this folde
 
 ## 1. Files and naming
 
-- **Location:** `Combined/` (one puzzle per file, or one group of similar puzzles as a multi-part note). Each note also carries an `Asked at:` line naming the firm or firms and a `Difficulty:` line (Easy, Medium or Hard; see `Combined/combined_index.md`).
+- **Location:** `Combined/` (one puzzle per file, or one group of similar puzzles as a multi-part note). Each note also carries an `Asked at:` line naming the firm or firms and a `Difficulty:` line (Easy, Medium or Hard; see `Combined/combined_index.md`). The flashcard build drops the `Asked at:` line and firm labels from the cards, so firm names belong only there, in part labels and in `Variant (Firm)` labels.
 - **Filename:** short, playful, `snake_case`, two or three words, `.md` extension. The name is about the puzzle's theme, not its answer.
   - Examples: `bacterial_roulette.md`, `card_flip_maximizer.md`, `bearly_catching_five.md`, `binary_fifteen_quest.md`.
-- **Title (H1):** the filename in Title Case, with spaces instead of underscores: `bacterial_roulette.md` → `# Bacterial Roulette`.
+- **Title (H1):** a plain description of the puzzle in Title Case, at most 3 words, unique across `Combined/`: `bacterial_roulette.md` → `# Bacteria Extinction`. The filename stays as it is; the title is what the flashcards show.
 - **Encoding:** UTF-8. End the file with `</details>` and then one newline.
 
 ---
@@ -163,7 +163,7 @@ $$
 ## 5. Prose style
 
 - **Voice:** clear, calm, instructive. Use the second person ("you") for the reader's choices and "we" for joint reasoning ("We use combinations because…").
-- **Register:** formal but accessible. No slang, no jokes in the body. The playfulness lives only in the title and filename.
+- **Register:** formal but accessible. No slang, no jokes in the body. The playfulness lives only in the filename.
 - **Sentences:** concise, one idea per sentence. Avoid filler and hedging.
 - **Logical connectives** carry the argument: "Therefore,", "Thus", "Hence,", "Equivalently,", "Conversely,", "Consequently".
 - **Typography:**
@@ -178,7 +178,7 @@ $$
 
 ## 6. Quality checklist (run before saving)
 
-- [ ] Filename is playful `snake_case`, and the H1 matches it in Title Case.
+- [ ] Filename is playful `snake_case`; the H1 is a descriptive Title Case title of at most 3 words.
 - [ ] Sections are exactly `## Question`, `## Hint`, `## Result`, in that order.
 - [ ] The Question includes an "Assume…" paragraph that resolves every ambiguity.
 - [ ] Hints are numbered, progressive, give no answer, and end with `Try these steps before revealing the solution.`

@@ -1,10 +1,10 @@
-# Lantern Bridge Dash
+# Bridge Crossing
 
 ## Question
 
-David, Emma, Frank, and Grace must cross a river at night by a bridge that holds at most 2 people at a time. They have only 1 lantern, which must be carried on every crossing. A pair crosses at the pace of the slower person. David takes 10 minutes, Emma 5 minutes, Frank 2 minutes, and Grace 1 minute. What is the minimum total time for everyone to reach the other side?
+David, Emma, Frank and Grace must cross a river at night on a bridge that holds at most 2 people at a time. They have 1 lantern, which must be carried on every crossing. David takes 10 minutes, Emma 5, Frank 2 and Grace 1, and a pair crosses at the slower person’s pace. What is the minimum total time for everyone to cross?
 
-Assume the lantern cannot be thrown across, and each crossing takes the time of the slowest person on it.
+Assume the lantern cannot be thrown across.
 
 Asked at: Jane Street, SIG, Belvedere Trading.
 Difficulty: Medium.

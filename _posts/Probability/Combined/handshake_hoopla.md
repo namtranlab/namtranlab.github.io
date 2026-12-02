@@ -1,4 +1,4 @@
-# Handshake Hoopla
+# Counting Handshakes
 
 ## Question
 

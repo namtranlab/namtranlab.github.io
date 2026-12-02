@@ -1,4 +1,4 @@
-# Sum Pair Puzzle
+# Pairwise Sums
 
 ## Question
 
@@ -7,7 +7,6 @@ Five real numbers $a\le b\le c\le d\le e$, possibly repeated, have pairwise sums
 Assume the ten listed sums are exactly the sums of the ten pairs.
 
 Asked at: Five Rings.
-
 Difficulty: Medium.
 
 ## Hint

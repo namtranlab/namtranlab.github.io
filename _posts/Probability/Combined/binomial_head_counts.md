@@ -1,4 +1,4 @@
-# Binomial Head Counts
+# Binomial Counts
 
 ## Question
 
@@ -15,7 +15,7 @@ Assume all flips and rolls are independent, and 1 is not prime.
 
 **Variant (Goldman Sachs):** A fair coin is tossed 4 times. What is the probability of the sequence HTHT?
 
-**Variant (Old Mission):** What is the probability that 4 tosses all show the same side?
+**Variant (Old Mission):** A fair coin is tossed 4 times. What is the probability that all 4 tosses show the same side?
 
 Difficulty: Easy (part 1 easy, part 2 easy, part 3 easy, part 4 easy, new-firm variants easy).
 

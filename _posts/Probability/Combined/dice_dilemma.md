@@ -1,4 +1,4 @@
-# Dice Dilemma
+# Dice Payout Games
 
 ## Question
 

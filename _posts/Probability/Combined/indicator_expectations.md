@@ -1,4 +1,4 @@
-# Indicator Expectations
+# Indicator Variables
 
 ## Question
 

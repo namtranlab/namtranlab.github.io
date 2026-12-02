@@ -1,4 +1,4 @@
-# Dicey Multiples
+# Dice Divisibility
 
 ## Question
 

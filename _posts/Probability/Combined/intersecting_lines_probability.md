@@ -1,10 +1,10 @@
-# Intersecting Lines Probability
+# Overlapping Segments
 
 ## Question
 
 $X_1,X_2,X_3,X_4$ are independent and uniform on $(0,1)$. One segment joins $X_1$ and $X_2$, and another joins $X_3$ and $X_4$, both on the same line. What is the probability that the two segments intersect?
 
-Assume “intersect” means the segments share at least one point, which happens with probability 1 exactly when they overlap.
+Assume “intersect” means the segments share at least one point, which (with probability 1) happens exactly when they overlap.
 
 Asked at: Citadel.
 Difficulty: Medium.

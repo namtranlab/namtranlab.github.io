@@ -1,4 +1,4 @@
-# Hat Chaos Calculus
+# Hat Derangements
 
 ## Question
 

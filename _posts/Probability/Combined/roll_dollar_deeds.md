@@ -1,12 +1,12 @@
-# Roll Dollar Deeds
+# Simple Expected Values
 
 ## Question
 
 Answer each of the following:
 
-1. You roll a fair six-sided die and win its value in dollars. What should you pay to play so that the expected net result is zero?
+1. You roll a fair six-sided die and win its value. What should you pay to play so that the expected net result is zero?
 2. Each card in a standard deck is worth its rank (A = 1, J = 11, Q = 12, K = 13), and hearts are worth double. What is the expected value of a randomly drawn card?
-3. A stack has 35 cards labeled 1 through 35. Each card drawn pays 5 times its number. What is the expected reward for drawing 2 cards, with replacement?
+3. A stack has 35 cards labeled 1 to 35. Each card drawn pays 5 times its number. What is the expected reward for drawing 2 cards, with replacement?
 4. A container holds one 100 bill, three 20 bills and four 10 bills. You draw 7 bills at random without replacement. What is the expected total value?
 
 Assume all draws and rolls are uniformly random.

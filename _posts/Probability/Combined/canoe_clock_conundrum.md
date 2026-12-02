@@ -1,8 +1,8 @@
-# Canoe Clock Conundrum
+# Canoe Return Time
 
 ## Question
 
-Friends paddle upstream from their campsite for 3 hours, then turn and paddle downstream for 5 hours, ending 32 miles downstream of the campsite. The next day they paddle upstream from that point back to the campsite, arriving at 7:00 pm (1900). The river flows at 2 mph, and they row at a constant $x$ mph in still water, so they move at $x-2$ upstream and $x+2$ downstream. At what time did they leave on the return journey? Give the answer in military time (for example, 4:30 pm is 1630).
+Friends paddle upstream from their campsite for 3 hours, then downstream for 5 hours, ending 32 miles downstream of the campsite. The river flows at 2 mph and they paddle at a constant $x$ mph in still water, so they move at $x-2$ mph upstream and $x+2$ mph downstream. The next day they paddle back upstream to the campsite, arriving at 7:00 pm. At what time did they leave? Give the answer in military time (for example, 4:30 pm is 1630).
 
 Assume the speeds are constant and turning around takes no time.
 

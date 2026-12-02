@@ -1,4 +1,4 @@
-# Million Hunt Challenge
+# Prize Wheel Hints
 
 ## Question
 

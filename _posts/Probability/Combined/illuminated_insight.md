@@ -1,4 +1,4 @@
-# Illuminated Insight
+# Toggling Lamps
 
 ## Question
 
@@ -7,7 +7,6 @@
 Assume person $k$ toggles lamps $k,2k,3k,\ldots$
 
 Asked at: Two Sigma.
-
 Difficulty: Easy.
 
 ## Hint

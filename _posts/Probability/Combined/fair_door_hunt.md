@@ -1,8 +1,8 @@
-# Fair Door Hunt
+# Paying per Door
 
 ## Question
 
-On a game show, a prize of 200 is behind one of 7 doors, and the other 6 doors are empty. You do not know which door hides the prize. You open doors at random, one at a time, until you find the money, and each door you open costs $x$. What value of $x$ makes the game fair?
+On a game show, a prize of 200 is behind one of 7 doors, and the other 6 are empty. You open doors at random, one at a time, until you find the prize, and each door you open costs $x$. What value of $x$ makes the game fair?
 
 Assume you never reopen a door, every door is equally likely to hide the prize, and you pay for every door you open, including the one with the prize.
 

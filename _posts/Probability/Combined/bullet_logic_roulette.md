@@ -1,10 +1,10 @@
-# Bullet Logic Roulette
+# Spin or Not
 
 ## Question
 
-You and a companion are engaged in a game of Russian Roulette. The revolver has six chambers, with two bullets placed next to each other. At the start, the cylinder is spun randomly. Your companion takes the first turn and survives. You then decide whether to spin the cylinder again or leave it as is before your turn. What is the probability difference in your survival between choosing to spin and not to spin the cylinder?
+You and a companion play Russian roulette with a six-chamber revolver holding two bullets in adjacent chambers. The cylinder is spun once at the start. Your companion goes first and survives. Before your turn you may spin the cylinder again or leave it. By how much does your survival probability differ between spinning and not spinning?
 
-Treat this as an abstract probability puzzle. Assume a spin selects each chamber with equal probability, and without another spin the mechanism advances to the next chamber in a fixed direction.
+Treat this as an abstract probability puzzle. Assume a spin picks each chamber with equal probability, and without a spin the cylinder advances to the next chamber in a fixed direction.
 
 Asked at: Jane Street.
 Difficulty: Medium.

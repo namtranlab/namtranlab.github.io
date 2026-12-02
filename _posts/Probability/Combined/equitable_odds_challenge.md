@@ -1,12 +1,12 @@
-# Equitable Odds Challenge
+# Arbitrage Betting
 
 ## Question
 
-You can bet on a football match. Team Alpha pays odds of 2:1, so a winning stake of 1 returns 3 (a net gain of 2). Team Beta pays 3:1 and a draw pays 10:1. Let $A$, $B$ and $C$ be the smallest whole-dollar stakes on Alpha, Beta and the draw that give the same profit whatever the result. What is that profit? If betting is unwise, the answer is 0.
+You can bet on a football match. Team Alpha pays odds of 2:1, so a winning stake of 1 returns 3 (a net gain of 2). Team Beta pays 3:1 and a draw pays 10:1. Let $A$, $B$ and $C$ be the smallest whole-number stakes on Alpha, Beta and the draw that give the same profit whatever the result. What is that profit? If betting is unwise, answer 0.
 
 Assume you may bet on all three outcomes at once, and returns include the stake.
 
-**Variant (SIG):** A stock will either double or halve in value by tomorrow. You can also bet with a friend at 1:1 odds on its direction. Let $A$ and $B$ be the smallest whole-dollar amounts you invest in the stock and bet on it falling, so that your profit is the same either way. What is that profit? (Two SIG questions ask this in slightly different words.)
+**Variant (SIG):** A stock will either double or halve in value by tomorrow. You can also bet with a friend at 1:1 odds on its direction. Let $A$ and $B$ be the smallest whole-number amounts you invest in the stock and bet on it falling, so that your profit is the same either way. What is that profit?
 
 **Variant (Goldman Sachs):** A Spanish bookmaker quotes odds of 3:2 for Spain to win a match, and a German bookmaker quotes 4:3 for Spain to win. How can you bet to lock in the best guaranteed return?
 

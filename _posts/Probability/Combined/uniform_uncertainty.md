@@ -1,4 +1,4 @@
-# Uniform Uncertainty
+# Variance Basics
 
 ## Question
 
@@ -8,8 +8,6 @@ Answer each of the following:
 2. $\operatorname{Var}(X)=25$ and $\mathbb E[X]=3$. Find $\mathbb E[X^2]$. (Five Rings)
 3. A random permutation of $1,\ldots,1000$ has $Y$ fixed points and $X$ non-fixed points. Find $\operatorname{Var}(Y-X)$. (Worldquant)
 4. The entries of a $2\times2$ matrix $A$ are independent Bernoulli$(0.5)$. Find $\mathbb E[\det(A-A^T)]$. (Worldquant)
-
-Assume standard definitions.
 
 Difficulty: Medium (part 1 easy, part 2 easy, part 3 medium, part 4 medium).
 

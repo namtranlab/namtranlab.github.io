@@ -1,13 +1,10 @@
-# Tardy Pair Probability
+# Exactly Two Late
 
 ## Question
 
 Three people, A, B and C, are late independently. A and B are each late with probability $\frac12$, and C with probability $\frac13$. What is the probability that exactly two of them are late?
 
-Assume the three events are independent.
-
 Asked at: SIG.
-
 Difficulty: Easy.
 
 ## Hint

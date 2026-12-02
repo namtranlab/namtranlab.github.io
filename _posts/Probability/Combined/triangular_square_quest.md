@@ -1,4 +1,4 @@
-# Triangular Square Quest
+# Square in Triangle
 
 ## Question
 

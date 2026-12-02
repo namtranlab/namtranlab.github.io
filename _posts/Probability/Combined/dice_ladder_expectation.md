@@ -1,10 +1,8 @@
-# Dice Ladder Expectation
+# Dependent Dice Rolls
 
 ## Question
 
-Ab rolls a fair six-sided die and gets $k$. He then rolls a fair die with $6+k$ sides, numbered $1,2,\ldots,6+k$. What is the expected value of his second roll?
-
-Assume both dice are fair.
+Ab rolls a fair six-sided die and gets $k$. Ab then rolls a fair die with $6+k$ sides, numbered $1,2,\ldots,6+k$. What is the expected value of the second roll?
 
 **Variant (Hudson River Trading):** You roll a die, remove the face you rolled, and roll again until one of the other five values appears. What is the expected total of the two counted rolls?
 

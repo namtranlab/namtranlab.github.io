@@ -1,4 +1,4 @@
-# Letter Blitz Strategy
+# Copy and Paste
 
 ## Question
 
@@ -7,7 +7,6 @@ You start with no letters. Each second you can do one action: type one letter, c
 Assume copying replaces the clipboard, pasting adds the whole clipboard, and the clipboard starts empty.
 
 Asked at: SIG, Akuna Capital.
-
 Difficulty: Medium.
 
 ## Hint

@@ -1,12 +1,12 @@
-# Regression Sum Magic
+# Least Squares Lines
 
 ## Question
 
-Random variables $X$ and $Y$ have $\mathbb E[X]=6$, $\operatorname{Var}(X)=2$, $\mathbb E[Y]=8$, $\operatorname{Var}(Y)=10$ and $\operatorname{Cov}(X,Y)=0$. Fit the simple linear regression $Y=aX+b$ by least squares. Find $a+b$.
+Random variables $X$ and $Y$ have $\mathbb E[X]=6$, $\operatorname{Var}(X)=2$, $\mathbb E[Y]=8$, $\operatorname{Var}(Y)=10$ and $\operatorname{Cov}(X,Y)=0$. Fit the line $Y=aX+b$ by least squares. Find $a+b$.
 
-Assume the population (theoretical) least-squares line, which minimizes $\mathbb E[(Y-aX-b)^2]$.
+Assume the population least-squares line, which minimizes $\mathbb E[(Y-aX-b)^2]$.
 
-**Variant (Squarepoint Capital):** Fit $y=\beta_0+\beta_1x$ by least squares to $(-2,0),(-1,0),(0,1),(1,1),(2,3)$. What is $\beta_0+\beta_1$, and what is the usual unbiased estimate of the error variance $\sigma^2$? (Two Squarepoint questions ask for these.)
+**Variant (Squarepoint Capital):** Fit $y=\beta_0+\beta_1x$ by least squares to $(-2,0),(-1,0),(0,1),(1,1),(2,3)$. What is $\beta_0+\beta_1$, and what is the usual unbiased estimate of the error variance $\sigma^2$?
 
 **Variant (Belvedere Trading):** Find the least-squares line through $(0,4)$, $(2,4)$ and $(2,6)$.
 

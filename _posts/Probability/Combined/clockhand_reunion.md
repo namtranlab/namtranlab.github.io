@@ -1,8 +1,8 @@
-# Clockhand Reunion
+# Clock Hands Meet
 
 ## Question
 
-It is 12:00, and the hour and minute hands of a clock coincide. After how many hours will they coincide again? Give a fractional answer if necessary.
+The hour and minute hands coincide at 12:00. After how many hours will they next coincide? Give a fraction if necessary.
 
 Assume both hands move continuously at constant speeds.
 

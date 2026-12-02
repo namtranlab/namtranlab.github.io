@@ -1,4 +1,4 @@
-# Triple Ten Toss
+# Three Dice Ten
 
 ## Question
 

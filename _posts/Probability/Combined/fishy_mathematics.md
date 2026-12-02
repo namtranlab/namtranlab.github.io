@@ -1,4 +1,4 @@
-# Fishy Mathematics
+# Capture Recapture
 
 ## Question
 
@@ -7,7 +7,6 @@ You catch 50 fish from a pond, tag them and release them. The next day you catch
 Assume the tagged fish mix evenly with the others, the population does not change overnight, and every fish is equally likely to be caught.
 
 Asked at: SIG.
-
 Difficulty: Easy.
 
 ## Hint

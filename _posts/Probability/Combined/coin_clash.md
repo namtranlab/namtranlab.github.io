@@ -1,4 +1,4 @@
-# Coin Clash
+# One Extra Coin
 
 ## Question
 

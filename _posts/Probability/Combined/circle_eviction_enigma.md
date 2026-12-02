@@ -1,4 +1,4 @@
-# Circle Eviction Enigma
+# Circle Elimination
 
 ## Question
 

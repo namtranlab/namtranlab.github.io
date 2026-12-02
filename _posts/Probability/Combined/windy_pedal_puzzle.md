@@ -1,10 +1,10 @@
-# Windy Pedal Puzzle
+# Average Speeds
 
 ## Question
 
-A cyclist rides 1 mile in 3 minutes with the wind behind him, and in 4 minutes against the wind. How long does he take to ride 1 mile with no wind, and at what speed?
+A cyclist rides 1 mile in 3 minutes with the wind behind and in 4 minutes against it. How long does 1 mile take with no wind, and at what speed?
 
-Assume the wind adds a fixed amount to his speed when it helps and subtracts the same amount when it opposes him, and his own effort is the same in all cases.
+Assume the wind adds a fixed amount to the cyclist’s speed when it helps and subtracts the same amount when it opposes, and the cyclist’s effort is the same in all cases.
 
 **Variant (Belvedere Trading):** A car drives one lap at 100 mph and a second lap at 200 mph. What is its average speed over both laps?
 

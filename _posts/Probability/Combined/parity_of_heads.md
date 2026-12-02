@@ -1,4 +1,4 @@
-# Parity Of Heads
+# Even Head Counts
 
 ## Question
 

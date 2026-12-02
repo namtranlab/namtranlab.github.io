@@ -1,4 +1,4 @@
-# Lilypad Countdown
+# Doubling Lilypads
 
 ## Question
 

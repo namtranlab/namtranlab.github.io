@@ -1,4 +1,4 @@
-# Marble Mirage
+# Two Drawers
 
 ## Question
 
@@ -7,7 +7,6 @@ You must split 50 red and 50 blue marbles between two drawers, with no drawer em
 Assume each drawer is chosen with probability $\frac12$ and each marble in it is equally likely.
 
 Asked at: Squarepoint Capital.
-
 Difficulty: Medium.
 
 ## Hint

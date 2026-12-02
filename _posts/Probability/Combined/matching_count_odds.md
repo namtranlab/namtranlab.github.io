@@ -1,4 +1,4 @@
-# Matching Count Odds
+# Equal Tail Counts
 
 ## Question
 

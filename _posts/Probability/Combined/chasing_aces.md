@@ -1,12 +1,12 @@
-# Chasing Aces
+# First Ace
 
 ## Question
 
-On average, how many cards must be turned over from a standard 52-card deck to see the first ace?
+On average, how many cards must be turned over from a shuffled 52-card deck to see the first ace?
 
-Assume the deck is well shuffled, and the count includes the ace itself.
+Assume the count includes the ace itself.
 
-**Variant (Two Sigma):** A deck of 52 cards is split into a 39-card deck and a 13-card deck. You and a friend each take one deck and turn cards until the first ace; fewer cards wins. A deck with no ace loses, and ties have no winner. Which deck should you choose: answer 13, 39, or $-1$ if it makes no difference?
+**Variant (Two Sigma):** A deck of 52 cards is split into a 39-card deck and a 13-card deck. You and a friend each take one deck and turn cards until the first ace; fewer cards wins. A deck with no ace loses, and ties have no winner. Which deck should you choose? Answer 13, 39, or $-1$ if it makes no difference.
 
 **Variant (Worldquant):** A basket holds 4 green and 50 red apples. Apples are removed one at a time, without replacement, until all 4 green apples are out. What is the expected number of apples left in the basket?
 

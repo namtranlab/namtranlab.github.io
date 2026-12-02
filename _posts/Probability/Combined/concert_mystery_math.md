@@ -1,4 +1,4 @@
-# Concert Mystery Math
+# Concert Adults
 
 ## Question
 

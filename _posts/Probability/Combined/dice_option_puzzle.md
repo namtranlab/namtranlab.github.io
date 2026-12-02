@@ -1,4 +1,4 @@
-# Dice Option Puzzle
+# Dice Options
 
 ## Question
 
@@ -6,9 +6,9 @@ The underlying is the product $P$ of two fair six-sided dice. Answer each of the
 
 1. What is the fair value of a put option with strike 4?
 2. You make a market 2 units wide around the fair value of the call option with strike 19. What is the sum of your bid and ask? (For example, a market of 5 @ 7 gives 12.)
-3. A fair 12-sided die shows the numbers 1 through 12. What is the fair value of a call option with strike 12 on the number rolled?
+3. A fair 12-sided die shows the numbers 1 to 12. What is the fair value of a call option with strike 12 on the number rolled?
 
-Assume a call with strike $K$ pays $\max(P-K,0)$, a put pays $\max(K-P,0)$, and fair value means expected payoff. In part 3 the source lists the faces as “1, 3, …, 12”, read here as 1 through 12.
+Assume a call with strike $K$ pays $\max(P-K,0)$, a put pays $\max(K-P,0)$, and fair value means expected payoff.
 
 **Variant (SIG, Old Mission):** An oil company’s shares will be worth 100 if a well succeeds (probability 30%) and 20 if it fails. You hold an option to buy the shares for 50 tomorrow, after the result is known. What is the option worth?
 

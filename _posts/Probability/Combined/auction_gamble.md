@@ -1,13 +1,10 @@
-# Auction Gamble
+# Painting Auction
 
 ## Question
 
-A painting’s value is uniformly distributed between 0 and 100,000, and you do not know it. You make one offer. If your offer is higher than the value, you buy the painting at your offer and sell it to a museum for 1.5 times its value. Otherwise nothing happens. What offer maximizes your expected profit? If no offer can make a profit, offer 0.
-
-Assume the value is uniform on $[0,100000]$ and independent of your offer.
+A painting’s value is uniformly distributed between 0 and 100,000, and you do not know it. You make one offer. If your offer is higher than the value, you buy the painting at your offer and sell it to a museum for 1.5 times its value; otherwise nothing happens. What offer maximizes your expected profit? If no offer makes a profit, answer 0.
 
 Asked at: SIG.
-
 Difficulty: Medium.
 
 ## Hint

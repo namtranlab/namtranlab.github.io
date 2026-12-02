@@ -1,4 +1,4 @@
-# Digit Jigsaw Quest
+# Digit Products
 
 ## Question
 

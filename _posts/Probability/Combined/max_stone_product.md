@@ -1,12 +1,10 @@
-# Max Stone Product
+# Maximum Product Split
 
 ## Question
 
-Suppose you have 20 stones, and you can place these stones into groups of any size. For example, if you form 10 groups of size 2, the score is the product of the group sizes, namely $2^{10}$. Determine the maximum possible score by choosing the optimal grouping.
+You split 20 stones into groups of any sizes, using every stone. Your score is the product of the group sizes; for example, 10 groups of 2 score $2^{10}$. What is the maximum score?
 
-All stones must be used, and each group must contain a positive integer number of stones.
-
-**Variant:** You have 100 pennies instead, organized into stacks, and your payout is the product of the stack sizes. For example, stacks of 10, 20 and 70 pay $10\cdot20\cdot70=14000$. The best arrangement pays $a\cdot b^c$, where $a$ and $b$ are coprime. Determine $abc$.
+**Variant:** Split 100 pennies into stacks instead; for example, stacks of 10, 20 and 70 pay $10\cdot20\cdot70=14000$. The best split pays $a\cdot b^c$, where $a$ and $b$ are coprime. Find $abc$.
 
 Asked at: Jane Street.
 Difficulty: Medium.

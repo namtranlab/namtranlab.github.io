@@ -1,10 +1,10 @@
-# Triangular Ant Trek
+# Ants on Triangle
 
 ## Question
 
 Three ants sit on an equilateral triangle, one at each corner. Each ant independently picks a direction, clockwise or counterclockwise, and walks along the edges at the same speed. What is the probability that no two ants collide?
 
-Assume each direction has probability $\frac12$, and the source’s wording (one ant on each side) is read in the standard way: one ant per corner, all moving around the perimeter.
+Assume each direction has probability $\frac12$.
 
 Asked at: Citadel.
 Difficulty: Easy.

@@ -1,8 +1,8 @@
-# Bacterial Roulette
+# Bacteria Extinction
 
 ## Question
 
-A single bacterium exists on a petri dish. Every minute, it has an equal chance to die, remain unchanged, divide into two, or divide into three. Assuming each bacterium acts independently and identically, determine the probability that the entire bacterial colony will become extinct. The solution is expressed as $\sqrt{a}-b$, where $a$ and $b$ are integers. Calculate $a+b$.
+A petri dish starts with one bacterium. Each minute, every bacterium independently dies, stays as it is, splits into two or splits into three, each with probability $\frac14$. The probability that the colony eventually dies out has the form $\sqrt a-b$ for integers $a$ and $b$. Find $a+b$.
 
 Asked at: Jane Street.
 Difficulty: Hard.

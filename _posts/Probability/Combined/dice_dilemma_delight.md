@@ -1,4 +1,4 @@
-# Dice Dilemma Delight
+# Single Versus Average
 
 ## Question
 

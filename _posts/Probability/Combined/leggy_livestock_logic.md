@@ -1,4 +1,4 @@
-# Leggy Livestock Logic
+# Counting Legs
 
 ## Question
 
@@ -7,7 +7,6 @@ A group of chickens (2 legs each), cows (4 legs each) and spiders (8 legs each) 
 Assume every animal has its usual number of legs.
 
 Asked at: SIG.
-
 Difficulty: Easy.
 
 ## Hint

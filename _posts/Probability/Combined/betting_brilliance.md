@@ -1,4 +1,4 @@
-# Betting Brilliance
+# Kelly Betting
 
 ## Question
 
@@ -7,7 +7,6 @@ You can repeatedly bet on a game you win with probability 75%, at even odds (1:1
 Assume bets are independent and “optimal” means maximizing the long-run growth rate of your bankroll, which is the Kelly criterion.
 
 Asked at: SIG, IMC, Old Mission.
-
 Difficulty: Medium.
 
 ## Hint

@@ -1,8 +1,8 @@
-# Dice Duel Balance
+# Balanced Dice Duel
 
 ## Question
 
-Alice rolls $m$ fair six-sided dice and Bob rolls $n$ fair eight-sided dice. Let $S_m$ be Alice’s total and $T_n$ Bob’s total. Find the product $m^*n^*$, where $m^*$ and $n^*$ are the smallest positive whole numbers such that $P(S_{m^*}<T_{n^*})=P(S_{m^*}>T_{n^*})$.
+Alice rolls $m$ fair six-sided dice and Bob rolls $n$ fair eight-sided dice. Find the smallest positive integers $m$ and $n$ for which Alice’s total is as likely to be below Bob’s as above it, and give the product $mn$.
 
 Assume all dice are independent, with faces numbered from 1.
 

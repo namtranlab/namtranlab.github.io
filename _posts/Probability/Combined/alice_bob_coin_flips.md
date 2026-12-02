@@ -1,8 +1,10 @@
-# Alice and Bob: Coin Flips
+# Who Flips Longer
 
 ## Question
 
-Alice and Bob each have a coin and flip it until they get a heads. If Bob flipped his coin more times than Alice, what is the expected number of times Alice flipped her coin?
+Alice and Bob each flip a fair coin until it lands heads. Given that Bob flipped more times than Alice, what is the expected number of times Alice flipped?
+
+Assume all flips are independent.
 
 Asked at: Jane Street.
 Difficulty: Medium.

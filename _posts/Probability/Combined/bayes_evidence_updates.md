@@ -1,4 +1,4 @@
-# Bayes Evidence Updates
+# Bayesian Updating
 
 ## Question
 
@@ -12,9 +12,9 @@ Answer each of the following:
 
 Assume random choices are uniform and flips and rolls are independent.
 
-**Variant (SIG, Goldman Sachs, Hudson River Trading):** Three pancakes are burnt on both sides, on one side, and on neither side. One is placed on top at random, with a random side up, and the visible side is burnt. What is the probability that its other side is also burnt? (Two SIG questions ask this in slightly different words.)
+**Variant (SIG, Goldman Sachs, Hudson River Trading):** Of three pancakes, one is burnt on both sides, one on one side and one on neither. One is placed on top at random, with a random side up, and the visible side is burnt. What is the probability that its other side is also burnt?
 
-**Variant (Goldman Sachs, IMC):** A room has 2 boys and 3 girls. A baby of unknown gender, equally likely boy or girl, is added. A baby chosen at random is a boy. What is the probability that the added baby is a boy?
+**Variant (Goldman Sachs, IMC):** A room has 2 boys and 3 girls. A baby, equally likely to be a boy or a girl, is added. A child chosen at random from the room is a boy. What is the probability that the added baby is a boy?
 
 **Variant (Goldman Sachs):** Of three coins, one is double-headed, one double-tailed and one fair. A random coin is flipped and shows heads. If the same coin is flipped again, what is the probability of heads?
 

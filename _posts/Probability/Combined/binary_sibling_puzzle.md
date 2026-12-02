@@ -1,12 +1,12 @@
-# Binary Sibling Puzzle
+# Boy or Girl
 
 ## Question
 
-A family has two children. You are told that at least one of them is a girl. What is the probability that the other child is a boy?
+A family has two children, and at least one of them is a girl. What is the probability that the other child is a boy?
 
-Assume each child is a boy or a girl with probability $\frac12$, independently, and the information is “at least one is a girl”, without saying which child.
+Assume each child is a boy or a girl with probability $\frac12$, independently, and you learn only that at least one is a girl, not which child.
 
-**Variant (Two Sigma):** Parents with at least one girl attend a meeting. Jane has two children. What is the probability that both are girls?
+**Variant (Two Sigma):** Only parents with at least one daughter attend a meeting. Jane, who has two children, is there. What is the probability that both are girls?
 
 **Variant (Old Mission):** Two dice total 8. What is the probability that one of them shows a 6?
 
@@ -16,7 +16,7 @@ Assume each child is a boy or a girl with probability $\frac12$, independently, 
 
 **Variant (Two Sigma):** Three dice are rolled and at least two show even numbers. What is the probability that the total is at most 7?
 
-**Variant (Old Mission):** The time to eat a slice of pizza is uniform between 1 and 5 minutes. After 2 minutes the slice is not finished. What is the probability it is finished in the next minute?
+**Variant (Old Mission):** The time to eat a slice of pizza is uniform between 1 and 5 minutes. After 2 minutes the slice is not finished. What is the probability that it is finished within the next minute?
 
 Asked at: Optiver, Two Sigma, Old Mission, Akuna Capital.
 Difficulty: Medium (main question easy, new-firm variants medium).

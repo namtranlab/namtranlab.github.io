@@ -1,4 +1,4 @@
-# Change Conundrum
+# Sixty Cents
 
 ## Question
 
@@ -7,7 +7,6 @@ Brian has exactly 60 cents in nickels (5 cents), dimes (10 cents) and quarters (
 Assume Brian has at least one coin and any of the three types may be absent.
 
 Asked at: IMC.
-
 Difficulty: Medium.
 
 ## Hint

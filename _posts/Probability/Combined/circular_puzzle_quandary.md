@@ -1,4 +1,4 @@
-# Circular Puzzle Quandary
+# Round Table Logic
 
 ## Question
 

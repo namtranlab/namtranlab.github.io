@@ -1,4 +1,4 @@
-# Dice Range Quest
+# Dice Order Statistics
 
 ## Question
 

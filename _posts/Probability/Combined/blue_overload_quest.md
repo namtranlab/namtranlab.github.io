@@ -1,4 +1,4 @@
-# Blue Overload Quest
+# Turning Orbs Blue
 
 ## Question
 

@@ -1,10 +1,10 @@
-# Heads Marathon
+# Longest Heads Run
 
 ## Question
 
-Thirty people each flip their own fair coin 162 times. What is the expected value of the longest unbroken run of heads among all 30 people?
+Thirty people each flip their own fair coin 162 times. What is the expected length of the longest run of heads among all 30 people?
 
-Assume all flips are independent. Each person’s flips form a separate sequence, so a run cannot continue from one person’s flips into another’s, and the answer is the expected maximum over the 30 longest runs.
+Assume all flips are independent, and a run cannot continue from one person’s flips into another’s.
 
 Asked at: Jane Street.
 Difficulty: Hard.

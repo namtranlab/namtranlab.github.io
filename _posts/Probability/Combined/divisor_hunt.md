@@ -1,10 +1,8 @@
-# Divisor Hunt
+# Counting Divisors
 
 ## Question
 
-The number 20 has exactly 6 positive divisors. Using the same idea, find the number of positive divisors of 2160.
-
-Assume divisors include 1 and the number itself.
+How many positive divisors does 2160 have? For example, 20 has 6: 1, 2, 4, 5, 10 and 20.
 
 **Variant (Two Sigma):** A positive divisor of $10^{99}$ is chosen at random. What is the probability that it is a multiple of $10^{80}$?
 

@@ -1,4 +1,4 @@
-# Unhappy Countdown
+# Bad Day Return
 
 ## Question
 
@@ -7,7 +7,6 @@ Each day is good (G) or bad (B). After a good day, the next day is good with pro
 Assume the weather follows this Markov chain, and the count is the number of days until the next bad day after today (so tomorrow counts as 1).
 
 Asked at: SIG.
-
 Difficulty: Medium.
 
 ## Hint

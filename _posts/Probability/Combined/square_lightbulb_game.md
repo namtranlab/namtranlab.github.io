@@ -1,8 +1,8 @@
-# Square Lightbulb Game
+# Square of Bulbs
 
 ## Question
 
-Four lightbulbs sit at the corners A, B, C, D of a square, and all start on. A player walks around the square clockwise, A to B to C to D to A, and so on, starting at A. On each step, if the bulb being left is on, the player toggles the bulb at the next corner; if it is off, nothing changes. After 4 steps the bulbs are A on, B off, C on, D off. What is the configuration after the 1000th step? Solve it by hand.
+Four lightbulbs sit at the corners A, B, C, D of a square, and all start on. A player walks around the square clockwise, A to B to C to D to A and so on, starting at A. On each step, if the bulb being left is on, the player toggles the bulb at the next corner; if it is off, nothing changes. After 4 steps the bulbs are A on, B off, C on, D off. What is the configuration after the 1000th step?
 
 Assume step 1 moves from A to B.
 

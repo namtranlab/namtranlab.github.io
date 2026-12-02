@@ -1,13 +1,13 @@
-# Handshake Couples
+# Couples Handshakes
 
 ## Question
 
-At a party of married couples, nobody shakes their own hand or their spouse’s, and each pair shakes hands at most once. Answer each of the following:
+At a party of married couples, nobody shakes their own hand or their spouse’s, and each pair of people shakes hands at most once. Answer each of the following:
 
 1. There are 15 couples. Among the 30 people, 29 have different handshake counts. How many hands did the 30th person shake? (Jane Street)
 2. You and your partner host eight other couples. You ask everyone except yourself how many hands they shook, and all 17 answers differ. How many hands did your partner shake? (Citadel)
 
-Assume handshakes are mutual. The Citadel source does not state its question; the standard one is used.
+Assume handshakes are mutual.
 
 Difficulty: Hard (part 1 hard, part 2 hard).
 

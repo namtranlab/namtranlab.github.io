@@ -1,4 +1,4 @@
-# Dice Mystery Solver
+# Mystery Die Faces
 
 ## Question
 
@@ -7,7 +7,6 @@ You have a standard six-sided die and a second six-sided die whose faces are unr
 Assume each face of each die is equally likely.
 
 Asked at: Two Sigma.
-
 Difficulty: Medium.
 
 ## Hint

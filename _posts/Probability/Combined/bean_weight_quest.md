@@ -1,17 +1,17 @@
-# Bean Weight Quest
+# Balance Scale Weighings
 
 ## Question
 
 Answer each of the following:
 
-1. There are 8 beans, one slightly heavier than the others. What is the least number of weighings on a balance scale needed to identify the heavier bean?
-2. There are 14 identical-looking spheres, one strictly heavier than the others. Using a balance scale that shows whether the left side is heavier, the right side is heavier, or the sides balance, what is the least number of weighings needed to be certain of finding the heavier sphere? Give a general formula for $n$ spheres.
+1. There are 8 beans, one slightly heavier than the others. What is the least number of balance-scale weighings needed to find the heavier bean?
+2. There are 14 identical-looking spheres, one heavier than the others. A balance scale shows whether the left side is heavier, the right side is heavier, or the sides balance. What is the least number of weighings that is certain to find the heavier sphere? Give a general formula for $n$ spheres.
 
-Assume all the light items weigh the same, the scale has no weights of its own, and the number of weighings must suffice in the worst case.
+Assume all the other items weigh the same, the scale has no weights of its own, and the number of weighings must suffice in the worst case.
 
 **Variant (Belvedere Trading):** Of 18 beans, one is heavier. What is the least number of weighings that guarantees finding it?
 
-**Variant (Worldquant):** Of 12 identical-looking spheres, one is heavier **or** lighter, you do not know which. Using a balance three times, find the odd sphere and whether it is heavier or lighter.
+**Variant (Worldquant):** Of 12 identical-looking spheres, one is heavier **or** lighter, and you do not know which. Using a balance three times, find the odd sphere and whether it is heavier or lighter.
 
 Asked at: Citadel, Optiver, SIG, Belvedere Trading, Worldquant, IMC.
 Difficulty: Hard (part 1 easy, part 2 medium, new-firm variants hard).

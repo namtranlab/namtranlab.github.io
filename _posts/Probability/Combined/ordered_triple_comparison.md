@@ -1,10 +1,10 @@
-# Ordered Triple Comparison
+# Comparing Triples
 
 ## Question
 
-Two players A and B play a game. Player A randomly chooses 3 distinct integers from 1 to 9 and then arranges them in descending order to form an ordered triple. Player B does the same with 3 distinct integers chosen from 1 to 8. Determine the probability that the ordered triple produced by player A is strictly larger than that produced by player B. Solve this problem by hand.
+Player A picks 3 distinct integers from 1 to 9 at random and lists them in decreasing order. Player B does the same with 3 distinct integers from 1 to 8. What is the probability that A’s triple is larger than B’s?
 
-Assume each player chooses uniformly and independently. Triples are compared **lexicographically**: compare the first entries; if equal, compare the second entries; if those are also equal, compare the third entries. Requiring all three corresponding entries to be strictly larger would be a different problem.
+Assume the players choose uniformly and independently, and triples are compared **lexicographically**: first entries first, then second entries if those tie, then third entries.
 
 Asked at: Jane Street.
 Difficulty: Medium.

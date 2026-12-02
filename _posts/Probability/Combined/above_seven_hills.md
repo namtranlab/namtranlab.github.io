@@ -1,15 +1,13 @@
-# Above Seven Hills
+# Multiples of 77
 
 ## Question
 
 Answer each of the following:
 
-1. Find the smallest integer $n$ with $77n\ge700000$, that is, the smallest multiple of 77 that is at least 700000. Explain why no smaller multiple of 77 works.
-2. Find the smallest multiple of 77 that is not less than 70000.
+1. What is the smallest multiple of 77 that is at least 700000?
+2. What is the smallest multiple of 77 that is at least 70000?
 
-Assume $n$ is a positive integer.
-
-**Variant (Old Mission):** In 2000 a Big Mac cost 89 cents. With a 20-dollar bill, you can buy $x$ Big Macs and have $y$ cents left over. Compute $xy$.
+**Variant (Old Mission):** In 2000 a Big Mac cost 89 cents. With a 20-dollar bill you buy as many Big Macs as possible, $x$ of them, and have $y$ cents left over. Compute $xy$.
 
 Asked at: Optiver, Old Mission.
 Difficulty: Easy (part 1 easy, part 2 easy, new-firm variants easy).

@@ -1,4 +1,4 @@
-# Prime Pair Puzzle
+# Prime Sums
 
 ## Question
 

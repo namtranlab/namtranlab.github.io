@@ -1,12 +1,12 @@
-# Double Trouble Dice
+# Risky Second Roll
 
 ## Question
 
-You roll a fair six-sided die. You may keep the roll and win its value in dollars, or roll again. If you roll again and the two rolls total at least 7, you lose an amount equal to your first roll; if the total is less than 7, you win the total of both rolls. Under the best strategy, what is the expected payout?
+You roll a fair six-sided die. You may keep the roll and win its value, or roll again. If you roll again and the two rolls total 7 or more, you lose an amount equal to your first roll; if the total is less than 7, you win the total of both rolls. Under the best strategy, what is the expected payout?
 
-Assume rolls are independent and the decision is made after seeing the first roll.
+Assume rolls are independent and you decide after seeing the first roll.
 
-**Variant (Two Sigma):** Same game, but if you roll again and the total is less than 7, you earn only the **second** roll (if the total is 7 or more you still pay your first roll). What is the expected value under optimal play?
+**Variant (Two Sigma):** The same game, but if you roll again and the total is less than 7, you win only the **second** roll (with a total of 7 or more you still lose your first roll). What is the expected value under optimal play?
 
 Asked at: Optiver, Two Sigma.
 Difficulty: Medium (main question medium, new-firm variants medium).

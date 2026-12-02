@@ -1,4 +1,4 @@
-# Hefty Hundred Showdown
+# Balancing Six Weights
 
 ## Question
 
@@ -7,7 +7,6 @@ Six weights of 101, 102, 103, 104, 105 and 106 are split at random into two grou
 Assume every split into two groups of three is equally likely.
 
 Asked at: IMC.
-
 Difficulty: Medium.
 
 ## Hint

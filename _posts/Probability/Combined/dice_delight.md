@@ -1,4 +1,4 @@
-# Dice Delight
+# Tuning a Die
 
 ## Question
 

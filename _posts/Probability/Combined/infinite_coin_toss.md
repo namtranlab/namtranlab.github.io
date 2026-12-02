@@ -1,4 +1,4 @@
-# Infinite Coin Toss
+# St. Petersburg Game
 
 ## Question
 

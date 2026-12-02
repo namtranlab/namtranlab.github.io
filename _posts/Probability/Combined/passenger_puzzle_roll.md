@@ -1,12 +1,10 @@
-# Passenger Puzzle Roll
+# Square Dice Product
 
 ## Question
 
-Two fair six-sided dice are rolled, and their results are multiplied. What is the probability that the product is a perfect square?
+Two fair six-sided dice are rolled and their results multiplied. What is the probability that the product is a perfect square?
 
-Assume the dice are independent, and 1 counts as a perfect square.
-
-This question was originally paired with a bus-passenger puzzle (three quarters get off and 7 get on at each stop). That part is solved in Ferry Flux, which shows it has no whole-number solution when the stops continue indefinitely.
+Assume 1 counts as a perfect square.
 
 Asked at: Jane Street.
 Difficulty: Easy.

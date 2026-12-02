@@ -1,13 +1,13 @@
-# Cube Painting Permutations
+# Coloring a Cube
 
 ## Question
 
 Answer each of the following:
 
-1. Each face of a cube gets a different one of 6 colors. How many distinct colorings are there, counting rotations of the cube as the same? (Goldman Sachs; Two Sigma asks the same about numbering a die)
+1. Each face of a cube gets a different one of 6 colors. How many distinct colorings are there, counting rotations of the cube as the same? The same count applies to numbering the faces of a die 1 to 6. (Goldman Sachs, Two Sigma)
 2. A bracelet has 6 equally spaced positions for 3 red and 3 blue beads. How many distinct bracelets are there, counting rotations (but not reflections) as the same? (Old Mission)
 3. The 6 faces of a cube get 6 different colors at random. What is the probability that the red, green and blue faces meet at one corner? (Two Sigma)
-4. Each corner of a cube is colored with one of two colors so that corners joined by an edge always differ. How many such colorings are there? (IMC)
+4. Each corner of a cube gets one of two colors so that corners joined by an edge always differ. How many such colorings are there? (IMC)
 
 Assume in part 4 that the corners are labeled, so rotations count as different.
 

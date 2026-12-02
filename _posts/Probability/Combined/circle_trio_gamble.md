@@ -1,4 +1,4 @@
-# Circle Trio Gamble
+# Points on Circles
 
 ## Question
 

@@ -1,13 +1,12 @@
-# Paradox Puzzle Parade
+# Hundred Statements
 
 ## Question
 
-There are 100 statements. Statement 1 says “at most 0 of these statements are true”, statement 2 says “at most 1 of these statements are true”, and so on, up to statement 100, which says “at most 99 of these statements are true”. Which statements are true, and how many?
+There are 100 statements. Statement 1 says “at most 0 of these statements are true”, statement 2 says “at most 1 of these statements is true”, and so on, up to statement 100, which says “at most 99 of these statements are true”. Which statements are true, and how many?
 
 Assume each statement is either true or false, consistently.
 
 Asked at: Squarepoint Capital.
-
 Difficulty: Medium.
 
 ## Hint

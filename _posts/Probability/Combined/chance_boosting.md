@@ -1,10 +1,10 @@
-# Chance Boosting
+# Buying Extra Draws
 
 ## Question
 
-A uniform random number on $(0,1)$ is generated for free. You may then generate more uniform numbers, as many as you like, paying 0.02 for each extra number, and you may decide after seeing all previous values. Your reward is the largest number generated. What is the expected reward under the best strategy?
+You get one uniform random number on $(0,1)$ for free. You may then buy more uniform numbers at 0.02 each, as many as you like, deciding after seeing each one. You receive the largest number drawn. What is the best strategy, and what is your expected reward?
 
-Assume draws are independent, and “best” means maximizing the reward minus the costs paid. Both the expected largest number and the expected net value are given.
+Assume draws are independent and the goal is to maximize the reward minus the costs paid. Both the expected largest number and the expected net value are given.
 
 Asked at: Optiver.
 Difficulty: Hard.

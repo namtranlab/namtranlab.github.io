@@ -189,24 +189,24 @@ Multi-part notes list a rating for each part (and for any variant) and take the 
 
 | Combined note | Merged from |
 |---|---|
-| `absolute_gap_expectations.md` (Absolute Gap Expectations) | Jane Street `dice_delta_dance`, Citadel `absolute_expectation_twist` |
-| `alternating_first_success.md` (Alternating First Success) | Jane Street `chamber_challenge`, Optiver `tilted_coin_rivalry` |
-| `at_least_once_odds.md` (At Least Once Odds) | Jane Street `dice_duel_dilemma`, Citadel `bullseye_odds` |
-| `bayes_evidence_updates.md` (Bayes Evidence Updates) | Jane Street `biased_coin_puzzle`, Jane Street `biased_flip_picks`, Jane Street `dice_dilemma_2`, Citadel `prep_odds_mixup` |
-| `binomial_head_counts.md` (Binomial Head Counts) | Jane Street `coin_flip_quartet`, Citadel `heads_below_five`, Optiver `prime_roll_luck` |
-| `bust_on_six.md` (Bust On Six) | Jane Street `lucky_streak_gamble`, Optiver `die_dilemma` |
-| `deciding_roll_duels.md` (Deciding Roll Duels) | Jane Street `even_odd_duel`, Citadel `dice_gamble_quandary`, Optiver `dice_duel` |
-| `handshake_couples.md` (Handshake Couples) | Jane Street `handshake_enigma`, Citadel `handshake_puzzle` |
-| `indicator_expectations.md` (Indicator Expectations) | Jane Street `lucky_door_rollers`, Optiver `shuffled_unions` |
-| `matching_count_odds.md` (Matching Count Odds) | Citadel `coin_toss_parity`, Optiver `coin_flip_synchronicity` |
-| `painted_cube_puzzles.md` (Painted Cube Puzzles) | Jane Street `blue_cube_mystery`, Jane Street `cubed_color_chance`, Citadel `painted_cubes_quest` |
-| `parity_of_heads.md` (Parity Of Heads) | Jane Street `flip_symmetry`, Jane Street `coin_flip_paradox`, Optiver `dice_duality` |
-| `pattern_waiting_times.md` (Pattern Waiting Times) | Citadel `double_dice_delight`, Optiver `dice_chase_duo` |
-| `pigeonhole_guarantees.md` (Pigeonhole Guarantees) | Jane Street `birthday_bonanza`, Jane Street `sock_grab_dilemma` |
-| `rejection_sampling_tricks.md` (Rejection Sampling Tricks) | Jane Street `dice_fusion_fun`, Optiver `coin_flip_dynamics` |
-| `reroll_or_keep.md` (Reroll Or Keep) | Jane Street `dicey_decisions`, Citadel `dice_strategy_duel`, Optiver `dice_delight_value` |
-| `strictly_increasing_rolls.md` (Strictly Increasing Rolls) | Jane Street `dice_ascendancy_exploration`, Optiver `dice_climb_challenge` |
-| `win_by_two.md` (Win By Two) | Citadel `basketball_decider`, Optiver `ace_probability_playoff` |
+| `absolute_gap_expectations.md` (Expected Absolute Difference) | Jane Street `dice_delta_dance`, Citadel `absolute_expectation_twist` |
+| `alternating_first_success.md` (First Success Wins) | Jane Street `chamber_challenge`, Optiver `tilted_coin_rivalry` |
+| `at_least_once_odds.md` (At Least Once) | Jane Street `dice_duel_dilemma`, Citadel `bullseye_odds` |
+| `bayes_evidence_updates.md` (Bayesian Updating) | Jane Street `biased_coin_puzzle`, Jane Street `biased_flip_picks`, Jane Street `dice_dilemma_2`, Citadel `prep_odds_mixup` |
+| `binomial_head_counts.md` (Binomial Counts) | Jane Street `coin_flip_quartet`, Citadel `heads_below_five`, Optiver `prime_roll_luck` |
+| `bust_on_six.md` (Bust on Six) | Jane Street `lucky_streak_gamble`, Optiver `die_dilemma` |
+| `deciding_roll_duels.md` (Roll Until Decided) | Jane Street `even_odd_duel`, Citadel `dice_gamble_quandary`, Optiver `dice_duel` |
+| `handshake_couples.md` (Couples Handshakes) | Jane Street `handshake_enigma`, Citadel `handshake_puzzle` |
+| `indicator_expectations.md` (Indicator Variables) | Jane Street `lucky_door_rollers`, Optiver `shuffled_unions` |
+| `matching_count_odds.md` (Equal Tail Counts) | Citadel `coin_toss_parity`, Optiver `coin_flip_synchronicity` |
+| `painted_cube_puzzles.md` (Painted Cubes) | Jane Street `blue_cube_mystery`, Jane Street `cubed_color_chance`, Citadel `painted_cubes_quest` |
+| `parity_of_heads.md` (Even Head Counts) | Jane Street `flip_symmetry`, Jane Street `coin_flip_paradox`, Optiver `dice_duality` |
+| `pattern_waiting_times.md` (Waiting for Patterns) | Citadel `double_dice_delight`, Optiver `dice_chase_duo` |
+| `pigeonhole_guarantees.md` (Pigeonhole Principle) | Jane Street `birthday_bonanza`, Jane Street `sock_grab_dilemma` |
+| `rejection_sampling_tricks.md` (Rejection Sampling) | Jane Street `dice_fusion_fun`, Optiver `coin_flip_dynamics` |
+| `reroll_or_keep.md` (Reroll or Keep) | Jane Street `dicey_decisions`, Citadel `dice_strategy_duel`, Optiver `dice_delight_value` |
+| `strictly_increasing_rolls.md` (Increasing Rolls) | Jane Street `dice_ascendancy_exploration`, Optiver `dice_climb_challenge` |
+| `win_by_two.md` (Win by Two) | Citadel `basketball_decider`, Optiver `ace_probability_playoff` |
 
 ---
 

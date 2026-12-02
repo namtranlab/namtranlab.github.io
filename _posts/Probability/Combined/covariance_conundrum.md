@@ -1,10 +1,10 @@
-# Covariance Conundrum
+# Correlation Basics
 
 ## Question
 
 Answer each of the following:
 
-1. Random variables $X$ and $Y$ have standard deviations $\sigma_X=4$, $\sigma_Y=7$ and $\sigma_{X+Y}=11$. Determine the correlation $\rho(X,Y)$.
+1. Random variables $X$ and $Y$ have standard deviations $\sigma_X=4$, $\sigma_Y=7$ and $\sigma_{X+Y}=11$. Find the correlation $\rho(X,Y)$.
 2. A pizza restaurant has 25 workers who make pizzas independently. The number of pizzas each worker makes in a day has standard deviation 60. What is the standard deviation of the restaurant’s total daily output?
 
 Assume all variances are finite. In part 2, the workers’ outputs are independent.
@@ -13,7 +13,7 @@ Assume all variances are finite. In part 2, the workers’ outputs are independe
 
 **Variant (Transmarket Group):** $\operatorname{Var}(X)=9$, $\operatorname{Var}(Y)=16$ and $\rho(X,Y)=-\frac38$. Find the standard deviation of $X+Y$.
 
-**Variant (Akuna Capital):** $\operatorname{Var}(X_1)=24$ and $\operatorname{Var}(X_2)=6$ (the means are $-3$ and 7). What is the largest possible $\operatorname{Cov}(X_1,X_2)$?
+**Variant (Akuna Capital):** $\operatorname{Var}(X_1)=24$ and $\operatorname{Var}(X_2)=6$, with means $-3$ and 7. What is the largest possible $\operatorname{Cov}(X_1,X_2)$?
 
 **Variant (Five Rings):** $X$ and $Y$ have standard deviations 1 and 3, and $X+Y$ has standard deviation 4. Find their correlation.
 

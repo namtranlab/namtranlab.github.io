@@ -1,10 +1,8 @@
-# High Rollers Expectation
+# Expected Larger Normal
 
 ## Question
 
-$X$ and $Y$ are identically distributed normal random variables. What is the expected value of $X$ given that $X$ is larger than $Y$?
-
-Assume $X$ and $Y$ are independent, each $N(\mu,\sigma^2)$ with $\sigma>0$.
+$X$ and $Y$ are independent with the same normal distribution $N(\mu,\sigma^2)$, where $\sigma>0$. What is the expected value of $X$ given that $X$ is larger than $Y$?
 
 Asked at: Citadel.
 Difficulty: Hard.

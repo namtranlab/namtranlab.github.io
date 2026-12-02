@@ -1,4 +1,4 @@
-# Dice Deja Vu 2
+# First Repeated Value
 
 ## Question
 
@@ -7,7 +7,6 @@ You keep rolling a fair 100-sided die. On average, how many rolls does it take u
 Assume the count includes the repeating roll.
 
 Asked at: Squarepoint Capital.
-
 Difficulty: Medium.
 
 ## Hint

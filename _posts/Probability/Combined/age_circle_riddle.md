@@ -1,8 +1,8 @@
-# Age Circle Riddle
+# Seated by Age
 
 ## Question
 
-Seven individuals, each with a unique age, are seated at random around a circular table with seven seats. Find the probability that they position themselves in order of increasing age, disregarding the direction.
+Seven people of different ages sit at random around a round table with seven seats. What is the probability that they sit in order of age around the table, in either direction?
 
 Asked at: Jane Street, Optiver, Worldquant, Belvedere Trading, Goldman Sachs, IMC.
 Difficulty: Easy.

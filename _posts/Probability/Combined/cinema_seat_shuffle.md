@@ -1,10 +1,10 @@
-# Cinema Seat Shuffle
+# Alternating Seats
 
 ## Question
 
-You take 10 students, 5 boys and 5 girls, to the cinema, where they sit in one row of 10 seats. No two children of the same gender may sit next to each other. In how many different ways can the students be seated?
+Five boys and five girls sit in a row of 10 cinema seats so that no two children of the same gender sit next to each other. How many seatings are possible?
 
-Assume the students are distinct people, and seatings differ if any student is in a different seat.
+Assume the children are distinct, and seatings differ if any child is in a different seat.
 
 Asked at: Citadel.
 Difficulty: Easy.

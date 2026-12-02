@@ -1,4 +1,4 @@
-# Dice Triad Triumph
+# Top Three Dice
 
 ## Question
 

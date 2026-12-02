@@ -1,17 +1,17 @@
-# At Least Once Odds
+# At Least Once
 
 ## Question
 
 Answer each of the following:
 
-1. Which game gives a better chance: rolling one die 4 times and needing at least one 6, or rolling two dice 24 times and needing at least one double 6? Answer 1, 2, or 3 if equal. (Jane Street, Goldman Sachs)
+1. Which gives a better chance: at least one 6 in 4 rolls of one die, or at least one double 6 in 24 rolls of two dice? Answer 1 for the first, 2 for the second, or 3 if they are equal. (Jane Street, Goldman Sachs)
 2. An archer hits with probability $\frac34$ per shot. What is the probability of at least one hit in 3 shots? (Citadel, Belvedere Trading)
 3. Three darts land uniformly on a dartboard of radius 3 ft. What is the probability that at least one lands within 1 ft of the center? (Citadel, Belvedere Trading, DRW)
 4. Alex rolls two dice $n$ times. What is the largest $n$ for which the probability of a total of 4 or less on at least one roll is below 0.5? (Citadel)
 
 Assume all attempts are independent.
 
-**Variant (IMC):** A bag holds 6 marbles of different colors, including blue and green. You draw 4 times with replacement. What is the probability of seeing at least one blue and at least one green?
+**Variant (IMC):** A bag holds 6 marbles of different colors, including one blue and one green. You draw 4 times with replacement. What is the probability of seeing blue at least once and green at least once?
 
 **Variant (Old Mission):** At a college, 30% of students major in English, 45% in History and 15% in both. What percentage major in neither?
 

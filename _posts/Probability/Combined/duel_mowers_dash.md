@@ -1,4 +1,4 @@
-# Duel Mowers Dash
+# Working Together
 
 ## Question
 

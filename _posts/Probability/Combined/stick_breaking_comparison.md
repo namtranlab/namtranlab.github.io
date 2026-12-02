@@ -1,4 +1,4 @@
-# Stick Breaking Comparison
+# Passing the Stick
 
 ## Question
 
@@ -7,7 +7,6 @@ You carry a stick of length 1 along a line of people. At each person, you break 
 Assume all breaks and choices are independent.
 
 Asked at: IMC.
-
 Difficulty: Hard.
 
 ## Hint

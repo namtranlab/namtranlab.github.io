@@ -1,10 +1,10 @@
-# Optimal Die Strategy
+# Paid Rerolls
 
 ## Question
 
-You have a 100-sided die where the number on the top face represents the dollar amount you win. You may reroll as many times as you want, but each additional roll costs one dollar. What strategy maximizes your net winnings?
+You roll a fair 100-sided die, numbered 1 to 100, and win the number shown. You may reroll as often as you like, but each reroll costs 1; the first roll is free. What strategy maximizes your expected net winnings?
 
-Assume the die is fair, numbered 1 through 100, successive rolls are independent, and the first roll is free. The objective is to maximize expected net winnings.
+Assume rolls are independent.
 
 Asked at: Jane Street.
 Difficulty: Hard.

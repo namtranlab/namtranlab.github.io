@@ -1,4 +1,4 @@
-# Goat Gambit
+# Monty Hall
 
 ## Question
 

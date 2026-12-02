@@ -1,4 +1,4 @@
-# Rejection Sampling Tricks
+# Rejection Sampling
 
 ## Question
 

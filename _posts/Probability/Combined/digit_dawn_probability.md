@@ -1,13 +1,11 @@
-# Digit Dawn Probability
+# Leading Digits
 
 ## Question
 
 Answer each of the following:
 
-1. Among the powers $2^n$, what fraction have leading digit 1? (Akuna Capital)
+1. In the long run, what fraction of the powers $2^n$, for $n=1,2,3,\ldots$, have leading digit 1? (Akuna Capital)
 2. How many digits does $99^{99}$ have? (Five Rings, Worldquant)
-
-Assume in part 1 that “probability” means the long-run fraction of $n=1,2,3,\ldots$
 
 Difficulty: Medium (part 1 medium, part 2 easy).
 

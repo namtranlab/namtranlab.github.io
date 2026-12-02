@@ -1,8 +1,8 @@
-# Line Division Puzzle
+# Lines Dividing Plane
 
 ## Question
 
-What is the greatest number of regions into which 10 straight lines, no two parallel, can divide a plane? For example, one line divides the plane into 2 regions.
+What is the greatest number of regions into which 10 straight lines can divide a plane? For example, one line divides the plane into 2 regions.
 
 Assume the maximum is reached by lines in general position: no two parallel and no three through a common point.
 

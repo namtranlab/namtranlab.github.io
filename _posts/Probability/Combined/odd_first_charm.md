@@ -1,4 +1,4 @@
-# Odd First Charm
+# Odds Before Evens
 
 ## Question
 
@@ -9,7 +9,6 @@ Assume rolls are independent.
 **Variant (IMC):** A die is rolled until the first odd number. What is the probability that 2, 4 and 6 have all appeared before it?
 
 Asked at: SIG, IMC.
-
 Difficulty: Medium (main question medium, new-firm variants medium).
 
 ## Hint

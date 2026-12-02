@@ -1,13 +1,12 @@
-# Shuffling Ascent
+# Bottom Card Rising
 
 ## Question
 
 A 52-card deck has a particular card $B$ at the bottom. Each move takes the top card and inserts it at a uniformly random position in the deck. What is the expected number of moves until $B$ is first on top?
 
-Assume the source’s move is “take the top card and reinsert it in one of the 52 positions uniformly at random” (it may go back on top), and positions are numbered 1 (top) to 52 (bottom).
+Assume the top card goes into any of the 52 positions with equal probability (it may go back on top), with positions numbered 1 (top) to 52 (bottom).
 
 Asked at: DRW.
-
 Difficulty: Hard.
 
 ## Hint

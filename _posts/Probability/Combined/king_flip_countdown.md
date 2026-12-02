@@ -1,10 +1,10 @@
-# King Flip Countdown
+# Fifth King
 
 ## Question
 
-A dealer shuffles 10 standard decks together: 520 cards, with 40 of each rank. He turns cards over one at a time from the top, and the game ends when the fifth king appears. You win if your guess of the total number of cards turned over (including the fifth king) is closest to the actual number. What should you guess to maximize your chance of winning? Note that this is not the same as the expected value.
+A dealer shuffles 10 standard decks together: 520 cards, with 40 of each rank. Cards are turned over one at a time, and the game ends when the fifth king appears. You win if your guess of the number of cards turned over (including the fifth king) is closest to the actual number. What should you guess?
 
-Assume a perfect shuffle, so every arrangement of the 520 cards is equally likely, and your guess should be the single most likely value.
+Assume every arrangement of the 520 cards is equally likely, so the best guess is the single most likely value, which need not be the expected value.
 
 Asked at: Citadel.
 Difficulty: Hard.

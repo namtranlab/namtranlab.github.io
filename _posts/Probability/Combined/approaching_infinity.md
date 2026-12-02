@@ -1,15 +1,15 @@
-# Approaching Infinity
+# Limits and Approximations
 
 ## Question
 
 Answer each of the following:
 
 1. What is the limit of $\left(1+\frac1n\right)^n$ as $n\to\infty$? (Squarepoint Capital)
-2. 100 is invested at 1% interest compounded daily. To the nearest dollar, what is it worth after 15 days, and after 100 days? (Five Rings)
+2. An investment of 100 earns 1% interest compounded daily. To the nearest dollar, what is it worth after 15 days, and after 100 days? (Five Rings)
 3. How can you quickly approximate $\sqrt{110}$ by hand? (Belvedere Trading)
 4. Can an irrational number raised to an irrational power be rational? (Squarepoint Capital)
 
-Assume part 2 means multiplying by 1.01 each day.
+Assume in part 2 that the investment is multiplied by 1.01 each day.
 
 Difficulty: Medium (part 1 easy, part 2 easy, part 3 easy, part 4 medium).
 

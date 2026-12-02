@@ -1,10 +1,10 @@
-# Dice Bet Dilemma
+# Betting on Parity
 
 ## Question
 
-A fair six-sided die is rolled, and you may bet on even or odd. For each 4 staked on even, you get back 6 if the result is even. For each 6 staked on odd, you get back 9 if the result is odd. Under the best strategy, how much should you stake?
+A fair six-sided die is rolled, and you may bet on even, on odd, on both or on neither. Each 4 staked on even returns 6 if the result is even, and each 6 staked on odd returns 9 if the result is odd. What is the best way to stake?
 
-Assume “get back” is the total returned, including your stake, and you may also bet on both outcomes or not at all.
+Assume “returns” is the total paid back, including your stake.
 
 **Variant (SIG):** A number $n$ is chosen uniformly from 2 to 10. You win $n$ if it is prime and lose $\frac n2$ if it is not. How much would you pay to play? Answer 0 if you would not play.
 

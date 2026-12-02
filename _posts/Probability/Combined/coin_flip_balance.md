@@ -1,4 +1,4 @@
-# Coin Flip Balance
+# Choosing Coin Biases
 
 ## Question
 

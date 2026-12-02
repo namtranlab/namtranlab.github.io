@@ -1,4 +1,4 @@
-# Pattern Waiting Times
+# Waiting for Patterns
 
 ## Question
 

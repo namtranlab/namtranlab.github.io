@@ -1,4 +1,4 @@
-# Duplicated Data Mystery
+# R-Squared Puzzles
 
 ## Question
 

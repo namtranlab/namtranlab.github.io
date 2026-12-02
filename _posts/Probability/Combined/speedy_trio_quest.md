@@ -1,4 +1,4 @@
-# Speedy Trio Quest
+# Twenty-Five Horses
 
 ## Question
 

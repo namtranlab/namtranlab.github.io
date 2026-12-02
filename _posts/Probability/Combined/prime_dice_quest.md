@@ -1,10 +1,8 @@
-# Prime Dice Quest
+# Prime Dice
 
 ## Question
 
-You roll two six-sided dice whose faces are labeled with the first 6 prime numbers: 2, 3, 5, 7, 11, and 13. What is the probability that the sum of the two top faces is prime?
-
-Assume the dice are fair and independent.
+Two fair six-sided dice have faces labeled with the first six primes: 2, 3, 5, 7, 11 and 13. What is the probability that the sum of the two top faces is prime?
 
 Asked at: Jane Street, SIG.
 Difficulty: Easy.

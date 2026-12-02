@@ -1,12 +1,12 @@
-# Sheep Paradox
+# Tigers and Sheep
 
 ## Question
 
-On a magical grassland there are 100 tigers and 1 sheep. Tigers are perfectly logical and care first about their own survival; given that, they prefer eating a sheep to eating grass. At any moment, one tiger can eat one sheep, and a tiger that eats a sheep turns into a sheep itself. How many sheep remain?
+On a magical grassland there are 100 tigers and 1 sheep. Tigers are perfectly logical and care first about their own survival; given that, they prefer eating a sheep to eating grass. One tiger at a time can eat a sheep, and a tiger that eats a sheep turns into a sheep. How many sheep remain?
 
-Assume every tiger knows the rules and that all tigers reason perfectly, and only one tiger can eat at a time.
+Assume every tiger knows the rules and all tigers reason perfectly.
 
-**Variant (Goldman Sachs):** Five pirates of ranks 1 (lowest) to 5 share 100 coins. The highest-ranked pirate proposes a split; it passes with at least 50% of the votes, including his own, or he is thrown overboard and the next pirate proposes. Pirates value survival, then coins. How many coins does pirate 5 keep?
+**Variant (Goldman Sachs):** Five pirates of ranks 1 (lowest) to 5 share 100 coins. The highest-ranked pirate proposes a split; it passes with at least 50% of the votes, including the proposer’s, or the proposer is thrown overboard and the next pirate proposes. Pirates value survival first, then coins. How many coins does pirate 5 keep?
 
 Asked at: Citadel, Goldman Sachs.
 Difficulty: Hard (main question medium, new-firm variants hard).

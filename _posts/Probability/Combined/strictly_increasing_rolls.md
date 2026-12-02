@@ -1,4 +1,4 @@
-# Strictly Increasing Rolls
+# Increasing Rolls
 
 ## Question
 

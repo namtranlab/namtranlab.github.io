@@ -1,10 +1,10 @@
-# Chance Meeting
+# Dinner Meeting
 
 ## Question
 
-Two quants plan to meet for dinner. Each arrives at a uniformly random time between 8:00 pm and 9:00 pm, independently of the other, waits exactly 10 minutes, and then leaves if the other has not arrived. What is the probability that they meet?
+Two quants plan to meet for dinner. Each arrives at a uniformly random time between 8:00 pm and 9:00 pm, independently, waits 10 minutes, and leaves if the other has not arrived. What is the probability that they meet?
 
-Assume arrival times are independent and uniform on the hour, and they meet exactly when their arrival times differ by at most 10 minutes. Someone arriving after 8:50 pm still waits the full 10 minutes, even past 9:00 pm.
+Assume someone arriving after 8:50 pm still waits the full 10 minutes, so they meet exactly when their arrival times differ by at most 10 minutes.
 
 **Variant (Five Rings):** $X$ and $Y$ are independent and uniform on $(0,1)$. Find $P\left(X-Y>\frac12\;\middle|\;X+Y<1\right)$.
 

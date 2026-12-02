@@ -1,4 +1,4 @@
-# Triple Toss Trail
+# Three Heads Run
 
 ## Question
 

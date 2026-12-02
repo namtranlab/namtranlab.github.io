@@ -1,10 +1,10 @@
-# Card Flip Gambit
+# Red Pairs Game
 
 ## Question
 
-You are participating in a card game at a casino involving a standard deck of 52 cards arranged face down. Each round, you flip over two cards; if both cards are black, they go to the dealer’s collection, if both are red, they go to your collection, otherwise, they are discarded. This continues for 26 rounds until all the cards are used. If your collection has more cards, you earn 10. Otherwise, if you lose or tie, you receive nothing. What is the fair value of playing this game?
+A shuffled 52-card deck is dealt face down, two cards per round, for 26 rounds. If both cards are black, the dealer keeps them; if both are red, you keep them; otherwise they are discarded. You win 10 if you end with more cards than the dealer, and nothing otherwise. What is the fair value of the game?
 
-**Variant (Squarepoint Capital):** A shuffled deck is dealt in pairs. Two reds score a point for you, two blacks a point for your opponent, mixed pairs are discarded. Whoever has more points at the end wins 1 from the other. What is the expected value of the game?
+**Variant (Squarepoint Capital):** A shuffled deck is dealt in pairs. Two reds score a point for you, two blacks a point for your opponent, and mixed pairs are discarded. Whoever has more points at the end wins 1 from the other. What is the expected value of the game?
 
 Asked at: Jane Street, Squarepoint Capital.
 Difficulty: Easy (main question easy, new-firm variants easy).

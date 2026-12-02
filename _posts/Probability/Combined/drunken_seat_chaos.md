@@ -1,4 +1,4 @@
-# Drunken Seat Chaos
+# Drunk Passenger
 
 ## Question
 
@@ -7,7 +7,6 @@
 Assume all random choices are uniform over the free seats.
 
 Asked at: IMC.
-
 Difficulty: Hard.
 
 ## Hint

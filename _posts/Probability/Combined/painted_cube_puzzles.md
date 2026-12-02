@@ -1,4 +1,4 @@
-# Painted Cube Puzzles
+# Painted Cubes
 
 ## Question
 

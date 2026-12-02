@@ -1,10 +1,8 @@
-# Bearly Catching Five
+# Bear Catching Fish
 
 ## Question
 
-A bear aims to catch 3 fish from a stream. Once the bear has 3 fish, it will depart. The bear captures each fish with a probability of $1/2$. Determine the probability that the 5th fish is caught.
-
-Assume catches on successive attempts are independent. “The 5th fish” means the fifth fish that would pass the bear’s fishing spot.
+A bear wants 3 fish from a stream and leaves as soon as it has 3. It catches each fish that swims past with probability $\frac12$, independently. What is the probability that the bear catches the 5th fish that swims past?
 
 Asked at: Jane Street.
 Difficulty: Medium.

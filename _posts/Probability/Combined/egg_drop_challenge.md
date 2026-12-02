@@ -1,10 +1,10 @@
-# Egg Drop Challenge
+# Egg Drop
 
 ## Question
 
-You have two identical eggs and a building with 100 floors. You want to find the highest floor from which an egg can be dropped without breaking. What is the smallest number of drops that guarantees finding it in the worst case?
+You have two identical eggs and a 100-floor building. You want to find the highest floor from which an egg can be dropped without breaking. What is the smallest number of drops that guarantees finding it?
 
-Assume an egg that survives can be reused, a broken egg cannot, the critical floor could be any of the floors (or none), and the eggs behave identically.
+Assume an egg that survives can be reused, a broken egg cannot, the critical floor could be any floor (or none), and the eggs behave identically.
 
 **Variant (Akuna Capital, Transmarket Group, Worldquant):** With 3 eggs and at most 9 drops, what is the largest number of floors $n$ for which you can always find the critical floor?
 

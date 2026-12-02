@@ -1,10 +1,8 @@
-# Power Surprise
+# Differentiating x^x
 
 ## Question
 
-Given the function $f(x)=x^x$, find its derivative with respect to $x$.
-
-Assume $x>0$, so that $x^x$ is defined as $e^{x\ln x}$.
+Find the derivative of $f(x)=x^x$ for $x>0$.
 
 Asked at: Jane Street.
 Difficulty: Easy.

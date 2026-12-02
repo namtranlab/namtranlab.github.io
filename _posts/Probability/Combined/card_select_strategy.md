@@ -1,4 +1,4 @@
-# Card Select Strategy
+# Keep or Discard
 
 ## Question
 

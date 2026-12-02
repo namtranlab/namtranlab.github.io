@@ -1,13 +1,12 @@
-# Flip Fate Fortune
+# Add or Invert
 
 ## Question
 
-You start with 100 dollars. A fair coin is tossed 10 times. Each heads adds 1 dollar to your current amount; each tails replaces your current amount by its reciprocal. What is the expected amount after the ten tosses?
+You start with 100. A fair coin is tossed 10 times. Each heads adds 1 to your current amount; each tails replaces your current amount by its reciprocal. What is the expected amount after the ten tosses?
 
 Assume the tosses are independent.
 
 Asked at: Akuna Capital.
-
 Difficulty: Hard.
 
 ## Hint

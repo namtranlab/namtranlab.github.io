@@ -1,4 +1,4 @@
-# Bread Slice Triangles
+# Broken Stick Triangles
 
 ## Question
 

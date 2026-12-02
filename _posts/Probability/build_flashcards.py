@@ -267,6 +267,35 @@ def convert_math(text):
     return "\n".join(out)
 
 
+FIRMS = ("Jane Street", "Citadel", "Optiver", "SIG", "Akuna Capital", "Belvedere Trading", "DRW",
+         "Five Rings", "Goldman Sachs", "Hudson River Trading", "IMC", "Old Mission",
+         "Squarepoint Capital", "Transmarket Group", "Two Sigma", "Worldquant")
+FIRM_LIST = r"(?:" + "|".join(re.escape(f) for f in FIRMS) + r")(?:, (?:" + "|".join(re.escape(f) for f in FIRMS) + r"))*"
+LEVEL_RANK = {"easy": 0, "medium": 1, "hard": 2}
+
+
+def strip_firms(question):
+    """The notes record which firms asked each question; the cards leave that out."""
+    question = re.sub(r"^Asked at:.*\n?", "", question, flags=re.M)
+    question = re.sub(r" \(" + FIRM_LIST + r"\)$", "", question, flags=re.M)        # part labels
+    question = re.sub(r"\*\*Variant \(" + FIRM_LIST + r"\):\*\*", "**Variant:**", question)
+
+    def difficulty(m):
+        # "SIG variant medium, new-firm variants easy" -> "variants medium"
+        parts = [p.strip() for p in m.group(2).split(",")]
+        keep = [p for p in parts if not re.match(r"(SIG variant|new-firm variants) ", p)]
+        levels = [p.split()[-1] for p in parts if p not in keep]
+        if levels:
+            keep.append("variants " + max(levels, key=LEVEL_RANK.get))
+        return m.group(1) + "(" + ", ".join(keep) + ")."
+
+    question = re.sub(r"^(Difficulty: \w+ )\((.*)\)\.$", difficulty, question, flags=re.M)
+    leftover = re.search(r"\b(" + "|".join(re.escape(f) for f in FIRMS) + r")\b", question)
+    if leftover:
+        raise ValueError("firm name left on a card: " + leftover.group(0))
+    return re.sub(r"\n{3,}", "\n\n", question).strip("\n")
+
+
 def section(text, name, nxt):
     m = re.search(r"^## " + name + r"\s*$(.*?)" + (r"^## " + nxt + r"\s*$" if nxt else r"\Z"), text, re.S | re.M)
     if not m:
@@ -315,7 +344,7 @@ def card(note_path, index, deck, label, id_prefix):
     text = note_path.read_text(encoding="utf-8")
     title = text.split("\n", 1)[0].lstrip("# ").strip()
     slug = id_prefix + note_path.stem.replace("_", "-")
-    question = convert_math(section(text, "Question", "Hint"))
+    question = convert_math(strip_firms(section(text, "Question", "Hint")))
     hint = convert_math(build_hint(section(text, "Hint", "Result")))
     solution = convert_math(build_solution(section(text, "Result", None), slug))
     title_attr = title.replace('"', "&quot;")

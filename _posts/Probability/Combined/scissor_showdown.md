@@ -1,4 +1,4 @@
-# Scissor Showdown
+# Rock Paper Scissors
 
 ## Question
 

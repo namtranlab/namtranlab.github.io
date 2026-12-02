@@ -1,4 +1,4 @@
-# Coin Dice Quest
+# Coin Then Dice
 
 ## Question
 

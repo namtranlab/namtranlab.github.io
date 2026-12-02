@@ -1,4 +1,4 @@
-# Weighted Die Strategy
+# Closest Number Wins
 
 ## Question
 

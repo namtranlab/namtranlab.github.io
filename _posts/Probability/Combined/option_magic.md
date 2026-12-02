@@ -1,4 +1,4 @@
-# Option Magic
+# Option Arbitrage
 
 ## Question
 

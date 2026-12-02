@@ -1,4 +1,4 @@
-# Light Isolation Puzzle
+# No Adjacent Lights
 
 ## Question
 

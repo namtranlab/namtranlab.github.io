@@ -1,10 +1,10 @@
-# Equal Growth Riddle
+# Related Rates
 
 ## Question
 
-A circle’s radius grows from 0 at a steady positive rate. At what radius are the rates of change of the circle’s circumference and area equal?
+A circle’s radius grows from 0 at a constant positive rate. At what radius are the rates of change of the circumference and the area equal?
 
-Assume rates are measured with respect to time, in a fixed unit of length, and the radius grows at a constant rate $r'>0$.
+Assume rates are measured with respect to time, in a fixed unit of length.
 
 **Variant (SIG, Goldman Sachs, Transmarket Group):** A ripple’s radius grows at 2 feet per second. How fast is its area growing after 10 seconds? The answer is $k\pi$ square feet per second; find $k$.
 

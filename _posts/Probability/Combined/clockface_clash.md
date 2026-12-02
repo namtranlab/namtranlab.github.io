@@ -1,13 +1,13 @@
-# Clockface Clash
+# Clock Hand Angles
 
 ## Question
 
-Find the angle, in degrees, between the hour and minute hands of a standard clock at each of the following times:
+Find the smaller angle, in degrees, between the hour and minute hands of a clock at each time:
 
 1. 9:45 PM.
 2. 3:15 PM.
 
-Assume both hands move continuously at constant speeds, and report the smaller of the two angles the hands make, so the answer lies between 0° and 180°.
+Assume both hands move continuously at constant speeds.
 
 Asked at: Jane Street, Optiver, Akuna Capital, Belvedere Trading, DRW, Old Mission.
 Difficulty: Easy (part 1 easy, part 2 easy).

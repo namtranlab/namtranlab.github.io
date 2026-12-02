@@ -1,12 +1,10 @@
-# Sock Pair Puzzle
+# Matching Socks
 
 ## Question
 
 A drawer holds 10 pairs of socks, each pair a different color. You pick 2 socks at random. What is the probability that they are the same color?
 
 Assume the 2 socks are drawn without replacement, and every pair of socks is equally likely.
-
-A related note, Pigeonhole Guarantees, asks how many socks guarantee a match, rather than the chance of one.
 
 **Variant (Old Mission):** A drawer has 3 red socks and $n$ blue socks. The probability of drawing two red socks in a row without replacement is $\frac12$. Find $n$.
 
@@ -44,7 +42,7 @@ $$
 
 ### 3. Interpret the result
 
-The first sock never matters; only the second sock has to find the single match among those left. With many colors, a random pair rarely matches, which is why the guaranteed-match question in Pigeonhole Guarantees needs a pigeonhole argument rather than probability.
+The first sock never matters; only the second sock has to find the single match among those left. With many colors, a random pair rarely matches, which is why the guaranteed-match question in the Pigeonhole Principle card needs a pigeonhole argument rather than probability.
 
 ### 4. Variant: finding the number of blue socks
 

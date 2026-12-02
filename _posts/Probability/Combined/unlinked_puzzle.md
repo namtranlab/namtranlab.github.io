@@ -1,4 +1,4 @@
-# Unlinked Puzzle
+# Uncorrelated Not Independent
 
 ## Question
 

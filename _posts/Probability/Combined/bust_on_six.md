@@ -1,4 +1,4 @@
-# Bust On Six
+# Bust on Six
 
 ## Question
 
@@ -9,7 +9,7 @@ In each game a roll of 6 ends the game with nothing. Find the optimal strategy a
 
 Assume rolls are independent and you decide after seeing each roll.
 
-**Variant (Two Sigma):** You roll a die until a 5 or a 6. On a 5 you collect the total of the earlier rolls; on a 6 you get nothing. You may also cash out at any time with your current total. With optimal play, what is the expected payout, to two decimals?
+**Variant (Two Sigma):** You roll a die until a 5 or a 6. On a 5 you collect the total of the earlier rolls; on a 6 you get nothing. You may also cash out at any time with your current total. With optimal play, what is the expected payout, to two decimal places?
 
 Difficulty: Hard (part 1 hard, part 2 medium, new-firm variants hard).
 

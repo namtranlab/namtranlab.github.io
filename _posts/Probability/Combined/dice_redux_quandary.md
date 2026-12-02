@@ -1,10 +1,10 @@
-# Dice Redux Quandary
+# Altered Die Face
 
 ## Question
 
-A fair six-sided die shows the numbers 1 through 6. The number on one randomly chosen face is reduced by 1. What is the probability of rolling an even number with the altered die?
+A fair six-sided die has faces 1 to 6. One face, chosen at random, has its number reduced by 1. What is the probability of rolling an even number with the altered die?
 
-Assume the altered face is chosen uniformly at random, the die is still fair after the change, and 0 counts as even.
+Assume each face is still equally likely to come up, and 0 counts as even.
 
 Asked at: Jane Street.
 Difficulty: Easy.

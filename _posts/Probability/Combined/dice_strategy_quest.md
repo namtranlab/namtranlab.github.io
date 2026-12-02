@@ -1,4 +1,4 @@
-# Dice Strategy Quest
+# Roll or Take
 
 ## Question
 

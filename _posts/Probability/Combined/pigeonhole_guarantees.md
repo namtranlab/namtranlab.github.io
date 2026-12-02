@@ -1,4 +1,4 @@
-# Pigeonhole Guarantees
+# Pigeonhole Principle
 
 ## Question
 
@@ -9,8 +9,6 @@ Answer each of the following:
 3. A drawer holds 2 black, 4 blue and 5 gray socks. Picking without looking, what is the smallest number of socks that guarantees a matching pair? (Jane Street, Transmarket Group)
 
 Assume the answer must work for every possible outcome, not just on average.
-
-A related note, Sock Pair Puzzle, asks for the probability that two random socks match instead.
 
 **Variant (Akuna Capital):** Each pair of six cities is joined by one of two kinds of transport. Show that some three cities are all joined by the same kind.
 

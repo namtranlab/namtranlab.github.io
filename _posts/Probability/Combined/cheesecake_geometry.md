@@ -1,10 +1,10 @@
-# Cheesecake Geometry
+# Cheesecake Cuts
 
 ## Question
 
-How can a round cheesecake be cut with exactly three straight cuts to produce eight identical pieces?
+How can you cut a round cheesecake into eight identical pieces with exactly three straight cuts?
 
-Assume the cheesecake is a solid cylinder of uniform height, each cut is a single flat plane, and the pieces are not moved between cuts. “Identical” means congruent: the same shape and size.
+Assume the cheesecake is a solid cylinder of uniform height, each cut is a single flat plane, and the pieces are not moved between cuts. “Identical” means the same shape and size.
 
 Asked at: Citadel.
 Difficulty: Easy.

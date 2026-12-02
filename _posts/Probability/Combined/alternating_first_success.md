@@ -1,4 +1,4 @@
-# Alternating First Success
+# First Success Wins
 
 ## Question
 
@@ -9,9 +9,9 @@ Two players take turns, and the first to succeed wins. Answer each of the follow
 
 Treat part 1 as an abstract probability puzzle. Assume all turns are independent.
 
-**Variant (SIG):** (a) Two players alternately roll a fair die and keep a running total; whoever first makes the total a multiple of 7 wins. You may choose to go first or second. What is your winning probability with the better choice? (b) Player 1 wins on a roll of 1 or 2; otherwise Player 2 rolls and wins on 3 to 6; otherwise the game repeats. What is the larger of the two players’ winning probabilities? (The source of (a) says “a factor of 7”, read here as a multiple of 7.)
+**Variant (SIG):** (a) Two players take turns rolling a fair die and keep a running total; whoever first makes the total a multiple of 7 wins. Would you rather go first or second, and what is your winning probability with the better choice? (b) Player 1 wins on a roll of 1 or 2; otherwise Player 2 rolls and wins on 3 to 6; otherwise the game repeats. What is the larger of the two players’ winning probabilities?
 
-**Variant (Squarepoint Capital):** Player A flips a coin with heads probability $p$; player B flips a fair coin. A goes first, they alternate, and the first heads wins. If both players are equally likely to win, what is $p$?
+**Variant (Squarepoint Capital):** Player A flips a coin with heads probability $p$ and player B flips a fair coin. A goes first, they alternate, and the first heads wins. If both players are equally likely to win, what is $p$?
 
 Difficulty: Medium (part 1 medium, part 2 medium, SIG variant medium, new-firm variants medium).
 

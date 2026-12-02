@@ -1,4 +1,4 @@
-# Parity Dance
+# Absolute Differences
 
 ## Question
 
@@ -7,7 +7,6 @@ Start with the numbers 1 to 50. At each step, remove any two numbers and put bac
 Assume the two numbers can be chosen freely at every step.
 
 Asked at: SIG.
-
 Difficulty: Medium.
 
 ## Hint

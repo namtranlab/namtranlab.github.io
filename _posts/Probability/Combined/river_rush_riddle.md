@@ -1,10 +1,10 @@
-# River Rush Riddle
+# River Width
 
 ## Question
 
-You are in a river of unknown width and current speed. If you stay still in the water and do not swim, it takes you 6 seconds to reach the other side. If you swim with the current at 3 feet per second, it takes 4 seconds. What is the width of the river, in feet?
+You are crossing a river of unknown width and current speed. If you float without swimming, you reach the other side in 6 seconds. If you swim with the current at 3 feet per second, it takes 4 seconds. How wide is the river, in feet?
 
-Assume, as the puzzle intends, that the current carries you along the crossing distance, and swimming with the current adds your swimming speed to the current speed. Both speeds are constant.
+Assume, as the puzzle intends, that the current carries you along the crossing distance, and swimming with the current adds your speed to the current’s. Both speeds are constant.
 
 Asked at: Jane Street.
 Difficulty: Easy.

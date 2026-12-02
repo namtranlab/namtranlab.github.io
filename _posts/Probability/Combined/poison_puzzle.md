@@ -1,4 +1,4 @@
-# Poison Puzzle
+# Poisoned Barrel
 
 ## Question
 

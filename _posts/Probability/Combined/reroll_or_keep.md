@@ -1,4 +1,4 @@
-# Reroll Or Keep
+# Reroll or Keep
 
 ## Question
 
@@ -94,6 +94,6 @@ $$
 
 ### 8. Interpret the result
 
-Every part is the same comparison: what you hold against what you expect from continuing, after costs. Each extra option raises the value by less than the one before (3.5, 4.25, 4.67) and raises the bar for keeping. With unlimited rerolls the continuation value depends on the strategy itself, as in Optimal Die Strategy.
+Every part is the same comparison: what you hold against what you expect from continuing, after costs. Each extra option raises the value by less than the one before (3.5, 4.25, 4.67) and raises the bar for keeping. With unlimited rerolls the continuation value depends on the strategy itself, as in the Paid Rerolls card.
 
 </details>

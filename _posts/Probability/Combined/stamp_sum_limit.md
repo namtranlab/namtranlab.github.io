@@ -1,4 +1,4 @@
-# Stamp Sum Limit
+# Impossible Postage
 
 ## Question
 

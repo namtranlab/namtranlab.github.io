@@ -1,8 +1,8 @@
-# Orb Forecast Challenge
+# Predicting Colors
 
 ## Question
 
-A bag holds 4 orbs: 2 blue and 2 red. You draw them one at a time without replacement. Before each draw, you predict the color of the next orb, and you earn one dollar for each correct prediction. What is the expected value of your winnings under the best strategy?
+A bag holds 2 blue and 2 red orbs. You draw them one at a time without replacement, and before each draw you predict the color of the next orb. Each correct prediction earns 1. What are your expected winnings under the best strategy?
 
 Assume each remaining orb is equally likely to be drawn next, and you see each orb’s color after it is drawn.
 

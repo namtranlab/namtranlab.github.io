@@ -1,10 +1,10 @@
-# Card Flip Maximizer
+# Red Black Stopping
 
 ## Question
 
-Imagine you have a standard deck of 52 cards, with exactly 26 red cards and 26 black cards. One by one, you flip over cards without replacing them. Each red card adds +1 to your score, and each black card subtracts 1. At which moment should you stop flipping in order to achieve the greatest possible expected score?
+A shuffled deck has 26 red and 26 black cards. You turn the cards over one at a time; each red adds 1 to your score and each black subtracts 1. You may stop after any card. When should you stop to maximize your expected score?
 
-Assume the deck is uniformly shuffled, and you can decide whether to stop after observing each card.
+Assume you decide whether to stop after seeing each card.
 
 Asked at: Jane Street.
 Difficulty: Hard.

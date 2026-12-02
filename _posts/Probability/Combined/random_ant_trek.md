@@ -1,4 +1,4 @@
-# Random Ant Trek
+# Ant on Cube
 
 ## Question
 

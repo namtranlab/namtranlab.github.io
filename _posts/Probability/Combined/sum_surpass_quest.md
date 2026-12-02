@@ -1,13 +1,10 @@
-# Sum Surpass Quest
+# Sum Exceeding One
 
 ## Question
 
 $U_1,U_2,\ldots$ are independent and uniform on $(0,1)$. Let $T$ be the first $n$ for which $U_1+\cdots+U_n>1$. Find $\mathbb E[T]$.
 
-Assume $T$ is defined as above; the source question names the stopping time without stating it, and this is the standard version.
-
 Asked at: Goldman Sachs.
-
 Difficulty: Hard.
 
 ## Hint

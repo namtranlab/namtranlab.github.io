@@ -1,8 +1,8 @@
-# Card Gamble Value
+# Card or Cash
 
 ## Question
 
-You have ten cards, each numbered from 1 to 10, placed face down. You randomly pick one card and see its number. You can either receive a payment of 3.50 or take the card’s number as your payout. What is the fair value for participating in this game?
+Ten face-down cards are numbered 1 to 10. You turn one over at random and then choose either to take 3.50 or to be paid the card’s number. What is the fair value of the game?
 
 Asked at: Jane Street.
 Difficulty: Easy.

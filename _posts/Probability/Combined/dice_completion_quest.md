@@ -1,15 +1,13 @@
-# Dice Completion Quest
+# Collecting All Faces
 
 ## Question
 
-You repeatedly roll a fair six-sided die. Consider two targets:
+You roll a fair six-sided die repeatedly.
 
-1. Every face 1 through 6 appears at least once. What is the expected number of rolls needed?
-2. Every face appears at least twice. What is the expected number of rolls needed?
+1. What is the expected number of rolls until every face has appeared at least once?
+2. What is the expected number of rolls until every face has appeared at least twice?
 
-Rolls that give the first appearance of a face may also be followed by its second appearance before all faces have been seen once. Explain why it is incorrect to split target 2 into two independent phases (first collect one of each face, then wait for a second of each), and justify that the whole sequence must be considered together, for example with the tail-sum formula for expectations.
-
-Assume the rolls are independent.
+In part 2, explain why it is wrong to split the process into two independent phases (first collect one of each face, then wait for a second of each), so the whole sequence must be handled at once, for example with the tail-sum formula for expectations.
 
 **Variant (Goldman Sachs):** A walk on 10 vertices moves to a uniformly random vertex (possibly the same one) at each step. What is the expected number of moves to visit every vertex, to the nearest whole number?
 

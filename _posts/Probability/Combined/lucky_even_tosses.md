@@ -1,4 +1,4 @@
-# Lucky Even Tosses
+# Even Running Total
 
 ## Question
 

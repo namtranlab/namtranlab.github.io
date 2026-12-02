@@ -1,8 +1,8 @@
-# Dice Paradox Puzzle
+# Self-Consistent Die
 
 ## Question
 
-A six-sided die with faces 1 through 6 is weighted so that, for each of the numbers 2, 3, 4, 5 and 6, the probability of rolling that number once equals the probability of getting that number as the sum of two rolls. Let $p_1$ be the probability of rolling a 1. Then $p_1$ is the unique positive root of an equation $\sum_{k=1}^6c_kp_1^k=1$ for certain real coefficients $c_1,\ldots,c_6$. Determine $\sum_{k=1}^6c_k$.
+A six-sided die is weighted so that, for each of 2, 3, 4, 5 and 6, the probability of rolling that number once equals the probability that two rolls add up to it. The probability $p_1$ of rolling a 1 is the unique positive root of an equation $\sum_{k=1}^6c_kp_1^k=1$ with real coefficients $c_1,\ldots,c_6$. Find $\sum_{k=1}^6c_k$.
 
 Assume the two rolls are independent, and the face probabilities $p_1,\ldots,p_6$ are positive and sum to 1.
 

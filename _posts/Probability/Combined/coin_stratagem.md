@@ -1,4 +1,4 @@
-# Coin Stratagem
+# Coin Placement Game
 
 ## Question
 
@@ -7,7 +7,6 @@ Two players take turns placing identical coins inside a fixed circular table. Co
 Assume coins can be placed anywhere that satisfies the rules, and the table is large enough for at least one coin.
 
 Asked at: Worldquant.
-
 Difficulty: Medium.
 
 ## Hint

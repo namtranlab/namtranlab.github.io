@@ -1,15 +1,12 @@
-# Factorial Zero Quest
+# Factorial Trailing Zeros
 
 ## Question
 
 How many zeros does $100!$ end with?
 
-Assume ordinary decimal notation.
-
 **Variant (Five Rings):** How many trailing zeros does $142!$ have when written in binary?
 
 Asked at: SIG, Five Rings, Akuna Capital.
-
 Difficulty: Easy (main question easy, new-firm variants easy).
 
 ## Hint

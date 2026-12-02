@@ -1,10 +1,8 @@
-# Binary Fifteen Quest
+# Ones and Zeros
 
 ## Question
 
-Identify the smallest positive multiple of 15 that is composed solely of the digits 1 and 0.
-
-The number is written in ordinary decimal notation; only its digits are restricted to 0 and 1.
+What is the smallest positive multiple of 15 whose decimal digits are all 0s and 1s?
 
 Asked at: Jane Street.
 Difficulty: Easy.

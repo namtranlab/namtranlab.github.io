@@ -1,10 +1,8 @@
-# Card Chaos
+# Two Card Boxes
 
 ## Question
 
-There are 2 containers and 100 different cards labeled 1 through 100. Each card is placed into one of the two containers, chosen uniformly at random. What is the expected value of the smallest card in the container that holds card 100? The answer has the form $a(1-a^{-b})$ for integers $a$ and $b$. Compute $ab$.
-
-Assume each card’s container is chosen independently.
+Cards numbered 1 to 100 are each placed in one of two boxes, chosen independently and uniformly at random. What is the expected value of the smallest card in the box that holds card 100? The answer has the form $a(1-a^{-b})$ for integers $a$ and $b$. Find $ab$.
 
 Asked at: Optiver.
 Difficulty: Medium.

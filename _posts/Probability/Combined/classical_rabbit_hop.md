@@ -1,17 +1,17 @@
-# Classical Rabbit Hop
+# Rabbit on Stairs
 
 ## Question
 
-A rabbit sits on the floor in front of an infinite staircase. For a given stair number $n$, determine the number of ways the rabbit can reach the $n^{th}$ stair under each of the following conditions separately:
+A rabbit starts at the bottom of a staircase (stair 0) and climbs to stair $n$, jumping up any positive whole number of stairs at a time. Count the ways it can land exactly on stair $n$ under each condition separately:
 
-1. No restrictions on the leaps.
-2. The number of jumps must be odd.
-3. The size of each jump must be odd.
+1. No restrictions.
+2. The number of jumps is odd.
+3. Every jump size is odd.
 4. The number of even-sized jumps is even.
 
-Assume $n$ is a positive integer, every jump moves upward by a positive integer number of stairs, and the rabbit starts at stair 0 and must land exactly on stair $n$. Different orders of jumps count as different ways.
+Assume $n$ is a positive integer, and different orders of jumps count as different ways.
 
-**Variant (Five Rings):** A rabbit climbs a 10-step staircase and may jump any number of steps at a time. How many ways are there to reach the top? (This is part 1 with $n=10$.)
+**Variant (Five Rings):** A rabbit climbs a 10-step staircase and may jump any number of steps at a time. How many ways are there to reach the top?
 
 **Variant (Five Rings):** The same rabbit must use an even number of jumps. How many ways are there?
 

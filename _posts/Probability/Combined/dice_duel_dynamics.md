@@ -1,10 +1,10 @@
-# Dice Duel Dynamics
+# High-Low Teams
 
 ## Question
 
-Four people each roll a fair six-sided die. The person with the highest roll teams up with the person with the lowest roll, and the two people with the middle rolls form the other team. The team with the larger combined total wins, and the payoff is the difference between the two totals. Determine the probability of each outcome (the highest-plus-lowest team wins, the middle team wins, or a tie) and the expected payoff.
+Four people each roll a fair six-sided die. The highest and lowest rollers form one team, and the two middle rollers form the other. The team with the larger total wins, and the payoff is the difference between the totals. Find the probability that the high-low team wins, that the middle team wins, and that they tie, and find the expected payoff.
 
-Assume the rolls are independent. With ties in the rolls, sort the four values and pair the largest with the smallest; this does not affect the totals. Measure the payoff as the signed difference (highest-plus-lowest total minus middle total), and also report the expected winning margin, its absolute value.
+Assume the rolls are independent. With tied rolls, sort the four values and pair the largest with the smallest. Measure the payoff as the high-low total minus the middle total; the expected winning margin (its absolute value) is also given.
 
 Asked at: Jane Street.
 Difficulty: Hard.

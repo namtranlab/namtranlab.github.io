@@ -1,4 +1,4 @@
-# Counting Ones Challenge
+# Counting Digits
 
 ## Question
 

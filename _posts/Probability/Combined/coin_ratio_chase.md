@@ -1,4 +1,4 @@
-# Coin Ratio Chase
+# Heads Ratio Stop
 
 ## Question
 
@@ -7,7 +7,6 @@ You toss a fair coin repeatedly. After each toss you compute the ratio $r$ of he
 Assume tosses are independent; you keep tossing while $r\le\frac12$, including when $r$ equals $\frac12$ exactly.
 
 Asked at: SIG.
-
 Difficulty: Hard.
 
 ## Hint

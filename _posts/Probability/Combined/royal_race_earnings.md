@@ -1,4 +1,4 @@
-# Royal Race Earnings
+# Queens Before Kings
 
 ## Question
 
