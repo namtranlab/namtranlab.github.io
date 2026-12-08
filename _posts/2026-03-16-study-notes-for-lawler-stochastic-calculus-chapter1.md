@@ -6,7 +6,7 @@ tags: Stochastic Calculus
 giscus_comments: true
 date: 2026-03-24
 featured: true
-thumbnail: https://magica.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FIBw5a8ByyzY%2Fmaxresdefault.jpg&w=3840&q=75
+thumbnail: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLESAMarsEUfC8oMNAeaTivl7TIgU_vZsNb80Fun0-Y3X9L4HfFZw8Th7p&s=10
 
 authors:
   - name: Nam Tran
