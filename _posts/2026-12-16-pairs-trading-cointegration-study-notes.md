@@ -6,7 +6,8 @@ tags: Quantitative Trading
 giscus_comments: true
 date: 2026-12-16
 featured: false
-hidden: true 
+hidden: false
+thumbnail: /assets/img/pairs-trading/trading-the-spread.png
 
 authors:
   - name: Nam Tran
@@ -171,7 +172,7 @@ $$
 
 Since $$\mathbb{E}[\Delta S_t \mid S_{t-1}] = \gamma_1 S_{t-1}$$, $$\gamma_1 < 0$$ is a pull back toward 0, proportional to the distance.
 
-### Estimating gamma and the test statistic
+### Estimating $$\gamma_1$$ and the test statistic
 
 **Idea:** measure the pull from data by fitting a straight line (least squares), then ask how sure we are of it. The answer is a t-value $$\tau$$ (the measured pull divided by its typical error).
 
@@ -207,6 +208,11 @@ This is the same structure as the t-statistic of a mean, $$\operatorname{Var}(\b
 
 **Idea:** even a pure random walk shows some pull by luck. Simulate many random walks, see how large $$\tau$$ gets by chance, and only believe a pull that is larger than that (the critical value).
 
+<figure>
+  <img src="/assets/img/pairs-trading/null-distribution.png" alt="Histogram of the t-value tau from 10,000 simulated random walks. The histogram peaks near minus 0.5 and sits to the left of a dashed normal bell curve centred at 0. A solid vertical line at minus 1.95 marks the Dickey-Fuller critical value; the bars to its left, 5.1 percent of the walks, are dark. A dotted line at minus 1.645 marks the normal-table cut, which 10.1 percent of the walks would pass.">
+  <figcaption>Simulated: 10,000 random walks of 500 steps. The pile of τ leans left of the normal bell curve: even with no pull, the measured slope tends to come out slightly negative. Cutting the pile at −1.95 lets 5% of random walks through by luck; the normal-table cut at −1.645 would let through about 10%.</figcaption>
+</figure>
+
 Under $$H_0$$, $$x_t$$ is built from the past shocks and grows:
 
 $$
@@ -222,7 +228,7 @@ S^{(m)}_t = \sum_{k\le t}\varepsilon^{(m)}_k,\qquad
 \tau^{(m)} = \tau\big(S^{(m)}\big)
 $$
 
-Kicks of size 1 are enough: multiplying a spread by a constant (for example, changing its units) does not change $$\tau$$, so one table of critical values works for every spread.
+Kicks of size 1 are enough: multiplying a spread by a constant (for example, the same spread in dollars or in cents) does not change $$\tau$$, so one table of critical values works for every spread.
 
 $$
 \tau_\alpha:\ \frac1M\sum_m \mathbf{1}\{\tau^{(m)} < \tau_\alpha\} = \alpha,\qquad
@@ -230,7 +236,7 @@ p(\tau_{\text{obs}}) = \frac1M\sum_m \mathbf{1}\{\tau^{(m)} \le \tau_{\text{obs}
 \tau_{\text{obs}} < \tau_\alpha \iff p < \alpha
 $$
 
-The simulation does not use $$\alpha$$; $$\alpha$$ only chooses where to cut.
+Here $$\mathbf{1}\{\cdot\}$$ is 1 when the condition holds and 0 otherwise, so each sum counts simulated walks. The simulation does not use $$\alpha$$; $$\alpha$$ only chooses where to cut.
 
 | $$\alpha$$ | Confidence $$1-\alpha$$ | $$\tau_\alpha$$, simulated ($$n = 500$$, $$M = 10^4$$) | DF table | $$\mathcal N(0,1)$$ quantile |
 |---|---|---|---|---|
@@ -239,18 +245,12 @@ The simulation does not use $$\alpha$$; $$\alpha$$ only chooses where to cut.
 | 1% | 99% | −2.58 | −2.58 | −2.33 |
 
 $$
-P(\tau < -1.645 \mid H_0) \approx 9.7\%
+P(\tau < -1.645 \mid H_0) \approx 10\%
 $$
 
 so the normal table would double the false passes at a nominal 5%. For example, a spread with $$\tau = -2.43$$ has $$p \approx 1.5\%$$: reject $$H_0$$ at $$\alpha = 5\%$$, not at $$\alpha = 1\%$$.
 
-The two errors:
-
-$$
-P(\text{reject} \mid H_0) = \alpha\ \ \text{(false pass)},\qquad \text{power} = P(\text{reject} \mid H_1)
-$$
-
-Power, simulated ($$n = 500$$):
+A random walk passes by mistake with probability $$\alpha$$ (a false pass). The chance of catching a real reversion is the test's **power**, simulated here ($$n = 500$$):
 
 | True $$\phi_1$$ | Median $$\tau$$ | $$\alpha = 10\%$$ | $$\alpha = 5\%$$ | $$\alpha = 1\%$$ |
 |---|---|---|---|---|
