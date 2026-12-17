@@ -17,7 +17,6 @@ authors:
 toc:
   - name: "Notation"
   - name: "The big picture"
-  - name: "Market, data and costs"
   - name: "Unit roots and cointegration"
   - name: "Mean reversion and half-life"
   - name: "The trading strategy"
@@ -76,7 +75,7 @@ These notes keep the paper's symbols and let the context decide:
 
 | Paper | Content | Equations | Section here |
 |---|---|---|---|
-| §3–4 | BitMEX contracts, fees, data, schedule | | Market, data and costs |
+| §3–4 | BitMEX contracts, fees, data, schedule | | The trading strategy |
 | §5.1 | Unit roots: DF/ADF; TAR → ESTAR → KSS; Johansen | (1)–(18) | Unit roots and cointegration |
 | §5.2 | OU process, half-life, OLS calibration | (19)–(28) | Mean reversion and half-life |
 | §6 | Spread, z-score, EMA window, rules, scenarios | (29)–(38) | The trading strategy |
@@ -130,57 +129,19 @@ Four ingredients, each one part of the paper:
 | Speed of reversion | OU model, $$t_{1/2} = \ln 2/\theta$$ | (19)–(28) |
 | When to trade | $$Z^{score}_t$$ over a window $$N = 2/\hat\theta - 1$$; thresholds $$\pm 2$$, $$\pm 1$$ | (30)–(36) |
 
-## Market, data and costs {#market-data-and-costs}
-
-Paper §3–4.
-
-| Item | Value |
-|---|---|
-| Exchange | BitMEX (derivatives only at the time, so shorting is as easy as buying) |
-| Sample | 27 Sep 2018 to 2 Oct 2019; 1-minute bars of close, volume, best bid and best ask |
-| Schedule | Formation 3 months, trading 1 week, roll 1 week; trading weeks start 26 Dec 2018 to 18 Sep 2019 (39 weeks) |
-| Unit of account | XBT (bitcoin); about 1 XBT of capital per week |
-| Software | Python (statsmodels, arch); R for the nonlinear tests |
-
-| Contract | Type | Quoted in | Label in results |
-|---|---|---|---|
-| XBT/USD | Inverse perpetual | USD, settled in XBT | USD |
-| ETH/USD | Quanto perpetual | USD, settled in XBT | ETHp, ETH(P) |
-| ETH, EOS, LTC, XRP, BCH, TRX, ADA | Quarterly futures (Z18, H19, M19, U19) | XBT | ETH, ETH(F), EOS, … |
-
-Fees and funding:
-
-$$
-f_{\text{maker}} = -0.025\%,\qquad f_{\text{taker}} = +0.075\%,\qquad \text{funding} = \pm 0.01\%\ \text{per 8 h (perpetuals)}
-$$
-
-A round trip of a pair is 4 fills (open and close each leg). With notional $$V$$ per leg and relative bid-ask spread $$s$$:
-
-$$
-C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big)
-\quad\Rightarrow\quad
-\frac{C_{\text{rt}}}{V} \approx
-\begin{cases}
--0.10\%, & \text{all maker (no spread crossed)} \\
-+0.30\% + 2s, & \text{all taker}
-\end{cases}
-$$
-
-Maker versus taker: 0.40% of $$V$$ per round trip, before the bid-ask spread.
-
-Execution model in the paper:
-
-- the signal uses bars $$t-1$$ and $$t-2$$, and the order is placed from bar $$t$$, so there is at least one bar of delay;
-- a limit order fills only if the quoted size at that price covers it;
-- otherwise a market order is used (Scenario 3: 51 to 479 market orders per pair, out of 1,850 to 3,262 trades).
-
-Two limits of this model: queue priority (a trade printed at your price is not necessarily your fill) and adverse selection (limit orders fill more often when the price moves against you).
-
 ## Unit roots and cointegration {#unit-roots-and-cointegration}
 
 Paper §5.1, equations (1)–(18).
 
+Before trading a spread, we must check that it really comes back to its level (stationary) and does not just wander like a price. Two coins can move together for months by luck. If their spread is actually a random walk, there is no level to return to, and a losing trade can keep losing.
+
+This section is a set of tests that answer one question: does the spread come back, or is it a random walk? They all share one idea. Assume the boring case first (a random walk, called a **unit root**), measure how strongly the spread is pulled back, and reject the boring case only if the pull is too strong to be luck.
+
+The parts build up step by step: one spread with a simple pull (Dickey-Fuller), a fitted pair spread (Engle-Granger), a pull that is weak near the level (KSS), and a basket of coins (Johansen).
+
 ### AR(1) and the Dickey-Fuller regression
+
+**Idea:** describe "comes back" with one number. Each step, the spread keeps part of its distance from 0 and loses the rest (the pull). No pull means a random walk (a unit root); some pull means the spread comes back.
 
 $$
 S_t = \phi_1 S_{t-1} + \varepsilon_t,\qquad \varepsilon_t\ \text{i.i.d.},\quad \mathbb{E}[\varepsilon_t] = 0,\quad \operatorname{Var}(\varepsilon_t) = \sigma_\varepsilon^2 \qquad (1)
@@ -211,6 +172,8 @@ $$
 Since $$\mathbb{E}[\Delta S_t \mid S_{t-1}] = \gamma_1 S_{t-1}$$, $$\gamma_1 < 0$$ is a pull back toward 0, proportional to the distance.
 
 ### Estimating gamma and the test statistic
+
+**Idea:** measure the pull from data by fitting a straight line (least squares), then ask how sure we are of it. The answer is a t-value $$\tau$$ (the measured pull divided by its typical error).
 
 Write $$x_t = S_{t-1}$$ and $$y_t = \Delta S_t$$, for $$t = 1,\dots,n$$.
 
@@ -268,6 +231,8 @@ $$
 
 ### The null distribution and critical values
 
+**Idea:** even a pure random walk shows some pull by luck. Simulate many random walks, see how large $$\tau$$ gets by chance, and only believe a pull that is larger than that (the critical value).
+
 Under $$H_0$$, $$x_t$$ is built from the past shocks and grows:
 
 $$
@@ -322,6 +287,8 @@ $$p$$ is not $$P(H_0 \mid \text{data})$$. Not rejecting does not prove a unit ro
 
 ### Augmented Dickey-Fuller
 
+**Idea:** real data have short-term patterns (a jump up is often followed by a small fall). Adding past changes to the regression absorbs them, so the test only sees the pull.
+
 $$
 S_t = \phi_1 S_{t-1} + \phi_2 S_{t-2} + \cdots + \phi_p S_{t-p} + \varepsilon_t \qquad (3)
 $$
@@ -353,6 +320,8 @@ $$
 The paper writes $$\beta = \sum_i\phi_i$$ in (6). $$\tau$$ is the t-statistic of the $$S_{t-1}$$ coefficient, with the critical values above. With a constant in the regression, $$\tau_{10\%}, \tau_{5\%}, \tau_{1\%} \approx -2.57, -2.86, -3.43$$.
 
 ### Engle-Granger: fit, then test
+
+**Idea:** for a pair, we first build the spread by choosing $$\beta$$ and $$\alpha$$, then test it. The fit itself makes the spread look tidy, so the test needs a stricter bar.
 
 Step 1, OLS on (29):
 
@@ -412,7 +381,7 @@ In-sample versus out-of-sample: $$\hat\beta, \hat\alpha$$ minimise $$\sum_t \hat
 
 ### Nonlinear adjustment: TAR, ESTAR, KSS
 
-With trading costs, small gaps are not arbitraged and large gaps are. So the pull may be weak near 0 and strong far away.
+**Idea:** with trading costs, small gaps are not worth trading but large gaps are, so the pull may be weak near 0 and strong far away. The KSS test looks for this kind of pull.
 
 TAR, with two regimes on a transition variable $$z_{t-d}$$ and threshold $$c$$:
 
@@ -505,6 +474,8 @@ Power, simulated ($$n = 500$$, $$\alpha = 5\%$$):
 In the paper, Scenario 1 is run twice, with ADF and with KSS at 1%: Sharpe 6.96 against 6.57.
 
 ### Johansen: all prices at once
+
+**Idea:** for a basket, test all prices together instead of fitting one regression. The test says how many stationary spreads exist and gives their weights.
 
 Price vector $$\mathbf{P}_t = (P^1_t,\dots,P^n_t)^\top$$ (the paper writes $$S_t$$). VAR($$p$$):
 
@@ -688,7 +659,53 @@ The paper uses $$\hat t_{1/2}$$ twice: to select the spread (smallest $$t_{1/2}$
 
 ## The trading strategy {#the-trading-strategy}
 
-Paper §6, equations (29)–(38).
+Paper §3–4 and §6, equations (29)–(38).
+
+### Market, data and costs
+
+Paper §3–4.
+
+| Item | Value |
+|---|---|
+| Exchange | BitMEX (derivatives only at the time, so shorting is as easy as buying) |
+| Sample | 27 Sep 2018 to 2 Oct 2019; 1-minute bars of close, volume, best bid and best ask |
+| Schedule | Formation 3 months, trading 1 week, roll 1 week; trading weeks start 26 Dec 2018 to 18 Sep 2019 (39 weeks) |
+| Unit of account | XBT (bitcoin); about 1 XBT of capital per week |
+| Software | Python (statsmodels, arch); R for the nonlinear tests |
+
+| Contract | Type | Quoted in | Label in results |
+|---|---|---|---|
+| XBT/USD | Inverse perpetual | USD, settled in XBT | USD |
+| ETH/USD | Quanto perpetual | USD, settled in XBT | ETHp, ETH(P) |
+| ETH, EOS, LTC, XRP, BCH, TRX, ADA | Quarterly futures (Z18, H19, M19, U19) | XBT | ETH, ETH(F), EOS, … |
+
+Fees and funding:
+
+$$
+f_{\text{maker}} = -0.025\%,\qquad f_{\text{taker}} = +0.075\%,\qquad \text{funding} = \pm 0.01\%\ \text{per 8 h (perpetuals)}
+$$
+
+A round trip of a pair is 4 fills (open and close each leg). With notional $$V$$ per leg and relative bid-ask spread $$s$$:
+
+$$
+C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big)
+\quad\Rightarrow\quad
+\frac{C_{\text{rt}}}{V} \approx
+\begin{cases}
+-0.10\%, & \text{all maker (no spread crossed)} \\
++0.30\% + 2s, & \text{all taker}
+\end{cases}
+$$
+
+Maker versus taker: 0.40% of $$V$$ per round trip, before the bid-ask spread.
+
+Execution model in the paper:
+
+- the signal uses bars $$t-1$$ and $$t-2$$, and the order is placed from bar $$t$$, so there is at least one bar of delay;
+- a limit order fills only if the quoted size at that price covers it;
+- otherwise a market order is used (Scenario 3: 51 to 479 market orders per pair, out of 1,850 to 3,262 trades).
+
+Two limits of this model: queue priority (a trade printed at your price is not necessarily your fill) and adverse selection (limit orders fill more often when the price moves against you).
 
 ### The weekly loop
 
@@ -834,7 +851,7 @@ $$
 
 Both coins rose between $$t = 4$$ and $$t = 5$$, yet the short spread made money, because coin 1 rose by less than twice coin 2. In the mirror case, $$S = -4$$ ($$Z = -2$$): buy 1 of coin 1, sell 2 of coin 2, and earn as $$S$$ rises back to 0.
 
-Against the round-trip cost from the market section:
+Against the round-trip cost from "Market, data and costs" above:
 
 $$
 \hat\sigma(S) > C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big)\quad\Rightarrow\quad \frac{\hat\sigma(S)}{V} > 0.30\%\ \ \text{(taker, } s \to 0)
