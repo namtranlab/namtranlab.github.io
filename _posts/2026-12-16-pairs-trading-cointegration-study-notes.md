@@ -141,7 +141,7 @@ The parts build up step by step: one spread with a simple pull (Dickey-Fuller), 
 
 ### AR(1) and the Dickey-Fuller regression
 
-**Idea:** describe "comes back" with one number. Each step, the spread keeps part of its distance from 0 and loses the rest (the pull). No pull means a random walk (a unit root); some pull means the spread comes back.
+**Idea:** take a series that, each step, keeps a part $$\phi_1$$ of its previous value and gets a random kick $$\varepsilon_t$$, as in (1). The kicks are i.i.d. (independent and identically distributed: each kick is a fresh random draw, unrelated to the others, with mean 0 and the same size $$\sigma_\varepsilon$$). The series is stationary when its mean and variance do not change with time. In (1) this depends only on $$\phi_1$$. With $$\lvert\phi_1\rvert < 1$$, old kicks fade and the variance settles to a constant: stationary. With $$\phi_1 = 1$$, the kicks pile up and the variance grows like $$t\,\sigma_\varepsilon^2$$: a random walk (a unit root).
 
 $$
 S_t = \phi_1 S_{t-1} + \varepsilon_t,\qquad \varepsilon_t\ \text{i.i.d.},\quad \mathbb{E}[\varepsilon_t] = 0,\quad \operatorname{Var}(\varepsilon_t) = \sigma_\varepsilon^2 \qquad (1)
@@ -284,6 +284,15 @@ Power, simulated ($$n = 500$$):
 | 0.95 | −3.6 | 100% | 100% | 99% |
 
 $$p$$ is not $$P(H_0 \mid \text{data})$$. Not rejecting does not prove a unit root: power is low when $$\phi_1$$ is close to 1, which is always the case on minute data.
+
+### The DF test in four steps
+
+1. **Simulate the boring case.** Generate thousands of random walks ($$\gamma_1 = 0$$), run each through the same regression, and record its $$\tau$$. This gives the distribution of $$\tau$$ when there is no pull.
+2. **Draw the line.** The significance level $$\alpha$$ (confidence $$1-\alpha$$) cuts this distribution where only $$\alpha$$ of the random walks fall below. That cut is the critical value $$\tau_\alpha$$, for example −1.95 at 95%.
+3. **Compute $$\tau$$ for the real spread.** Run the same regression on the real spread. We compare t-values, not the spread itself.
+4. **Decide.** If $$\tau < \tau_\alpha$$, the pull is too strong to be luck: reject the random walk and treat the spread as stationary. Otherwise, do not trade it.
+
+The simulation is done once and stored in tables, so software looks up $$\tau_\alpha$$. The tests below follow the same four steps. Only the regression changes, and what step 1 simulates: for Engle-Granger, two random walks with $$\beta$$ fitted, which gives a stricter line.
 
 ### Augmented Dickey-Fuller
 
