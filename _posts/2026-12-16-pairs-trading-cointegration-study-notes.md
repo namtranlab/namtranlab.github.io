@@ -204,6 +204,8 @@ $$\tau$$ counts how many standard errors the measured pull lies below 0 (in phys
 
 This is the same structure as the t-statistic of a mean, $$\operatorname{Var}(\bar x) = \sigma^2/n \Rightarrow t = \bar x/(s/\sqrt n)$$, with $$\sum_t x_t^2$$ in the role of $$n$$.
 
+It is worth noting that $$\tau$$ is itself random. With the same $$x_t$$, a new set of kicks $$\varepsilon_t$$ gives a new series $$y_t$$, and so a new $$\tau$$. Repeat this many times with no real pull ($$\gamma_1 = 0$$) and the $$\tau$$ values form a distribution. In the usual t-test, with $$x_t$$ fixed, it is the normal bell curve (a weighted sum of independent normal kicks is normal; with few points it is a Student-t). The next part shows why our case is different.
+
 ### The null distribution and critical values
 
 **Idea:** even a pure random walk shows some pull by luck. Simulate many random walks, see how large $$\tau$$ gets by chance, and only believe a pull that is larger than that (the critical value).
