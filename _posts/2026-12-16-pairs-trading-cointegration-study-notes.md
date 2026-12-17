@@ -27,8 +27,6 @@ toc:
 
 > Masood Tadi and Irina Kortchemski, *Evaluation of Dynamic Cointegration-Based Pairs Trading Strategy in the Cryptocurrency Market*, Studies in Economics and Finance (2021). [arXiv:2109.10662](https://arxiv.org/abs/2109.10662)
 
-Equation numbers in parentheses, such as (29), refer to the paper (arXiv v1); the equations here were checked against its PDF. These are study notes, not investment advice.
-
 ## Notation {#notation}
 
 ### Symbols table
@@ -86,9 +84,8 @@ These notes keep the paper's symbols and let the context decide:
 
 ## The big picture {#the-big-picture}
 
-### What a spread is
 
-A spread is a fixed combination of prices. For a pair of coins, (29):
+First we need to understand what is spread: A spread is a fixed combination of prices. For example, for a pair of coins we have spread (29):
 
 $$
 S_t = P^1_t - \beta P^2_t - \alpha
@@ -106,6 +103,11 @@ To be tradeable, the spread needs to be **stationary** (it moves around a fixed 
 
 ### Trading the spread
 
+<figure>
+  <img src="/assets/img/pairs-trading/trading-the-spread.png" alt="Simulated example in two panels. Top: the price of coin 1 and twice the price of coin 2 plus 5 wander upward together, and the small vertical gap between the two lines is the spread. Bottom: the spread moves around zero between dashed lines at plus and minus 4 (Z equals plus or minus 2) and dotted lines at plus and minus 2 (Z equals plus or minus 1). It is sold when it rises through plus 4, bought when it falls through minus 4, and each trade is closed when it crosses back through plus or minus 2.">
+  <figcaption>Simulated example (β = 2, α = 5). Top: each price wanders, but the two move together. Bottom: sell the spread when it rises through Z = +2, buy it when it falls through Z = −2, and close when it comes back through Z = ±1. Shaded areas are open positions. The spread here is stationary by construction, so every trade wins; a real spread can break.</figcaption>
+</figure>
+
 One unit of the spread is 1 unit of coin 1 against $$\beta$$ units of coin 2, with opposite signs:
 
 | Position | Coin 1 | Coin 2 | Profits when |
@@ -121,28 +123,7 @@ $$
 
 The constant $$\alpha$$ cancels: only the change of the spread counts, not the direction of the market. The same holds for any fixed weights, $$S_t = \sum_i w_i P^i_t + c$$.
 
-The rule: buy the spread when it is unusually low, sell it when it is unusually high, and close when it is back near its mean. "Unusually" is measured in rolling standard deviations (§6):
-
-$$
-Z^{score}_t = \frac{S_t - \overline{S_t}}{\hat\sigma(S_t)}
-$$
-
-- open long when $$Z$$ falls to −2, and open short when $$Z$$ rises to +2;
-- close when $$\lvert Z\rvert$$ is back to 1.
-
-Example: a pair with $$\beta = 2$$ and $$\alpha = 5$$, so $$S_t = P^1_t - 2P^2_t - 5$$, with $$\overline{S} = 0$$ and $$\hat\sigma(S) = 2$$. At $$t = 4$$, $$P^1 = 117$$ and $$P^2 = 54$$, so $$S = +4$$ and $$Z = +2$$: short the spread. At $$t = 5$$, $$P^1 = 119$$ and $$P^2 = 57$$, so $$S = 0$$: close.
-
-| Leg | Open at $$t = 4$$ | Close at $$t = 5$$ | Profit |
-|---|---|---|---|
-| Coin 1: sell 1, then buy back | 117 | 119 | −2 |
-| Coin 2: buy 2, then sell | 2 × 54 = 108 | 2 × 57 = 114 | +6 |
-| **Total** | | | **+4** |
-
-$$
-q\,(S_{t_c} - S_{t_o}) = -1\times(0 - 4) = +4
-$$
-
-Both coins rose between $$t = 4$$ and $$t = 5$$, yet the short spread made money, because coin 1 rose by less than twice coin 2. In the mirror case, $$S = -4$$ ($$Z = -2$$): buy 1 of coin 1, sell 2 of coin 2, and earn as $$S$$ rises back to 0.
+The rule: buy the spread when it is unusually low, sell it when it is unusually high, and close when it is back near its mean.
 
 ### What the method needs
 
@@ -844,6 +825,20 @@ Since $$S_t = \overline{S_t} + Z_t\,\hat\sigma(S_t)$$, if $$\overline{S}$$ and $
 $$
 \text{PnL}_{\text{long}} = S_{t_c} - S_{t_o} = \hat\sigma\,(Z_{t_c} - Z_{t_o}) = \hat\sigma\,\big(-1 - (-2)\big) = \hat\sigma\qquad\text{(exit at 0 instead: } 2\hat\sigma)
 $$
+
+Example: a pair with $$\beta = 2$$ and $$\alpha = 5$$, so $$S_t = P^1_t - 2P^2_t - 5$$, with $$\overline{S} = 0$$ and $$\hat\sigma(S) = 2$$. At $$t = 4$$, $$P^1 = 117$$ and $$P^2 = 54$$, so $$S = +4$$ and $$Z = +2$$: short the spread. At $$t = 5$$, $$P^1 = 119$$ and $$P^2 = 57$$, so $$S = 0$$: close.
+
+| Leg | Open at $$t = 4$$ | Close at $$t = 5$$ | Profit |
+|---|---|---|---|
+| Coin 1: sell 1, then buy back | 117 | 119 | −2 |
+| Coin 2: buy 2, then sell | 2 × 54 = 108 | 2 × 57 = 114 | +6 |
+| **Total** | | | **+4** |
+
+$$
+q\,(S_{t_c} - S_{t_o}) = -1\times(0 - 4) = +4 = 2\hat\sigma
+$$
+
+Both coins rose between $$t = 4$$ and $$t = 5$$, yet the short spread made money, because coin 1 rose by less than twice coin 2. In the mirror case, $$S = -4$$ ($$Z = -2$$): buy 1 of coin 1, sell 2 of coin 2, and earn as $$S$$ rises back to 0.
 
 Against the round-trip cost from the market section:
 
