@@ -184,24 +184,13 @@ Write $$x_t = S_{t-1}$$ and $$y_t = \Delta S_t$$, for $$t = 1,\dots,n$$. Each st
   <figcaption>Simulated example. Each point is one step: where the series was (horizontal) and how it moved next (vertical). (a) Stationary: high values tend to fall and low values to rise, so the cloud tilts down; the slope is 6.5 standard errors below 0. (b) Random walk: the next move does not depend on where the walk was, so the cloud is flat. The random walk also wanders much further from 0 (note the wider horizontal axis).</figcaption>
 </figure>
 
+$$\hat\gamma_1$$ is the least-squares fit of the points to $$y_t = \gamma_1 x_t + \varepsilon_t$$:
+
 $$
-\hat\gamma_1 = \arg\min_{\gamma_1}\sum_t (y_t - \gamma_1 x_t)^2:\qquad
-\frac{\partial}{\partial\gamma_1}\sum_t (y_t-\gamma_1 x_t)^2 = -2\sum_t x_t\,(y_t - \gamma_1 x_t) = 0
-\;\Rightarrow\;
 \hat\gamma_1 = \frac{\sum_t x_t y_t}{\sum_t x_t^2}
 $$
 
-Substitute $$y_t = \gamma_1 x_t + \varepsilon_t$$:
-
-$$
-\hat\gamma_1 = \gamma_1 + \frac{\sum_t x_t\varepsilon_t}{\sum_t x_t^2}
-\quad\overset{x\ \text{fixed}}{\Longrightarrow}\quad
-\operatorname{Var}(\hat\gamma_1) = \frac{\sigma_\varepsilon^2}{\sum_t x_t^2}
-$$
-
-The step "$$x$$ fixed" is not true under $$H_0$$; the next part shows why this matters.
-
-Plug in the estimated noise, dividing by $$n - 1$$ because one parameter, $$\hat\gamma_1$$, was fitted:
+The residuals $$e_t$$ (what the fitted line misses) then give the t-value. Each residual mixes the real kick and the fitting error, $$e_t = \varepsilon_t - (\hat\gamma_1 - \gamma_1)\,x_t$$, so it estimates the kick. Divide by $$n - 1$$ because one parameter, $$\hat\gamma_1$$, was fitted:
 
 $$
 e_t = y_t - \hat\gamma_1 x_t,\qquad
@@ -252,7 +241,7 @@ $$
 x_t = S_{t-1} = S_0 + \sum_{k=1}^{t-1}\varepsilon_k,\qquad \operatorname{Var}(x_t) = (t-1)\,\sigma_\varepsilon^2
 $$
 
-So "$$x$$ fixed" fails, and $$\tau$$ is not $$\mathcal N(0,1)$$. Its distribution comes from a Monte Carlo of $$H_0$$:
+The usual t-test treats the $$x_t$$ as fixed numbers. Here they are built from the same shocks and keep growing, so $$\tau$$ is not $$\mathcal N(0,1)$$. Its distribution comes from a Monte Carlo of $$H_0$$:
 
 $$
 \text{for } m = 1,\dots,M:\qquad
