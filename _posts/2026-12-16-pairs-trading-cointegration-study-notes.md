@@ -1,0 +1,997 @@
+---
+layout: distill
+title: "Pairs Trading with Cointegration: Study Notes on a Crypto Paper"
+description: The big picture of Tadi and Kortchemski (2021) in the paper's own notation, from unit-root tests and the OU half-life to the trading rules.
+tags: Quantitative Trading
+giscus_comments: true
+date: 2026-12-16
+featured: true
+
+authors:
+  - name: Nam Tran
+    url: "/"
+    affiliations:
+      name: MSE, NTU
+
+toc:
+  - name: "The big picture"
+  - name: "Market, data and costs"
+  - name: "Unit roots and cointegration"
+  - name: "Mean reversion and half-life"
+  - name: "The trading strategy"
+  - name: "Results and assessment"
+  - name: "What I would change"
+  - name: "Practice questions"
+  - name: "References"
+---
+
+## The big picture {#the-big-picture}
+
+> Masood Tadi and Irina Kortchemski, *Evaluation of Dynamic Cointegration-Based Pairs Trading Strategy in the Cryptocurrency Market*, Studies in Economics and Finance (2021). [arXiv:2109.10662](https://arxiv.org/abs/2109.10662)
+
+Equation numbers in parentheses, such as (29), refer to the paper (arXiv v1); the equations here were checked against its PDF. These are study notes, not investment advice.
+
+### The idea in one equation
+
+A spread with fixed weights,
+
+$$
+S_t = \sum_i w_i P^i_t + c,
+$$
+
+held as $$q \in \{-1, 0, +1\}$$ units from $$t_o$$ to $$t_c$$, earns
+
+$$
+\text{PnL} = q\sum_i w_i\big(P^i_{t_c} - P^i_{t_o}\big) = q\,\big(S_{t_c} - S_{t_o}\big),
+$$
+
+whatever the market does. For a pair, $$w = (1, -\beta)$$ and $$c = -\alpha$$, which is (29). The strategy then needs four things:
+
+| Need | Tool in the paper | Equations |
+|---|---|---|
+| Weights $$w_i$$ | OLS for a pair; Johansen eigenvector for a basket | (29), (17)–(18), (38) |
+| $$S_t$$ mean-reverting | ADF or KSS for a pair; Johansen rank for a basket | (1)–(18) |
+| Speed of reversion | OU model, $$t_{1/2} = \ln 2/\theta$$ | (19)–(28) |
+| When to trade | $$Z^{score}_t$$ over a window $$N = 2/\hat\theta - 1$$; thresholds $$\pm 2$$, $$\pm 1$$ | (30)–(36) |
+
+### The weekly loop
+
+```
+for each week w = 1, …, 39:
+  formation window: previous 3 months of 1-minute bars
+    1. weights      (29)  S_t = P¹_t − β P²_t − α          → β̂, α̂ by OLS
+    2. stationary?  (2)–(6) ADF or (16) KSS at 1%   |  basket: (18) Johansen at 10%
+    3. speed        (28)  ΔS_t = a + b S_{t−1} + ε_t    → θ̂ = −b̂/Δt,  t½ = ln2/θ̂
+    4. select       the passing spread with the smallest t½
+  trading window: next week, β̂ and α̂ frozen
+    5. window       (35)–(36)  λ = θ̂,  N = 2/λ − 1
+    6. signal       (30)  Z_t = (S_t − S̄_t) / σ̂(S_t)
+    7. trade        open at |Z| = 2, close at |Z| = 1
+```
+
+### Map of the paper
+
+| Paper | Content | Equations | Section here |
+|---|---|---|---|
+| §3–4 | BitMEX contracts, fees, data, schedule | | Market, data and costs |
+| §5.1 | Unit roots: DF/ADF; TAR → ESTAR → KSS; Johansen | (1)–(18) | Unit roots and cointegration |
+| §5.2 | OU process, half-life, OLS calibration | (19)–(28) | Mean reversion and half-life |
+| §6 | Spread, z-score, EMA window, rules, scenarios | (29)–(38) | The trading strategy |
+| §7–8 | Results and conclusion | | Results and assessment |
+
+### Three scenarios
+
+| Scenario | Spread | Test | Selection | Sharpe |
+|---|---|---|---|---|
+| 1 | Pair (29), re-chosen weekly | ADF or KSS at 1% | Smallest $$t_{1/2}$$ | 6.96 (ADF), 6.57 (KSS) |
+| 2 | Basket (38), up to 9 contracts | Johansen at 10% | Smallest $$t_{1/2}$$; unit value below about 3 XBT | 7.94 |
+| 3 | Each of 28 pairs, fixed for the year, 1-day window | None | None (benchmark) | 0.29 to 20.38 |
+
+Buy-and-hold over the same year: −25% to −65%, measured in XBT.
+
+### Notation
+
+The paper's symbols:
+
+| Symbol | Meaning | Paper |
+|---|---|---|
+| $$P^i_t$$ | Price of contract $$i$$ at minute $$t$$ | (29), (38) |
+| $$S_t$$ | Spread | (1), (29) |
+| $$\beta,\ \alpha$$ | Hedge ratio and intercept, by OLS | (29) |
+| $$w_i,\ c$$ | Integer weights and constant | (37), (38) |
+| $$\phi_i,\ p$$ | AR coefficients, lag order | (1), (3) |
+| $$\gamma_1 = \phi_1 - 1$$ | Dickey-Fuller coefficient | (2) |
+| $$\gamma_j$$ | Coefficients of the lagged differences in the ADF | (5) |
+| $$\varepsilon_t$$ | Shock | (1) |
+| $$\alpha$$ | Significance level | §5.1 |
+| $$G(\,\cdot\,;\theta,c)$$ | ESTAR transition function, with speed $$\theta$$ and location $$c$$ | (12) |
+| $$\delta = \gamma_1\theta$$ | KSS coefficient | (16) |
+| $$\Pi_0,\ \Pi_i,\ \Pi,\ \Gamma_i,\ r$$ | VAR/VECM matrices, cointegration rank | (17), (18) |
+| $$\theta,\ \mu,\ \sigma,\ W_t$$ | OU speed, mean, volatility, Wiener process | (19) |
+| $$t_{1/2},\ \Delta t$$ | Half-life, time step | (26), (27) |
+| $$a,\ b$$ | Intercept and slope of the calibration regression | (28) |
+| $$Z^{score}_t,\ \overline{S_t},\ \hat\sigma(S_t),\ N$$ | Z-score, rolling mean, rolling standard deviation, window | (30) |
+| $$\lambda,\ N_{SMA}$$ | EMA smoothing factor, equivalent simple window | (31)–(36) |
+
+Added here, not in the paper: $$\tau$$ (DF t-statistic), $$\tau_\alpha$$ (its critical value at level $$\alpha$$), $$\sigma_\varepsilon$$ (shock standard deviation), $$\mathbf{P}_t$$ (price vector), $$\mathbf{a}$$ (adjustment speeds), $$q$$ (position), $$f$$ (fee rate), $$s$$ (relative bid-ask spread), $$V$$ (notional per leg).
+
+The paper reuses some symbols. These notes keep the paper's symbols and let the context decide:
+
+- $$\alpha$$: intercept in (29), significance level in §5.1.
+- $$\beta$$: hedge ratio in (29), and $$\sum_i \phi_i$$ in (6). Here $$\beta$$ is only the hedge ratio, and the ADF is written as in (5).
+- $$\theta$$: OU speed in (19), ESTAR speed in (12)–(16).
+- $$c$$: TAR/ESTAR location in (7)–(12), constant in (37).
+- $$\gamma_1$$: DF coefficient in (2), first lagged-difference coefficient in (5).
+- $$Z_t$$: z-score in (30), EMA in (31). Here the EMA is written $$\text{EMA}_t$$, as in (32).
+- $$S_t$$: scalar spread, but the price vector in (17)–(18). Here the vector is $$\mathbf{P}_t$$.
+
+## Market, data and costs {#market-data-and-costs}
+
+Paper §3–4.
+
+| Item | Value |
+|---|---|
+| Exchange | BitMEX (derivatives only at the time, so shorting is as easy as buying) |
+| Sample | 27 Sep 2018 to 2 Oct 2019; 1-minute bars of close, volume, best bid and best ask |
+| Schedule | Formation 3 months, trading 1 week, roll 1 week; trading weeks start 26 Dec 2018 to 18 Sep 2019 (39 weeks) |
+| Unit of account | XBT (bitcoin); about 1 XBT of capital per week |
+| Software | Python (statsmodels, arch); R for the nonlinear tests |
+
+| Contract | Type | Quoted in | Label in results |
+|---|---|---|---|
+| XBT/USD | Inverse perpetual | USD, settled in XBT | USD |
+| ETH/USD | Quanto perpetual | USD, settled in XBT | ETHp, ETH(P) |
+| ETH, EOS, LTC, XRP, BCH, TRX, ADA | Quarterly futures (Z18, H19, M19, U19) | XBT | ETH, ETH(F), EOS, … |
+
+Fees and funding:
+
+$$
+f_{\text{maker}} = -0.025\%,\qquad f_{\text{taker}} = +0.075\%,\qquad \text{funding} = \pm 0.01\%\ \text{per 8 h (perpetuals)}
+$$
+
+A round trip of a pair is 4 fills (open and close each leg). With notional $$V$$ per leg and relative bid-ask spread $$s$$:
+
+$$
+C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big)
+\quad\Rightarrow\quad
+\frac{C_{\text{rt}}}{V} \approx
+\begin{cases}
+-0.10\%, & \text{all maker (no spread crossed)} \\
++0.30\% + 2s, & \text{all taker}
+\end{cases}
+$$
+
+Maker versus taker: 0.40% of $$V$$ per round trip, before the bid-ask spread.
+
+Execution model in the paper:
+
+- the signal uses bars $$t-1$$ and $$t-2$$, and the order is placed from bar $$t$$, so there is at least one bar of delay;
+- a limit order fills only if the quoted size at that price covers it;
+- otherwise a market order is used (Scenario 3: 51 to 479 market orders per pair, out of 1,850 to 3,262 trades).
+
+Two limits of this model: queue priority (a trade printed at your price is not necessarily your fill) and adverse selection (limit orders fill more often when the price moves against you).
+
+## Unit roots and cointegration {#unit-roots-and-cointegration}
+
+Paper §5.1, equations (1)–(18).
+
+### AR(1) and the Dickey-Fuller regression
+
+$$
+S_t = \phi_1 S_{t-1} + \varepsilon_t,\qquad \varepsilon_t\ \text{i.i.d.},\quad \mathbb{E}[\varepsilon_t] = 0,\quad \operatorname{Var}(\varepsilon_t) = \sigma_\varepsilon^2 \qquad (1)
+$$
+
+Iterate:
+
+$$
+S_t = \phi_1^{\,t} S_0 + \sum_{k=0}^{t-1}\phi_1^{\,k}\,\varepsilon_{t-k}
+\quad\Rightarrow\quad
+\operatorname{Var}(S_t \mid S_0) = \sigma_\varepsilon^2\sum_{k=0}^{t-1}\phi_1^{\,2k} =
+\begin{cases}
+\sigma_\varepsilon^2\,\dfrac{1-\phi_1^{2t}}{1-\phi_1^{2}} \;\to\; \dfrac{\sigma_\varepsilon^2}{1-\phi_1^{2}}, & \lvert\phi_1\rvert < 1\ \text{(stationary)} \\[2ex]
+t\,\sigma_\varepsilon^2, & \phi_1 = 1\ \text{(random walk)}
+\end{cases}
+$$
+
+Subtract $$S_{t-1}$$:
+
+$$
+\Delta S_t = S_t - S_{t-1} = \gamma_1 S_{t-1} + \varepsilon_t,\qquad \gamma_1 = \phi_1 - 1 \qquad (2)
+$$
+
+$$
+H_0:\ \gamma_1 = 0\ \ (\phi_1 = 1,\ \text{unit root})\qquad\text{vs}\qquad H_1:\ \gamma_1 < 0
+$$
+
+Since $$\mathbb{E}[\Delta S_t \mid S_{t-1}] = \gamma_1 S_{t-1}$$, $$\gamma_1 < 0$$ is a pull back toward 0, proportional to the distance.
+
+### Estimating gamma and the test statistic
+
+Write $$x_t = S_{t-1}$$ and $$y_t = \Delta S_t$$, for $$t = 1,\dots,n$$.
+
+$$
+\hat\gamma_1 = \arg\min_{\gamma_1}\sum_t (y_t - \gamma_1 x_t)^2:\qquad
+\frac{\partial}{\partial\gamma_1}\sum_t (y_t-\gamma_1 x_t)^2 = -2\sum_t x_t\,(y_t - \gamma_1 x_t) = 0
+\;\Rightarrow\;
+\hat\gamma_1 = \frac{\sum_t x_t y_t}{\sum_t x_t^2}
+$$
+
+Substitute $$y_t = \gamma_1 x_t + \varepsilon_t$$:
+
+$$
+\hat\gamma_1 = \gamma_1 + \frac{\sum_t x_t\varepsilon_t}{\sum_t x_t^2}
+\quad\overset{x\ \text{fixed}}{\Longrightarrow}\quad
+\operatorname{Var}(\hat\gamma_1) = \frac{\sigma_\varepsilon^2}{\sum_t x_t^2}
+$$
+
+Plug in the estimated noise:
+
+$$
+e_t = y_t - \hat\gamma_1 x_t,\qquad
+\hat\sigma_\varepsilon^2 = \frac{\sum_t e_t^2}{n-1},\qquad
+SE(\hat\gamma_1) = \frac{\hat\sigma_\varepsilon}{\sqrt{\sum_t x_t^2}},\qquad
+\tau = \frac{\hat\gamma_1}{SE(\hat\gamma_1)}
+$$
+
+This is the same structure as the t-statistic of a mean, $$\operatorname{Var}(\bar x) = \sigma^2/n \Rightarrow t = \bar x/(s/\sqrt n)$$, with $$\sum_t x_t^2$$ in the role of $$n$$.
+
+Scale invariance:
+
+$$
+S_t \to kS_t:\qquad \hat\gamma_1 \to \hat\gamma_1,\qquad \hat\sigma_\varepsilon \to k\,\hat\sigma_\varepsilon,\qquad \sqrt{\textstyle\sum_t x_t^2} \to k\sqrt{\textstyle\sum_t x_t^2}\qquad\Rightarrow\qquad \tau \to \tau
+$$
+
+Example (arithmetic only, $$n = 5$$): $$S = (4, 1, 3, 0, 2, -1)$$.
+
+| $$t$$ | $$x_t$$ | $$y_t$$ | $$x_t y_t$$ | $$x_t^2$$ | $$e_t$$ |
+|---|---|---|---|---|---|
+| 1 | 4 | −3 | −12 | 16 | 0.333 |
+| 2 | 1 | 2 | 2 | 1 | 2.833 |
+| 3 | 3 | −3 | −9 | 9 | −0.500 |
+| 4 | 0 | 2 | 0 | 0 | 2.000 |
+| 5 | 2 | −3 | −6 | 4 | −1.333 |
+| $$\Sigma$$ | | | −25 | 30 | $$\sum e_t^2 = 14.17$$ |
+
+$$
+\hat\gamma_1 = \frac{-25}{30} = -0.833,\qquad
+\sum_t e_t^2 = \sum_t y_t^2 - \frac{\left(\sum_t x_t y_t\right)^2}{\sum_t x_t^2} = 35 - \frac{625}{30} = 14.17
+$$
+
+$$
+\hat\sigma_\varepsilon = \sqrt{14.17/4} = 1.88,\qquad SE = \frac{1.88}{\sqrt{30}} = 0.344,\qquad \tau = \frac{-0.833}{0.344} = -2.43
+$$
+
+### The null distribution and critical values
+
+Under $$H_0$$, $$x_t$$ is built from the past shocks and grows:
+
+$$
+x_t = S_{t-1} = S_0 + \sum_{k=1}^{t-1}\varepsilon_k,\qquad \operatorname{Var}(x_t) = (t-1)\,\sigma_\varepsilon^2
+$$
+
+So "$$x$$ fixed" fails, and $$\tau$$ is not $$\mathcal N(0,1)$$. Its distribution comes from a Monte Carlo of $$H_0$$:
+
+$$
+\text{for } m = 1,\dots,M:\qquad
+\varepsilon^{(m)}_t \sim \mathcal N(0,1),\qquad
+S^{(m)}_t = \sum_{k\le t}\varepsilon^{(m)}_k,\qquad
+\tau^{(m)} = \tau\big(S^{(m)}\big)
+$$
+
+$$
+\tau_\alpha:\ \frac1M\sum_m \mathbf{1}\{\tau^{(m)} < \tau_\alpha\} = \alpha,\qquad
+p(\tau_{\text{obs}}) = \frac1M\sum_m \mathbf{1}\{\tau^{(m)} \le \tau_{\text{obs}}\},\qquad
+\tau_{\text{obs}} < \tau_\alpha \iff p < \alpha
+$$
+
+The simulation does not use $$\alpha$$; $$\alpha$$ only chooses where to cut.
+
+| $$\alpha$$ | Confidence $$1-\alpha$$ | $$\tau_\alpha$$, simulated ($$n = 500$$, $$M = 10^4$$) | DF table | $$\mathcal N(0,1)$$ quantile |
+|---|---|---|---|---|
+| 10% | 90% | −1.63 | −1.62 | −1.28 |
+| 5% | 95% | −1.95 | −1.95 | −1.645 |
+| 1% | 99% | −2.58 | −2.58 | −2.33 |
+
+$$
+P(\tau < -1.645 \mid H_0) \approx 9.7\%
+$$
+
+so the normal table would double the false passes at a nominal 5%. In the example, $$\tau = -2.43$$ gives $$p \approx 1.5\%$$: reject $$H_0$$ at $$\alpha = 5\%$$, not at $$\alpha = 1\%$$.
+
+The two errors:
+
+$$
+P(\text{reject} \mid H_0) = \alpha\ \ \text{(false pass)},\qquad \text{power} = P(\text{reject} \mid H_1)
+$$
+
+Power, simulated ($$n = 500$$):
+
+| True $$\phi_1$$ | Median $$\tau$$ | $$\alpha = 10\%$$ | $$\alpha = 5\%$$ | $$\alpha = 1\%$$ |
+|---|---|---|---|---|
+| 1 ($$H_0$$) | −0.5 | 10% | 5% | 1% |
+| 0.99 | −1.7 | 53% | 32% | 8% |
+| 0.97 | −2.8 | 100% | 97% | 69% |
+| 0.95 | −3.6 | 100% | 100% | 99% |
+
+$$p$$ is not $$P(H_0 \mid \text{data})$$. Not rejecting does not prove a unit root: power is low when $$\phi_1$$ is close to 1, which is always the case on minute data.
+
+### Augmented Dickey-Fuller
+
+$$
+S_t = \phi_1 S_{t-1} + \phi_2 S_{t-2} + \cdots + \phi_p S_{t-p} + \varepsilon_t \qquad (3)
+$$
+
+For $$p = 2$$, add and subtract $$\phi_2 S_{t-1}$$:
+
+$$
+S_t = (\phi_1 + \phi_2)\,S_{t-1} - \phi_2\,\Delta S_{t-1} + \varepsilon_t \qquad (4)
+$$
+
+For general $$p$$:
+
+$$
+S_t = \Big(\sum_{i=1}^{p}\phi_i\Big)S_{t-1} + \sum_{j=1}^{p-1}\gamma_j\,\Delta S_{t-j} + \varepsilon_t,\qquad \gamma_j = -\sum_{i=j+1}^{p}\phi_i \qquad (5)
+$$
+
+Subtract $$S_{t-1}$$:
+
+$$
+\Delta S_t = \Big(\sum_{i=1}^{p}\phi_i - 1\Big)S_{t-1} + \sum_{j=1}^{p-1}\gamma_j\,\Delta S_{t-j} + \varepsilon_t
+$$
+
+A unit root means the characteristic equation $$m^p - \phi_1 m^{p-1} - \cdots - \phi_p = 0$$ has the root $$m = 1$$, that is $$\sum_i\phi_i = 1$$:
+
+$$
+H_0:\ \sum_{i=1}^{p}\phi_i = 1\qquad\text{vs}\qquad H_1:\ \sum_{i=1}^{p}\phi_i < 1 \qquad (6)
+$$
+
+The paper writes $$\beta = \sum_i\phi_i$$ in (6). $$\tau$$ is the t-statistic of the $$S_{t-1}$$ coefficient, with the critical values above. With a constant in the regression, $$\tau_{10\%}, \tau_{5\%}, \tau_{1\%} \approx -2.57, -2.86, -3.43$$.
+
+### Engle-Granger: fit, then test
+
+Step 1, OLS on (29):
+
+$$
+(\hat\alpha,\hat\beta) = \arg\min_{\alpha,\beta}\sum_t\big(P^1_t - \beta P^2_t - \alpha\big)^2
+\;\Rightarrow\;
+\hat\beta = \frac{\sum_t (P^2_t - \bar P^2)(P^1_t - \bar P^1)}{\sum_t (P^2_t - \bar P^2)^2},\qquad
+\hat\alpha = \bar P^1 - \hat\beta\,\bar P^2
+$$
+
+The spread is the residual, computed after the fit (it is not a fitted parameter):
+
+$$
+\hat S_t = P^1_t - \hat\beta P^2_t - \hat\alpha,\qquad
+\sum_t \hat S_t = 0,\qquad \sum_t P^2_t\,\hat S_t = 0\quad\text{(normal equations)}
+$$
+
+Step 2: the ADF test (2)–(6) on $$\hat S_t$$, without a constant.
+
+Example (arithmetic only): $$P^2 = (10, 12, 11, 14, 13, 15)$$, $$P^1 = (23, 26, 25, 30, 29, 31)$$.
+
+$$
+\bar P^2 = 12.5,\quad \bar P^1 = 27.33,\quad \hat\beta = \frac{29.0}{17.5} = 1.657,\quad \hat\alpha = 27.33 - 1.657\times 12.5 = 6.62
+$$
+
+$$
+\hat S = (-0.19,\ -0.51,\ 0.15,\ 0.18,\ 0.84,\ -0.48),\qquad \sum_t \hat S_t = 0\ \ \text{(up to rounding)}
+$$
+
+**Why the critical values change.** $$(\hat\alpha, \hat\beta)$$ minimise $$\sum_t \hat S_t^2$$ on the same data that is then tested, and the normal equations force $$\hat S_t$$ to have mean zero in the sample. So $$\hat S_t$$ must cross 0, whether the prices are related or not. The null distribution has to copy the whole procedure:
+
+$$
+H_0:\ P^1, P^2\ \text{independent random walks}\;\longrightarrow\;\text{fit (29)}\;\longrightarrow\;\hat S_t\;\longrightarrow\;\tau
+$$
+
+A simulated example with unrelated walks ($$n = 500$$): $$P^1$$ crossed its own mean once, $$\hat S$$ crossed zero 31 times, and $$\tau(\hat S) = -2.69$$.
+
+| Null procedure ($$n = 500$$, $$M = 10^4$$) | Median $$\tau$$ | $$\tau_{10\%}$$ | $$\tau_{5\%}$$ | $$\tau_{1\%}$$ |
+|---|---|---|---|---|
+| DF: one random walk used as $$S_t$$ | −0.51 | −1.63 | −1.95 | −2.58 |
+| EG: two independent walks, fit (29), test $$\hat S_t$$ | −2.06 | −3.03 | −3.34 | −3.91 |
+| EG, published (MacKinnon, 2 variables) | | −3.04 | −3.34 | −3.90 |
+
+Under the EG null, using the wrong line:
+
+$$
+P(\tau < -1.95) \approx 55\%,\qquad P(\tau < -2.58) \approx 25\%
+$$
+
+An ADF with a constant on $$\hat S_t$$, judged by its usual line $$-2.86$$ (the default of `adfuller` in statsmodels), passes about 14% of unrelated pairs at a nominal 5%. The statsmodels function `coint` uses the EG lines. With more fitted weights the line gets stricter: for 3 variables, $$\tau_{5\%} \approx -3.74$$.
+
+Spurious regression, from the same simulation: the $$R^2$$ of $$P^1$$ on $$P^2$$ had a median of 0.17, and $$P(R^2 > 0.5) \approx 16\%$$.
+
+In the paper: raw prices; ADF on $$\hat S_t$$ without constant or trend; 1% level. Which critical values were used is not stated. The regression direction matters ($$P^1$$ on $$P^2$$ is not $$P^2$$ on $$P^1$$); Johansen avoids the choice.
+
+In-sample versus out-of-sample: $$\hat\beta, \hat\alpha$$ minimise $$\sum_t \hat S_t^2$$ in the formation window only. In the trading week nothing forces $$\hat S_t$$ toward 0.
+
+### Nonlinear adjustment: TAR, ESTAR, KSS
+
+With trading costs, small gaps are not arbitraged and large gaps are. So the pull may be weak near 0 and strong far away.
+
+TAR, with two regimes on a transition variable $$z_{t-d}$$ and threshold $$c$$:
+
+$$
+S_t =
+\begin{cases}
+\phi_{11}S_{t-1} + \cdots + \phi_{1p}S_{t-p} + \varepsilon_t, & z_{t-d} \le c \\
+\phi_{21}S_{t-1} + \cdots + \phi_{2p}S_{t-p} + \varepsilon_t, & z_{t-d} > c
+\end{cases}
+\qquad (7)
+$$
+
+SETAR (self-exciting, $$z_{t-d} = S_{t-1}$$) with $$p = 1$$ and a random walk inside a band:
+
+$$
+\Delta S_t = \gamma_1\,\mathbf{1}\{\lvert S_{t-1}\rvert > c\}\,S_{t-1} + \varepsilon_t
+$$
+
+The paper's (9)–(10) write the inner regime as $$z_{t-d} = c$$.
+
+STAR replaces the jump of the indicator by a smooth $$G \in [0, 1]$$:
+
+$$
+\Delta S_t = \gamma_1\,G(S_{t-1};\theta,c)\,S_{t-1} + \varepsilon_t \qquad (11)
+$$
+
+ESTAR uses an exponential transition:
+
+$$
+G(S_{t-1};\theta,c) = 1 - e^{-\theta(S_{t-1}-c)^2},\qquad \theta > 0 \qquad (12)
+$$
+
+With $$c = 0$$:
+
+$$
+\Delta S_t = \gamma_1\big(1 - e^{-\theta S_{t-1}^2}\big)\,S_{t-1} + \varepsilon_t \qquad (14)
+$$
+
+| $$S_{t-1}$$ | 1 | 3 | 5 | 10 | 20 |
+|---|---|---|---|---|---|
+| $$G$$ for $$\theta = 0.01$$ | 0.01 | 0.09 | 0.22 | 0.63 | 0.98 |
+
+The local pull:
+
+$$
+\mathbb{E}[\Delta S_t \mid S_{t-1}] = \gamma_1 G(S_{t-1})\,S_{t-1} \approx
+\begin{cases}
+\gamma_1\theta\,S_{t-1}^3, & \theta S_{t-1}^2 \ll 1 \\
+\gamma_1\,S_{t-1}, & \theta S_{t-1}^2 \gg 1
+\end{cases}
+$$
+
+The testing problem: $$H_0$$ is $$\theta = 0$$, which makes $$G \equiv 0$$, so $$\gamma_1$$ is not identified under $$H_0$$. KSS expand around $$\theta = 0$$:
+
+$$
+e^{-\theta S_{t-1}^2} = 1 - \theta S_{t-1}^2 + O(\theta^2)\quad\Rightarrow\quad G(S_{t-1};\theta) \approx \theta S_{t-1}^2 \qquad (15)
+$$
+
+$$
+\Delta S_t = \gamma_1\theta\,S_{t-1}^2\,S_{t-1} + \varepsilon^*_t = \delta\,S_{t-1}^3 + \varepsilon^*_t,\qquad \delta = \gamma_1\theta \qquad (16)
+$$
+
+$$
+H_0:\ \delta = 0\qquad\text{vs}\qquad H_1:\ \delta < 0
+$$
+
+The same t-statistic, with $$x_t = S_{t-1}^3$$:
+
+$$
+\hat\delta = \frac{\sum_t S_{t-1}^3\,\Delta S_t}{\sum_t S_{t-1}^6},\qquad \tau = \frac{\hat\delta}{SE(\hat\delta)}
+$$
+
+Example, same $$S$$ as before: $$\sum_t x_t y_t = -295$$ and $$\sum_t x_t^2 = 4890$$.
+
+$$
+\hat\delta = -0.0603,\qquad \hat\sigma_\varepsilon = 2.07,\qquad SE = \frac{2.07}{\sqrt{4890}} = 0.0297,\qquad \tau = -2.03
+$$
+
+KSS weighs the point at distance 4 by $$x_t^2 = 4096$$ and the point at distance 1 by 1.
+
+Critical values, simulated with the spread given: $$\tau_{10\%}, \tau_{5\%}, \tau_{1\%} = -1.92, -2.19, -2.74$$, close to the KSS (2003) table.
+
+Power, simulated ($$n = 500$$, $$\alpha = 5\%$$):
+
+| True model | ADF | KSS |
+|---|---|---|
+| Linear, $$\phi_1 = 0.97$$ | 97% | 76% |
+| ESTAR (14), $$\gamma_1 = -1$$, $$\theta = 0.0003$$ | 68% | 86% |
+
+In the paper, Scenario 1 is run twice, with ADF and with KSS at 1%: Sharpe 6.96 against 6.57.
+
+### Johansen: all prices at once
+
+Price vector $$\mathbf{P}_t = (P^1_t,\dots,P^n_t)^\top$$ (the paper writes $$S_t$$). VAR($$p$$):
+
+$$
+\mathbf{P}_t = \Pi_0 + \Pi_1\mathbf{P}_{t-1} + \cdots + \Pi_p\mathbf{P}_{t-p} + \boldsymbol{\varepsilon}_t \qquad (17)
+$$
+
+For $$p = 2$$, subtract $$\mathbf{P}_{t-1}$$, then add and subtract $$\Pi_2\mathbf{P}_{t-1}$$:
+
+$$
+\Delta\mathbf{P}_t = \Pi_0 + (\Pi_1 + \Pi_2 - I)\,\mathbf{P}_{t-1} - \Pi_2\,\Delta\mathbf{P}_{t-1} + \boldsymbol{\varepsilon}_t
+$$
+
+In general (VECM):
+
+$$
+\Delta\mathbf{P}_t = \Pi_0 + \Pi\,\mathbf{P}_{t-1} - \sum_{i=1}^{p-1}\Gamma_i\,\Delta\mathbf{P}_{t-i} + \boldsymbol{\varepsilon}_t,\qquad
+\Pi = \sum_{i=1}^{p}\Pi_i - I,\qquad \Gamma_i = \Pi_{i+1} + \cdots + \Pi_p \qquad (18)
+$$
+
+| $$r = \operatorname{rank}(\Pi)$$ | $$\Pi$$ | Meaning |
+|---|---|---|
+| 0 | $$\Pi = 0$$ | No level term: $$n$$ independent random walks, no cointegration |
+| $$0 < r < n$$ | $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$, with $$\mathbf{a}$$ and $$\mathbf{w}$$ of size $$n\times r$$ | $$r$$ stationary spreads $$\mathbf{w}^\top\mathbf{P}_t$$ |
+| $$n$$ | Full rank | $$\mathbf{P}_t$$ itself stationary |
+
+Two prices, $$r = 1$$, $$\mathbf{w} = (1, -\beta)^\top$$, so $$S_t = \mathbf{w}^\top\mathbf{P}_t = P^1_t - \beta P^2_t$$:
+
+$$
+\Delta P^1_t = a_1 S_{t-1} + \cdots,\qquad \Delta P^2_t = a_2 S_{t-1} + \cdots
+\quad\Rightarrow\quad
+\mathbb{E}[\Delta S_t \mid S_{t-1}] = (a_1 - \beta a_2)\,S_{t-1}
+$$
+
+The spread reverts if and only if $$a_1 - \beta a_2 < 0$$. Example: $$S_{t-1} = 10$$, $$a_1 = -0.05$$, $$a_2 = +0.02$$, $$\beta = 1$$ give $$\mathbb{E}[\Delta P^1_t] = -0.5$$, $$\mathbb{E}[\Delta P^2_t] = +0.2$$, so $$\mathbb{E}[\Delta S_t] = -0.7$$.
+
+The data: inputs are $$\mathbf{P}_{t-1}$$ and outputs are $$\Delta\mathbf{P}_t$$. For example, $$P^1 = (23, 26, 25, 30, 29, 31)$$ gives the pairs $$(P^1_{t-1}, \Delta P^1_t) = (23, 3), (26, -1), (25, 5), (30, -1), (29, 2)$$; one observation is lost per lag.
+
+Estimation: $$\Pi = \mathbf{a}\mathbf{w}^\top$$ is a product, so there is no separate regression for $$\beta$$. Reduced-rank regression gives eigenvalues $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$, and the eigenvectors give $$\mathbf{w}$$. The trace test:
+
+$$
+LR_{\text{trace}}(r) = -T\sum_{i=r+1}^{n}\ln\big(1 - \hat\nu_i\big),\qquad H_0:\ \operatorname{rank}(\Pi) \le r,\quad r = 0, 1, \dots
+$$
+
+Its critical values come from a null simulation that includes the estimation of $$\mathbf{w}$$.
+
+In the paper (Scenario 2): (38) with $$\mathbf{w}$$ from the eigenvector, normalised so that $$\min_i\lvert w_i\rvert = 1$$ and rounded; $$p < 10\%$$; unit value below about 3 XBT; smallest $$t_{1/2}$$. Week 1:
+
+| | USD | ETHp | ETH | EOS | LTC | XRP | BCH | TRX | ADA |
+|---|---|---|---|---|---|---|---|---|---|
+| $$w_i$$ | −801 | −1668 | 3 | −54 | 35 | −5 | 1 | 8392 | 957 |
+
+With $$n$$ free weights, a combination that is stationary by chance is easier to find.
+
+## Mean reversion and half-life {#mean-reversion-and-half-life}
+
+Paper §5.2, equations (19)–(28).
+
+### From the DF regression to the OU process
+
+Add a mean $$\mu$$ to (2), and write the pull per bar of length $$\Delta t$$ as a rate:
+
+$$
+\gamma_1 = -\theta\,\Delta t\quad\Rightarrow\quad \Delta S_t = \theta(\mu - S_{t-1})\,\Delta t + \text{shock}
+$$
+
+In continuous time:
+
+$$
+dS_t = \theta(\mu - S_t)\,dt + \sigma\,dW_t,\qquad \theta > 0 \qquad (19)
+$$
+
+$$W_t$$ is a Wiener process: $$W_0 = 0$$, independent increments, $$W_t - W_s \sim \mathcal N(0, t-s)$$.
+
+Why the shock scales as $$\sqrt{\Delta t}$$: suppose $$\operatorname{Std}(\Delta W) = \Delta t^{\,q}$$. Over a horizon $$T$$ there are $$T/\Delta t$$ independent steps, so
+
+$$
+\operatorname{Var}\Big(\sum_{k=1}^{T/\Delta t}\Delta W_k\Big) = \frac{T}{\Delta t}\,\Delta t^{\,2q} = T\,\Delta t^{\,2q-1}
+\;\xrightarrow{\ \Delta t\to 0\ }\;
+\begin{cases}
+0, & q > \tfrac12 \\
+T, & q = \tfrac12 \\
+\infty, & q < \tfrac12
+\end{cases}
+$$
+
+Only $$q = 1/2$$ gives a finite, non-zero randomness. Then $$\Delta W/\Delta t \sim \Delta t^{-1/2} \to \infty$$, so $$dW_t/dt$$ does not exist, and (19) is shorthand for the bar rule:
+
+$$
+S_t - S_{t-1} = \theta(\mu - S_{t-1})\,\Delta t + \sigma\sqrt{\Delta t}\,W_{t-1},\qquad W_{t-1} \sim \mathcal N(0,1) \qquad (27)
+$$
+
+### Solution, mean and half-life
+
+Integrating factor. The ordinary product rule applies, because $$e^{\theta t}$$ is not random:
+
+$$
+d\big(e^{\theta t}S_t\big) = e^{\theta t}\,dS_t + \theta e^{\theta t}S_t\,dt = \theta\mu\,e^{\theta t}\,dt + \sigma e^{\theta t}\,dW_t
+$$
+
+Integrate from $$s$$ to $$T$$:
+
+$$
+e^{\theta T}S_T - e^{\theta s}S_s = \mu\big(e^{\theta T} - e^{\theta s}\big) + \sigma\int_s^T e^{\theta u}\,dW_u \qquad (21)
+$$
+
+$$
+S_T = e^{-\theta(T-s)}S_s + \mu\big(1 - e^{-\theta(T-s)}\big) + \sigma\int_s^T e^{-\theta(T-u)}\,dW_u \qquad (22)
+$$
+
+The mean (the $$dW$$ integral has mean 0):
+
+$$
+\mathbb{E}[S_t \mid s_0] = s_0 e^{-\theta t} + \mu\big(1 - e^{-\theta t}\big)
+\quad\Leftrightarrow\quad
+\mathbb{E}[S_t \mid s_0] - \mu = (s_0 - \mu)\,e^{-\theta t} \qquad (23)
+$$
+
+The half-life:
+
+$$
+(s_0 - \mu)\,e^{-\theta t_{1/2}} = \frac{s_0 - \mu}{2}\quad\Rightarrow\quad t_{1/2} = \frac{\ln 2}{\theta} \qquad (24)\text{–}(26)
+$$
+
+The variance (added here). Increments are independent, so variances add, $$\operatorname{Var}\big(\int f\,dW\big) = \int f^2\,du$$:
+
+$$
+\operatorname{Var}(S_T \mid S_s) = \sigma^2\int_s^T e^{-2\theta(T-u)}\,du = \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta(T-s)}\big)\;\to\;\frac{\sigma^2}{2\theta}
+$$
+
+So the stationary width of the spread is $$\sigma/\sqrt{2\theta}$$, the scale that $$Z^{score}_t$$ measures in (30).
+
+### Calibration by OLS
+
+Regress on (27), with $$y_t = S_t - S_{t-1}$$ and $$x_t = S_{t-1}$$:
+
+$$
+y_t = a + b\,x_t + \varepsilon_t,\qquad a = \theta\mu\,\Delta t,\qquad b = -\theta\,\Delta t,\qquad \varepsilon_t = \sigma\sqrt{\Delta t}\,W_{t-1}
+$$
+
+$$
+\hat\theta = -\frac{\hat b}{\Delta t}\ \ (28),\qquad \hat\mu = -\frac{\hat a}{\hat b},\qquad \hat\sigma = \frac{\hat\sigma_\varepsilon}{\sqrt{\Delta t}},\qquad \hat t_{1/2} = \frac{\ln 2}{\hat\theta}
+$$
+
+The exact version, from (22) over one bar ($$T - s = \Delta t$$):
+
+$$
+S_t = e^{-\theta\Delta t}S_{t-1} + \mu\big(1 - e^{-\theta\Delta t}\big) + \eta_t
+\quad\Rightarrow\quad
+1 + b = e^{-\theta\Delta t},\quad a = -\mu b
+\quad\Rightarrow\quad
+\theta = -\frac{\ln(1+b)}{\Delta t} = -\frac{b}{\Delta t} + O(b^2),\qquad \mu = -\frac{a}{b}\ \text{(exact)}
+$$
+
+Counted in bars: $$\mathbb{E}[S_{t+k} - \mu] = (1+b)^k(S_t - \mu)$$, so $$k_{1/2} = -\ln 2/\ln(1+b) \approx \ln 2/\lvert b\rvert$$.
+
+| $$1 + b$$ | $$b$$ | $$-\ln 2/\ln(1+b)$$ | $$\ln 2/\lvert b\rvert$$ |
+|---|---|---|---|
+| 0.5 | −0.5 | 1.00 | 1.39 |
+| 0.9 | −0.1 | 6.58 | 6.93 |
+| 0.99 | −0.01 | 68.97 | 69.31 |
+| 0.999 | −0.001 | 692.8 | 693.1 |
+
+Example: $$\Delta t = 1$$ min and $$\hat b = -5\times 10^{-4}$$.
+
+$$
+\hat\theta = 5\times10^{-4}\ \text{min}^{-1} = 0.03\ \text{h}^{-1},\qquad \hat t_{1/2} = \frac{0.693}{5\times10^{-4}} = 1386\ \text{min} \approx 23.1\ \text{h}
+$$
+
+With $$\hat b = -(5 \pm 2)\times 10^{-4}$$, $$t_{1/2}$$ ranges over $$[16.5,\ 38.5]$$ h.
+
+$$\hat a$$ for an EG spread: from $$\sum_t \hat S_t = 0$$,
+
+$$
+\bar x \approx 0,\qquad \bar y = \frac{\hat S_n - \hat S_1}{n-1} \approx 0\quad\Rightarrow\quad \hat a = \bar y - \hat b\,\bar x \approx 0
+$$
+
+For an uncentred spread (for example $$\beta = 1$$ with no $$\hat\alpha$$), $$\hat a \neq 0$$ and $$\hat\mu = -\hat a/\hat b$$ locates the mean.
+
+The paper uses $$\hat t_{1/2}$$ twice: to select the spread (smallest $$t_{1/2}$$) and to set the z-score window, (35)–(36). It does not state the unit of $$\Delta t$$.
+
+## The trading strategy {#the-trading-strategy}
+
+Paper §6, equations (29)–(38).
+
+### Spreads and weights
+
+$$
+S_t = P^1_t - \beta P^2_t - \alpha \qquad (29)
+$$
+
+$$\hat\beta$$ and $$\hat\alpha$$ come from the formation window and stay frozen for the trading week. Integer weights:
+
+$$
+S^{modified}_t = w_1P^1_t + w_2P^2_t + c,\qquad w_i \in \mathbb{Z} \qquad (37)
+$$
+
+If $$\lvert\hat\beta\rvert < 1$$, the paper divides (29) by $$\lvert\hat\beta\rvert$$ before rounding. One reading: $$w_1 = \operatorname{round}(1/\lvert\hat\beta\rvert)$$, $$w_2 = -\operatorname{sign}(\hat\beta)$$, $$c = -\hat\alpha/\lvert\hat\beta\rvert$$.
+
+$$
+S_t = w_1P^1_t + w_2P^2_t + \cdots + w_9P^9_t,\qquad w_i \in \mathbb{Z},\quad \min_i\lvert w_i\rvert = 1 \qquad (38)
+$$
+
+### Z-score
+
+$$
+Z^{score}_t = \frac{S_t - \overline{S_t}}{\hat\sigma(S_t)},\qquad
+\overline{S_t} = \frac1N\sum_{i=t-N+1}^{t}S_i,\qquad
+\hat\sigma(S_t) = \sqrt{\frac{1}{N-1}\sum_{i=t-N+1}^{t}\big(S_i - \overline{S_t}\big)^2} \qquad (30)
+$$
+
+The paper's (30) prints $$S_i$$ in the numerator; $$S_t$$ is meant. The mean is rolling, so the "home" follows slow drift while $$\hat\beta$$ and $$\hat\alpha$$ stay frozen.
+
+### The window N from theta
+
+The EMA:
+
+$$
+\text{EMA}_t = \lambda S_t + (1 - \lambda)\,\text{EMA}_{t-1},\qquad \text{EMA}_1 = S_1,\qquad 0 < \lambda < 1 \qquad (31)
+$$
+
+Unrolled:
+
+$$
+\text{EMA}_t = \lambda\sum_{k\ge0}(1-\lambda)^k S_{t-k}\ \ (32),\qquad \sum_{k\ge0}\lambda(1-\lambda)^k = \frac{\lambda}{1-(1-\lambda)} = 1
+$$
+
+The weight beyond lag $$k$$, and the half-life of the weights:
+
+$$
+\sum_{j\ge k}\lambda(1-\lambda)^j = (1-\lambda)^k \qquad (33)
+$$
+
+$$
+(1-\lambda)^{t_{1/2}} = \frac12\quad\Rightarrow\quad t_{1/2} = \frac{\ln 0.5}{\ln(1-\lambda)}\ \ (34)\quad\approx\quad\frac{\ln 2}{\lambda}\ \ (35)
+$$
+
+Matching the OU half-life (26), $$\ln 2/\lambda = \ln 2/\hat\theta$$, so $$\lambda = \hat\theta$$ (per bar). The equivalent simple window:
+
+$$
+\lambda_{EMA} = \frac{2}{N_{SMA} + 1}\quad\Leftrightarrow\quad N_{SMA} = \frac{2}{\lambda_{EMA}} - 1 \qquad (36)
+$$
+
+The paper justifies (36) by giving both averages the same centre of mass, that is the same mean age of the weights. The derivation (added here), with $$r = 1 - \lambda$$ and $$\sum_{k\ge0} r^k = 1/(1-r)$$:
+
+$$
+\sum_{k\ge0}k\,r^k = r\,\frac{d}{dr}\frac{1}{1-r} = \frac{r}{(1-r)^2}\quad\Rightarrow\quad \text{EMA mean age} = \lambda\,\frac{r}{(1-r)^2} = \frac{1-\lambda}{\lambda}
+$$
+
+$$
+\text{SMA mean age} = \frac1N\sum_{k=0}^{N-1}k = \frac{N-1}{2}\qquad\Rightarrow\qquad \frac{N-1}{2} = \frac{1-\lambda}{\lambda}\quad\Leftrightarrow\quad N = \frac{2}{\lambda} - 1
+$$
+
+The result:
+
+$$
+N = \frac{2}{\hat\theta} - 1 = \frac{2}{\ln 2}\,t_{1/2} - 1 \approx 2.9\,t_{1/2}
+$$
+
+| $$\lambda$$ | Mean age $$(1-\lambda)/\lambda$$ | $$N = 2/\lambda - 1$$ |
+|---|---|---|
+| 0.5 | 1 | 3 |
+| 0.2 | 4 | 9 |
+| $$5\times10^{-4}$$ | 1999 | 3999 (about 2.8 days of minutes) |
+
+### Trading rules
+
+The signal uses $$Z_{t-1}$$ and $$Z_{t-2}$$ (with $$Z = Z^{score}$$), and the order is placed at $$t$$, so there is no look-ahead.
+
+| Signal | As printed (after (36)) | With $$t-1 \leftrightarrow t-2$$ swapped | Meaning of the swapped rule |
+|---|---|---|---|
+| Enter long | $$Z_{t-1} > -2,\ Z_{t-2} < -2$$ | $$Z_{t-2} > -2,\ Z_{t-1} < -2$$ | $$Z$$ falls through −2 |
+| Exit long | $$Z_{t-1} < -1,\ Z_{t-2} > -1$$ | $$Z_{t-2} < -1,\ Z_{t-1} > -1$$ | $$Z$$ rises through −1 |
+| Enter short | $$Z_{t-1} < +2,\ Z_{t-2} > +2$$ | $$Z_{t-2} < +2,\ Z_{t-1} > +2$$ | $$Z$$ rises through +2 |
+| Exit short | $$Z_{t-1} > +1,\ Z_{t-2} < +1$$ | $$Z_{t-2} > +1,\ Z_{t-1} < +1$$ | $$Z$$ falls through +1 |
+
+The text says a position opens when $$Z$$ diverges beyond 2 standard deviations and closes when it drops back within 1. The swapped column matches the text in all four rows, so the printed indices are most likely interchanged. Read literally, the printed entries fire when $$Z$$ crosses back inside $$\pm 2$$, after the turn: a variant worth testing.
+
+The position $$q_t \in \{-1, 0, +1\}$$:
+
+$$
+q_t =
+\begin{cases}
++1, & q_{t-1} = 0\ \text{and enter long} \\
+-1, & q_{t-1} = 0\ \text{and enter short} \\
+0, & (q_{t-1} = +1\ \text{and exit long})\ \text{or}\ (q_{t-1} = -1\ \text{and exit short}) \\
+q_{t-1}, & \text{otherwise}
+\end{cases}
+$$
+
+### Profit per trade and costs
+
+Since $$S_t = \overline{S_t} + Z_t\,\hat\sigma(S_t)$$, if $$\overline{S}$$ and $$\hat\sigma$$ stay constant over the trade:
+
+$$
+\text{PnL}_{\text{long}} = S_{t_c} - S_{t_o} = \hat\sigma\,(Z_{t_c} - Z_{t_o}) = \hat\sigma\,\big(-1 - (-2)\big) = \hat\sigma\qquad\text{(exit at 0 instead: } 2\hat\sigma)
+$$
+
+Against the round-trip cost from the market section:
+
+$$
+\hat\sigma(S) > C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big)\quad\Rightarrow\quad \frac{\hat\sigma(S)}{V} > 0.30\%\ \ \text{(taker, } s \to 0)
+$$
+
+### When Z returns but the trade loses
+
+Without assuming constant $$\overline{S}$$ and $$\hat\sigma$$:
+
+$$
+\text{PnL}_{\text{long}} = \big(\overline{S_{t_c}} - \overline{S_{t_o}}\big) + \big(Z_{t_c}\hat\sigma_{t_c} - Z_{t_o}\hat\sigma_{t_o}\big)
+\;\overset{\hat\sigma\ \text{const}}{=}\;
+\Delta\overline{S} + \hat\sigma
+\qquad\Rightarrow\qquad
+\text{PnL}_{\text{long}} < 0 \iff \Delta\overline{S} < -\hat\sigma
+$$
+
+Example: entry at $$S = -10$$ ($$\overline{S} = 0$$, $$\hat\sigma = 5$$, $$Z = -2$$); exit at $$S = -25$$ ($$\overline{S} = -20$$, $$\hat\sigma = 5$$, $$Z = -1$$). Then $$\text{PnL} = -20 + 5 = -15$$.
+
+The paper uses no stop-loss. Candidates:
+
+$$
+\lvert Z_t\rvert > z_{\text{stop}},\qquad t - t_o > k\,t_{1/2},\qquad q\,(S_t - S_{t_o}) < -L
+$$
+
+## Results and assessment {#results-and-assessment}
+
+Paper §7–8. The Sharpe ratio, with risk-free rate 0:
+
+$$
+SR = \frac{R_{\text{ann}}}{\sigma_{\text{ann}}}
+$$
+
+| | Scenario 1 (ADF) | Scenario 1 (KSS) | Scenario 2 (Johansen) |
+|---|---|---|---|
+| Mean monthly return | 17.3% | 13.9% | Not reported |
+| Months with a profit | About 90% | About 90% | Not reported |
+| Share of profit from rebates | 35% | 26% | 56% (0.81 of 1.44 XBT) |
+| $$\sigma_{\text{ann}}$$ | 30.0% | 25.8% | 24.7% |
+| $$SR$$ | 6.96 | 6.57 | 7.94 |
+
+Scenario 1 had a maximum drawdown of about 0.15 XBT.
+
+Scenario 3, a selection from the 28 pairs:
+
+| Pair | Profitable days | Trades | PnL (XBT) | Max drawdown | $$R_{\text{ann}}$$ | $$\sigma_{\text{ann}}$$ | $$SR$$ |
+|---|---|---|---|---|---|---|---|
+| ETH(P)–ETH(F) | 64% | 3262 | 0.10 | −40% | 10% | 35% | 0.29 |
+| ETH(P)–XRP | 63% | 1994 | 0.37 | −45% | 37% | 33% | 1.10 |
+| EOS–LTC | 72% | 2223 | 1.63 | −11% | 163% | 22% | 7.39 |
+| BCH–ADA | 79% | 2390 | 2.84 | −21% | 283% | 28% | 10.21 |
+| TRX–ADA | 82% | 3122 | 3.63 | −24% | 362% | 18% | 20.38 |
+
+### Checks
+
+The ratios are internally consistent (reported values in parentheses):
+
+$$
+\frac{12\times 17.3\%}{30.0\%} = 6.92\ (6.96),\qquad
+\frac{12\times 13.9\%}{25.8\%} = 6.47\ (6.57),\qquad
+\frac{10.17}{34.72} = 0.29,\qquad
+\frac{362.18}{17.77} = 20.38
+$$
+
+Sampling error of the Sharpe ratio (Lo, 2002), with $$T$$ in years and a small per-period Sharpe ratio $$SR_p$$:
+
+$$
+SE(SR) \approx \sqrt{\frac{1 + SR_p^2/2}{T}} \approx \frac{1}{\sqrt T} = \frac{1}{\sqrt{0.75}} \approx 1.2\quad\Rightarrow\quad SR \approx 7.0 \pm 1.2
+$$
+
+So within the sample the result is about 6 standard errors from zero. The doubts are about whether it can be repeated.
+
+Scenario 2's profit splits as
+
+$$
+1.44\ \text{XBT} = 0.81\ \text{(rebates)} + 0.63\ \text{(spread trades)}
+$$
+
+### What the figures add
+
+Figure 5 plots Scenario 1's realised PnL without rebates and the rebates as separate lines. Read at the end of the sample (±0.02 XBT):
+
+| Scenario 1 | Spread PnL (XBT) | Rebates (XBT) | Total (XBT) | Total / 9 months | Rebate share |
+|---|---|---|---|---|---|
+| ADF | ≈ 1.00 | ≈ 0.55 | ≈ 1.55 | 17.2% (reported 17.3%) | 35% (reported 35%) |
+| KSS | ≈ 0.92 | ≈ 0.33 | ≈ 1.25 | 13.9% (reported 13.9%) | 26% (reported 26%) |
+
+So the reported mean monthly returns include the rebates. The nine monthly bars of Figure 6 average about 10.5% (ADF) and 9.4% (KSS) by my reading, closer to the spread PnL alone. The rebate line is almost straight: it adds return but little volatility. At the same $$\sigma_{\text{ann}}$$, without rebates:
+
+$$
+SR_{\text{ADF}} \approx \frac{12\times(1.00/9)}{30.0\%} \approx 4.4,\qquad SR_{\text{KSS}} \approx \frac{12\times(0.92/9)}{25.8\%} \approx 4.8
+$$
+
+Implied volume and break-even fee. A rebate of 0.025% per maker fill implies the maker notional $$N_{\text{maker}}$$; the inequality holds because the few market orders paid fees that reduce the net rebate:
+
+$$
+N_{\text{maker}} \ge \frac{\text{rebates}}{0.025\%}
+$$
+
+Paying the taker fee on that notional instead, with $$f^*$$ the break-even fee per fill:
+
+$$
+\text{PnL}_{\text{taker}} \le \text{PnL}_{\text{spread}} - 0.075\%\,N_{\text{maker}},\qquad
+f^* \le \frac{\text{PnL}_{\text{spread}}}{N_{\text{maker}}}
+$$
+
+| (XBT) | $$\text{PnL}_{\text{spread}}$$ | Rebates | $$N_{\text{maker}}$$ | Taker fees | $$\text{PnL}_{\text{taker}}$$ | $$f^*$$ |
+|---|---|---|---|---|---|---|
+| Scenario 1, ADF | 1.00 | 0.55 | ≥ 2,200 | ≥ 1.65 | ≤ −0.65 | ≤ 0.045% |
+| Scenario 1, KSS | 0.92 | 0.33 | ≥ 1,320 | ≥ 0.99 | ≤ −0.07 | ≤ 0.070% |
+| Scenario 2 | 0.63 | 0.81 | ≥ 3,240 | ≥ 2.43 | ≤ −1.80 | ≤ 0.019% |
+
+About 2,200 XBT of maker volume on about 1 XBT of capital is roughly 56 XBT traded per week. With taker fees all three versions lose money, before even counting the bid-ask spread that market orders pay. The edge exists only with maker fills and rebates.
+
+Figure 7 (Scenario 2 PnL by contract, end of sample, ±0.01 XBT): TRX 0.41, ADA 0.37, XRP 0.29, ETH future 0.19, ETH perpetual 0.11, BCH 0.08, LTC 0.04, XBT perpetual −0.02, EOS −0.04; sum 1.43 (reported 1.44). TRX, ADA and XRP give 1.07 XBT, about 74% of the total.
+
+Figure 4 shows weeks 33–35 for XRP/XBT against ADA/XBT: the spread is of order $$10^{-6}$$ XBT per unit, and the $$\pm 2$$ and $$\pm 1$$ bands drift with the rolling mean.
+
+### Assessment
+
+- **Sound:** walk-forward design (each week uses formation data only); fills are checked against the quoted size.
+- **Rebates:** switching from maker to taker changes the cost per round trip by $$4V(0.075\% + 0.025\%) = 0.40\%\,V$$. By the estimate above, taker fees turn all three versions into losses.
+- **Fills:** queue priority and adverse selection are not modelled. The best pairs (TRX, ADA and XRP futures) were likely thin markets; this is my assessment, since the paper reports no volumes. TRX–ADA used the most market orders (479).
+- **Scenario 3 uses hindsight:** the paper says it assumes the best pair is known in advance. Each pair is judged on the whole year, and with 28 pairs the best Sharpe ratio is inflated by selection.
+- **Benchmark:** buy-and-hold means holding altcoins measured in XBT (−25% to −65%); holding XBT itself is 0% in XBT terms.
+- **Scope:** one exchange, one year, and no stop-loss (single-pair maximum drawdowns down to −45%).
+- **BTC/ETH:** no direct result. The only ETH-only pair, ETH(P)–ETH(F), had $$SR = 0.29$$.
+
+The paper's own conclusions: a basket spread improves the risk-adjusted return; the choice of pair matters a lot (Sharpe 0.29 to 20.38); TRX, ADA and XRP look like better candidates; jumps cause most false signals. Suggested future work: jump prediction with machine learning, Markov switching or Bayesian models, other exchanges and coins.
+
+## What I would change {#what-i-would-change}
+
+The paper supplies the method. My plan is to apply it to the top-10 coins.
+
+- **Universe:** the top 10 at each date (to avoid survivorship bias), excluding stablecoins and wrapped or staked coins.
+- **Multiple testing:**
+
+$$
+m = \binom{10}{2} = 45,\qquad \mathbb{E}[\text{false passes per week}] = m\,\alpha = 0.45\ \ (\alpha = 1\%),\qquad \alpha_{\text{Bonf}} = \frac{\alpha}{m}\ \Rightarrow\ P(\text{any false pass}) \le \alpha
+$$
+
+- **Spread:** try log prices, where $$\beta$$ becomes a ratio of percentage moves:
+
+$$
+S_t = \ln P^1_t - \beta\ln P^2_t - \alpha
+$$
+
+  Compare static, rolling and Kalman estimates of $$\beta$$; run both regression directions and Johansen.
+- **Filters:**
+
+$$
+\frac{\hat\sigma(S)}{V} \ge 3\,\frac{C_{\text{rt}}}{V},\qquad t_{1/2} \in [\text{a few hours},\ 2\ \text{days}],\qquad \hat\beta\ \text{stable across windows}
+$$
+
+- **Signals:** entry in $$\{1.5, 2, 2.5\}$$, exit in $$\{1, 0.5, 0\}$$, and the literal "after the turn" rule.
+- **Risk:** the stops above; several pairs at once with equal risk; flat at the end of each period.
+- **Costs:** taker fees plus the bid-ask spread as the base case; funding for perpetuals.
+- **Evaluation:** several years and regimes; baselines $$\beta = 1$$, rolling $$\beta$$, Kalman $$\beta$$ and holding BTC; Sharpe ratio with its standard error, drawdown, turnover and profit by pair; a hold-out period tested last.
+- **Order of work:** data, then a plain replication, then one change at a time, then the hold-out.
+
+## Practice questions {#practice-questions}
+
+1. A sample of $$n = 45$$ daily profits has $$\bar x = 1$$ and $$s = 1.58$$. Compute $$t = \bar x/(s/\sqrt n)$$.
+2. An Engle-Granger test with a fitted $$\hat\beta$$ gives $$\tau = -3.0$$. Is $$H_0$$ rejected at $$\alpha = 5\%$$? What would the DF line say?
+3. An AR(2) has $$\phi_1 = 1.2$$ and $$\phi_2 = -0.2$$. Is there a unit root? Write the $$\Delta$$-form of (5).
+4. On hourly bars, $$\hat b = -0.02$$. Find $$\hat\theta$$, $$t_{1/2}$$ (approximate and exact) and $$N$$.
+5. For an EMA with $$\lambda = 0.1$$: the weight on $$S_{t-2}$$, the mean age, $$N_{SMA}$$, and the half-life of the weights by (34) and by (35).
+6. Long at $$S = -6$$ with $$\overline{S} = 0$$ and $$\hat\sigma = 3$$. Later $$S = -9$$, $$\overline{S} = -6$$, $$\hat\sigma = 3$$. Find $$Z$$ at exit and the PnL from $$\Delta\overline{S} + \hat\sigma\,\Delta Z$$.
+7. A two-price VECM has $$a_1 = 0.03$$, $$a_2 = 0.05$$, $$\beta = 1$$ and $$S_{t-1} = 10$$. Find $$\mathbb{E}[\Delta S_t]$$. Does the spread revert?
+8. An OU process has $$\theta = 0.03\ \text{h}^{-1}$$ and $$\sigma = 0.5$$ per $$\sqrt{\text{h}}$$. Find the stationary standard deviation of $$S$$ and $$t_{1/2}$$.
+9. 45 pairs are tested each week at $$\alpha = 5\%$$ and none is cointegrated. Find the expected number of false passes, at $$\alpha$$ and at $$\alpha/45$$.
+
+### Answers
+
+1. $$SE = 1.58/\sqrt{45} = 0.236$$, so $$t = 4.24$$.
+2. No: $$-3.0 > \tau^{EG}_{5\%} = -3.34$$. The DF line $$-1.95$$ would wrongly reject.
+3. $$\sum_i\phi_i = 1.2 - 0.2 = 1$$, so there is a unit root. With $$\gamma_1 = -\phi_2 = 0.2$$: $$\Delta S_t = 0\cdot S_{t-1} + 0.2\,\Delta S_{t-1} + \varepsilon_t$$, a random walk with autocorrelated increments.
+4. $$\hat\theta = 0.02\ \text{h}^{-1}$$; $$t_{1/2} \approx \ln 2/0.02 = 34.7$$ h, and exactly $$-\ln 2/\ln 0.98 = 34.3$$ h; $$N = 2/0.02 - 1 = 99$$ h, about 4.1 days.
+5. $$0.1\times 0.9^2 = 0.081$$; mean age $$0.9/0.1 = 9$$; $$N_{SMA} = 19$$; (34) gives $$\ln 0.5/\ln 0.9 = 6.58$$ and (35) gives $$\ln 2/0.1 = 6.93$$.
+6. $$Z = (-9 + 6)/3 = -1$$, so the rule exits. $$\text{PnL} = (-6 - 0) + 3\big(-1 - (-2)\big) = -3 = S_{t_c} - S_{t_o}$$.
+7. $$\mathbb{E}[\Delta S_t] = (a_1 - \beta a_2)\,S_{t-1} = (0.03 - 0.05)\times 10 = -0.2$$. Yes: both prices rise, $$P^2$$ faster, and the spread shrinks.
+8. $$\sigma/\sqrt{2\theta} = 0.5/\sqrt{0.06} = 2.04$$; $$t_{1/2} = 0.693/0.03 = 23.1$$ h.
+9. $$45\times 0.05 = 2.25$$; $$45\times 0.05/45 = 0.05$$.
+
+## References {#references}
+
+- M. Tadi and I. Kortchemski (2021). Evaluation of dynamic cointegration-based pairs trading strategy in the cryptocurrency market. *Studies in Economics and Finance*. doi:10.1108/SEF-12-2020-0497. [arXiv:2109.10662](https://arxiv.org/abs/2109.10662)
+- D. A. Dickey and W. A. Fuller (1979). Distribution of the estimators for autoregressive time series with a unit root. *Journal of the American Statistical Association*, 74(366), 427–431.
+- R. F. Engle and C. W. J. Granger (1987). Co-integration and error correction: representation, estimation, and testing. *Econometrica*, 55(2), 251–276.
+- S. Johansen (1991). Estimation and hypothesis testing of cointegration vectors in Gaussian vector autoregressive models. *Econometrica*, 59(6), 1551–1580.
+- J. G. MacKinnon (2010). Critical values for cointegration tests. Queen's Economics Department Working Paper No. 1227.
+- G. Kapetanios, Y. Shin and A. Snell (2003). Testing for a unit root in the nonlinear STAR framework. *Journal of Econometrics*, 112(2), 359–379.
+- G. E. Uhlenbeck and L. S. Ornstein (1930). On the theory of the Brownian motion. *Physical Review*, 36, 823–841.
+- A. W. Lo (2002). The statistics of Sharpe ratios. *Financial Analysts Journal*, 58(4), 36–52.
+- E. P. Chan (2013). *Algorithmic Trading: Winning Strategies and Their Rationale*. Wiley. Chapters 2 and 3.
+- G. Vidyamurthy (2004). *Pairs Trading: Quantitative Methods and Analysis*. Wiley.
