@@ -219,7 +219,7 @@ $$
 x_t = S_{t-1} = S_0 + \sum_{k=1}^{t-1}\varepsilon_k,\qquad \operatorname{Var}(x_t) = (t-1)\,\sigma_\varepsilon^2
 $$
 
-The usual t-test treats the $$x_t$$ as fixed numbers. Here they are built from the same shocks and keep growing, so $$\tau$$ is not $$\mathcal N(0,1)$$. Its distribution comes from a Monte Carlo of $$H_0$$:
+In the usual t-test, $$x_t$$ has nothing to do with the noise. Here $$x_t = S_{t-1}$$ carries the history of all earlier kicks, and **that history shifts the distribution of $$\tau$$ to the left**, so the normal table does not apply. The distribution comes from a Monte Carlo of $$H_0$$:
 
 $$
 \text{for } m = 1,\dots,M:\qquad
@@ -228,7 +228,7 @@ S^{(m)}_t = \sum_{k\le t}\varepsilon^{(m)}_k,\qquad
 \tau^{(m)} = \tau\big(S^{(m)}\big)
 $$
 
-Kicks of size 1 are enough: multiplying a spread by a constant (for example, the same spread in dollars or in cents) does not change $$\tau$$, so one table of critical values works for every spread.
+Kicks of size 1 are enough. A real spread whose kicks have size $$\sigma_\varepsilon$$ is just $$\sigma_\varepsilon$$ times a walk with kicks of size 1. Scaling doesn't change $$\tau$$ (the same spread in dollars or in cents gives the same $$\tau$$), so the simulation with size-1 kicks, and its one table of critical values, covers every spread.
 
 $$
 \tau_\alpha:\ \frac1M\sum_m \mathbf{1}\{\tau^{(m)} < \tau_\alpha\} = \alpha,\qquad
