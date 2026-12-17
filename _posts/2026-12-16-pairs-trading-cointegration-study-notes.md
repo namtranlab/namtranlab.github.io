@@ -5,7 +5,8 @@ description: The big picture of Tadi and Kortchemski (2021) in the paper's own n
 tags: Quantitative Trading
 giscus_comments: true
 date: 2026-12-16
-featured: true
+featured: false
+hidden: true 
 
 authors:
   - name: Nam Tran
