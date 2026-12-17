@@ -199,37 +199,9 @@ SE(\hat\gamma_1) = \frac{\hat\sigma_\varepsilon}{\sqrt{\sum_t x_t^2}},\qquad
 \tau = \frac{\hat\gamma_1 - 0}{SE(\hat\gamma_1)}
 $$
 
-$$\tau$$ counts how many standard errors the measured pull lies below 0 (in physics terms, how many sigma).
+$$\tau$$ counts how many standard errors the measured pull lies below 0 (in physics terms, how many sigma). $$\gamma_1 = 0$$ means no pull (a random walk) and $$\gamma_1 < 0$$ means a pull, so $$\tau$$ measures how strong the measured pull is relative to its error.
 
 This is the same structure as the t-statistic of a mean, $$\operatorname{Var}(\bar x) = \sigma^2/n \Rightarrow t = \bar x/(s/\sqrt n)$$, with $$\sum_t x_t^2$$ in the role of $$n$$.
-
-Scale invariance, so one table of critical values works for any spread, in any units:
-
-$$
-S_t \to kS_t:\qquad \hat\gamma_1 \to \hat\gamma_1,\qquad \hat\sigma_\varepsilon \to k\,\hat\sigma_\varepsilon,\qquad \sqrt{\textstyle\sum_t x_t^2} \to k\sqrt{\textstyle\sum_t x_t^2}\qquad\Rightarrow\qquad \tau \to \tau
-$$
-
-Example (arithmetic only, $$n = 5$$): $$S = (4, 1, 3, 0, 2, -1)$$.
-
-| $$t$$ | $$x_t$$ | $$y_t$$ | $$y_t^2$$ | $$x_t y_t$$ | $$x_t^2$$ | $$e_t$$ |
-|---|---|---|---|---|---|---|
-| 1 | 4 | −3 | 9 | −12 | 16 | 0.333 |
-| 2 | 1 | 2 | 4 | 2 | 1 | 2.833 |
-| 3 | 3 | −3 | 9 | −9 | 9 | −0.500 |
-| 4 | 0 | 2 | 4 | 0 | 0 | 2.000 |
-| 5 | 2 | −3 | 9 | −6 | 4 | −1.333 |
-| $$\Sigma$$ | | | 35 | −25 | 30 | $$\sum e_t^2 = 14.17$$ |
-
-$$
-\hat\gamma_1 = \frac{-25}{30} = -0.833,\qquad
-\sum_t e_t^2 = \sum_t y_t^2 - \frac{\left(\sum_t x_t y_t\right)^2}{\sum_t x_t^2} = 35 - \frac{625}{30} = 14.17
-$$
-
-$$
-\hat\sigma_\varepsilon = \sqrt{14.17/4} = 1.88,\qquad SE = \frac{1.88}{\sqrt{30}} = 0.344,\qquad \tau = \frac{-0.833}{0.344} = -2.43
-$$
-
-The measured pull is 2.43 standard errors below 0. Whether that is enough to reject a random walk is decided in the next part.
 
 ### The null distribution and critical values
 
@@ -250,6 +222,8 @@ S^{(m)}_t = \sum_{k\le t}\varepsilon^{(m)}_k,\qquad
 \tau^{(m)} = \tau\big(S^{(m)}\big)
 $$
 
+Kicks of size 1 are enough: multiplying a spread by a constant (for example, changing its units) does not change $$\tau$$, so one table of critical values works for every spread.
+
 $$
 \tau_\alpha:\ \frac1M\sum_m \mathbf{1}\{\tau^{(m)} < \tau_\alpha\} = \alpha,\qquad
 p(\tau_{\text{obs}}) = \frac1M\sum_m \mathbf{1}\{\tau^{(m)} \le \tau_{\text{obs}}\},\qquad
@@ -268,7 +242,7 @@ $$
 P(\tau < -1.645 \mid H_0) \approx 9.7\%
 $$
 
-so the normal table would double the false passes at a nominal 5%. In the example, $$\tau = -2.43$$ gives $$p \approx 1.5\%$$: reject $$H_0$$ at $$\alpha = 5\%$$, not at $$\alpha = 1\%$$.
+so the normal table would double the false passes at a nominal 5%. For example, a spread with $$\tau = -2.43$$ has $$p \approx 1.5\%$$: reject $$H_0$$ at $$\alpha = 5\%$$, not at $$\alpha = 1\%$$.
 
 The two errors:
 
@@ -465,7 +439,7 @@ $$
 \hat\delta = \frac{\sum_t S_{t-1}^3\,\Delta S_t}{\sum_t S_{t-1}^6},\qquad \tau = \frac{\hat\delta}{SE(\hat\delta)}
 $$
 
-Example, same $$S$$ as before: $$\sum_t x_t y_t = -295$$ and $$\sum_t x_t^2 = 4890$$.
+Example (arithmetic only) with $$S = (4, 1, 3, 0, 2, -1)$$: $$\sum_t x_t y_t = -295$$ and $$\sum_t x_t^2 = 4890$$.
 
 $$
 \hat\delta = -0.0603,\qquad \hat\sigma_\varepsilon = 2.07,\qquad SE = \frac{2.07}{\sqrt{4890}} = 0.0297,\qquad \tau = -2.03
