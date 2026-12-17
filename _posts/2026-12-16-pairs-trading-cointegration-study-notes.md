@@ -14,22 +14,71 @@ authors:
       name: MSE, NTU
 
 toc:
+  - name: "Notation"
   - name: "The big picture"
   - name: "Market, data and costs"
   - name: "Unit roots and cointegration"
   - name: "Mean reversion and half-life"
   - name: "The trading strategy"
   - name: "Results and assessment"
-  - name: "What I would change"
-  - name: "Practice questions"
   - name: "References"
 ---
-
-## The big picture {#the-big-picture}
 
 > Masood Tadi and Irina Kortchemski, *Evaluation of Dynamic Cointegration-Based Pairs Trading Strategy in the Cryptocurrency Market*, Studies in Economics and Finance (2021). [arXiv:2109.10662](https://arxiv.org/abs/2109.10662)
 
 Equation numbers in parentheses, such as (29), refer to the paper (arXiv v1); the equations here were checked against its PDF. These are study notes, not investment advice.
+
+## Notation {#notation}
+
+### Symbols from the paper
+
+| Symbol | Meaning | Paper |
+|---|---|---|
+| $$P^i_t$$ | Price of contract $$i$$ at minute $$t$$ | (29), (38) |
+| $$S_t$$ | Spread | (1), (29) |
+| $$\beta,\ \alpha$$ | Hedge ratio and intercept, by OLS | (29) |
+| $$w_i,\ c$$ | Integer weights and constant | (37), (38) |
+| $$\phi_i,\ p$$ | AR coefficients, lag order | (1), (3) |
+| $$\gamma_1 = \phi_1 - 1$$ | Dickey-Fuller coefficient | (2) |
+| $$\gamma_j$$ | Coefficients of the lagged differences in the ADF | (5) |
+| $$\varepsilon_t$$ | Shock | (1) |
+| $$\alpha$$ | Significance level | §5.1 |
+| $$G(\,\cdot\,;\theta,c)$$ | ESTAR transition function, with speed $$\theta$$ and location $$c$$ | (12) |
+| $$\delta = \gamma_1\theta$$ | KSS coefficient | (16) |
+| $$\Pi_0,\ \Pi_i,\ \Pi,\ \Gamma_i,\ r$$ | VAR/VECM matrices, cointegration rank | (17), (18) |
+| $$\theta,\ \mu,\ \sigma,\ W_t$$ | OU speed, mean, volatility, Wiener process | (19) |
+| $$t_{1/2},\ \Delta t$$ | Half-life, time step | (26), (27) |
+| $$a,\ b$$ | Intercept and slope of the calibration regression | (28) |
+| $$Z^{score}_t,\ \overline{S_t},\ \hat\sigma(S_t),\ N$$ | Z-score, rolling mean, rolling standard deviation, window | (30) |
+| $$\lambda,\ N_{SMA}$$ | EMA smoothing factor, equivalent simple window | (31)–(36) |
+
+### Symbols added in these notes
+
+$$\tau$$ (DF t-statistic), $$\tau_\alpha$$ (its critical value at level $$\alpha$$), $$\sigma_\varepsilon$$ (shock standard deviation), $$\mathbf{P}_t$$ (price vector), $$\mathbf{a}$$ (adjustment speeds), $$q$$ (position), $$f$$ (fee rate), $$s$$ (relative bid-ask spread), $$V$$ (notional per leg).
+
+### Symbols the paper reuses
+
+These notes keep the paper's symbols and let the context decide:
+
+- $$\alpha$$: intercept in (29), significance level in §5.1.
+- $$\beta$$: hedge ratio in (29), and $$\sum_i \phi_i$$ in (6). Here $$\beta$$ is only the hedge ratio, and the ADF is written as in (5).
+- $$\theta$$: OU speed in (19), ESTAR speed in (12)–(16).
+- $$c$$: TAR/ESTAR location in (7)–(12), constant in (37).
+- $$\gamma_1$$: DF coefficient in (2), first lagged-difference coefficient in (5).
+- $$Z_t$$: z-score in (30), EMA in (31). Here the EMA is written $$\text{EMA}_t$$, as in (32).
+- $$S_t$$: scalar spread, but the price vector in (17)–(18). Here the vector is $$\mathbf{P}_t$$.
+
+### Map of the paper
+
+| Paper | Content | Equations | Section here |
+|---|---|---|---|
+| §3–4 | BitMEX contracts, fees, data, schedule | | Market, data and costs |
+| §5.1 | Unit roots: DF/ADF; TAR → ESTAR → KSS; Johansen | (1)–(18) | Unit roots and cointegration |
+| §5.2 | OU process, half-life, OLS calibration | (19)–(28) | Mean reversion and half-life |
+| §6 | Spread, z-score, EMA window, rules, scenarios | (29)–(38) | The trading strategy |
+| §7–8 | Results and conclusion | | Results and assessment |
+
+## The big picture {#the-big-picture}
 
 ### The idea in one equation
 
@@ -54,31 +103,6 @@ whatever the market does. For a pair, $$w = (1, -\beta)$$ and $$c = -\alpha$$, w
 | Speed of reversion | OU model, $$t_{1/2} = \ln 2/\theta$$ | (19)–(28) |
 | When to trade | $$Z^{score}_t$$ over a window $$N = 2/\hat\theta - 1$$; thresholds $$\pm 2$$, $$\pm 1$$ | (30)–(36) |
 
-### The weekly loop
-
-```
-for each week w = 1, …, 39:
-  formation window: previous 3 months of 1-minute bars
-    1. weights      (29)  S_t = P¹_t − β P²_t − α          → β̂, α̂ by OLS
-    2. stationary?  (2)–(6) ADF or (16) KSS at 1%   |  basket: (18) Johansen at 10%
-    3. speed        (28)  ΔS_t = a + b S_{t−1} + ε_t    → θ̂ = −b̂/Δt,  t½ = ln2/θ̂
-    4. select       the passing spread with the smallest t½
-  trading window: next week, β̂ and α̂ frozen
-    5. window       (35)–(36)  λ = θ̂,  N = 2/λ − 1
-    6. signal       (30)  Z_t = (S_t − S̄_t) / σ̂(S_t)
-    7. trade        open at |Z| = 2, close at |Z| = 1
-```
-
-### Map of the paper
-
-| Paper | Content | Equations | Section here |
-|---|---|---|---|
-| §3–4 | BitMEX contracts, fees, data, schedule | | Market, data and costs |
-| §5.1 | Unit roots: DF/ADF; TAR → ESTAR → KSS; Johansen | (1)–(18) | Unit roots and cointegration |
-| §5.2 | OU process, half-life, OLS calibration | (19)–(28) | Mean reversion and half-life |
-| §6 | Spread, z-score, EMA window, rules, scenarios | (29)–(38) | The trading strategy |
-| §7–8 | Results and conclusion | | Results and assessment |
-
 ### Three scenarios
 
 | Scenario | Spread | Test | Selection | Sharpe |
@@ -88,42 +112,6 @@ for each week w = 1, …, 39:
 | 3 | Each of 28 pairs, fixed for the year, 1-day window | None | None (benchmark) | 0.29 to 20.38 |
 
 Buy-and-hold over the same year: −25% to −65%, measured in XBT.
-
-### Notation
-
-The paper's symbols:
-
-| Symbol | Meaning | Paper |
-|---|---|---|
-| $$P^i_t$$ | Price of contract $$i$$ at minute $$t$$ | (29), (38) |
-| $$S_t$$ | Spread | (1), (29) |
-| $$\beta,\ \alpha$$ | Hedge ratio and intercept, by OLS | (29) |
-| $$w_i,\ c$$ | Integer weights and constant | (37), (38) |
-| $$\phi_i,\ p$$ | AR coefficients, lag order | (1), (3) |
-| $$\gamma_1 = \phi_1 - 1$$ | Dickey-Fuller coefficient | (2) |
-| $$\gamma_j$$ | Coefficients of the lagged differences in the ADF | (5) |
-| $$\varepsilon_t$$ | Shock | (1) |
-| $$\alpha$$ | Significance level | §5.1 |
-| $$G(\,\cdot\,;\theta,c)$$ | ESTAR transition function, with speed $$\theta$$ and location $$c$$ | (12) |
-| $$\delta = \gamma_1\theta$$ | KSS coefficient | (16) |
-| $$\Pi_0,\ \Pi_i,\ \Pi,\ \Gamma_i,\ r$$ | VAR/VECM matrices, cointegration rank | (17), (18) |
-| $$\theta,\ \mu,\ \sigma,\ W_t$$ | OU speed, mean, volatility, Wiener process | (19) |
-| $$t_{1/2},\ \Delta t$$ | Half-life, time step | (26), (27) |
-| $$a,\ b$$ | Intercept and slope of the calibration regression | (28) |
-| $$Z^{score}_t,\ \overline{S_t},\ \hat\sigma(S_t),\ N$$ | Z-score, rolling mean, rolling standard deviation, window | (30) |
-| $$\lambda,\ N_{SMA}$$ | EMA smoothing factor, equivalent simple window | (31)–(36) |
-
-Added here, not in the paper: $$\tau$$ (DF t-statistic), $$\tau_\alpha$$ (its critical value at level $$\alpha$$), $$\sigma_\varepsilon$$ (shock standard deviation), $$\mathbf{P}_t$$ (price vector), $$\mathbf{a}$$ (adjustment speeds), $$q$$ (position), $$f$$ (fee rate), $$s$$ (relative bid-ask spread), $$V$$ (notional per leg).
-
-The paper reuses some symbols. These notes keep the paper's symbols and let the context decide:
-
-- $$\alpha$$: intercept in (29), significance level in §5.1.
-- $$\beta$$: hedge ratio in (29), and $$\sum_i \phi_i$$ in (6). Here $$\beta$$ is only the hedge ratio, and the ADF is written as in (5).
-- $$\theta$$: OU speed in (19), ESTAR speed in (12)–(16).
-- $$c$$: TAR/ESTAR location in (7)–(12), constant in (37).
-- $$\gamma_1$$: DF coefficient in (2), first lagged-difference coefficient in (5).
-- $$Z_t$$: z-score in (30), EMA in (31). Here the EMA is written $$\text{EMA}_t$$, as in (32).
-- $$S_t$$: scalar spread, but the price vector in (17)–(18). Here the vector is $$\mathbf{P}_t$$.
 
 ## Market, data and costs {#market-data-and-costs}
 
@@ -685,6 +673,23 @@ The paper uses $$\hat t_{1/2}$$ twice: to select the spread (smallest $$t_{1/2}$
 
 Paper §6, equations (29)–(38).
 
+### The weekly loop
+
+```
+for each week w = 1, …, 39:
+  formation window: previous 3 months of 1-minute bars
+    1. weights      (29)  S_t = P¹_t − β P²_t − α          → β̂, α̂ by OLS
+    2. stationary?  (2)–(6) ADF or (16) KSS at 1%   |  basket: (18) Johansen at 10%
+    3. speed        (28)  ΔS_t = a + b S_{t−1} + ε_t    → θ̂ = −b̂/Δt,  t½ = ln2/θ̂
+    4. select       the passing spread with the smallest t½
+  trading window: next week, β̂ and α̂ frozen
+    5. window       (35)–(36)  λ = θ̂,  N = 2/λ − 1
+    6. signal       (30)  Z_t = (S_t − S̄_t) / σ̂(S_t)
+    7. trade        open at |Z| = 2, close at |Z| = 1
+```
+
+Steps 1–4 are covered in the two previous sections; steps 5–7 below.
+
 ### Spreads and weights
 
 $$
@@ -928,60 +933,6 @@ Figure 4 shows weeks 33–35 for XRP/XBT against ADA/XBT: the spread is of order
 - **BTC/ETH:** no direct result. The only ETH-only pair, ETH(P)–ETH(F), had $$SR = 0.29$$.
 
 The paper's own conclusions: a basket spread improves the risk-adjusted return; the choice of pair matters a lot (Sharpe 0.29 to 20.38); TRX, ADA and XRP look like better candidates; jumps cause most false signals. Suggested future work: jump prediction with machine learning, Markov switching or Bayesian models, other exchanges and coins.
-
-## What I would change {#what-i-would-change}
-
-The paper supplies the method. My plan is to apply it to the top-10 coins.
-
-- **Universe:** the top 10 at each date (to avoid survivorship bias), excluding stablecoins and wrapped or staked coins.
-- **Multiple testing:**
-
-$$
-m = \binom{10}{2} = 45,\qquad \mathbb{E}[\text{false passes per week}] = m\,\alpha = 0.45\ \ (\alpha = 1\%),\qquad \alpha_{\text{Bonf}} = \frac{\alpha}{m}\ \Rightarrow\ P(\text{any false pass}) \le \alpha
-$$
-
-- **Spread:** try log prices, where $$\beta$$ becomes a ratio of percentage moves:
-
-$$
-S_t = \ln P^1_t - \beta\ln P^2_t - \alpha
-$$
-
-  Compare static, rolling and Kalman estimates of $$\beta$$; run both regression directions and Johansen.
-- **Filters:**
-
-$$
-\frac{\hat\sigma(S)}{V} \ge 3\,\frac{C_{\text{rt}}}{V},\qquad t_{1/2} \in [\text{a few hours},\ 2\ \text{days}],\qquad \hat\beta\ \text{stable across windows}
-$$
-
-- **Signals:** entry in $$\{1.5, 2, 2.5\}$$, exit in $$\{1, 0.5, 0\}$$, and the literal "after the turn" rule.
-- **Risk:** the stops above; several pairs at once with equal risk; flat at the end of each period.
-- **Costs:** taker fees plus the bid-ask spread as the base case; funding for perpetuals.
-- **Evaluation:** several years and regimes; baselines $$\beta = 1$$, rolling $$\beta$$, Kalman $$\beta$$ and holding BTC; Sharpe ratio with its standard error, drawdown, turnover and profit by pair; a hold-out period tested last.
-- **Order of work:** data, then a plain replication, then one change at a time, then the hold-out.
-
-## Practice questions {#practice-questions}
-
-1. A sample of $$n = 45$$ daily profits has $$\bar x = 1$$ and $$s = 1.58$$. Compute $$t = \bar x/(s/\sqrt n)$$.
-2. An Engle-Granger test with a fitted $$\hat\beta$$ gives $$\tau = -3.0$$. Is $$H_0$$ rejected at $$\alpha = 5\%$$? What would the DF line say?
-3. An AR(2) has $$\phi_1 = 1.2$$ and $$\phi_2 = -0.2$$. Is there a unit root? Write the $$\Delta$$-form of (5).
-4. On hourly bars, $$\hat b = -0.02$$. Find $$\hat\theta$$, $$t_{1/2}$$ (approximate and exact) and $$N$$.
-5. For an EMA with $$\lambda = 0.1$$: the weight on $$S_{t-2}$$, the mean age, $$N_{SMA}$$, and the half-life of the weights by (34) and by (35).
-6. Long at $$S = -6$$ with $$\overline{S} = 0$$ and $$\hat\sigma = 3$$. Later $$S = -9$$, $$\overline{S} = -6$$, $$\hat\sigma = 3$$. Find $$Z$$ at exit and the PnL from $$\Delta\overline{S} + \hat\sigma\,\Delta Z$$.
-7. A two-price VECM has $$a_1 = 0.03$$, $$a_2 = 0.05$$, $$\beta = 1$$ and $$S_{t-1} = 10$$. Find $$\mathbb{E}[\Delta S_t]$$. Does the spread revert?
-8. An OU process has $$\theta = 0.03\ \text{h}^{-1}$$ and $$\sigma = 0.5$$ per $$\sqrt{\text{h}}$$. Find the stationary standard deviation of $$S$$ and $$t_{1/2}$$.
-9. 45 pairs are tested each week at $$\alpha = 5\%$$ and none is cointegrated. Find the expected number of false passes, at $$\alpha$$ and at $$\alpha/45$$.
-
-### Answers
-
-1. $$SE = 1.58/\sqrt{45} = 0.236$$, so $$t = 4.24$$.
-2. No: $$-3.0 > \tau^{EG}_{5\%} = -3.34$$. The DF line $$-1.95$$ would wrongly reject.
-3. $$\sum_i\phi_i = 1.2 - 0.2 = 1$$, so there is a unit root. With $$\gamma_1 = -\phi_2 = 0.2$$: $$\Delta S_t = 0\cdot S_{t-1} + 0.2\,\Delta S_{t-1} + \varepsilon_t$$, a random walk with autocorrelated increments.
-4. $$\hat\theta = 0.02\ \text{h}^{-1}$$; $$t_{1/2} \approx \ln 2/0.02 = 34.7$$ h, and exactly $$-\ln 2/\ln 0.98 = 34.3$$ h; $$N = 2/0.02 - 1 = 99$$ h, about 4.1 days.
-5. $$0.1\times 0.9^2 = 0.081$$; mean age $$0.9/0.1 = 9$$; $$N_{SMA} = 19$$; (34) gives $$\ln 0.5/\ln 0.9 = 6.58$$ and (35) gives $$\ln 2/0.1 = 6.93$$.
-6. $$Z = (-9 + 6)/3 = -1$$, so the rule exits. $$\text{PnL} = (-6 - 0) + 3\big(-1 - (-2)\big) = -3 = S_{t_c} - S_{t_o}$$.
-7. $$\mathbb{E}[\Delta S_t] = (a_1 - \beta a_2)\,S_{t-1} = (0.03 - 0.05)\times 10 = -0.2$$. Yes: both prices rise, $$P^2$$ faster, and the spread shrinks.
-8. $$\sigma/\sqrt{2\theta} = 0.5/\sqrt{0.06} = 2.04$$; $$t_{1/2} = 0.693/0.03 = 23.1$$ h.
-9. $$45\times 0.05 = 2.25$$; $$45\times 0.05/45 = 0.05$$.
 
 ## References {#references}
 
