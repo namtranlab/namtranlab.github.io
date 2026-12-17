@@ -99,13 +99,11 @@ $$
 
 $$\beta$$ and $$\alpha$$ are fitted by OLS on the formation window and then frozen for the trading week (Engle-Granger, in the cointegration section).
 
-To be tradeable, the spread needs to be **stationary** (it moves around a fixed level and keeps coming back to it). Coin prices are not stationary (they wander with no fixed level), but if two coins are tied together, their spread may be stationary (the two prices are then **cointegrated**). The strategy is to find coin pairs, or baskets of coins, whose spread is stationary.
-
-### Trading the spread
+To be tradeable, the spread needs to be **stationary** (it moves around a fixed level and keeps coming back to it). Coin prices are not stationary (they wander with no fixed level), but if two coins are tied together, their spread may be stationary (the two prices are then **cointegrated**). The strategy is to find coin pairs, or baskets of coins, whose spread is stationary. The rule is buy the spread when it is unusually low, sell it when it is unusually high, and close when it is back near its mean.
 
 <figure>
   <img src="/assets/img/pairs-trading/trading-the-spread.png" alt="Simulated example in two panels. Top: the price of coin 1 and twice the price of coin 2 plus 5 wander upward together, and the small vertical gap between the two lines is the spread. Bottom: the spread moves around zero between dashed lines at plus and minus 4 (Z equals plus or minus 2) and dotted lines at plus and minus 2 (Z equals plus or minus 1). It is sold when it rises through plus 4, bought when it falls through minus 4, and each trade is closed when it crosses back through plus or minus 2.">
-  <figcaption>Simulated example (β = 2, α = 5). Top: each price wanders, but the two move together. Bottom: sell the spread when it rises through Z = +2, buy it when it falls through Z = −2, and close when it comes back through Z = ±1. Shaded areas are open positions. The spread here is stationary by construction, so every trade wins; a real spread can break.</figcaption>
+  <figcaption>Simulated example (β = 2, α = 5). Top: each price wanders, but the two move together. Bottom: sell the spread when it rises through Z = +2, buy it when it falls through Z = −2, and close when it comes back through Z = ±1. </figcaption>
 </figure>
 
 One unit of the spread is 1 unit of coin 1 against $$\beta$$ units of coin 2, with opposite signs:
@@ -120,10 +118,6 @@ Opening at $$t_o$$ and closing at $$t_c$$ gives
 $$
 \text{PnL} = q\Big[\big(P^1_{t_c} - P^1_{t_o}\big) - \beta\big(P^2_{t_c} - P^2_{t_o}\big)\Big] = q\,\big(S_{t_c} - S_{t_o}\big)
 $$
-
-The constant $$\alpha$$ cancels: only the change of the spread counts, not the direction of the market. The same holds for any fixed weights, $$S_t = \sum_i w_i P^i_t + c$$.
-
-The rule: buy the spread when it is unusually low, sell it when it is unusually high, and close when it is back near its mean.
 
 ### What the method needs
 
