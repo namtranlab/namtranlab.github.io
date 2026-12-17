@@ -102,43 +102,7 @@ $$
 
 $$\beta$$ and $$\alpha$$ are fitted by OLS on the formation window and then frozen for the trading week (Engle-Granger, in the cointegration section).
 
-Example: coin 1 usually costs about twice coin 2, plus 5. So $$\beta = 2$$ and $$\alpha = 5$$:
-
-| $$t$$ | $$P^2_t$$ | $$P^1_t$$ | $$S_t = P^1_t - 2P^2_t - 5$$ |
-|---|---|---|---|
-| 1 | 50 | 105 | 0 |
-| 2 | 52 | 110 | +1 |
-| 3 | 55 | 114 | −1 |
-| 4 | 54 | 117 | +4 |
-| 5 | 57 | 119 | 0 |
-
-Both prices trend up ($$P^2$$ from 50 to 57, $$P^1$$ from 105 to 119), yet the spread stays near 0 and comes back after jumping to +4.
-
-### The assumption: the spread is stationary
-
-Each price on its own wanders like a random walk, so its variance grows with time:
-
-$$
-P^i_t = P^i_{t-1} + \varepsilon^i_t \quad\Rightarrow\quad \operatorname{Var}(P^i_t \mid P^i_0) \propto t
-$$
-
-The strategy assumes the spread does not wander: it is stationary, pulled back toward a mean $$\mu$$, with a bounded variance. In the OU form of §5.2:
-
-$$
-\mathbb{E}[S_t \mid S_0] - \mu = (S_0 - \mu)\,e^{-\theta t},\qquad \operatorname{Var}(S_t) \to \frac{\sigma^2}{2\theta}
-$$
-
-Prices that are random walks one by one but have a stationary combination are **cointegrated**. In detail, the strategy assumes:
-
-| Assumption | In math | Where it is checked |
-|---|---|---|
-| Each price is a random walk | $$P^i_t$$ has a unit root | Assumed, not tested in the paper |
-| The spread is stationary in the formation window | $$\gamma_1 < 0$$ in $$\Delta S_t = \gamma_1 S_{t-1} + \varepsilon_t$$ | ADF or KSS at 1%; Johansen at 10% |
-| It stays stationary during the trading week, with the same $$\hat\beta,\ \hat\alpha$$ | Same behaviour of $$S_t$$ out of sample | Not tested: the trading week itself is the test |
-| It reverts fast enough to trade within a week | Short $$t_{1/2} = \ln 2/\theta$$ | Half-life from (28); the smallest one is chosen |
-| The mean may drift slowly | $$\mu \approx \overline{S_t}$$, rolling over $$N$$ bars | Built into $$Z^{score}_t$$ (30) |
-
-If the relationship breaks during the week, the spread can drift away and an open trade does not come back. The paper uses no stop-loss.
+To be tradeable, the spread needs to be **stationary** (it moves around a fixed level and keeps coming back to it). Coin prices are not stationary (they wander with no fixed level), but if two coins are tied together, their spread may be stationary (the two prices are then **cointegrated**). The strategy is to find coin pairs, or baskets of coins, whose spread is stationary.
 
 ### Trading the spread
 
@@ -166,7 +130,7 @@ $$
 - open long when $$Z$$ falls to −2, and open short when $$Z$$ rises to +2;
 - close when $$\lvert Z\rvert$$ is back to 1.
 
-Example, continuing the table, with $$\overline{S} = 0$$ and $$\hat\sigma(S) = 2$$. At $$t = 4$$, $$S = +4$$, so $$Z = +2$$: short the spread, then close at $$t = 5$$ when $$S = 0$$.
+Example: a pair with $$\beta = 2$$ and $$\alpha = 5$$, so $$S_t = P^1_t - 2P^2_t - 5$$, with $$\overline{S} = 0$$ and $$\hat\sigma(S) = 2$$. At $$t = 4$$, $$P^1 = 117$$ and $$P^2 = 54$$, so $$S = +4$$ and $$Z = +2$$: short the spread. At $$t = 5$$, $$P^1 = 119$$ and $$P^2 = 57$$, so $$S = 0$$: close.
 
 | Leg | Open at $$t = 4$$ | Close at $$t = 5$$ | Profit |
 |---|---|---|---|
