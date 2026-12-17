@@ -141,7 +141,7 @@ The parts build up step by step: one spread with a simple pull (Dickey-Fuller), 
 
 ### AR(1) and the Dickey-Fuller regression
 
-**Idea:** take a series that, each step, keeps a part $$\phi_1$$ of its previous value and gets a random kick $$\varepsilon_t$$, as in (1). The kicks are i.i.d. (independent and identically distributed: each kick is a fresh random draw, unrelated to the others, with mean 0 and the same size $$\sigma_\varepsilon$$). The series is stationary when its mean and variance do not change with time. In (1) this depends only on $$\phi_1$$. With $$\lvert\phi_1\rvert < 1$$, old kicks fade and the variance settles to a constant: stationary. With $$\phi_1 = 1$$, the kicks pile up and the variance grows like $$t\,\sigma_\varepsilon^2$$: a random walk (a unit root).
+**Idea:** take a series that, each step, keeps a part $$\phi_1$$ of its previous value and gets a random kick $$\varepsilon_t$$, as in (1). This is an AR(1) model (autoregressive of order 1: the series is predicted from its own value one step back). The kicks are i.i.d. (independent and identically distributed: each kick is a fresh random draw, unrelated to the others, with mean 0 and the same size $$\sigma_\varepsilon$$). The series is stationary when its mean and variance do not change with time. In (1) this depends only on $$\phi_1$$. With $$\lvert\phi_1\rvert < 1$$, old kicks fade and the variance settles to a constant: stationary. With $$\phi_1 = 1$$, the kicks pile up and the variance grows like $$t\,\sigma_\varepsilon^2$$: a random walk (a unit root).
 
 $$
 S_t = \phi_1 S_{t-1} + \varepsilon_t,\qquad \varepsilon_t\ \text{i.i.d.},\quad \mathbb{E}[\varepsilon_t] = 0,\quad \operatorname{Var}(\varepsilon_t) = \sigma_\varepsilon^2 \qquad (1)
@@ -175,7 +175,14 @@ Since $$\mathbb{E}[\Delta S_t \mid S_{t-1}] = \gamma_1 S_{t-1}$$, $$\gamma_1 < 0
 
 **Idea:** measure the pull from data by fitting a straight line (least squares), then ask how sure we are of it. The answer is a t-value $$\tau$$ (the measured pull divided by its typical error).
 
-Write $$x_t = S_{t-1}$$ and $$y_t = \Delta S_t$$, for $$t = 1,\dots,n$$.
+The paper gives only regression (2) and reports p-values from software. The derivation below is added here; it is what `adfuller` in statsmodels computes.
+
+Write $$x_t = S_{t-1}$$ and $$y_t = \Delta S_t$$, for $$t = 1,\dots,n$$. Each step gives one point $$(x_t, y_t)$$: where the spread was, and how it moved next. $$\gamma_1$$ is the slope of the line through these points.
+
+<figure>
+  <img src="/assets/img/pairs-trading/pull-is-the-slope.png" alt="Two scatter plots of the next move of a series against where the series was, each with a fitted line through the origin. Left, a stationary series with phi equal to 0.8: the cloud tilts down, with fitted slope minus 0.19 and t-value minus 6.5. Right, a random walk: the cloud is flat, with slope minus 0.001 and t-value minus 0.2, and it spreads over a much wider range of positions.">
+  <figcaption>Simulated example. Each point is one step: where the series was (horizontal) and how it moved next (vertical). (a) Stationary: high values tend to fall and low values to rise, so the cloud tilts down; the slope is 6.5 standard errors below 0. (b) Random walk: the next move does not depend on where the walk was, so the cloud is flat. The random walk also wanders much further from 0 (note the wider horizontal axis).</figcaption>
+</figure>
 
 $$
 \hat\gamma_1 = \arg\min_{\gamma_1}\sum_t (y_t - \gamma_1 x_t)^2:\qquad
@@ -192,18 +199,22 @@ $$
 \operatorname{Var}(\hat\gamma_1) = \frac{\sigma_\varepsilon^2}{\sum_t x_t^2}
 $$
 
-Plug in the estimated noise:
+The step "$$x$$ fixed" is not true under $$H_0$$; the next part shows why this matters.
+
+Plug in the estimated noise, dividing by $$n - 1$$ because one parameter, $$\hat\gamma_1$$, was fitted:
 
 $$
 e_t = y_t - \hat\gamma_1 x_t,\qquad
 \hat\sigma_\varepsilon^2 = \frac{\sum_t e_t^2}{n-1},\qquad
 SE(\hat\gamma_1) = \frac{\hat\sigma_\varepsilon}{\sqrt{\sum_t x_t^2}},\qquad
-\tau = \frac{\hat\gamma_1}{SE(\hat\gamma_1)}
+\tau = \frac{\hat\gamma_1 - 0}{SE(\hat\gamma_1)}
 $$
+
+$$\tau$$ counts how many standard errors the measured pull lies below 0 (in physics terms, how many sigma).
 
 This is the same structure as the t-statistic of a mean, $$\operatorname{Var}(\bar x) = \sigma^2/n \Rightarrow t = \bar x/(s/\sqrt n)$$, with $$\sum_t x_t^2$$ in the role of $$n$$.
 
-Scale invariance:
+Scale invariance, so one table of critical values works for any spread, in any units:
 
 $$
 S_t \to kS_t:\qquad \hat\gamma_1 \to \hat\gamma_1,\qquad \hat\sigma_\varepsilon \to k\,\hat\sigma_\varepsilon,\qquad \sqrt{\textstyle\sum_t x_t^2} \to k\sqrt{\textstyle\sum_t x_t^2}\qquad\Rightarrow\qquad \tau \to \tau
@@ -211,14 +222,14 @@ $$
 
 Example (arithmetic only, $$n = 5$$): $$S = (4, 1, 3, 0, 2, -1)$$.
 
-| $$t$$ | $$x_t$$ | $$y_t$$ | $$x_t y_t$$ | $$x_t^2$$ | $$e_t$$ |
-|---|---|---|---|---|---|
-| 1 | 4 | −3 | −12 | 16 | 0.333 |
-| 2 | 1 | 2 | 2 | 1 | 2.833 |
-| 3 | 3 | −3 | −9 | 9 | −0.500 |
-| 4 | 0 | 2 | 0 | 0 | 2.000 |
-| 5 | 2 | −3 | −6 | 4 | −1.333 |
-| $$\Sigma$$ | | | −25 | 30 | $$\sum e_t^2 = 14.17$$ |
+| $$t$$ | $$x_t$$ | $$y_t$$ | $$y_t^2$$ | $$x_t y_t$$ | $$x_t^2$$ | $$e_t$$ |
+|---|---|---|---|---|---|---|
+| 1 | 4 | −3 | 9 | −12 | 16 | 0.333 |
+| 2 | 1 | 2 | 4 | 2 | 1 | 2.833 |
+| 3 | 3 | −3 | 9 | −9 | 9 | −0.500 |
+| 4 | 0 | 2 | 4 | 0 | 0 | 2.000 |
+| 5 | 2 | −3 | 9 | −6 | 4 | −1.333 |
+| $$\Sigma$$ | | | 35 | −25 | 30 | $$\sum e_t^2 = 14.17$$ |
 
 $$
 \hat\gamma_1 = \frac{-25}{30} = -0.833,\qquad
@@ -228,6 +239,8 @@ $$
 $$
 \hat\sigma_\varepsilon = \sqrt{14.17/4} = 1.88,\qquad SE = \frac{1.88}{\sqrt{30}} = 0.344,\qquad \tau = \frac{-0.833}{0.344} = -2.43
 $$
+
+The measured pull is 2.43 standard errors below 0. Whether that is enough to reject a random walk is decided in the next part.
 
 ### The null distribution and critical values
 
