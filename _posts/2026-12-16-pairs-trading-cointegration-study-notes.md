@@ -86,21 +86,103 @@ These notes keep the paper's symbols and let the context decide:
 
 ## The big picture {#the-big-picture}
 
-### The idea in one equation
+### What a spread is
 
-A spread with fixed weights,
-
-$$
-S_t = \sum_i w_i P^i_t + c,
-$$
-
-held as $$q \in \{-1, 0, +1\}$$ units from $$t_o$$ to $$t_c$$, earns
+A spread is a fixed combination of prices. For a pair of coins, (29):
 
 $$
-\text{PnL} = q\sum_i w_i\big(P^i_{t_c} - P^i_{t_o}\big) = q\,\big(S_{t_c} - S_{t_o}\big),
+S_t = P^1_t - \beta P^2_t - \alpha
 $$
 
-whatever the market does. For a pair, $$w = (1, -\beta)$$ and $$c = -\alpha$$, which is (29). The strategy then needs four things:
+| Term | Meaning |
+|---|---|
+| $$P^1_t,\ P^2_t$$ | Prices of coin 1 and coin 2 at time $$t$$ |
+| $$\beta$$ | Hedge ratio: units of coin 2 held against one unit of coin 1 |
+| $$\alpha$$ | Constant that centres the spread around 0 |
+
+$$\beta$$ and $$\alpha$$ are fitted by OLS on the formation window and then frozen for the trading week (Engle-Granger, in the cointegration section).
+
+Example: coin 1 usually costs about twice coin 2, plus 5. So $$\beta = 2$$ and $$\alpha = 5$$:
+
+| $$t$$ | $$P^2_t$$ | $$P^1_t$$ | $$S_t = P^1_t - 2P^2_t - 5$$ |
+|---|---|---|---|
+| 1 | 50 | 105 | 0 |
+| 2 | 52 | 110 | +1 |
+| 3 | 55 | 114 | −1 |
+| 4 | 54 | 117 | +4 |
+| 5 | 57 | 119 | 0 |
+
+Both prices trend up ($$P^2$$ from 50 to 57, $$P^1$$ from 105 to 119), yet the spread stays near 0 and comes back after jumping to +4.
+
+### The assumption: the spread is stationary
+
+Each price on its own wanders like a random walk, so its variance grows with time:
+
+$$
+P^i_t = P^i_{t-1} + \varepsilon^i_t \quad\Rightarrow\quad \operatorname{Var}(P^i_t \mid P^i_0) \propto t
+$$
+
+The strategy assumes the spread does not wander: it is stationary, pulled back toward a mean $$\mu$$, with a bounded variance. In the OU form of §5.2:
+
+$$
+\mathbb{E}[S_t \mid S_0] - \mu = (S_0 - \mu)\,e^{-\theta t},\qquad \operatorname{Var}(S_t) \to \frac{\sigma^2}{2\theta}
+$$
+
+Prices that are random walks one by one but have a stationary combination are **cointegrated**. In detail, the strategy assumes:
+
+| Assumption | In math | Where it is checked |
+|---|---|---|
+| Each price is a random walk | $$P^i_t$$ has a unit root | Assumed, not tested in the paper |
+| The spread is stationary in the formation window | $$\gamma_1 < 0$$ in $$\Delta S_t = \gamma_1 S_{t-1} + \varepsilon_t$$ | ADF or KSS at 1%; Johansen at 10% |
+| It stays stationary during the trading week, with the same $$\hat\beta,\ \hat\alpha$$ | Same behaviour of $$S_t$$ out of sample | Not tested: the trading week itself is the test |
+| It reverts fast enough to trade within a week | Short $$t_{1/2} = \ln 2/\theta$$ | Half-life from (28); the smallest one is chosen |
+| The mean may drift slowly | $$\mu \approx \overline{S_t}$$, rolling over $$N$$ bars | Built into $$Z^{score}_t$$ (30) |
+
+If the relationship breaks during the week, the spread can drift away and an open trade does not come back. The paper uses no stop-loss.
+
+### Trading the spread
+
+One unit of the spread is 1 unit of coin 1 against $$\beta$$ units of coin 2, with opposite signs:
+
+| Position | Coin 1 | Coin 2 | Profits when |
+|---|---|---|---|
+| Long (buy) the spread, $$q = +1$$ | Buy 1 | Sell $$\beta$$ | $$S_t$$ rises |
+| Short (sell) the spread, $$q = -1$$ | Sell 1 | Buy $$\beta$$ | $$S_t$$ falls |
+
+Opening at $$t_o$$ and closing at $$t_c$$ gives
+
+$$
+\text{PnL} = q\Big[\big(P^1_{t_c} - P^1_{t_o}\big) - \beta\big(P^2_{t_c} - P^2_{t_o}\big)\Big] = q\,\big(S_{t_c} - S_{t_o}\big)
+$$
+
+The constant $$\alpha$$ cancels: only the change of the spread counts, not the direction of the market. The same holds for any fixed weights, $$S_t = \sum_i w_i P^i_t + c$$.
+
+The rule: buy the spread when it is unusually low, sell it when it is unusually high, and close when it is back near its mean. "Unusually" is measured in rolling standard deviations (§6):
+
+$$
+Z^{score}_t = \frac{S_t - \overline{S_t}}{\hat\sigma(S_t)}
+$$
+
+- open long when $$Z$$ falls to −2, and open short when $$Z$$ rises to +2;
+- close when $$\lvert Z\rvert$$ is back to 1.
+
+Example, continuing the table, with $$\overline{S} = 0$$ and $$\hat\sigma(S) = 2$$. At $$t = 4$$, $$S = +4$$, so $$Z = +2$$: short the spread, then close at $$t = 5$$ when $$S = 0$$.
+
+| Leg | Open at $$t = 4$$ | Close at $$t = 5$$ | Profit |
+|---|---|---|---|
+| Coin 1: sell 1, then buy back | 117 | 119 | −2 |
+| Coin 2: buy 2, then sell | 2 × 54 = 108 | 2 × 57 = 114 | +6 |
+| **Total** | | | **+4** |
+
+$$
+q\,(S_{t_c} - S_{t_o}) = -1\times(0 - 4) = +4
+$$
+
+Both coins rose between $$t = 4$$ and $$t = 5$$, yet the short spread made money, because coin 1 rose by less than twice coin 2. In the mirror case, $$S = -4$$ ($$Z = -2$$): buy 1 of coin 1, sell 2 of coin 2, and earn as $$S$$ rises back to 0.
+
+### What the method needs
+
+Four ingredients, each one part of the paper:
 
 | Need | Tool in the paper | Equations |
 |---|---|---|
@@ -108,16 +190,6 @@ whatever the market does. For a pair, $$w = (1, -\beta)$$ and $$c = -\alpha$$, w
 | $$S_t$$ mean-reverting | ADF or KSS for a pair; Johansen rank for a basket | (1)–(18) |
 | Speed of reversion | OU model, $$t_{1/2} = \ln 2/\theta$$ | (19)–(28) |
 | When to trade | $$Z^{score}_t$$ over a window $$N = 2/\hat\theta - 1$$; thresholds $$\pm 2$$, $$\pm 1$$ | (30)–(36) |
-
-### Three scenarios
-
-| Scenario | Spread | Test | Selection | Sharpe |
-|---|---|---|---|---|
-| 1 | Pair (29), re-chosen weekly | ADF or KSS at 1% | Smallest $$t_{1/2}$$ | 6.96 (ADF), 6.57 (KSS) |
-| 2 | Basket (38), up to 9 contracts | Johansen at 10% | Smallest $$t_{1/2}$$; unit value below about 3 XBT | 7.94 |
-| 3 | Each of 28 pairs, fixed for the year, 1-day window | None | None (benchmark) | 0.29 to 20.38 |
-
-Buy-and-hold over the same year: −25% to −65%, measured in XBT.
 
 ## Market, data and costs {#market-data-and-costs}
 
