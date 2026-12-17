@@ -30,31 +30,36 @@ Equation numbers in parentheses, such as (29), refer to the paper (arXiv v1); th
 
 ## Notation {#notation}
 
-### Symbols from the paper
+### Symbols table
 
 | Symbol | Meaning | Paper |
 |---|---|---|
 | $$P^i_t$$ | Price of contract $$i$$ at minute $$t$$ | (29), (38) |
+| $$\mathbf{P}_t$$ | Price vector $$(P^1_t,\dots,P^n_t)^\top$$ | |
 | $$S_t$$ | Spread | (1), (29) |
 | $$\beta,\ \alpha$$ | Hedge ratio and intercept, by OLS | (29) |
 | $$w_i,\ c$$ | Integer weights and constant | (37), (38) |
+| $$q$$ | Position in the spread: $$-1$$, $$0$$ or $$+1$$ | |
 | $$\phi_i,\ p$$ | AR coefficients, lag order | (1), (3) |
 | $$\gamma_1 = \phi_1 - 1$$ | Dickey-Fuller coefficient | (2) |
 | $$\gamma_j$$ | Coefficients of the lagged differences in the ADF | (5) |
 | $$\varepsilon_t$$ | Shock | (1) |
+| $$\sigma_\varepsilon$$ | Standard deviation of the shock | |
+| $$\tau$$ | DF t-statistic, $$\hat\gamma_1/SE(\hat\gamma_1)$$ | |
 | $$\alpha$$ | Significance level | §5.1 |
+| $$\tau_\alpha$$ | Critical value of $$\tau$$ at level $$\alpha$$ | |
 | $$G(\,\cdot\,;\theta,c)$$ | ESTAR transition function, with speed $$\theta$$ and location $$c$$ | (12) |
 | $$\delta = \gamma_1\theta$$ | KSS coefficient | (16) |
 | $$\Pi_0,\ \Pi_i,\ \Pi,\ \Gamma_i,\ r$$ | VAR/VECM matrices, cointegration rank | (17), (18) |
+| $$\mathbf{a}$$ | Adjustment speeds, $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$ | |
 | $$\theta,\ \mu,\ \sigma,\ W_t$$ | OU speed, mean, volatility, Wiener process | (19) |
 | $$t_{1/2},\ \Delta t$$ | Half-life, time step | (26), (27) |
 | $$a,\ b$$ | Intercept and slope of the calibration regression | (28) |
 | $$Z^{score}_t,\ \overline{S_t},\ \hat\sigma(S_t),\ N$$ | Z-score, rolling mean, rolling standard deviation, window | (30) |
 | $$\lambda,\ N_{SMA}$$ | EMA smoothing factor, equivalent simple window | (31)–(36) |
-
-### Symbols added in these notes
-
-$$\tau$$ (DF t-statistic), $$\tau_\alpha$$ (its critical value at level $$\alpha$$), $$\sigma_\varepsilon$$ (shock standard deviation), $$\mathbf{P}_t$$ (price vector), $$\mathbf{a}$$ (adjustment speeds), $$q$$ (position), $$f$$ (fee rate), $$s$$ (relative bid-ask spread), $$V$$ (notional per leg).
+| $$f$$ | Fee rate per fill | |
+| $$s$$ | Relative bid-ask spread | |
+| $$V$$ | Notional per leg | |
 
 ### Symbols the paper reuses
 
