@@ -124,25 +124,29 @@ The parts build up step by step: one spread with a simple pull (Dickey-Fuller), 
 **Idea:** take a series that, each step, keeps a part $$\phi_1$$ of its previous value and gets a random kick $$\varepsilon_t$$, as in (2). This is an AR(1) model (autoregressive of order 1: the series is predicted from its own value one step back). The kicks are i.i.d. (independent and identically distributed: each kick is a fresh random draw, unrelated to the others, with mean 0 and the same size $$\sigma_\varepsilon$$). The series is stationary when its mean and variance do not change with time. In (2) this depends only on $$\phi_1$$. With $$\lvert\phi_1\rvert < 1$$, old kicks fade and the variance settles to a constant: stationary. With $$\phi_1 = 1$$, the kicks pile up and the variance grows like $$t\,\sigma_\varepsilon^2$$: a random walk (a unit root).
 
 $$
-S_t = \phi_1 S_{t-1} + \varepsilon_t,\qquad \varepsilon_t\ \text{i.i.d.},\quad \mathbb{E}[\varepsilon_t] = 0,\quad \operatorname{Var}(\varepsilon_t) = \sigma_\varepsilon^2 \qquad (2)
+\begin{gathered}
+S_t = \phi_1 S_{t-1} + \varepsilon_t \qquad (2) \\
+\varepsilon_t\ \text{i.i.d.},\quad \mathbb{E}[\varepsilon_t] = 0,\quad \operatorname{Var}(\varepsilon_t) = \sigma_\varepsilon^2
+\end{gathered}
 $$
 
 Iterate:
 
 $$
-S_t = \phi_1^{\,t} S_0 + \sum_{k=0}^{t-1}\phi_1^{\,k}\,\varepsilon_{t-k}
-\quad\Rightarrow\quad
-\operatorname{Var}(S_t \mid S_0) = \sigma_\varepsilon^2\sum_{k=0}^{t-1}\phi_1^{\,2k} =
-\begin{cases}
-\sigma_\varepsilon^2\,\dfrac{1-\phi_1^{2t}}{1-\phi_1^{2}} \;\to\; \dfrac{\sigma_\varepsilon^2}{1-\phi_1^{2}}, & \lvert\phi_1\rvert < 1\ \text{(stationary)} \\[2ex]
-t\,\sigma_\varepsilon^2, & \phi_1 = 1\ \text{(random walk)}
-\end{cases}
+\begin{gathered}
+S_t = \phi_1^{\,t} S_0 + \sum_{k=0}^{t-1}\phi_1^{\,k}\,\varepsilon_{t-k} \\
+\Rightarrow\ \operatorname{Var}(S_t \mid S_0) = \sigma_\varepsilon^2\sum_{k=0}^{t-1}\phi_1^{\,2k} \\
+= \begin{cases} \sigma_\varepsilon^2\,\dfrac{1-\phi_1^{2t}}{1-\phi_1^{2}} \;\to\; \dfrac{\sigma_\varepsilon^2}{1-\phi_1^{2}}, & \lvert\phi_1\rvert < 1\ \text{(stationary)} \\[2ex] t\,\sigma_\varepsilon^2, & \phi_1 = 1\ \text{(random walk)} \end{cases}
+\end{gathered}
 $$
 
 Subtract $$S_{t-1}$$:
 
 $$
-\Delta S_t = S_t - S_{t-1} = \gamma_1 S_{t-1} + \varepsilon_t,\qquad \gamma_1 = \phi_1 - 1 \qquad (3)
+\begin{gathered}
+\Delta S_t = S_t - S_{t-1} = \gamma_1 S_{t-1} + \varepsilon_t, \\
+\gamma_1 = \phi_1 - 1 \qquad (3)
+\end{gathered}
 $$
 
 $$
@@ -173,10 +177,11 @@ $$
 The residuals $$e_t$$ (what the fitted line misses) then give the t-value. Each residual mixes the real kick and the fitting error, $$e_t = \varepsilon_t - (\hat\gamma_1 - \gamma_1)\,x_t$$, so it estimates the kick. Divide by $$n - 1$$ because one parameter, $$\hat\gamma_1$$, was fitted:
 
 $$
-e_t = y_t - \hat\gamma_1 x_t,\qquad
-\hat\sigma_\varepsilon^2 = \frac{\sum_t e_t^2}{n-1},\qquad
-SE(\hat\gamma_1) = \frac{\hat\sigma_\varepsilon}{\sqrt{\sum_t x_t^2}},\qquad
+\begin{gathered}
+e_t = y_t - \hat\gamma_1 x_t,\quad \hat\sigma_\varepsilon^2 = \frac{\sum_t e_t^2}{n-1}, \\
+SE(\hat\gamma_1) = \frac{\hat\sigma_\varepsilon}{\sqrt{\sum_t x_t^2}}, \\
 \tau = \frac{\hat\gamma_1 - 0}{SE(\hat\gamma_1)}
+\end{gathered}
 $$
 
 $$\tau$$ counts how many standard errors the measured pull lies below 0 (in physics terms, how many sigma). $$\gamma_1 = 0$$ means no pull (a random walk) and $$\gamma_1 < 0$$ means a pull, so $$\tau$$ measures how strong the measured pull is relative to its error.
@@ -197,24 +202,29 @@ It is worth noting that $$\tau$$ is itself random. With the same $$x_t$$, a new 
 Under $$H_0$$, $$x_t$$ is built from the past shocks and grows:
 
 $$
-x_t = S_{t-1} = S_0 + \sum_{k=1}^{t-1}\varepsilon_k,\qquad \operatorname{Var}(x_t) = (t-1)\,\sigma_\varepsilon^2
+\begin{gathered}
+x_t = S_{t-1} = S_0 + \sum_{k=1}^{t-1}\varepsilon_k, \\
+\operatorname{Var}(x_t) = (t-1)\,\sigma_\varepsilon^2
+\end{gathered}
 $$
 
 In the usual t-test, $$x_t$$ has nothing to do with the noise. Here $$x_t = S_{t-1}$$ carries the history of all earlier kicks, and **that history shifts the distribution of $$\tau$$ to the left**, so the normal table does not apply. The distribution comes from a Monte Carlo of $$H_0$$:
 
 $$
-\text{for } m = 1,\dots,M:\qquad
-\varepsilon^{(m)}_t \sim \mathcal N(0,1),\qquad
-S^{(m)}_t = \sum_{k\le t}\varepsilon^{(m)}_k,\qquad
-\tau^{(m)} = \tau\big(S^{(m)}\big)
+\begin{gathered}
+\text{for } m = 1,\dots,M:\qquad \varepsilon^{(m)}_t \sim \mathcal N(0,1), \\
+S^{(m)}_t = \sum_{k\le t}\varepsilon^{(m)}_k,\quad \tau^{(m)} = \tau\big(S^{(m)}\big)
+\end{gathered}
 $$
 
 Kicks of size 1 are enough. A real spread whose kicks have size $$\sigma_\varepsilon$$ is just $$\sigma_\varepsilon$$ times a walk with kicks of size 1. Scaling doesn't change $$\tau$$ (the same spread in dollars or in cents gives the same $$\tau$$), so the simulation with size-1 kicks, and its one table of critical values, covers every spread.
 
 $$
-\tau_\alpha:\ \frac1M\sum_m \mathbf{1}\{\tau^{(m)} < \tau_\alpha\} = \alpha,\qquad
-p(\tau_{\text{obs}}) = \frac1M\sum_m \mathbf{1}\{\tau^{(m)} \le \tau_{\text{obs}}\},\qquad
+\begin{gathered}
+\tau_\alpha:\ \frac1M\sum_m \mathbf{1}\{\tau^{(m)} < \tau_\alpha\} = \alpha, \\
+p(\tau_{\text{obs}}) = \frac1M\sum_m \mathbf{1}\{\tau^{(m)} \le \tau_{\text{obs}}\}, \\
 \tau_{\text{obs}} < \tau_\alpha \iff p < \alpha
+\end{gathered}
 $$
 
 Here $$\mathbf{1}\{\cdot\}$$ is 1 when the condition holds and 0 otherwise, so each sum counts simulated walks. The simulation does not use $$\alpha$$; $$\alpha$$ only chooses where to cut.
@@ -270,7 +280,10 @@ $$
 For general $$p$$:
 
 $$
-S_t = \Big(\sum_{i=1}^{p}\phi_i\Big)S_{t-1} + \sum_{j=1}^{p-1}\gamma_j\,\Delta S_{t-j} + \varepsilon_t,\qquad \gamma_j = -\sum_{i=j+1}^{p}\phi_i \qquad (6)
+\begin{gathered}
+S_t = \Big(\sum_{i=1}^{p}\phi_i\Big)S_{t-1} + \sum_{j=1}^{p-1}\gamma_j\,\Delta S_{t-j} + \varepsilon_t, \\
+\gamma_j = -\sum_{i=j+1}^{p}\phi_i \qquad (6)
+\end{gathered}
 $$
 
 Here the $$\gamma_j$$ carry the short-term patterns; they are not the DF pull $$\gamma_1$$ of (3) (the paper reuses the symbol).
@@ -303,17 +316,20 @@ The test is the same four steps with the same lines: $$\tau$$ is the t-statistic
 Step 1, OLS on (1):
 
 $$
-(\hat\alpha,\hat\beta) = \arg\min_{\alpha,\beta}\sum_t\big(P^1_t - \beta P^2_t - \alpha\big)^2
-\;\Rightarrow\;
-\hat\beta = \frac{\sum_t (P^2_t - \bar P^2)(P^1_t - \bar P^1)}{\sum_t (P^2_t - \bar P^2)^2},\qquad
+\begin{gathered}
+(\hat\alpha,\hat\beta) = \arg\min_{\alpha,\beta}\sum_t\big(P^1_t - \beta P^2_t - \alpha\big)^2 \\
+\Rightarrow\ \hat\beta = \frac{\sum_t (P^2_t - \bar P^2)(P^1_t - \bar P^1)}{\sum_t (P^2_t - \bar P^2)^2}, \\
 \hat\alpha = \bar P^1 - \hat\beta\,\bar P^2
+\end{gathered}
 $$
 
 The spread is the residual, computed after the fit (it is not a fitted parameter):
 
 $$
-\hat S_t = P^1_t - \hat\beta P^2_t - \hat\alpha,\qquad
-\sum_t \hat S_t = 0,\qquad \sum_t P^2_t\,\hat S_t = 0\quad\text{(normal equations)}
+\begin{gathered}
+\hat S_t = P^1_t - \hat\beta P^2_t - \hat\alpha,\quad \sum_t \hat S_t = 0, \\
+\sum_t P^2_t\,\hat S_t = 0\quad\text{(normal equations)}
+\end{gathered}
 $$
 
 These two conditions, the normal equations, define the least-squares fit: in the sample, the spread averages to zero and is uncorrelated with $$P^2$$.
@@ -346,7 +362,10 @@ Each row of the next table is a **null procedure**: the steps simulated under th
 Under the EG null, using the wrong line:
 
 $$
-P(\tau < -1.95) \approx 56\%,\qquad P(\tau < -2.58) \approx 25\%
+\begin{gathered}
+P(\tau < -1.95) \approx 56\%, \\
+P(\tau < -2.58) \approx 25\%
+\end{gathered}
 $$
 
 An ADF with a constant on $$\hat S_t$$, judged by its usual line $$-2.86$$ (the default of `adfuller` in statsmodels), passes about 14% of unrelated pairs at a nominal 5%. The statsmodels function `coint` uses the EG lines. With more fitted weights the line gets stricter: for 3 variables, $$\tau_{5\%} \approx -3.74$$.
@@ -394,7 +413,10 @@ $$
 ESTAR uses an exponential transition:
 
 $$
-G(S_{t-1};\theta,c) = 1 - e^{-\theta(S_{t-1}-c)^2},\qquad \theta > 0 \qquad (10)
+\begin{gathered}
+G(S_{t-1};\theta,c) = 1 - e^{-\theta(S_{t-1}-c)^2}, \\
+\theta > 0 \qquad (10)
+\end{gathered}
 $$
 
 With $$c = 0$$:
@@ -416,11 +438,17 @@ $$
 **The testing problem.** The boring case $$H_0$$ is $$\theta = 0$$. Then $$G \equiv 0$$, and $$\gamma_1$$ drops out of the model. There is nothing left to estimate, so the usual t-test on $$\gamma_1$$ cannot be used. KSS (Kapetanios, Shin and Snell) solve this with a Taylor expansion around $$\theta = 0$$. It folds the two parameters into one:
 
 $$
-e^{-\theta S_{t-1}^2} = 1 - \theta S_{t-1}^2 + O(\theta^2)\quad\Rightarrow\quad G(S_{t-1};\theta) \approx \theta S_{t-1}^2 \qquad (12)
+\begin{gathered}
+e^{-\theta S_{t-1}^2} = 1 - \theta S_{t-1}^2 + O(\theta^2) \\
+\Rightarrow\ G(S_{t-1};\theta) \approx \theta S_{t-1}^2 \qquad (12)
+\end{gathered}
 $$
 
 $$
-\Delta S_t = \gamma_1\theta\,S_{t-1}^2\,S_{t-1} + \varepsilon^*_t = \delta\,S_{t-1}^3 + \varepsilon^*_t,\qquad \delta = \gamma_1\theta \qquad (13)
+\begin{gathered}
+\Delta S_t = \gamma_1\theta\,S_{t-1}^2\,S_{t-1} + \varepsilon^*_t = \delta\,S_{t-1}^3 + \varepsilon^*_t, \\
+\delta = \gamma_1\theta \qquad (13)
+\end{gathered}
 $$
 
 Here $$\varepsilon^*_t$$ is the kick plus the dropped Taylor terms. Now there is only one coefficient, $$\delta$$, and we test it as in DF:
@@ -432,7 +460,10 @@ $$
 The same t-statistic, with $$x_t = S_{t-1}^3$$:
 
 $$
-\hat\delta = \frac{\sum_t S_{t-1}^3\,\Delta S_t}{\sum_t S_{t-1}^6},\qquad \tau = \frac{\hat\delta}{SE(\hat\delta)}
+\begin{gathered}
+\hat\delta = \frac{\sum_t S_{t-1}^3\,\Delta S_t}{\sum_t S_{t-1}^6}, \\
+\tau = \frac{\hat\delta}{SE(\hat\delta)}
+\end{gathered}
 $$
 
 Each point enters the fit with weight $$x_t^2 = S_{t-1}^6$$. This weight grows very fast with distance, so KSS listens mostly to the large gaps.
@@ -478,8 +509,10 @@ $$
 In general (VECM):
 
 $$
-\Delta\mathbf{P}_t = \Pi_0 + \Pi\,\mathbf{P}_{t-1} - \sum_{i=1}^{p-1}\Gamma_i\,\Delta\mathbf{P}_{t-i} + \boldsymbol{\varepsilon}_t,\qquad
-\Pi = \sum_{i=1}^{p}\Pi_i - I,\qquad \Gamma_i = \Pi_{i+1} + \cdots + \Pi_p \qquad (15)
+\begin{gathered}
+\Delta\mathbf{P}_t = \Pi_0 + \Pi\,\mathbf{P}_{t-1} - \sum_{i=1}^{p-1}\Gamma_i\,\Delta\mathbf{P}_{t-i} + \boldsymbol{\varepsilon}_t, \\
+\Pi = \sum_{i=1}^{p}\Pi_i - I,\quad \Gamma_i = \Pi_{i+1} + \cdots + \Pi_p \qquad (15)
+\end{gathered}
 $$
 
 | $$r = \operatorname{rank}(\Pi)$$ | $$\Pi$$ | Meaning |
@@ -491,9 +524,10 @@ $$
 Two prices, $$r = 1$$, $$\mathbf{w} = (1, -\beta)^\top$$, so $$S_t = \mathbf{w}^\top\mathbf{P}_t = P^1_t - \beta P^2_t$$:
 
 $$
-\Delta P^1_t = a_1 S_{t-1} + \cdots,\qquad \Delta P^2_t = a_2 S_{t-1} + \cdots
-\quad\Rightarrow\quad
-\mathbb{E}[\Delta S_t \mid S_{t-1}] = (a_1 - \beta a_2)\,S_{t-1}
+\begin{gathered}
+\Delta P^1_t = a_1 S_{t-1} + \cdots,\quad \Delta P^2_t = a_2 S_{t-1} + \cdots \\
+\Rightarrow\ \mathbb{E}[\Delta S_t \mid S_{t-1}] = (a_1 - \beta a_2)\,S_{t-1}
+\end{gathered}
 $$
 
 The spread reverts if and only if $$a_1 - \beta a_2 < 0$$. Example: $$S_{t-1} = 10$$, $$a_1 = -0.05$$, $$a_2 = +0.02$$, $$\beta = 1$$ give $$\mathbb{E}[\Delta P^1_t] = -0.5$$, $$\mathbb{E}[\Delta P^2_t] = +0.2$$, so $$\mathbb{E}[\Delta S_t] = -0.7$$.
@@ -503,7 +537,10 @@ The data: inputs are $$\mathbf{P}_{t-1}$$ and outputs are $$\Delta\mathbf{P}_t$$
 Estimation: $$\Pi = \mathbf{a}\mathbf{w}^\top$$ is a product, so there is no separate regression for $$\beta$$. Reduced-rank regression gives eigenvalues $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$, and the eigenvectors give $$\mathbf{w}$$. The trace test:
 
 $$
-LR_{\text{trace}}(r) = -T\sum_{i=r+1}^{n}\ln\big(1 - \hat\nu_i\big),\qquad H_0:\ \operatorname{rank}(\Pi) \le r,\quad r = 0, 1, \dots
+\begin{gathered}
+LR_{\text{trace}}(r) = -T\sum_{i=r+1}^{n}\ln\big(1 - \hat\nu_i\big), \\
+H_0:\ \operatorname{rank}(\Pi) \le r,\quad r = 0, 1, \dots
+\end{gathered}
 $$
 
 Its critical values come from a null simulation that includes the estimation of $$\mathbf{w}$$.
@@ -525,7 +562,10 @@ Paper §5.2.
 Add a mean $$\mu$$ to (3), and write the pull per bar of length $$\Delta t$$ as a rate:
 
 $$
-\gamma_1 = -\theta\,\Delta t\quad\Rightarrow\quad \Delta S_t = \theta(\mu - S_{t-1})\,\Delta t + \text{shock}
+\begin{gathered}
+\gamma_1 = -\theta\,\Delta t \\
+\Rightarrow\ \Delta S_t = \theta(\mu - S_{t-1})\,\Delta t + \text{shock}
+\end{gathered}
 $$
 
 In continuous time:
@@ -551,7 +591,10 @@ $$
 Only $$q = 1/2$$ gives a finite, non-zero randomness. Then $$\Delta W/\Delta t \sim \Delta t^{-1/2} \to \infty$$, so $$dW_t/dt$$ does not exist, and (16) is shorthand for the bar rule:
 
 $$
-S_t - S_{t-1} = \theta(\mu - S_{t-1})\,\Delta t + \sigma\sqrt{\Delta t}\,W_{t-1},\qquad W_{t-1} \sim \mathcal N(0,1) \qquad (17)
+\begin{gathered}
+S_t - S_{t-1} = \theta(\mu - S_{t-1})\,\Delta t + \sigma\sqrt{\Delta t}\,W_{t-1}, \\
+W_{t-1} \sim \mathcal N(0,1) \qquad (17)
+\end{gathered}
 $$
 
 ### Solution, mean and half-life
@@ -575,15 +618,19 @@ $$
 The mean (the $$dW$$ integral has mean 0):
 
 $$
-\mathbb{E}[S_t \mid s_0] = s_0 e^{-\theta t} + \mu\big(1 - e^{-\theta t}\big)
-\quad\Leftrightarrow\quad
-\mathbb{E}[S_t \mid s_0] - \mu = (s_0 - \mu)\,e^{-\theta t} \qquad (20)
+\begin{gathered}
+\mathbb{E}[S_t \mid s_0] = s_0 e^{-\theta t} + \mu\big(1 - e^{-\theta t}\big) \\
+\Leftrightarrow\ \mathbb{E}[S_t \mid s_0] - \mu = (s_0 - \mu)\,e^{-\theta t} \qquad (20)
+\end{gathered}
 $$
 
 The half-life:
 
 $$
-(s_0 - \mu)\,e^{-\theta t_{1/2}} = \frac{s_0 - \mu}{2}\quad\Rightarrow\quad t_{1/2} = \frac{\ln 2}{\theta} \qquad (21)
+\begin{gathered}
+(s_0 - \mu)\,e^{-\theta t_{1/2}} = \frac{s_0 - \mu}{2} \\
+\Rightarrow\ t_{1/2} = \frac{\ln 2}{\theta} \qquad (21)
+\end{gathered}
 $$
 
 The variance (added here). Increments are independent, so variances add, $$\operatorname{Var}\big(\int f\,dW\big) = \int f^2\,du$$:
@@ -599,21 +646,30 @@ So the stationary width of the spread is $$\sigma/\sqrt{2\theta}$$, the scale th
 Regress on (17), with $$y_t = S_t - S_{t-1}$$ and $$x_t = S_{t-1}$$:
 
 $$
-y_t = a + b\,x_t + \varepsilon_t,\qquad a = \theta\mu\,\Delta t,\qquad b = -\theta\,\Delta t,\qquad \varepsilon_t = \sigma\sqrt{\Delta t}\,W_{t-1}
+\begin{gathered}
+y_t = a + b\,x_t + \varepsilon_t,\quad a = \theta\mu\,\Delta t, \\
+b = -\theta\,\Delta t, \\
+\varepsilon_t = \sigma\sqrt{\Delta t}\,W_{t-1}
+\end{gathered}
 $$
 
 $$
-\hat\theta = -\frac{\hat b}{\Delta t},\qquad \hat\mu = -\frac{\hat a}{\hat b},\qquad \hat\sigma = \frac{\hat\sigma_\varepsilon}{\sqrt{\Delta t}},\qquad \hat t_{1/2} = \frac{\ln 2}{\hat\theta} \qquad (22)
+\begin{gathered}
+\hat\theta = -\frac{\hat b}{\Delta t},\quad \hat\mu = -\frac{\hat a}{\hat b}, \\
+\hat\sigma = \frac{\hat\sigma_\varepsilon}{\sqrt{\Delta t}}, \\
+\hat t_{1/2} = \frac{\ln 2}{\hat\theta} \qquad (22)
+\end{gathered}
 $$
 
 The exact version, from (19) over one bar ($$T - s = \Delta t$$):
 
 $$
-S_t = e^{-\theta\Delta t}S_{t-1} + \mu\big(1 - e^{-\theta\Delta t}\big) + \eta_t
-\quad\Rightarrow\quad
-1 + b = e^{-\theta\Delta t},\quad a = -\mu b
-\quad\Rightarrow\quad
-\theta = -\frac{\ln(1+b)}{\Delta t} = -\frac{b}{\Delta t} + O(b^2),\qquad \mu = -\frac{a}{b}\ \text{(exact)}
+\begin{gathered}
+S_t = e^{-\theta\Delta t}S_{t-1} + \mu\big(1 - e^{-\theta\Delta t}\big) + \eta_t \\
+\Rightarrow\ 1 + b = e^{-\theta\Delta t},\quad a = -\mu b \\
+\Rightarrow\ \theta = -\frac{\ln(1+b)}{\Delta t} = -\frac{b}{\Delta t} + O(b^2), \\
+\mu = -\frac{a}{b}\ \text{(exact)}
+\end{gathered}
 $$
 
 Counted in bars: $$\mathbb{E}[S_{t+k} - \mu] = (1+b)^k(S_t - \mu)$$, so $$k_{1/2} = -\ln 2/\ln(1+b) \approx \ln 2/\lvert b\rvert$$.
@@ -628,7 +684,10 @@ Counted in bars: $$\mathbb{E}[S_{t+k} - \mu] = (1+b)^k(S_t - \mu)$$, so $$k_{1/2
 Example: $$\Delta t = 1$$ min and $$\hat b = -5\times 10^{-4}$$.
 
 $$
-\hat\theta = 5\times10^{-4}\ \text{min}^{-1} = 0.03\ \text{h}^{-1},\qquad \hat t_{1/2} = \frac{0.693}{5\times10^{-4}} = 1386\ \text{min} \approx 23.1\ \text{h}
+\begin{gathered}
+\hat\theta = 5\times10^{-4}\ \text{min}^{-1} = 0.03\ \text{h}^{-1}, \\
+\hat t_{1/2} = \frac{0.693}{5\times10^{-4}} = 1386\ \text{min} \approx 23.1\ \text{h}
+\end{gathered}
 $$
 
 With $$\hat b = -(5 \pm 2)\times 10^{-4}$$, $$t_{1/2}$$ ranges over $$[16.5,\ 38.5]$$ h.
@@ -636,7 +695,10 @@ With $$\hat b = -(5 \pm 2)\times 10^{-4}$$, $$t_{1/2}$$ ranges over $$[16.5,\ 38
 $$\hat a$$ for an EG spread: from $$\sum_t \hat S_t = 0$$,
 
 $$
-\bar x \approx 0,\qquad \bar y = \frac{\hat S_n - \hat S_1}{n-1} \approx 0\quad\Rightarrow\quad \hat a = \bar y - \hat b\,\bar x \approx 0
+\begin{gathered}
+\bar x \approx 0,\quad \bar y = \frac{\hat S_n - \hat S_1}{n-1} \approx 0 \\
+\Rightarrow\ \hat a = \bar y - \hat b\,\bar x \approx 0
+\end{gathered}
 $$
 
 For an uncentred spread (for example $$\beta = 1$$ with no $$\hat\alpha$$), $$\hat a \neq 0$$ and $$\hat\mu = -\hat a/\hat b$$ locates the mean.
@@ -668,19 +730,19 @@ Paper §3–4.
 Fees and funding:
 
 $$
-f_{\text{maker}} = -0.025\%,\qquad f_{\text{taker}} = +0.075\%,\qquad \text{funding} = \pm 0.01\%\ \text{per 8 h (perpetuals)}
+\begin{gathered}
+f_{\text{maker}} = -0.025\%,\quad f_{\text{taker}} = +0.075\%, \\
+\text{funding} = \pm 0.01\%\ \text{per 8 h (perpetuals)}
+\end{gathered}
 $$
 
 A round trip of a pair is 4 fills (open and close each leg). With notional $$V$$ per leg and relative bid-ask spread $$s$$:
 
 $$
-C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big)
-\quad\Rightarrow\quad
-\frac{C_{\text{rt}}}{V} \approx
-\begin{cases}
--0.10\%, & \text{all maker (no spread crossed)} \\
-+0.30\% + 2s, & \text{all taker}
-\end{cases}
+\begin{gathered}
+C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big) \\
+\Rightarrow\ \frac{C_{\text{rt}}}{V} \approx \begin{cases} -0.10\%, & \text{all maker (no spread crossed)} \\ +0.30\% + 2s, & \text{all taker} \end{cases}
+\end{gathered}
 $$
 
 Maker versus taker: 0.40% of $$V$$ per round trip, before the bid-ask spread.
@@ -731,9 +793,10 @@ $$
 ### Z-score
 
 $$
-Z^{score}_t = \frac{S_t - \overline{S_t}}{\hat\sigma(S_t)},\qquad
-\overline{S_t} = \frac1N\sum_{i=t-N+1}^{t}S_i,\qquad
+\begin{gathered}
+Z^{score}_t = \frac{S_t - \overline{S_t}}{\hat\sigma(S_t)},\quad \overline{S_t} = \frac1N\sum_{i=t-N+1}^{t}S_i, \\
 \hat\sigma(S_t) = \sqrt{\frac{1}{N-1}\sum_{i=t-N+1}^{t}\big(S_i - \overline{S_t}\big)^2} \qquad (25)
+\end{gathered}
 $$
 
 The paper prints $$S_i$$ in the numerator of the z-score; $$S_t$$ is meant. The mean is rolling, so the "home" follows slow drift while $$\hat\beta$$ and $$\hat\alpha$$ stay frozen.
@@ -743,13 +806,19 @@ The paper prints $$S_i$$ in the numerator of the z-score; $$S_t$$ is meant. The 
 The EMA:
 
 $$
-\text{EMA}_t = \lambda S_t + (1 - \lambda)\,\text{EMA}_{t-1},\qquad \text{EMA}_1 = S_1,\qquad 0 < \lambda < 1 \qquad (26)
+\begin{gathered}
+\text{EMA}_t = \lambda S_t + (1 - \lambda)\,\text{EMA}_{t-1},\quad \text{EMA}_1 = S_1, \\
+0 < \lambda < 1 \qquad (26)
+\end{gathered}
 $$
 
 Unrolled:
 
 $$
-\text{EMA}_t = \lambda\sum_{k\ge0}(1-\lambda)^k S_{t-k},\qquad \sum_{k\ge0}\lambda(1-\lambda)^k = \frac{\lambda}{1-(1-\lambda)} = 1 \qquad (27)
+\begin{gathered}
+\text{EMA}_t = \lambda\sum_{k\ge0}(1-\lambda)^k S_{t-k}, \\
+\sum_{k\ge0}\lambda(1-\lambda)^k = \frac{\lambda}{1-(1-\lambda)} = 1 \qquad (27)
+\end{gathered}
 $$
 
 The weight beyond lag $$k$$, and the half-life of the weights:
@@ -759,23 +828,37 @@ $$
 $$
 
 $$
-(1-\lambda)^{t_{1/2}} = \frac12\quad\Rightarrow\quad t_{1/2} = \frac{\ln 0.5}{\ln(1-\lambda)}\ \ (29)\quad\approx\quad\frac{\ln 2}{\lambda}\ \ (30)
+\begin{gathered}
+(1-\lambda)^{t_{1/2}} = \frac12 \\
+\Rightarrow\ t_{1/2} = \frac{\ln 0.5}{\ln(1-\lambda)}\ \ (29) \\
+\approx\ \frac{\ln 2}{\lambda}\ \ (30)
+\end{gathered}
 $$
 
 Matching the OU half-life (21), $$\ln 2/\lambda = \ln 2/\hat\theta$$, so $$\lambda = \hat\theta$$ (per bar). The equivalent simple window:
 
 $$
-\lambda_{EMA} = \frac{2}{N_{SMA} + 1}\quad\Leftrightarrow\quad N_{SMA} = \frac{2}{\lambda_{EMA}} - 1 \qquad (31)
+\begin{gathered}
+\lambda_{EMA} = \frac{2}{N_{SMA} + 1} \\
+\Leftrightarrow\ N_{SMA} = \frac{2}{\lambda_{EMA}} - 1 \qquad (31)
+\end{gathered}
 $$
 
 The paper justifies (31) by giving both averages the same centre of mass, that is the same mean age of the weights. The derivation (added here), with $$r = 1 - \lambda$$ and $$\sum_{k\ge0} r^k = 1/(1-r)$$:
 
 $$
-\sum_{k\ge0}k\,r^k = r\,\frac{d}{dr}\frac{1}{1-r} = \frac{r}{(1-r)^2}\quad\Rightarrow\quad \text{EMA mean age} = \lambda\,\frac{r}{(1-r)^2} = \frac{1-\lambda}{\lambda}
+\begin{gathered}
+\sum_{k\ge0}k\,r^k = r\,\frac{d}{dr}\frac{1}{1-r} = \frac{r}{(1-r)^2} \\
+\Rightarrow\ \text{EMA mean age} = \lambda\,\frac{r}{(1-r)^2} = \frac{1-\lambda}{\lambda}
+\end{gathered}
 $$
 
 $$
-\text{SMA mean age} = \frac1N\sum_{k=0}^{N-1}k = \frac{N-1}{2}\qquad\Rightarrow\qquad \frac{N-1}{2} = \frac{1-\lambda}{\lambda}\quad\Leftrightarrow\quad N = \frac{2}{\lambda} - 1
+\begin{gathered}
+\text{SMA mean age} = \frac1N\sum_{k=0}^{N-1}k = \frac{N-1}{2} \\
+\Rightarrow\ \frac{N-1}{2} = \frac{1-\lambda}{\lambda} \\
+\Leftrightarrow\ N = \frac{2}{\lambda} - 1
+\end{gathered}
 $$
 
 The result:
@@ -840,7 +923,10 @@ Both coins rose between $$t = 4$$ and $$t = 5$$, yet the short spread made money
 Against the round-trip cost from "Market, data and costs" above:
 
 $$
-\hat\sigma(S) > C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big)\quad\Rightarrow\quad \frac{\hat\sigma(S)}{V} > 0.30\%\ \ \text{(taker, } s \to 0)
+\begin{gathered}
+\hat\sigma(S) > C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big) \\
+\Rightarrow\ \frac{\hat\sigma(S)}{V} > 0.30\%\ \ \text{(taker, } s \to 0)
+\end{gathered}
 $$
 
 ### When Z returns but the trade loses
@@ -848,11 +934,11 @@ $$
 Without assuming constant $$\overline{S}$$ and $$\hat\sigma$$:
 
 $$
-\text{PnL}_{\text{long}} = \big(\overline{S_{t_c}} - \overline{S_{t_o}}\big) + \big(Z_{t_c}\hat\sigma_{t_c} - Z_{t_o}\hat\sigma_{t_o}\big)
-\;\overset{\hat\sigma\ \text{const}}{=}\;
-\Delta\overline{S} + \hat\sigma
-\qquad\Rightarrow\qquad
-\text{PnL}_{\text{long}} < 0 \iff \Delta\overline{S} < -\hat\sigma
+\begin{gathered}
+\text{PnL}_{\text{long}} = \big(\overline{S_{t_c}} - \overline{S_{t_o}}\big) + \big(Z_{t_c}\hat\sigma_{t_c} - Z_{t_o}\hat\sigma_{t_o}\big) \\
+\overset{\hat\sigma\ \text{const}}{=}\; \Delta\overline{S} + \hat\sigma \\
+\Rightarrow\ \text{PnL}_{\text{long}} < 0 \iff \Delta\overline{S} < -\hat\sigma
+\end{gathered}
 $$
 
 Example: entry at $$S = -10$$ ($$\overline{S} = 0$$, $$\hat\sigma = 5$$, $$Z = -2$$); exit at $$S = -25$$ ($$\overline{S} = -20$$, $$\hat\sigma = 5$$, $$Z = -1$$). Then $$\text{PnL} = -20 + 5 = -15$$.
@@ -896,16 +982,20 @@ Scenario 3, a selection from the 28 pairs:
 The ratios are internally consistent (reported values in parentheses):
 
 $$
-\frac{12\times 17.3\%}{30.0\%} = 6.92\ (6.96),\qquad
-\frac{12\times 13.9\%}{25.8\%} = 6.47\ (6.57),\qquad
-\frac{10.17}{34.72} = 0.29,\qquad
-\frac{362.18}{17.77} = 20.38
+\begin{gathered}
+\frac{12\times 17.3\%}{30.0\%} = 6.92\ (6.96), \\
+\frac{12\times 13.9\%}{25.8\%} = 6.47\ (6.57), \\
+\frac{10.17}{34.72} = 0.29,\quad \frac{362.18}{17.77} = 20.38
+\end{gathered}
 $$
 
 Sampling error of the Sharpe ratio (Lo, 2002), with $$T$$ in years and a small per-period Sharpe ratio $$SR_p$$:
 
 $$
-SE(SR) \approx \sqrt{\frac{1 + SR_p^2/2}{T}} \approx \frac{1}{\sqrt T} = \frac{1}{\sqrt{0.75}} \approx 1.2\quad\Rightarrow\quad SR \approx 7.0 \pm 1.2
+\begin{gathered}
+SE(SR) \approx \sqrt{\frac{1 + SR_p^2/2}{T}} \approx \frac{1}{\sqrt T} = \frac{1}{\sqrt{0.75}} \approx 1.2 \\
+\Rightarrow\ SR \approx 7.0 \pm 1.2
+\end{gathered}
 $$
 
 So within the sample the result is about 6 standard errors from zero. The doubts are about whether it can be repeated.
@@ -928,7 +1018,10 @@ Figure 5 plots Scenario 1's realised PnL without rebates and the rebates as sepa
 So the reported mean monthly returns include the rebates. The nine monthly bars of Figure 6 average about 10.5% (ADF) and 9.4% (KSS) by my reading, closer to the spread PnL alone. The rebate line is almost straight: it adds return but little volatility. At the same $$\sigma_{\text{ann}}$$, without rebates:
 
 $$
-SR_{\text{ADF}} \approx \frac{12\times(1.00/9)}{30.0\%} \approx 4.4,\qquad SR_{\text{KSS}} \approx \frac{12\times(0.92/9)}{25.8\%} \approx 4.8
+\begin{gathered}
+SR_{\text{ADF}} \approx \frac{12\times(1.00/9)}{30.0\%} \approx 4.4, \\
+SR_{\text{KSS}} \approx \frac{12\times(0.92/9)}{25.8\%} \approx 4.8
+\end{gathered}
 $$
 
 Implied volume and break-even fee. A rebate of 0.025% per maker fill implies the maker notional $$N_{\text{maker}}$$; the inequality holds because the few market orders paid fees that reduce the net rebate:
@@ -940,8 +1033,10 @@ $$
 Paying the taker fee on that notional instead, with $$f^*$$ the break-even fee per fill:
 
 $$
-\text{PnL}_{\text{taker}} \le \text{PnL}_{\text{spread}} - 0.075\%\,N_{\text{maker}},\qquad
+\begin{gathered}
+\text{PnL}_{\text{taker}} \le \text{PnL}_{\text{spread}} - 0.075\%\,N_{\text{maker}}, \\
 f^* \le \frac{\text{PnL}_{\text{spread}}}{N_{\text{maker}}}
+\end{gathered}
 $$
 
 | (XBT) | $$\text{PnL}_{\text{spread}}$$ | Rebates | $$N_{\text{maker}}$$ | Taker fees | $$\text{PnL}_{\text{taker}}$$ | $$f^*$$ |
