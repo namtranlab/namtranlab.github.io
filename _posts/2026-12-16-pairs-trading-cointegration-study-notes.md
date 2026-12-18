@@ -52,6 +52,7 @@ toc:
 | $$\delta = \gamma_1\theta$$ | KSS coefficient |
 | $$\Pi_0,\ \Pi_i,\ \Pi,\ \Gamma_i,\ r$$ | VAR/VECM matrices, cointegration rank |
 | $$\mathbf{a}$$ | Adjustment speeds, $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$ |
+| $$\hat\nu_i$$ | Johansen eigenvalues: how strongly each candidate spread predicts the next price moves, from 0 to 1 |
 | $$\theta,\ \mu,\ \sigma,\ W_t$$ | OU speed, mean, volatility, Wiener process |
 | $$t_{1/2},\ \Delta t$$ | Half-life, time step |
 | $$a,\ b$$ | Intercept and slope of the calibration regression |
@@ -480,19 +481,19 @@ In the paper, Scenario 1 is run twice at the 1% level, once with ADF and once wi
 
 **Idea:** for a basket, test all prices together instead of fitting one regression. The test says how many stationary spreads exist and gives their weights.
 
-Price vector $$\mathbf{P}_t = (P^1_t,\dots,P^n_t)^\top$$ (the paper writes $$S_t$$). VAR($$p$$):
+Price vector $$\mathbf{P}_t = (P^1_t,\dots,P^n_t)^\top$$. Each coin's next move depends on where all prices were, a VAR($$p$$) model:
 
 $$
 \mathbf{P}_t = \Pi_0 + \Pi_1\mathbf{P}_{t-1} + \cdots + \Pi_p\mathbf{P}_{t-p} + \boldsymbol{\varepsilon}_t \qquad (13)
 $$
 
-For $$p = 2$$, subtract $$\mathbf{P}_{t-1}$$, then add and subtract $$\Pi_2\mathbf{P}_{t-1}$$:
+This is the same rewrite as for ADF. For $$p = 2$$, subtract $$\mathbf{P}_{t-1}$$, then add and subtract $$\Pi_2\mathbf{P}_{t-1}$$:
 
 $$
 \Delta\mathbf{P}_t = \Pi_0 + (\Pi_1 + \Pi_2 - I)\,\mathbf{P}_{t-1} - \Pi_2\,\Delta\mathbf{P}_{t-1} + \boldsymbol{\varepsilon}_t
 $$
 
-In general (VECM):
+In general (VECM, vector error correction model). Like $$\sum_i\phi_i - 1$$ in ADF, the matrix $$\Pi$$ holds the whole pull on the levels:
 
 $$
 \begin{gathered}
@@ -500,6 +501,8 @@ $$
 \Pi = \sum_{i=1}^{p}\Pi_i - I,\quad \Gamma_i = \Pi_{i+1} + \cdots + \Pi_p \qquad (14)
 \end{gathered}
 $$
+
+Write $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$. $$\mathbf{w}$$ builds the spreads, $$\mathbf{w}^\top\mathbf{P}_t$$. $$\mathbf{a}$$ says how strongly each coin reacts to them. The rank $$r$$ counts the independent spreads:
 
 | $$r = \operatorname{rank}(\Pi)$$ | $$\Pi$$ | Meaning |
 |---|---|---|
@@ -516,11 +519,9 @@ $$
 \end{gathered}
 $$
 
-The spread reverts if and only if $$a_1 - \beta a_2 < 0$$. Example: $$S_{t-1} = 10$$, $$a_1 = -0.05$$, $$a_2 = +0.02$$, $$\beta = 1$$ give $$\mathbb{E}[\Delta P^1_t] = -0.5$$, $$\mathbb{E}[\Delta P^2_t] = +0.2$$, so $$\mathbb{E}[\Delta S_t] = -0.7$$.
+The spread reverts if and only if $$a_1 - \beta a_2 < 0$$. Example: $$S_{t-1} = 10$$, $$a_1 = -0.05$$, $$a_2 = +0.02$$, $$\beta = 1$$ give $$\mathbb{E}[\Delta P^1_t] = -0.5$$, $$\mathbb{E}[\Delta P^2_t] = +0.2$$, so $$\mathbb{E}[\Delta S_t] = -0.7$$. The spread closes from both sides.
 
-The data: inputs are $$\mathbf{P}_{t-1}$$ and outputs are $$\Delta\mathbf{P}_t$$. For example, $$P^1 = (23, 26, 25, 30, 29, 31)$$ gives the pairs $$(P^1_{t-1}, \Delta P^1_t) = (23, 3), (26, -1), (25, 5), (30, -1), (29, 2)$$; one observation is lost per lag.
-
-Estimation: $$\Pi = \mathbf{a}\mathbf{w}^\top$$ is a product, so there is no separate regression for $$\beta$$. Reduced-rank regression gives eigenvalues $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$, and the eigenvectors give $$\mathbf{w}$$. The trace test:
+**How $$r$$ is found.** Johansen computes $$n$$ numbers $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$, one per candidate spread, with the eigenvectors as the candidate weights $$\mathbf{w}$$. Each $$\hat\nu_i$$ works like a squared correlation: it measures how strongly that candidate spread predicts the next price moves. Near 0 means no pull. Large means a real pull. The trace test asks whether the remaining $$\hat\nu$$ are just noise:
 
 $$
 \begin{gathered}
@@ -529,15 +530,23 @@ H_0:\ \operatorname{rank}(\Pi) \le r,\quad r = 0, 1, \dots
 \end{gathered}
 $$
 
-Its critical values come from a null simulation that includes the estimation of $$\mathbf{w}$$.
+Try $$n = 3$$ coins, $$T = 500$$ steps and $$\hat\nu = (0.20,\ 0.01,\ 0.002)$$. The 5% lines (with a constant) are about 29.8 for $$r = 0$$ and 15.5 for $$r \le 1$$:
 
-In the paper (Scenario 2): (23) with $$\mathbf{w}$$ from the eigenvector, normalised so that $$\min_i\lvert w_i\rvert = 1$$ and rounded; $$p < 10\%$$; unit value below about 3 XBT; smallest $$t_{1/2}$$. Week 1:
+- Test $$r = 0$$: all three terms, $$LR = -500\,[\ln 0.80 + \ln 0.99 + \ln 0.998] \approx 118$$. Far above 29.8, so reject "no spread".
+- Test $$r \le 1$$: only the two small terms, $$LR = -500\,[\ln 0.99 + \ln 0.998] \approx 6$$. Below 15.5, so stop.
+- Result: $$r = 1$$. One spread, with the weights of the eigenvector of $$\hat\nu_1$$.
+
+The lines come from a null simulation that also fits $$\mathbf{w}$$, as in Engle-Granger.
+
+**In the paper (Scenario 2).** The basket spread is (23), with $$\mathbf{w}$$ from the eigenvector. The weights are scaled so that the smallest $$\lvert w_i\rvert$$ is 1, then rounded. A basket is kept if $$p < 10\%$$ and its unit value is below about 3 XBT. Among those, the one with the smallest $$t_{1/2}$$ is traded. Week 1:
 
 | | USD | ETHp | ETH | EOS | LTC | XRP | BCH | TRX | ADA |
 |---|---|---|---|---|---|---|---|---|---|
 | $$w_i$$ | −801 | −1668 | 3 | −54 | 35 | −5 | 1 | 8392 | 957 |
 
-With $$n$$ free weights, a combination that is stationary by chance is easier to find.
+The weights look wild, but they count contracts, not money. Prices are in XBT, and they differ by orders of magnitude: TRX traded at a few millionths of an XBT, BCH at a few hundredths. So 8392 TRX and 1 BCH are positions of similar value. What matters is weight × price.
+
+**A caution.** With $$n$$ fitted weights, chance alone more easily produces a spread that looks stationary. This is the Engle-Granger lesson again: with 3 coins instead of 2, the EG 5% line moves from −3.34 to −3.74. Johansen's lines already allow for fitting $$\mathbf{w}$$. They do not allow for the search on top: the paper tries many baskets every week and keeps the best one.
 
 ## Mean reversion and half-life {#mean-reversion-and-half-life}
 
