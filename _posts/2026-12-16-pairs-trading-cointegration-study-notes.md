@@ -359,9 +359,14 @@ In-sample versus out-of-sample: $$\hat\beta, \hat\alpha$$ minimise $$\sum_t \hat
 
 ### Nonlinear adjustment: TAR, ESTAR, KSS
 
-**Idea:** with trading costs, small gaps are not worth trading but large gaps are, so the pull may be weak near 0 and strong far away. The KSS test looks for this kind of pull.
+**Idea:** with trading costs, small gaps are not worth trading but large gaps are, so the pull may be weak near 0 and strong far away. TAR and ESTAR are *models* of such a pull; KSS is the *test* for it. In physics terms, the linear pull $$\gamma_1 S$$ of (3) is a harmonic well ($$V \propto S^2$$); the ESTAR pull near 0, $$\propto S^3$$, is a quartic well ($$V \propto S^4$$): flat at the bottom, steep at the walls.
 
-TAR, with two regimes on a transition variable $$z_{t-d}$$ and threshold $$c$$:
+<figure>
+  <img src="/assets/img/pairs-trading/estar-pull.png" alt="Two panels against the gap S from minus 30 to 30, with the band from minus 10 to 10 shaded. Top: the switch G. The linear model is 1 everywhere; SETAR is 0 inside the band and 1 outside; ESTAR rises smoothly from 0 at the centre to 1 far away. Bottom: the expected next move. The linear pull is a straight line through 0; SETAR is flat at 0 inside the band and follows the line outside; ESTAR is nearly flat near 0, like a cubic, and joins the line far away.">
+  <figcaption>The three models, with γ₁ = −0.1, band c = 10 and θ = 0.01. (a) The switch G: how much of the pull is on at each gap. (b) The pull itself, γ₁GS. All three agree for large gaps; they differ near the level, where linear pulls a little, SETAR not at all, and ESTAR almost not at all.</figcaption>
+</figure>
+
+TAR (threshold autoregression) has two regimes. A transition variable $$z_{t-d}$$ (the quantity that decides the regime, read $$d$$ steps back) is compared with a threshold $$c$$:
 
 $$
 S_t =
@@ -372,13 +377,11 @@ S_t =
 \qquad (8)
 $$
 
-SETAR (self-exciting, $$z_{t-d} = S_{t-1}$$) with $$p = 1$$ and a random walk inside a band:
+SETAR (self-exciting: the spread itself picks the regime, $$z_{t-d} = S_{t-1}$$) with $$p = 1$$, a random walk inside the band and a pull outside it:
 
 $$
 \Delta S_t = \gamma_1\,\mathbf{1}\{\lvert S_{t-1}\rvert > c\}\,S_{t-1} + \varepsilon_t
 $$
-
-The paper writes the inner regime as $$z_{t-d} = c$$.
 
 STAR replaces the jump of the indicator by a smooth $$G \in [0, 1]$$:
 
@@ -398,11 +401,7 @@ $$
 \Delta S_t = \gamma_1\big(1 - e^{-\theta S_{t-1}^2}\big)\,S_{t-1} + \varepsilon_t \qquad (11)
 $$
 
-| $$S_{t-1}$$ | 1 | 3 | 5 | 10 | 20 |
-|---|---|---|---|---|---|
-| $$G$$ for $$\theta = 0.01$$ | 0.01 | 0.09 | 0.22 | 0.63 | 0.98 |
-
-The local pull:
+The local pull (figure, panel b):
 
 $$
 \mathbb{E}[\Delta S_t \mid S_{t-1}] = \gamma_1 G(S_{t-1})\,S_{t-1} \approx
@@ -412,7 +411,7 @@ $$
 \end{cases}
 $$
 
-The testing problem: $$H_0$$ is $$\theta = 0$$, which makes $$G \equiv 0$$, so $$\gamma_1$$ is not identified under $$H_0$$. KSS expand around $$\theta = 0$$:
+The testing problem: the boring case $$H_0$$ is $$\theta = 0$$. Then $$G \equiv 0$$ and $$\gamma_1$$ drops out of the model: there is nothing to estimate, and the usual t-test on $$\gamma_1$$ breaks down. KSS (Kapetanios, Shin and Snell) expand around $$\theta = 0$$, which folds the two parameters into one:
 
 $$
 e^{-\theta S_{t-1}^2} = 1 - \theta S_{t-1}^2 + O(\theta^2)\quad\Rightarrow\quad G(S_{t-1};\theta) \approx \theta S_{t-1}^2 \qquad (12)
@@ -421,6 +420,8 @@ $$
 $$
 \Delta S_t = \gamma_1\theta\,S_{t-1}^2\,S_{t-1} + \varepsilon^*_t = \delta\,S_{t-1}^3 + \varepsilon^*_t,\qquad \delta = \gamma_1\theta \qquad (13)
 $$
+
+Here $$\varepsilon^*_t$$ is the kick plus the dropped Taylor terms. Now there is one coefficient, $$\delta$$, and the test is DF-style:
 
 $$
 H_0:\ \delta = 0\qquad\text{vs}\qquad H_1:\ \delta < 0
@@ -432,15 +433,16 @@ $$
 \hat\delta = \frac{\sum_t S_{t-1}^3\,\Delta S_t}{\sum_t S_{t-1}^6},\qquad \tau = \frac{\hat\delta}{SE(\hat\delta)}
 $$
 
-Example (arithmetic only) with $$S = (4, 1, 3, 0, 2, -1)$$: $$\sum_t x_t y_t = -295$$ and $$\sum_t x_t^2 = 4890$$.
+Each point enters the fit with weight $$x_t^2 = S_{t-1}^6$$, which grows fast with distance, so KSS listens mostly to the large gaps.
 
-$$
-\hat\delta = -0.0603,\qquad \hat\sigma_\varepsilon = 2.07,\qquad SE = \frac{2.07}{\sqrt{4890}} = 0.0297,\qquad \tau = -2.03
-$$
+The test is the same four steps; step 1 simulates random walks and runs them through the $$S_{t-1}^3$$ regression. And the Engle-Granger lesson applies again: the null must copy the procedure actually run. With the spread given, the lines are close to the KSS (2003) table. The paper applies KSS to the fitted spread $$\hat S_t$$, which needs the stricter lines of the second row:
 
-KSS weighs the point at distance 4 by $$x_t^2 = 4096$$ and the point at distance 1 by 1.
+| Null procedure ($$n = 500$$, $$M = 10^4$$) | Median $$\tau$$ | $$\tau_{10\%}$$ | $$\tau_{5\%}$$ | $$\tau_{1\%}$$ |
+|---|---|---|---|---|
+| KSS: one random walk used as $$S_t$$ | −0.98 | −1.92 | −2.19 | −2.79 |
+| KSS: two independent walks, fit (1), test $$\hat S_t$$ | −2.07 | −3.01 | −3.30 | −3.86 |
 
-Critical values, simulated with the spread given: $$\tau_{10\%}, \tau_{5\%}, \tau_{1\%} = -1.92, -2.19, -2.74$$, close to the KSS (2003) table.
+Judged by the given-spread line at 1%, about 18% of unrelated pairs pass. The paper does not state which lines it used.
 
 Power, simulated ($$n = 500$$, $$\alpha = 5\%$$):
 
@@ -449,7 +451,9 @@ Power, simulated ($$n = 500$$, $$\alpha = 5\%$$):
 | Linear, $$\phi_1 = 0.97$$ | 97% | 76% |
 | ESTAR (11), $$\gamma_1 = -1$$, $$\theta = 0.0003$$ | 68% | 86% |
 
-In the paper, Scenario 1 is run twice, with ADF and with KSS at 1%: Sharpe 6.96 against 6.57.
+Each test wins on its own kind of pull: ADF on the linear pull, KSS on the ESTAR pull. Neither is better overall.
+
+In the paper, Scenario 1 is run twice, with ADF and with KSS at 1%: Sharpe 6.96 against 6.57, close, as the power table suggests.
 
 ### Johansen: all prices at once
 
