@@ -335,6 +335,8 @@ This is the four steps again; only step 1 changes: simulate two independent rand
 - **DF simulation:** the series $$S_t$$ is generated directly as a random walk. It is truly a random walk, and the test sees it as it is.
 - **Engle-Granger simulation:** $$P^1$$ and $$P^2$$ are random walks with no link, so no hedge ratio could make a truly stationary spread from them. The fit only finds the $$\hat\beta$$ that makes this particular sample look tidiest. So $$\hat S_t$$ only looks stationary: the look is an artifact of fitting to the same data that is tested.
 
+Each row of the next table is a **null procedure**: the steps simulated under the boring case $$H_0$$ (no pull, or no link), repeated $$M = 10^4$$ times on series of $$n = 500$$ steps. The columns describe the resulting pile of $$\tau$$: its median and its cut lines.
+
 | Null procedure ($$n = 500$$, $$M = 10^4$$) | Median $$\tau$$ | $$\tau_{10\%}$$ | $$\tau_{5\%}$$ | $$\tau_{1\%}$$ |
 |---|---|---|---|---|
 | DF: one random walk used as $$S_t$$ | −0.51 | −1.63 | −1.95 | −2.58 |
