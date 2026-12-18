@@ -48,7 +48,7 @@ toc:
 | $$\tau$$ | DF t-statistic, $$\hat\gamma_1/SE(\hat\gamma_1)$$ |
 | $$\alpha$$ | Significance level (same letter as the intercept; the context tells them apart) |
 | $$\tau_\alpha$$ | Critical value of $$\tau$$ at level $$\alpha$$ |
-| $$G(\,\cdot\,;\theta,c)$$ | ESTAR transition function, with speed $$\theta$$ and location $$c$$ (not the OU speed or the spread constant) |
+| $$G(\,\cdot\,;\theta,c)$$ | Switch of the nonlinear models: the fraction of the linear pull that is on, from 0 (off) to 1 (fully on). For ESTAR, $$\theta$$ is its speed and $$c$$ its centre (not the OU speed or the spread constant) |
 | $$\delta = \gamma_1\theta$$ | KSS coefficient |
 | $$\Pi_0,\ \Pi_i,\ \Pi,\ \Gamma_i,\ r$$ | VAR/VECM matrices, cointegration rank |
 | $$\mathbf{a}$$ | Adjustment speeds, $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$ |
@@ -104,10 +104,10 @@ Four ingredients, each one part of the paper:
 
 | Need | Tool in the paper | Equations |
 |---|---|---|
-| Weights $$w_i$$ | OLS for a pair; Johansen eigenvector for a basket | (1), (14)–(15), (24) |
-| $$S_t$$ mean-reverting | ADF or KSS for a pair; Johansen rank for a basket | (2)–(15) |
-| Speed of reversion | OU model, $$t_{1/2} = \ln 2/\theta$$ | (16)–(22) |
-| When to trade | $$Z^{score}_t$$ over a window $$N = 2/\hat\theta - 1$$; thresholds $$\pm 2$$, $$\pm 1$$ | (25)–(31) |
+| Weights $$w_i$$ | OLS for a pair; Johansen eigenvector for a basket | (1), (13)–(14), (23) |
+| $$S_t$$ mean-reverting | ADF or KSS for a pair; Johansen rank for a basket | (2)–(14) |
+| Speed of reversion | OU model, $$t_{1/2} = \ln 2/\theta$$ | (15)–(21) |
+| When to trade | $$Z^{score}_t$$ over a window $$N = 2/\hat\theta - 1$$; thresholds $$\pm 2$$, $$\pm 1$$ | (24)–(30) |
 
 ## Unit roots and cointegration {#unit-roots-and-cointegration}
 
@@ -376,56 +376,36 @@ In the paper: raw prices; ADF on $$\hat S_t$$ without constant or trend; 1% leve
 
 In-sample versus out-of-sample: $$\hat\beta, \hat\alpha$$ minimise $$\sum_t \hat S_t^2$$ in the formation window only. In the trading week nothing forces $$\hat S_t$$ toward 0.
 
-### Nonlinear adjustment: TAR, ESTAR, KSS
+### Nonlinear pull: ESTAR and the KSS test
 
-**Idea:** trading costs make small gaps not worth trading. Only large gaps are. So the pull may be weak near 0 and strong far away. TAR and ESTAR are *models* of this kind of pull. KSS is the *test* for it.
+**Idea:** trading costs make small gaps not worth trading. Only large gaps are. So the pull may be weak near 0 and strong far away. ESTAR is a model of such a pull, and KSS is the test for it.
 
-In physics terms, the linear pull $$\gamma_1 S$$ of (3) is a harmonic well, $$V \propto S^2$$. The ESTAR pull near 0 grows like $$S^3$$, which is a quartic well, $$V \propto S^4$$. A quartic well is flat at the bottom and steep at the walls.
+Write the pull as the linear pull of (3) times a **switch** $$G$$. The switch is a number between 0 (pull off) and 1 (pull fully on) that depends on the gap:
+
+$$
+\Delta S_t = \gamma_1\,G(S_{t-1})\,S_{t-1} + \varepsilon_t \qquad (8)
+$$
+
+DF is the case $$G = 1$$: the pull is always fully on. The simplest nonlinear switch is a **band**: off inside $$\lvert S\rvert \le c$$, on outside. Inside the band the spread is a random walk. Outside, it feels the linear pull. (In the literature this is a threshold model, TAR.)
+
+**ESTAR** (exponential smooth transition) is the smooth version of the band. Its switch turns on gradually, at a speed set by $$\theta > 0$$, around a centre $$c$$:
+
+$$
+G(S_{t-1};\theta,c) = 1 - e^{-\theta(S_{t-1}-c)^2} \qquad (9)
+$$
 
 <figure>
-  <img src="/assets/img/pairs-trading/estar-pull.png" alt="Two panels against the gap S from minus 30 to 30, with the band from minus 10 to 10 shaded. Top: the switch G. The linear model is 1 everywhere. SETAR is 0 inside the band and 1 outside. ESTAR rises smoothly from 0 at the centre to 1 far away. Bottom: the expected next move. The linear pull is a straight line through 0. SETAR is flat at 0 inside the band and follows the line outside. ESTAR is nearly flat near 0, like a cubic, and joins the line far away.">
-  <figcaption>The three models, with γ₁ = −0.1, band c = 10 and θ = 0.01. (a) The switch G: how much of the pull is on at each gap. (b) The pull itself, γ₁GS. For large gaps the three models agree. Near the level they differ: the linear model pulls a little, SETAR does not pull at all, and ESTAR pulls almost nothing.</figcaption>
+  <img src="/assets/img/pairs-trading/estar-pull.png" alt="Two panels against the gap S from minus 30 to 30, with the band from minus 10 to 10 shaded. Top: the switch G. Linear (DF) is 1 everywhere. The band switch is 0 inside the band and 1 outside. ESTAR rises smoothly from 0 at the centre to 1 far away. Bottom: the pull, the expected next move. The linear pull is a straight line through 0. The band model is flat at 0 inside the band and follows the line outside. ESTAR is nearly flat near 0, like a cubic, and joins the line far away.">
+  <figcaption>The three switches, with γ₁ = −0.1, band c = 10 and θ = 0.01. (a) The switch G. (b) The pull γ₁GS, which is panel (a) times the straight blue line. For large gaps all three agree. Near the level they differ: DF pulls a little, the band model does not pull at all, and ESTAR pulls almost nothing.</figcaption>
 </figure>
-
-TAR (threshold autoregression) has two regimes, each with its own AR coefficients. Which regime applies depends on a transition variable $$z_{t-d}$$, read $$d$$ steps back. When it is below a threshold $$c$$, the first regime applies. Above $$c$$, the second one does:
-
-$$
-S_t =
-\begin{cases}
-\phi_{11}S_{t-1} + \cdots + \phi_{1p}S_{t-p} + \varepsilon_t, & z_{t-d} \le c \\
-\phi_{21}S_{t-1} + \cdots + \phi_{2p}S_{t-p} + \varepsilon_t, & z_{t-d} > c
-\end{cases}
-\qquad (8)
-$$
-
-In SETAR (self-exciting TAR), the spread itself picks the regime: $$z_{t-d} = S_{t-1}$$. The simplest case has $$p = 1$$, a random walk inside the band $$\lvert S_{t-1}\rvert \le c$$ and a pull outside it:
-
-$$
-\Delta S_t = \gamma_1\,\mathbf{1}\{\lvert S_{t-1}\rvert > c\}\,S_{t-1} + \varepsilon_t
-$$
-
-In SETAR the pull switches on with a jump at $$\lvert S\rvert = c$$. STAR (smooth TAR) replaces the jump with a smooth switch $$G$$ between 0 and 1:
-
-$$
-\Delta S_t = \gamma_1\,G(S_{t-1};\theta,c)\,S_{t-1} + \varepsilon_t \qquad (9)
-$$
-
-ESTAR uses an exponential transition:
-
-$$
-\begin{gathered}
-G(S_{t-1};\theta,c) = 1 - e^{-\theta(S_{t-1}-c)^2}, \\
-\theta > 0 \qquad (10)
-\end{gathered}
-$$
 
 With $$c = 0$$:
 
 $$
-\Delta S_t = \gamma_1\big(1 - e^{-\theta S_{t-1}^2}\big)\,S_{t-1} + \varepsilon_t \qquad (11)
+\Delta S_t = \gamma_1\big(1 - e^{-\theta S_{t-1}^2}\big)\,S_{t-1} + \varepsilon_t \qquad (10)
 $$
 
-The expected next move is the pull. Near 0 it grows like $$S^3$$, and far away it is the linear pull (figure, panel b):
+The pull of ESTAR grows like $$S^3$$ near 0 and becomes the linear pull far away (green line in panel b):
 
 $$
 \mathbb{E}[\Delta S_t \mid S_{t-1}] = \gamma_1 G(S_{t-1})\,S_{t-1} \approx
@@ -435,19 +415,21 @@ $$
 \end{cases}
 $$
 
+In physics terms, the pull is a force. The linear pull $$\gamma_1 S$$ of (3) is a spring force, so its potential is a parabola, $$V \propto S^2$$. The ESTAR pull near 0 is $$\gamma_1\theta S^3$$, so its potential is $$V \propto S^4$$: a bowl with a much flatter bottom. Panel (b) plots the force, not the potential.
+
 **The testing problem.** The boring case $$H_0$$ is $$\theta = 0$$. Then $$G \equiv 0$$, and $$\gamma_1$$ drops out of the model. There is nothing left to estimate, so the usual t-test on $$\gamma_1$$ cannot be used. KSS (Kapetanios, Shin and Snell) solve this with a Taylor expansion around $$\theta = 0$$. It folds the two parameters into one:
 
 $$
 \begin{gathered}
 e^{-\theta S_{t-1}^2} = 1 - \theta S_{t-1}^2 + O(\theta^2) \\
-\Rightarrow\ G(S_{t-1};\theta) \approx \theta S_{t-1}^2 \qquad (12)
+\Rightarrow\ G(S_{t-1};\theta) \approx \theta S_{t-1}^2 \qquad (11)
 \end{gathered}
 $$
 
 $$
 \begin{gathered}
 \Delta S_t = \gamma_1\theta\,S_{t-1}^2\,S_{t-1} + \varepsilon^*_t = \delta\,S_{t-1}^3 + \varepsilon^*_t, \\
-\delta = \gamma_1\theta \qquad (13)
+\delta = \gamma_1\theta \qquad (12)
 \end{gathered}
 $$
 
@@ -484,7 +466,7 @@ Power, simulated ($$n = 500$$, $$\alpha = 5\%$$):
 | True model | ADF | KSS |
 |---|---|---|
 | Linear, $$\phi_1 = 0.97$$ | 97% | 76% |
-| ESTAR (11), $$\gamma_1 = -1$$, $$\theta = 0.0003$$ | 68% | 86% |
+| ESTAR (10), $$\gamma_1 = -1$$, $$\theta = 0.0003$$ | 68% | 86% |
 
 Each test wins on its own kind of pull. ADF catches the linear pull more often, and KSS catches the ESTAR pull more often. Neither test is better overall.
 
@@ -497,7 +479,7 @@ In the paper, Scenario 1 is run twice at the 1% level, once with ADF and once wi
 Price vector $$\mathbf{P}_t = (P^1_t,\dots,P^n_t)^\top$$ (the paper writes $$S_t$$). VAR($$p$$):
 
 $$
-\mathbf{P}_t = \Pi_0 + \Pi_1\mathbf{P}_{t-1} + \cdots + \Pi_p\mathbf{P}_{t-p} + \boldsymbol{\varepsilon}_t \qquad (14)
+\mathbf{P}_t = \Pi_0 + \Pi_1\mathbf{P}_{t-1} + \cdots + \Pi_p\mathbf{P}_{t-p} + \boldsymbol{\varepsilon}_t \qquad (13)
 $$
 
 For $$p = 2$$, subtract $$\mathbf{P}_{t-1}$$, then add and subtract $$\Pi_2\mathbf{P}_{t-1}$$:
@@ -511,7 +493,7 @@ In general (VECM):
 $$
 \begin{gathered}
 \Delta\mathbf{P}_t = \Pi_0 + \Pi\,\mathbf{P}_{t-1} - \sum_{i=1}^{p-1}\Gamma_i\,\Delta\mathbf{P}_{t-i} + \boldsymbol{\varepsilon}_t, \\
-\Pi = \sum_{i=1}^{p}\Pi_i - I,\quad \Gamma_i = \Pi_{i+1} + \cdots + \Pi_p \qquad (15)
+\Pi = \sum_{i=1}^{p}\Pi_i - I,\quad \Gamma_i = \Pi_{i+1} + \cdots + \Pi_p \qquad (14)
 \end{gathered}
 $$
 
@@ -545,7 +527,7 @@ $$
 
 Its critical values come from a null simulation that includes the estimation of $$\mathbf{w}$$.
 
-In the paper (Scenario 2): (24) with $$\mathbf{w}$$ from the eigenvector, normalised so that $$\min_i\lvert w_i\rvert = 1$$ and rounded; $$p < 10\%$$; unit value below about 3 XBT; smallest $$t_{1/2}$$. Week 1:
+In the paper (Scenario 2): (23) with $$\mathbf{w}$$ from the eigenvector, normalised so that $$\min_i\lvert w_i\rvert = 1$$ and rounded; $$p < 10\%$$; unit value below about 3 XBT; smallest $$t_{1/2}$$. Week 1:
 
 | | USD | ETHp | ETH | EOS | LTC | XRP | BCH | TRX | ADA |
 |---|---|---|---|---|---|---|---|---|---|
@@ -571,7 +553,7 @@ $$
 In continuous time:
 
 $$
-dS_t = \theta(\mu - S_t)\,dt + \sigma\,dW_t,\qquad \theta > 0 \qquad (16)
+dS_t = \theta(\mu - S_t)\,dt + \sigma\,dW_t,\qquad \theta > 0 \qquad (15)
 $$
 
 $$W_t$$ is a Wiener process: $$W_0 = 0$$, independent increments, $$W_t - W_s \sim \mathcal N(0, t-s)$$.
@@ -588,12 +570,12 @@ T, & q = \tfrac12 \\
 \end{cases}
 $$
 
-Only $$q = 1/2$$ gives a finite, non-zero randomness. Then $$\Delta W/\Delta t \sim \Delta t^{-1/2} \to \infty$$, so $$dW_t/dt$$ does not exist, and (16) is shorthand for the bar rule:
+Only $$q = 1/2$$ gives a finite, non-zero randomness. Then $$\Delta W/\Delta t \sim \Delta t^{-1/2} \to \infty$$, so $$dW_t/dt$$ does not exist, and (15) is shorthand for the bar rule:
 
 $$
 \begin{gathered}
 S_t - S_{t-1} = \theta(\mu - S_{t-1})\,\Delta t + \sigma\sqrt{\Delta t}\,W_{t-1}, \\
-W_{t-1} \sim \mathcal N(0,1) \qquad (17)
+W_{t-1} \sim \mathcal N(0,1) \qquad (16)
 \end{gathered}
 $$
 
@@ -608,11 +590,11 @@ $$
 Integrate from $$s$$ to $$T$$:
 
 $$
-e^{\theta T}S_T - e^{\theta s}S_s = \mu\big(e^{\theta T} - e^{\theta s}\big) + \sigma\int_s^T e^{\theta u}\,dW_u \qquad (18)
+e^{\theta T}S_T - e^{\theta s}S_s = \mu\big(e^{\theta T} - e^{\theta s}\big) + \sigma\int_s^T e^{\theta u}\,dW_u \qquad (17)
 $$
 
 $$
-S_T = e^{-\theta(T-s)}S_s + \mu\big(1 - e^{-\theta(T-s)}\big) + \sigma\int_s^T e^{-\theta(T-u)}\,dW_u \qquad (19)
+S_T = e^{-\theta(T-s)}S_s + \mu\big(1 - e^{-\theta(T-s)}\big) + \sigma\int_s^T e^{-\theta(T-u)}\,dW_u \qquad (18)
 $$
 
 The mean (the $$dW$$ integral has mean 0):
@@ -620,7 +602,7 @@ The mean (the $$dW$$ integral has mean 0):
 $$
 \begin{gathered}
 \mathbb{E}[S_t \mid s_0] = s_0 e^{-\theta t} + \mu\big(1 - e^{-\theta t}\big) \\
-\Leftrightarrow\ \mathbb{E}[S_t \mid s_0] - \mu = (s_0 - \mu)\,e^{-\theta t} \qquad (20)
+\Leftrightarrow\ \mathbb{E}[S_t \mid s_0] - \mu = (s_0 - \mu)\,e^{-\theta t} \qquad (19)
 \end{gathered}
 $$
 
@@ -629,7 +611,7 @@ The half-life:
 $$
 \begin{gathered}
 (s_0 - \mu)\,e^{-\theta t_{1/2}} = \frac{s_0 - \mu}{2} \\
-\Rightarrow\ t_{1/2} = \frac{\ln 2}{\theta} \qquad (21)
+\Rightarrow\ t_{1/2} = \frac{\ln 2}{\theta} \qquad (20)
 \end{gathered}
 $$
 
@@ -639,11 +621,11 @@ $$
 \operatorname{Var}(S_T \mid S_s) = \sigma^2\int_s^T e^{-2\theta(T-u)}\,du = \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta(T-s)}\big)\;\to\;\frac{\sigma^2}{2\theta}
 $$
 
-So the stationary width of the spread is $$\sigma/\sqrt{2\theta}$$, the scale that $$Z^{score}_t$$ measures in (25).
+So the stationary width of the spread is $$\sigma/\sqrt{2\theta}$$, the scale that $$Z^{score}_t$$ measures in (24).
 
 ### Calibration by OLS
 
-Regress on (17), with $$y_t = S_t - S_{t-1}$$ and $$x_t = S_{t-1}$$:
+Regress on (16), with $$y_t = S_t - S_{t-1}$$ and $$x_t = S_{t-1}$$:
 
 $$
 \begin{gathered}
@@ -657,11 +639,11 @@ $$
 \begin{gathered}
 \hat\theta = -\frac{\hat b}{\Delta t},\quad \hat\mu = -\frac{\hat a}{\hat b}, \\
 \hat\sigma = \frac{\hat\sigma_\varepsilon}{\sqrt{\Delta t}}, \\
-\hat t_{1/2} = \frac{\ln 2}{\hat\theta} \qquad (22)
+\hat t_{1/2} = \frac{\ln 2}{\hat\theta} \qquad (21)
 \end{gathered}
 $$
 
-The exact version, from (19) over one bar ($$T - s = \Delta t$$):
+The exact version, from (18) over one bar ($$T - s = \Delta t$$):
 
 $$
 \begin{gathered}
@@ -703,7 +685,7 @@ $$
 
 For an uncentred spread (for example $$\beta = 1$$ with no $$\hat\alpha$$), $$\hat a \neq 0$$ and $$\hat\mu = -\hat a/\hat b$$ locates the mean.
 
-The paper uses $$\hat t_{1/2}$$ twice: to select the spread (smallest $$t_{1/2}$$) and to set the z-score window, (30)–(31). It does not state the unit of $$\Delta t$$.
+The paper uses $$\hat t_{1/2}$$ twice: to select the spread (smallest $$t_{1/2}$$) and to set the z-score window, (29)–(30). It does not state the unit of $$\Delta t$$.
 
 ## The trading strategy {#the-trading-strategy}
 
@@ -761,12 +743,12 @@ Two limits of this model: queue priority (a trade printed at your price is not n
 for each week w = 1, …, 39:
   formation window: previous 3 months of 1-minute bars
     1. weights      (1)   S_t = P¹_t − β P²_t − α          → β̂, α̂ by OLS
-    2. stationary?  (3)–(7) ADF or (13) KSS at 1%   |  basket: (15) Johansen at 10%
-    3. speed        (22)  ΔS_t = a + b S_{t−1} + ε_t    → θ̂ = −b̂/Δt,  t½ = ln2/θ̂
+    2. stationary?  (3)–(7) ADF or (12) KSS at 1%   |  basket: (14) Johansen at 10%
+    3. speed        (21)  ΔS_t = a + b S_{t−1} + ε_t    → θ̂ = −b̂/Δt,  t½ = ln2/θ̂
     4. select       the passing spread with the smallest t½
   trading window: next week, β̂ and α̂ frozen
-    5. window       (30)–(31)  λ = θ̂,  N = 2/λ − 1
-    6. signal       (25)  Z_t = (S_t − S̄_t) / σ̂(S_t)
+    5. window       (29)–(30)  λ = θ̂,  N = 2/λ − 1
+    6. signal       (24)  Z_t = (S_t − S̄_t) / σ̂(S_t)
     7. trade        open at |Z| = 2, close at |Z| = 1
 ```
 
@@ -781,13 +763,13 @@ $$
 $$\hat\beta$$ and $$\hat\alpha$$ come from the formation window and stay frozen for the trading week. Integer weights:
 
 $$
-S^{modified}_t = w_1P^1_t + w_2P^2_t + c,\qquad w_i \in \mathbb{Z} \qquad (23)
+S^{modified}_t = w_1P^1_t + w_2P^2_t + c,\qquad w_i \in \mathbb{Z} \qquad (22)
 $$
 
 If $$\lvert\hat\beta\rvert < 1$$, the paper divides (1) by $$\lvert\hat\beta\rvert$$ before rounding. One reading: $$w_1 = \operatorname{round}(1/\lvert\hat\beta\rvert)$$, $$w_2 = -\operatorname{sign}(\hat\beta)$$, $$c = -\hat\alpha/\lvert\hat\beta\rvert$$.
 
 $$
-S_t = w_1P^1_t + w_2P^2_t + \cdots + w_9P^9_t,\qquad w_i \in \mathbb{Z},\quad \min_i\lvert w_i\rvert = 1 \qquad (24)
+S_t = w_1P^1_t + w_2P^2_t + \cdots + w_9P^9_t,\qquad w_i \in \mathbb{Z},\quad \min_i\lvert w_i\rvert = 1 \qquad (23)
 $$
 
 ### Z-score
@@ -795,7 +777,7 @@ $$
 $$
 \begin{gathered}
 Z^{score}_t = \frac{S_t - \overline{S_t}}{\hat\sigma(S_t)},\quad \overline{S_t} = \frac1N\sum_{i=t-N+1}^{t}S_i, \\
-\hat\sigma(S_t) = \sqrt{\frac{1}{N-1}\sum_{i=t-N+1}^{t}\big(S_i - \overline{S_t}\big)^2} \qquad (25)
+\hat\sigma(S_t) = \sqrt{\frac{1}{N-1}\sum_{i=t-N+1}^{t}\big(S_i - \overline{S_t}\big)^2} \qquad (24)
 \end{gathered}
 $$
 
@@ -808,7 +790,7 @@ The EMA:
 $$
 \begin{gathered}
 \text{EMA}_t = \lambda S_t + (1 - \lambda)\,\text{EMA}_{t-1},\quad \text{EMA}_1 = S_1, \\
-0 < \lambda < 1 \qquad (26)
+0 < \lambda < 1 \qquad (25)
 \end{gathered}
 $$
 
@@ -817,34 +799,34 @@ Unrolled:
 $$
 \begin{gathered}
 \text{EMA}_t = \lambda\sum_{k\ge0}(1-\lambda)^k S_{t-k}, \\
-\sum_{k\ge0}\lambda(1-\lambda)^k = \frac{\lambda}{1-(1-\lambda)} = 1 \qquad (27)
+\sum_{k\ge0}\lambda(1-\lambda)^k = \frac{\lambda}{1-(1-\lambda)} = 1 \qquad (26)
 \end{gathered}
 $$
 
 The weight beyond lag $$k$$, and the half-life of the weights:
 
 $$
-\sum_{j\ge k}\lambda(1-\lambda)^j = (1-\lambda)^k \qquad (28)
+\sum_{j\ge k}\lambda(1-\lambda)^j = (1-\lambda)^k \qquad (27)
 $$
 
 $$
 \begin{gathered}
 (1-\lambda)^{t_{1/2}} = \frac12 \\
-\Rightarrow\ t_{1/2} = \frac{\ln 0.5}{\ln(1-\lambda)}\ \ (29) \\
-\approx\ \frac{\ln 2}{\lambda}\ \ (30)
+\Rightarrow\ t_{1/2} = \frac{\ln 0.5}{\ln(1-\lambda)}\ \ (28) \\
+\approx\ \frac{\ln 2}{\lambda}\ \ (29)
 \end{gathered}
 $$
 
-Matching the OU half-life (21), $$\ln 2/\lambda = \ln 2/\hat\theta$$, so $$\lambda = \hat\theta$$ (per bar). The equivalent simple window:
+Matching the OU half-life (20), $$\ln 2/\lambda = \ln 2/\hat\theta$$, so $$\lambda = \hat\theta$$ (per bar). The equivalent simple window:
 
 $$
 \begin{gathered}
 \lambda_{EMA} = \frac{2}{N_{SMA} + 1} \\
-\Leftrightarrow\ N_{SMA} = \frac{2}{\lambda_{EMA}} - 1 \qquad (31)
+\Leftrightarrow\ N_{SMA} = \frac{2}{\lambda_{EMA}} - 1 \qquad (30)
 \end{gathered}
 $$
 
-The paper justifies (31) by giving both averages the same centre of mass, that is the same mean age of the weights. The derivation (added here), with $$r = 1 - \lambda$$ and $$\sum_{k\ge0} r^k = 1/(1-r)$$:
+The paper justifies (30) by giving both averages the same centre of mass, that is the same mean age of the weights. The derivation (added here), with $$r = 1 - \lambda$$ and $$\sum_{k\ge0} r^k = 1/(1-r)$$:
 
 $$
 \begin{gathered}
