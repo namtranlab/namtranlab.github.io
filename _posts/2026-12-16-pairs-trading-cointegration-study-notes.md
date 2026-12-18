@@ -318,7 +318,11 @@ $$
 
 These two conditions, the normal equations, define the least-squares fit: in the sample, the spread averages to zero and is uncorrelated with $$P^2$$.
 
-Step 2: the ADF test (3)–(7) on $$\hat S_t$$, without a constant.
+Step 2 runs the DF/ADF test, (3)–(7), on that single series $$\hat S_t$$, exactly as before (without a constant):
+
+- regress $$\Delta\hat S_t$$ on $$\hat S_{t-1}$$ (plus a few past changes, for the ADF);
+- compute $$\tau$$, the measured pull divided by its error;
+- compare it with the line (the stricter Engle-Granger line, below).
 
 **Why the critical values change.** $$(\hat\alpha, \hat\beta)$$ minimise $$\sum_t \hat S_t^2$$ on the same data that is then tested, and the normal equations force $$\hat S_t$$ to have mean zero in the sample. So $$\hat S_t$$ must cross 0, whether the prices are related or not. The null distribution has to copy the whole procedure:
 
@@ -326,7 +330,10 @@ $$
 H_0:\ P^1, P^2\ \text{independent random walks}\;\longrightarrow\;\text{fit (1)}\;\longrightarrow\;\hat S_t\;\longrightarrow\;\tau
 $$
 
-This is the four steps again; only step 1 changes: simulate two independent random walks, fit (1), then test $$\hat S_t$$.
+This is the four steps again; only step 1 changes: simulate two independent random walks, fit (1), then test $$\hat S_t$$. The two simulations differ in one way:
+
+- **DF simulation:** the series $$S_t$$ is generated directly as a random walk. It is truly a random walk, and the test sees it as it is.
+- **Engle-Granger simulation:** $$P^1$$ and $$P^2$$ are random walks with no link, so no hedge ratio could make a truly stationary spread from them. The fit only finds the $$\hat\beta$$ that makes this particular sample look tidiest. So $$\hat S_t$$ only looks stationary: the look is an artifact of fitting to the same data that is tested.
 
 | Null procedure ($$n = 500$$, $$M = 10^4$$) | Median $$\tau$$ | $$\tau_{10\%}$$ | $$\tau_{5\%}$$ | $$\tau_{1\%}$$ |
 |---|---|---|---|---|
