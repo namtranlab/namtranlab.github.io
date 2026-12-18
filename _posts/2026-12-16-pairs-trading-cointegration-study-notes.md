@@ -31,64 +31,43 @@ toc:
 
 ### Symbols table
 
-| Symbol | Meaning | Paper |
-|---|---|---|
-| $$P^i_t$$ | Price of contract $$i$$ at minute $$t$$ | (29), (38) |
-| $$\mathbf{P}_t$$ | Price vector $$(P^1_t,\dots,P^n_t)^\top$$ | |
-| $$S_t$$ | Spread | (1), (29) |
-| $$\beta,\ \alpha$$ | Hedge ratio and intercept, by OLS | (29) |
-| $$w_i,\ c$$ | Integer weights and constant | (37), (38) |
-| $$q$$ | Position in the spread: $$-1$$, $$0$$ or $$+1$$ | |
-| $$\phi_i,\ p$$ | AR coefficients, lag order | (1), (3) |
-| $$\gamma_1 = \phi_1 - 1$$ | Dickey-Fuller coefficient | (2) |
-| $$\gamma_j$$ | Coefficients of the lagged differences in the ADF | (5) |
-| $$\varepsilon_t$$ | Shock | (1) |
-| $$\sigma_\varepsilon$$ | Standard deviation of the shock | |
-| $$\tau$$ | DF t-statistic, $$\hat\gamma_1/SE(\hat\gamma_1)$$ | |
-| $$\alpha$$ | Significance level | §5.1 |
-| $$\tau_\alpha$$ | Critical value of $$\tau$$ at level $$\alpha$$ | |
-| $$G(\,\cdot\,;\theta,c)$$ | ESTAR transition function, with speed $$\theta$$ and location $$c$$ | (12) |
-| $$\delta = \gamma_1\theta$$ | KSS coefficient | (16) |
-| $$\Pi_0,\ \Pi_i,\ \Pi,\ \Gamma_i,\ r$$ | VAR/VECM matrices, cointegration rank | (17), (18) |
-| $$\mathbf{a}$$ | Adjustment speeds, $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$ | |
-| $$\theta,\ \mu,\ \sigma,\ W_t$$ | OU speed, mean, volatility, Wiener process | (19) |
-| $$t_{1/2},\ \Delta t$$ | Half-life, time step | (26), (27) |
-| $$a,\ b$$ | Intercept and slope of the calibration regression | (28) |
-| $$Z^{score}_t,\ \overline{S_t},\ \hat\sigma(S_t),\ N$$ | Z-score, rolling mean, rolling standard deviation, window | (30) |
-| $$\lambda,\ N_{SMA}$$ | EMA smoothing factor, equivalent simple window | (31)–(36) |
-| $$f$$ | Fee rate per fill | |
-| $$s$$ | Relative bid-ask spread | |
-| $$V$$ | Notional per leg | |
-
-### Symbols the paper reuses
-
-These notes keep the paper's symbols and let the context decide:
-
-- $$\alpha$$: intercept in (29), significance level in §5.1.
-- $$\beta$$: hedge ratio in (29), and $$\sum_i \phi_i$$ in (6). Here $$\beta$$ is only the hedge ratio, and the ADF is written as in (5).
-- $$\theta$$: OU speed in (19), ESTAR speed in (12)–(16).
-- $$c$$: TAR/ESTAR location in (7)–(12), constant in (37).
-- $$\gamma_1$$: DF coefficient in (2), first lagged-difference coefficient in (5).
-- $$Z_t$$: z-score in (30), EMA in (31). Here the EMA is written $$\text{EMA}_t$$, as in (32).
-- $$S_t$$: scalar spread, but the price vector in (17)–(18). Here the vector is $$\mathbf{P}_t$$.
-
-### Map of the paper
-
-| Paper | Content | Equations | Section here |
-|---|---|---|---|
-| §3–4 | BitMEX contracts, fees, data, schedule | | The trading strategy |
-| §5.1 | Unit roots: DF/ADF; TAR → ESTAR → KSS; Johansen | (1)–(18) | Unit roots and cointegration |
-| §5.2 | OU process, half-life, OLS calibration | (19)–(28) | Mean reversion and half-life |
-| §6 | Spread, z-score, EMA window, rules, scenarios | (29)–(38) | The trading strategy |
-| §7–8 | Results and conclusion | | Results and assessment |
+| Symbol | Meaning |
+|---|---|
+| $$P^i_t$$ | Price of contract $$i$$ at minute $$t$$ |
+| $$\mathbf{P}_t$$ | Price vector $$(P^1_t,\dots,P^n_t)^\top$$ |
+| $$S_t$$ | Spread |
+| $$\beta,\ \alpha$$ | Hedge ratio and intercept, by OLS |
+| $$w_i,\ c$$ | Integer weights and constant of the spread |
+| $$q$$ | Position in the spread: $$-1$$, $$0$$ or $$+1$$ |
+| $$\phi_i,\ p$$ | AR coefficients, lag order |
+| $$\gamma_1 = \phi_1 - 1$$ | Dickey-Fuller coefficient (the pull) |
+| $$\gamma_j$$ | Coefficients of the lagged differences in the ADF (there, $$\gamma_1$$ is one of these, not the pull) |
+| $$\varepsilon_t$$ | Shock (random kick) |
+| $$\sigma_\varepsilon$$ | Standard deviation of the shock |
+| $$\hat\gamma_1,\ \hat\beta,\ \dots$$ | A hat marks an estimate from data; without the hat, the true unknown value |
+| $$\tau$$ | DF t-statistic, $$\hat\gamma_1/SE(\hat\gamma_1)$$ |
+| $$\alpha$$ | Significance level (same letter as the intercept; the context tells them apart) |
+| $$\tau_\alpha$$ | Critical value of $$\tau$$ at level $$\alpha$$ |
+| $$G(\,\cdot\,;\theta,c)$$ | ESTAR transition function, with speed $$\theta$$ and location $$c$$ (not the OU speed or the spread constant) |
+| $$\delta = \gamma_1\theta$$ | KSS coefficient |
+| $$\Pi_0,\ \Pi_i,\ \Pi,\ \Gamma_i,\ r$$ | VAR/VECM matrices, cointegration rank |
+| $$\mathbf{a}$$ | Adjustment speeds, $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$ |
+| $$\theta,\ \mu,\ \sigma,\ W_t$$ | OU speed, mean, volatility, Wiener process |
+| $$t_{1/2},\ \Delta t$$ | Half-life, time step |
+| $$a,\ b$$ | Intercept and slope of the calibration regression |
+| $$Z^{score}_t,\ \overline{S_t},\ \hat\sigma(S_t),\ N$$ | Z-score, rolling mean, rolling standard deviation, window |
+| $$\lambda,\ \text{EMA}_t,\ N_{SMA}$$ | EMA smoothing factor, the EMA itself, equivalent simple window |
+| $$f$$ | Fee rate per fill |
+| $$s$$ | Relative bid-ask spread |
+| $$V$$ | Notional per leg |
 
 ## The big picture {#the-big-picture}
 
 
-First we need to understand what is spread: A spread is a fixed combination of prices. For example, for a pair of coins we have spread (29):
+First we need to understand what is spread: A spread is a fixed combination of prices. For example, for a pair of coins we have spread:
 
 $$
-S_t = P^1_t - \beta P^2_t - \alpha
+S_t = P^1_t - \beta P^2_t - \alpha \qquad (1)
 $$
 
 | Term | Meaning |
@@ -125,14 +104,14 @@ Four ingredients, each one part of the paper:
 
 | Need | Tool in the paper | Equations |
 |---|---|---|
-| Weights $$w_i$$ | OLS for a pair; Johansen eigenvector for a basket | (29), (17)–(18), (38) |
-| $$S_t$$ mean-reverting | ADF or KSS for a pair; Johansen rank for a basket | (1)–(18) |
-| Speed of reversion | OU model, $$t_{1/2} = \ln 2/\theta$$ | (19)–(28) |
-| When to trade | $$Z^{score}_t$$ over a window $$N = 2/\hat\theta - 1$$; thresholds $$\pm 2$$, $$\pm 1$$ | (30)–(36) |
+| Weights $$w_i$$ | OLS for a pair; Johansen eigenvector for a basket | (1), (14)–(15), (24) |
+| $$S_t$$ mean-reverting | ADF or KSS for a pair; Johansen rank for a basket | (2)–(15) |
+| Speed of reversion | OU model, $$t_{1/2} = \ln 2/\theta$$ | (16)–(22) |
+| When to trade | $$Z^{score}_t$$ over a window $$N = 2/\hat\theta - 1$$; thresholds $$\pm 2$$, $$\pm 1$$ | (25)–(31) |
 
 ## Unit roots and cointegration {#unit-roots-and-cointegration}
 
-Paper §5.1, equations (1)–(18).
+Paper §5.1.
 
 Before trading a spread, we must check that it really comes back to its level (stationary) and does not just wander like a price. Two coins can move together for months by luck. If their spread is actually a random walk, there is no level to return to, and a losing trade can keep losing.
 
@@ -142,10 +121,10 @@ The parts build up step by step: one spread with a simple pull (Dickey-Fuller), 
 
 ### AR(1) and the Dickey-Fuller regression
 
-**Idea:** take a series that, each step, keeps a part $$\phi_1$$ of its previous value and gets a random kick $$\varepsilon_t$$, as in (1). This is an AR(1) model (autoregressive of order 1: the series is predicted from its own value one step back). The kicks are i.i.d. (independent and identically distributed: each kick is a fresh random draw, unrelated to the others, with mean 0 and the same size $$\sigma_\varepsilon$$). The series is stationary when its mean and variance do not change with time. In (1) this depends only on $$\phi_1$$. With $$\lvert\phi_1\rvert < 1$$, old kicks fade and the variance settles to a constant: stationary. With $$\phi_1 = 1$$, the kicks pile up and the variance grows like $$t\,\sigma_\varepsilon^2$$: a random walk (a unit root).
+**Idea:** take a series that, each step, keeps a part $$\phi_1$$ of its previous value and gets a random kick $$\varepsilon_t$$, as in (2). This is an AR(1) model (autoregressive of order 1: the series is predicted from its own value one step back). The kicks are i.i.d. (independent and identically distributed: each kick is a fresh random draw, unrelated to the others, with mean 0 and the same size $$\sigma_\varepsilon$$). The series is stationary when its mean and variance do not change with time. In (2) this depends only on $$\phi_1$$. With $$\lvert\phi_1\rvert < 1$$, old kicks fade and the variance settles to a constant: stationary. With $$\phi_1 = 1$$, the kicks pile up and the variance grows like $$t\,\sigma_\varepsilon^2$$: a random walk (a unit root).
 
 $$
-S_t = \phi_1 S_{t-1} + \varepsilon_t,\qquad \varepsilon_t\ \text{i.i.d.},\quad \mathbb{E}[\varepsilon_t] = 0,\quad \operatorname{Var}(\varepsilon_t) = \sigma_\varepsilon^2 \qquad (1)
+S_t = \phi_1 S_{t-1} + \varepsilon_t,\qquad \varepsilon_t\ \text{i.i.d.},\quad \mathbb{E}[\varepsilon_t] = 0,\quad \operatorname{Var}(\varepsilon_t) = \sigma_\varepsilon^2 \qquad (2)
 $$
 
 Iterate:
@@ -163,7 +142,7 @@ $$
 Subtract $$S_{t-1}$$:
 
 $$
-\Delta S_t = S_t - S_{t-1} = \gamma_1 S_{t-1} + \varepsilon_t,\qquad \gamma_1 = \phi_1 - 1 \qquad (2)
+\Delta S_t = S_t - S_{t-1} = \gamma_1 S_{t-1} + \varepsilon_t,\qquad \gamma_1 = \phi_1 - 1 \qquad (3)
 $$
 
 $$
@@ -176,7 +155,7 @@ Since $$\mathbb{E}[\Delta S_t \mid S_{t-1}] = \gamma_1 S_{t-1}$$, $$\gamma_1 < 0
 
 **Idea:** measure the pull from data by fitting a straight line (least squares), then ask how sure we are of it. The answer is a t-value $$\tau$$ (the measured pull divided by its typical error).
 
-The paper gives only regression (2) and reports p-values from software. The derivation below is added here; it is what `adfuller` in statsmodels computes.
+The paper gives only regression (3) and reports p-values from software. The derivation below is added here; it is what `adfuller` in statsmodels computes.
 
 Write $$x_t = S_{t-1}$$ and $$y_t = \Delta S_t$$, for $$t = 1,\dots,n$$. Each step gives one point $$(x_t, y_t)$$: where the spread was, and how it moved next. $$\gamma_1$$ is the slope of the line through these points.
 
@@ -279,22 +258,22 @@ The simulation is done once and stored in tables, so software looks up $$\tau_\a
 **Idea:** real data have short-term patterns (a jump up is often followed by a small fall). Adding past changes to the regression absorbs them, so the test only sees the pull.
 
 $$
-S_t = \phi_1 S_{t-1} + \phi_2 S_{t-2} + \cdots + \phi_p S_{t-p} + \varepsilon_t \qquad (3)
+S_t = \phi_1 S_{t-1} + \phi_2 S_{t-2} + \cdots + \phi_p S_{t-p} + \varepsilon_t \qquad (4)
 $$
 
 For $$p = 2$$, add and subtract $$\phi_2 S_{t-1}$$:
 
 $$
-S_t = (\phi_1 + \phi_2)\,S_{t-1} - \phi_2\,\Delta S_{t-1} + \varepsilon_t \qquad (4)
+S_t = (\phi_1 + \phi_2)\,S_{t-1} - \phi_2\,\Delta S_{t-1} + \varepsilon_t \qquad (5)
 $$
 
 For general $$p$$:
 
 $$
-S_t = \Big(\sum_{i=1}^{p}\phi_i\Big)S_{t-1} + \sum_{j=1}^{p-1}\gamma_j\,\Delta S_{t-j} + \varepsilon_t,\qquad \gamma_j = -\sum_{i=j+1}^{p}\phi_i \qquad (5)
+S_t = \Big(\sum_{i=1}^{p}\phi_i\Big)S_{t-1} + \sum_{j=1}^{p-1}\gamma_j\,\Delta S_{t-j} + \varepsilon_t,\qquad \gamma_j = -\sum_{i=j+1}^{p}\phi_i \qquad (6)
 $$
 
-Here the $$\gamma_j$$ carry the short-term patterns; they are not the DF pull $$\gamma_1$$ of (2) (the paper reuses the symbol).
+Here the $$\gamma_j$$ carry the short-term patterns; they are not the DF pull $$\gamma_1$$ of (3) (the paper reuses the symbol).
 
 Subtract $$S_{t-1}$$:
 
@@ -302,15 +281,15 @@ $$
 \Delta S_t = \Big(\sum_{i=1}^{p}\phi_i - 1\Big)S_{t-1} + \sum_{j=1}^{p-1}\gamma_j\,\Delta S_{t-j} + \varepsilon_t
 $$
 
-The rewrite gathers the whole pull into one coefficient, $$\sum_i\phi_i - 1$$, on $$S_{t-1}$$; the extra $$\Delta S_{t-j}$$ terms only carry the short-term patterns. With $$p = 1$$ it is exactly the DF regression (2).
+The rewrite gathers the whole pull into one coefficient, $$\sum_i\phi_i - 1$$, on $$S_{t-1}$$; the extra $$\Delta S_{t-j}$$ terms only carry the short-term patterns. With $$p = 1$$ it is exactly the DF regression (3).
 
-Trying $$S_t = m^t$$ in (3) without kicks gives the characteristic equation $$m^p - \phi_1 m^{p-1} - \cdots - \phi_p = 0$$. A root with $$\lvert m\rvert < 1$$ is a gap that fades; a **unit root** $$m = 1$$ is a gap that never fades. Setting $$m = 1$$ gives $$\sum_i\phi_i = 1$$, the same "no pull" as $$\gamma_1 = 0$$ in (2):
+Trying $$S_t = m^t$$ in (4) without kicks gives the characteristic equation $$m^p - \phi_1 m^{p-1} - \cdots - \phi_p = 0$$. A root with $$\lvert m\rvert < 1$$ is a gap that fades; a **unit root** $$m = 1$$ is a gap that never fades. Setting $$m = 1$$ gives $$\sum_i\phi_i = 1$$, the same "no pull" as $$\gamma_1 = 0$$ in (3):
 
 $$
-H_0:\ \sum_{i=1}^{p}\phi_i = 1\qquad\text{vs}\qquad H_1:\ \sum_{i=1}^{p}\phi_i < 1 \qquad (6)
+H_0:\ \sum_{i=1}^{p}\phi_i = 1\qquad\text{vs}\qquad H_1:\ \sum_{i=1}^{p}\phi_i < 1 \qquad (7)
 $$
 
-The paper writes $$\beta = \sum_i\phi_i$$ in (6). The test is the same four steps with the same lines: $$\tau$$ is the t-statistic of the $$S_{t-1}$$ coefficient, and the extra terms do not change the table. In practice $$p$$ is chosen automatically (statsmodels' `adfuller` uses AIC by default). With a constant in the regression, $$\tau_{10\%}, \tau_{5\%}, \tau_{1\%} \approx -2.57, -2.86, -3.43$$.
+The test is the same four steps with the same lines: $$\tau$$ is the t-statistic of the $$S_{t-1}$$ coefficient, and the extra terms do not change the table. In practice $$p$$ is chosen automatically (statsmodels' `adfuller` uses AIC by default). With a constant in the regression, $$\tau_{10\%}, \tau_{5\%}, \tau_{1\%} \approx -2.57, -2.86, -3.43$$.
 
 ### Engle-Granger: fit, then test
 
@@ -321,7 +300,7 @@ The paper writes $$\beta = \sum_i\phi_i$$ in (6). The test is the same four step
   <figcaption>Simulated. (a) Two unrelated random walks: one of them alone crosses its mean once, but the spread built with the fitted hedge ratio crosses zero 31 times and gets τ = −2.69, enough to pass the DF 99% line (−2.58). (b) Over 10,000 runs, fitting β moves the pile of τ left: the Engle-Granger 5% line is −3.34, while the DF line −1.95 would pass 56% of unrelated pairs.</figcaption>
 </figure>
 
-Step 1, OLS on (29):
+Step 1, OLS on (1):
 
 $$
 (\hat\alpha,\hat\beta) = \arg\min_{\alpha,\beta}\sum_t\big(P^1_t - \beta P^2_t - \alpha\big)^2
@@ -339,20 +318,20 @@ $$
 
 These two conditions, the normal equations, define the least-squares fit: in the sample, the spread averages to zero and is uncorrelated with $$P^2$$.
 
-Step 2: the ADF test (2)–(6) on $$\hat S_t$$, without a constant.
+Step 2: the ADF test (3)–(7) on $$\hat S_t$$, without a constant.
 
 **Why the critical values change.** $$(\hat\alpha, \hat\beta)$$ minimise $$\sum_t \hat S_t^2$$ on the same data that is then tested, and the normal equations force $$\hat S_t$$ to have mean zero in the sample. So $$\hat S_t$$ must cross 0, whether the prices are related or not. The null distribution has to copy the whole procedure:
 
 $$
-H_0:\ P^1, P^2\ \text{independent random walks}\;\longrightarrow\;\text{fit (29)}\;\longrightarrow\;\hat S_t\;\longrightarrow\;\tau
+H_0:\ P^1, P^2\ \text{independent random walks}\;\longrightarrow\;\text{fit (1)}\;\longrightarrow\;\hat S_t\;\longrightarrow\;\tau
 $$
 
-This is the four steps again; only step 1 changes: simulate two independent random walks, fit (29), then test $$\hat S_t$$.
+This is the four steps again; only step 1 changes: simulate two independent random walks, fit (1), then test $$\hat S_t$$.
 
 | Null procedure ($$n = 500$$, $$M = 10^4$$) | Median $$\tau$$ | $$\tau_{10\%}$$ | $$\tau_{5\%}$$ | $$\tau_{1\%}$$ |
 |---|---|---|---|---|
 | DF: one random walk used as $$S_t$$ | −0.51 | −1.63 | −1.95 | −2.58 |
-| EG: two independent walks, fit (29), test $$\hat S_t$$ | −2.06 | −3.03 | −3.34 | −3.91 |
+| EG: two independent walks, fit (1), test $$\hat S_t$$ | −2.06 | −3.03 | −3.34 | −3.91 |
 | EG, published (MacKinnon, 2 variables) | | −3.04 | −3.34 | −3.90 |
 
 Under the EG null, using the wrong line:
@@ -381,7 +360,7 @@ S_t =
 \phi_{11}S_{t-1} + \cdots + \phi_{1p}S_{t-p} + \varepsilon_t, & z_{t-d} \le c \\
 \phi_{21}S_{t-1} + \cdots + \phi_{2p}S_{t-p} + \varepsilon_t, & z_{t-d} > c
 \end{cases}
-\qquad (7)
+\qquad (8)
 $$
 
 SETAR (self-exciting, $$z_{t-d} = S_{t-1}$$) with $$p = 1$$ and a random walk inside a band:
@@ -390,24 +369,24 @@ $$
 \Delta S_t = \gamma_1\,\mathbf{1}\{\lvert S_{t-1}\rvert > c\}\,S_{t-1} + \varepsilon_t
 $$
 
-The paper's (9)–(10) write the inner regime as $$z_{t-d} = c$$.
+The paper writes the inner regime as $$z_{t-d} = c$$.
 
 STAR replaces the jump of the indicator by a smooth $$G \in [0, 1]$$:
 
 $$
-\Delta S_t = \gamma_1\,G(S_{t-1};\theta,c)\,S_{t-1} + \varepsilon_t \qquad (11)
+\Delta S_t = \gamma_1\,G(S_{t-1};\theta,c)\,S_{t-1} + \varepsilon_t \qquad (9)
 $$
 
 ESTAR uses an exponential transition:
 
 $$
-G(S_{t-1};\theta,c) = 1 - e^{-\theta(S_{t-1}-c)^2},\qquad \theta > 0 \qquad (12)
+G(S_{t-1};\theta,c) = 1 - e^{-\theta(S_{t-1}-c)^2},\qquad \theta > 0 \qquad (10)
 $$
 
 With $$c = 0$$:
 
 $$
-\Delta S_t = \gamma_1\big(1 - e^{-\theta S_{t-1}^2}\big)\,S_{t-1} + \varepsilon_t \qquad (14)
+\Delta S_t = \gamma_1\big(1 - e^{-\theta S_{t-1}^2}\big)\,S_{t-1} + \varepsilon_t \qquad (11)
 $$
 
 | $$S_{t-1}$$ | 1 | 3 | 5 | 10 | 20 |
@@ -427,11 +406,11 @@ $$
 The testing problem: $$H_0$$ is $$\theta = 0$$, which makes $$G \equiv 0$$, so $$\gamma_1$$ is not identified under $$H_0$$. KSS expand around $$\theta = 0$$:
 
 $$
-e^{-\theta S_{t-1}^2} = 1 - \theta S_{t-1}^2 + O(\theta^2)\quad\Rightarrow\quad G(S_{t-1};\theta) \approx \theta S_{t-1}^2 \qquad (15)
+e^{-\theta S_{t-1}^2} = 1 - \theta S_{t-1}^2 + O(\theta^2)\quad\Rightarrow\quad G(S_{t-1};\theta) \approx \theta S_{t-1}^2 \qquad (12)
 $$
 
 $$
-\Delta S_t = \gamma_1\theta\,S_{t-1}^2\,S_{t-1} + \varepsilon^*_t = \delta\,S_{t-1}^3 + \varepsilon^*_t,\qquad \delta = \gamma_1\theta \qquad (16)
+\Delta S_t = \gamma_1\theta\,S_{t-1}^2\,S_{t-1} + \varepsilon^*_t = \delta\,S_{t-1}^3 + \varepsilon^*_t,\qquad \delta = \gamma_1\theta \qquad (13)
 $$
 
 $$
@@ -459,7 +438,7 @@ Power, simulated ($$n = 500$$, $$\alpha = 5\%$$):
 | True model | ADF | KSS |
 |---|---|---|
 | Linear, $$\phi_1 = 0.97$$ | 97% | 76% |
-| ESTAR (14), $$\gamma_1 = -1$$, $$\theta = 0.0003$$ | 68% | 86% |
+| ESTAR (11), $$\gamma_1 = -1$$, $$\theta = 0.0003$$ | 68% | 86% |
 
 In the paper, Scenario 1 is run twice, with ADF and with KSS at 1%: Sharpe 6.96 against 6.57.
 
@@ -470,7 +449,7 @@ In the paper, Scenario 1 is run twice, with ADF and with KSS at 1%: Sharpe 6.96 
 Price vector $$\mathbf{P}_t = (P^1_t,\dots,P^n_t)^\top$$ (the paper writes $$S_t$$). VAR($$p$$):
 
 $$
-\mathbf{P}_t = \Pi_0 + \Pi_1\mathbf{P}_{t-1} + \cdots + \Pi_p\mathbf{P}_{t-p} + \boldsymbol{\varepsilon}_t \qquad (17)
+\mathbf{P}_t = \Pi_0 + \Pi_1\mathbf{P}_{t-1} + \cdots + \Pi_p\mathbf{P}_{t-p} + \boldsymbol{\varepsilon}_t \qquad (14)
 $$
 
 For $$p = 2$$, subtract $$\mathbf{P}_{t-1}$$, then add and subtract $$\Pi_2\mathbf{P}_{t-1}$$:
@@ -483,7 +462,7 @@ In general (VECM):
 
 $$
 \Delta\mathbf{P}_t = \Pi_0 + \Pi\,\mathbf{P}_{t-1} - \sum_{i=1}^{p-1}\Gamma_i\,\Delta\mathbf{P}_{t-i} + \boldsymbol{\varepsilon}_t,\qquad
-\Pi = \sum_{i=1}^{p}\Pi_i - I,\qquad \Gamma_i = \Pi_{i+1} + \cdots + \Pi_p \qquad (18)
+\Pi = \sum_{i=1}^{p}\Pi_i - I,\qquad \Gamma_i = \Pi_{i+1} + \cdots + \Pi_p \qquad (15)
 $$
 
 | $$r = \operatorname{rank}(\Pi)$$ | $$\Pi$$ | Meaning |
@@ -512,7 +491,7 @@ $$
 
 Its critical values come from a null simulation that includes the estimation of $$\mathbf{w}$$.
 
-In the paper (Scenario 2): (38) with $$\mathbf{w}$$ from the eigenvector, normalised so that $$\min_i\lvert w_i\rvert = 1$$ and rounded; $$p < 10\%$$; unit value below about 3 XBT; smallest $$t_{1/2}$$. Week 1:
+In the paper (Scenario 2): (24) with $$\mathbf{w}$$ from the eigenvector, normalised so that $$\min_i\lvert w_i\rvert = 1$$ and rounded; $$p < 10\%$$; unit value below about 3 XBT; smallest $$t_{1/2}$$. Week 1:
 
 | | USD | ETHp | ETH | EOS | LTC | XRP | BCH | TRX | ADA |
 |---|---|---|---|---|---|---|---|---|---|
@@ -522,11 +501,11 @@ With $$n$$ free weights, a combination that is stationary by chance is easier to
 
 ## Mean reversion and half-life {#mean-reversion-and-half-life}
 
-Paper §5.2, equations (19)–(28).
+Paper §5.2.
 
 ### From the DF regression to the OU process
 
-Add a mean $$\mu$$ to (2), and write the pull per bar of length $$\Delta t$$ as a rate:
+Add a mean $$\mu$$ to (3), and write the pull per bar of length $$\Delta t$$ as a rate:
 
 $$
 \gamma_1 = -\theta\,\Delta t\quad\Rightarrow\quad \Delta S_t = \theta(\mu - S_{t-1})\,\Delta t + \text{shock}
@@ -535,7 +514,7 @@ $$
 In continuous time:
 
 $$
-dS_t = \theta(\mu - S_t)\,dt + \sigma\,dW_t,\qquad \theta > 0 \qquad (19)
+dS_t = \theta(\mu - S_t)\,dt + \sigma\,dW_t,\qquad \theta > 0 \qquad (16)
 $$
 
 $$W_t$$ is a Wiener process: $$W_0 = 0$$, independent increments, $$W_t - W_s \sim \mathcal N(0, t-s)$$.
@@ -552,10 +531,10 @@ T, & q = \tfrac12 \\
 \end{cases}
 $$
 
-Only $$q = 1/2$$ gives a finite, non-zero randomness. Then $$\Delta W/\Delta t \sim \Delta t^{-1/2} \to \infty$$, so $$dW_t/dt$$ does not exist, and (19) is shorthand for the bar rule:
+Only $$q = 1/2$$ gives a finite, non-zero randomness. Then $$\Delta W/\Delta t \sim \Delta t^{-1/2} \to \infty$$, so $$dW_t/dt$$ does not exist, and (16) is shorthand for the bar rule:
 
 $$
-S_t - S_{t-1} = \theta(\mu - S_{t-1})\,\Delta t + \sigma\sqrt{\Delta t}\,W_{t-1},\qquad W_{t-1} \sim \mathcal N(0,1) \qquad (27)
+S_t - S_{t-1} = \theta(\mu - S_{t-1})\,\Delta t + \sigma\sqrt{\Delta t}\,W_{t-1},\qquad W_{t-1} \sim \mathcal N(0,1) \qquad (17)
 $$
 
 ### Solution, mean and half-life
@@ -569,11 +548,11 @@ $$
 Integrate from $$s$$ to $$T$$:
 
 $$
-e^{\theta T}S_T - e^{\theta s}S_s = \mu\big(e^{\theta T} - e^{\theta s}\big) + \sigma\int_s^T e^{\theta u}\,dW_u \qquad (21)
+e^{\theta T}S_T - e^{\theta s}S_s = \mu\big(e^{\theta T} - e^{\theta s}\big) + \sigma\int_s^T e^{\theta u}\,dW_u \qquad (18)
 $$
 
 $$
-S_T = e^{-\theta(T-s)}S_s + \mu\big(1 - e^{-\theta(T-s)}\big) + \sigma\int_s^T e^{-\theta(T-u)}\,dW_u \qquad (22)
+S_T = e^{-\theta(T-s)}S_s + \mu\big(1 - e^{-\theta(T-s)}\big) + \sigma\int_s^T e^{-\theta(T-u)}\,dW_u \qquad (19)
 $$
 
 The mean (the $$dW$$ integral has mean 0):
@@ -581,13 +560,13 @@ The mean (the $$dW$$ integral has mean 0):
 $$
 \mathbb{E}[S_t \mid s_0] = s_0 e^{-\theta t} + \mu\big(1 - e^{-\theta t}\big)
 \quad\Leftrightarrow\quad
-\mathbb{E}[S_t \mid s_0] - \mu = (s_0 - \mu)\,e^{-\theta t} \qquad (23)
+\mathbb{E}[S_t \mid s_0] - \mu = (s_0 - \mu)\,e^{-\theta t} \qquad (20)
 $$
 
 The half-life:
 
 $$
-(s_0 - \mu)\,e^{-\theta t_{1/2}} = \frac{s_0 - \mu}{2}\quad\Rightarrow\quad t_{1/2} = \frac{\ln 2}{\theta} \qquad (24)\text{–}(26)
+(s_0 - \mu)\,e^{-\theta t_{1/2}} = \frac{s_0 - \mu}{2}\quad\Rightarrow\quad t_{1/2} = \frac{\ln 2}{\theta} \qquad (21)
 $$
 
 The variance (added here). Increments are independent, so variances add, $$\operatorname{Var}\big(\int f\,dW\big) = \int f^2\,du$$:
@@ -596,21 +575,21 @@ $$
 \operatorname{Var}(S_T \mid S_s) = \sigma^2\int_s^T e^{-2\theta(T-u)}\,du = \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta(T-s)}\big)\;\to\;\frac{\sigma^2}{2\theta}
 $$
 
-So the stationary width of the spread is $$\sigma/\sqrt{2\theta}$$, the scale that $$Z^{score}_t$$ measures in (30).
+So the stationary width of the spread is $$\sigma/\sqrt{2\theta}$$, the scale that $$Z^{score}_t$$ measures in (25).
 
 ### Calibration by OLS
 
-Regress on (27), with $$y_t = S_t - S_{t-1}$$ and $$x_t = S_{t-1}$$:
+Regress on (17), with $$y_t = S_t - S_{t-1}$$ and $$x_t = S_{t-1}$$:
 
 $$
 y_t = a + b\,x_t + \varepsilon_t,\qquad a = \theta\mu\,\Delta t,\qquad b = -\theta\,\Delta t,\qquad \varepsilon_t = \sigma\sqrt{\Delta t}\,W_{t-1}
 $$
 
 $$
-\hat\theta = -\frac{\hat b}{\Delta t}\ \ (28),\qquad \hat\mu = -\frac{\hat a}{\hat b},\qquad \hat\sigma = \frac{\hat\sigma_\varepsilon}{\sqrt{\Delta t}},\qquad \hat t_{1/2} = \frac{\ln 2}{\hat\theta}
+\hat\theta = -\frac{\hat b}{\Delta t},\qquad \hat\mu = -\frac{\hat a}{\hat b},\qquad \hat\sigma = \frac{\hat\sigma_\varepsilon}{\sqrt{\Delta t}},\qquad \hat t_{1/2} = \frac{\ln 2}{\hat\theta} \qquad (22)
 $$
 
-The exact version, from (22) over one bar ($$T - s = \Delta t$$):
+The exact version, from (19) over one bar ($$T - s = \Delta t$$):
 
 $$
 S_t = e^{-\theta\Delta t}S_{t-1} + \mu\big(1 - e^{-\theta\Delta t}\big) + \eta_t
@@ -645,11 +624,11 @@ $$
 
 For an uncentred spread (for example $$\beta = 1$$ with no $$\hat\alpha$$), $$\hat a \neq 0$$ and $$\hat\mu = -\hat a/\hat b$$ locates the mean.
 
-The paper uses $$\hat t_{1/2}$$ twice: to select the spread (smallest $$t_{1/2}$$) and to set the z-score window, (35)–(36). It does not state the unit of $$\Delta t$$.
+The paper uses $$\hat t_{1/2}$$ twice: to select the spread (smallest $$t_{1/2}$$) and to set the z-score window, (30)–(31). It does not state the unit of $$\Delta t$$.
 
 ## The trading strategy {#the-trading-strategy}
 
-Paper §3–4 and §6, equations (29)–(38).
+Paper §3–4 and §6.
 
 ### Market, data and costs
 
@@ -702,13 +681,13 @@ Two limits of this model: queue priority (a trade printed at your price is not n
 ```
 for each week w = 1, …, 39:
   formation window: previous 3 months of 1-minute bars
-    1. weights      (29)  S_t = P¹_t − β P²_t − α          → β̂, α̂ by OLS
-    2. stationary?  (2)–(6) ADF or (16) KSS at 1%   |  basket: (18) Johansen at 10%
-    3. speed        (28)  ΔS_t = a + b S_{t−1} + ε_t    → θ̂ = −b̂/Δt,  t½ = ln2/θ̂
+    1. weights      (1)   S_t = P¹_t − β P²_t − α          → β̂, α̂ by OLS
+    2. stationary?  (3)–(7) ADF or (13) KSS at 1%   |  basket: (15) Johansen at 10%
+    3. speed        (22)  ΔS_t = a + b S_{t−1} + ε_t    → θ̂ = −b̂/Δt,  t½ = ln2/θ̂
     4. select       the passing spread with the smallest t½
   trading window: next week, β̂ and α̂ frozen
-    5. window       (35)–(36)  λ = θ̂,  N = 2/λ − 1
-    6. signal       (30)  Z_t = (S_t − S̄_t) / σ̂(S_t)
+    5. window       (30)–(31)  λ = θ̂,  N = 2/λ − 1
+    6. signal       (25)  Z_t = (S_t − S̄_t) / σ̂(S_t)
     7. trade        open at |Z| = 2, close at |Z| = 1
 ```
 
@@ -717,19 +696,19 @@ Steps 1–4 are covered in the two previous sections; steps 5–7 below.
 ### Spreads and weights
 
 $$
-S_t = P^1_t - \beta P^2_t - \alpha \qquad (29)
+S_t = P^1_t - \beta P^2_t - \alpha \qquad (1)
 $$
 
 $$\hat\beta$$ and $$\hat\alpha$$ come from the formation window and stay frozen for the trading week. Integer weights:
 
 $$
-S^{modified}_t = w_1P^1_t + w_2P^2_t + c,\qquad w_i \in \mathbb{Z} \qquad (37)
+S^{modified}_t = w_1P^1_t + w_2P^2_t + c,\qquad w_i \in \mathbb{Z} \qquad (23)
 $$
 
-If $$\lvert\hat\beta\rvert < 1$$, the paper divides (29) by $$\lvert\hat\beta\rvert$$ before rounding. One reading: $$w_1 = \operatorname{round}(1/\lvert\hat\beta\rvert)$$, $$w_2 = -\operatorname{sign}(\hat\beta)$$, $$c = -\hat\alpha/\lvert\hat\beta\rvert$$.
+If $$\lvert\hat\beta\rvert < 1$$, the paper divides (1) by $$\lvert\hat\beta\rvert$$ before rounding. One reading: $$w_1 = \operatorname{round}(1/\lvert\hat\beta\rvert)$$, $$w_2 = -\operatorname{sign}(\hat\beta)$$, $$c = -\hat\alpha/\lvert\hat\beta\rvert$$.
 
 $$
-S_t = w_1P^1_t + w_2P^2_t + \cdots + w_9P^9_t,\qquad w_i \in \mathbb{Z},\quad \min_i\lvert w_i\rvert = 1 \qquad (38)
+S_t = w_1P^1_t + w_2P^2_t + \cdots + w_9P^9_t,\qquad w_i \in \mathbb{Z},\quad \min_i\lvert w_i\rvert = 1 \qquad (24)
 $$
 
 ### Z-score
@@ -737,42 +716,42 @@ $$
 $$
 Z^{score}_t = \frac{S_t - \overline{S_t}}{\hat\sigma(S_t)},\qquad
 \overline{S_t} = \frac1N\sum_{i=t-N+1}^{t}S_i,\qquad
-\hat\sigma(S_t) = \sqrt{\frac{1}{N-1}\sum_{i=t-N+1}^{t}\big(S_i - \overline{S_t}\big)^2} \qquad (30)
+\hat\sigma(S_t) = \sqrt{\frac{1}{N-1}\sum_{i=t-N+1}^{t}\big(S_i - \overline{S_t}\big)^2} \qquad (25)
 $$
 
-The paper's (30) prints $$S_i$$ in the numerator; $$S_t$$ is meant. The mean is rolling, so the "home" follows slow drift while $$\hat\beta$$ and $$\hat\alpha$$ stay frozen.
+The paper prints $$S_i$$ in the numerator of the z-score; $$S_t$$ is meant. The mean is rolling, so the "home" follows slow drift while $$\hat\beta$$ and $$\hat\alpha$$ stay frozen.
 
 ### The window N from theta
 
 The EMA:
 
 $$
-\text{EMA}_t = \lambda S_t + (1 - \lambda)\,\text{EMA}_{t-1},\qquad \text{EMA}_1 = S_1,\qquad 0 < \lambda < 1 \qquad (31)
+\text{EMA}_t = \lambda S_t + (1 - \lambda)\,\text{EMA}_{t-1},\qquad \text{EMA}_1 = S_1,\qquad 0 < \lambda < 1 \qquad (26)
 $$
 
 Unrolled:
 
 $$
-\text{EMA}_t = \lambda\sum_{k\ge0}(1-\lambda)^k S_{t-k}\ \ (32),\qquad \sum_{k\ge0}\lambda(1-\lambda)^k = \frac{\lambda}{1-(1-\lambda)} = 1
+\text{EMA}_t = \lambda\sum_{k\ge0}(1-\lambda)^k S_{t-k},\qquad \sum_{k\ge0}\lambda(1-\lambda)^k = \frac{\lambda}{1-(1-\lambda)} = 1 \qquad (27)
 $$
 
 The weight beyond lag $$k$$, and the half-life of the weights:
 
 $$
-\sum_{j\ge k}\lambda(1-\lambda)^j = (1-\lambda)^k \qquad (33)
+\sum_{j\ge k}\lambda(1-\lambda)^j = (1-\lambda)^k \qquad (28)
 $$
 
 $$
-(1-\lambda)^{t_{1/2}} = \frac12\quad\Rightarrow\quad t_{1/2} = \frac{\ln 0.5}{\ln(1-\lambda)}\ \ (34)\quad\approx\quad\frac{\ln 2}{\lambda}\ \ (35)
+(1-\lambda)^{t_{1/2}} = \frac12\quad\Rightarrow\quad t_{1/2} = \frac{\ln 0.5}{\ln(1-\lambda)}\ \ (29)\quad\approx\quad\frac{\ln 2}{\lambda}\ \ (30)
 $$
 
-Matching the OU half-life (26), $$\ln 2/\lambda = \ln 2/\hat\theta$$, so $$\lambda = \hat\theta$$ (per bar). The equivalent simple window:
+Matching the OU half-life (21), $$\ln 2/\lambda = \ln 2/\hat\theta$$, so $$\lambda = \hat\theta$$ (per bar). The equivalent simple window:
 
 $$
-\lambda_{EMA} = \frac{2}{N_{SMA} + 1}\quad\Leftrightarrow\quad N_{SMA} = \frac{2}{\lambda_{EMA}} - 1 \qquad (36)
+\lambda_{EMA} = \frac{2}{N_{SMA} + 1}\quad\Leftrightarrow\quad N_{SMA} = \frac{2}{\lambda_{EMA}} - 1 \qquad (31)
 $$
 
-The paper justifies (36) by giving both averages the same centre of mass, that is the same mean age of the weights. The derivation (added here), with $$r = 1 - \lambda$$ and $$\sum_{k\ge0} r^k = 1/(1-r)$$:
+The paper justifies (31) by giving both averages the same centre of mass, that is the same mean age of the weights. The derivation (added here), with $$r = 1 - \lambda$$ and $$\sum_{k\ge0} r^k = 1/(1-r)$$:
 
 $$
 \sum_{k\ge0}k\,r^k = r\,\frac{d}{dr}\frac{1}{1-r} = \frac{r}{(1-r)^2}\quad\Rightarrow\quad \text{EMA mean age} = \lambda\,\frac{r}{(1-r)^2} = \frac{1-\lambda}{\lambda}
@@ -798,7 +777,7 @@ $$
 
 The signal uses $$Z_{t-1}$$ and $$Z_{t-2}$$ (with $$Z = Z^{score}$$), and the order is placed at $$t$$, so there is no look-ahead.
 
-| Signal | As printed (after (36)) | With $$t-1 \leftrightarrow t-2$$ swapped | Meaning of the swapped rule |
+| Signal | As printed in the paper | With $$t-1 \leftrightarrow t-2$$ swapped | Meaning of the swapped rule |
 |---|---|---|---|
 | Enter long | $$Z_{t-1} > -2,\ Z_{t-2} < -2$$ | $$Z_{t-2} > -2,\ Z_{t-1} < -2$$ | $$Z$$ falls through −2 |
 | Exit long | $$Z_{t-1} < -1,\ Z_{t-2} > -1$$ | $$Z_{t-2} < -1,\ Z_{t-1} > -1$$ | $$Z$$ rises through −1 |
