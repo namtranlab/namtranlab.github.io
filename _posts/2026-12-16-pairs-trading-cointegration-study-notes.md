@@ -240,11 +240,13 @@ $$
 
 Here $$\mathbf{1}\{\cdot\}$$ is 1 when the condition holds and 0 otherwise, so each sum counts simulated walks. The simulation does not use $$\alpha$$; $$\alpha$$ only chooses where to cut.
 
-| $$\alpha$$ | Confidence $$1-\alpha$$ | $$\tau_\alpha$$, simulated ($$n = 500$$, $$M = 10^4$$) | DF table | $$\mathcal N(0,1)$$ quantile |
+| $$\alpha$$ | Confidence $$1-\alpha$$ | Our simulation ($$n = 500$$, $$M = 10^4$$) | Published DF table | Bell curve $$\mathcal N(0,1)$$ (usual t-test) |
 |---|---|---|---|---|
 | 10% | 90% | −1.63 | −1.62 | −1.28 |
 | 5% | 95% | −1.95 | −1.95 | −1.645 |
 | 1% | 99% | −2.58 | −2.58 | −2.33 |
+
+Each column gives the quantile at level $$\alpha$$: the value with a share $$\alpha$$ of the distribution below it. The published DF table is the same simulation done once, with many more runs; it is what software such as statsmodels uses.
 
 $$
 P(\tau < -1.645 \mid H_0) \approx 10\%
@@ -265,10 +267,10 @@ $$p$$ is not $$P(H_0 \mid \text{data})$$. Not rejecting does not prove a unit ro
 
 ### The DF test in four steps
 
-1. **Simulate the boring case.** Generate thousands of random walks ($$\gamma_1 = 0$$), run each through the same regression, and record its $$\tau$$. This gives the distribution of $$\tau$$ when there is no pull.
-2. **Draw the line.** The significance level $$\alpha$$ (confidence $$1-\alpha$$) cuts this distribution where only $$\alpha$$ of the random walks fall below. That cut is the critical value $$\tau_\alpha$$, for example −1.95 at 95%.
+1. **Simulate the boring case.** Generate thousands of random walks ($$\gamma_1 = 0$$), run each through the same regression, and record its $$\tau$$. This gives the distribution of $$\tau$$ when there is no pull. This is done once for everyone: neither the kick size nor the asset matters.
+2. **Draw the line.** The significance level $$\alpha$$ (confidence $$1-\alpha$$) cuts this distribution where only $$\alpha$$ of the random walks fall below. That cut (the $$\alpha$$-quantile) is the critical value $$\tau_\alpha$$, for example −1.95 at 95%.
 3. **Compute $$\tau$$ for the real spread.** Run the same regression on the real spread. We compare t-values, not the spread itself.
-4. **Decide.** If $$\tau < \tau_\alpha$$, the pull is too strong to be luck: reject the random walk and treat the spread as stationary. Otherwise, do not trade it.
+4. **Decide.** If $$\tau < \tau_\alpha$$ (equivalently, $$p < \alpha$$), the pull is too strong to be luck: reject the random walk and treat the spread as stationary. Otherwise, do not trade it. Two limits: a true random walk still passes with probability $$\alpha$$, and a slow pull is often missed.
 
 The simulation is done once and stored in tables, so software looks up $$\tau_\alpha$$. The tests below follow the same four steps. Only the regression changes, and what step 1 simulates: for Engle-Granger, two random walks with $$\beta$$ fitted, which gives a stricter line.
 
