@@ -417,16 +417,11 @@ $$
 
 In physics terms, the pull is a force. The linear pull $$\gamma_1 S$$ of (3) is a spring force, so its potential is a parabola, $$V \propto S^2$$. The ESTAR pull near 0 is $$\gamma_1\theta S^3$$, so its potential is $$V \propto S^4$$: a bowl with a much flatter bottom. Panel (b) plots the force, not the potential.
 
-**The testing problem.** ESTAR has two unknowns: $$\gamma_1$$, the strength of the full pull, and $$\theta$$, how fast the switch turns on. The boring case, no pull, is $$\theta = 0$$. Then the switch is never on, $$G = 0$$, and the model is a random walk, $$\Delta S_t = \varepsilon_t$$.
+**The testing problem: two unknowns, one hidden.** ESTAR has two unknowns: $$\gamma_1$$, the strength of the pull, and $$\theta$$, how fast the switch turns on. The boring case is $$\theta = 0$$: the switch is never on, and the model is a random walk. A test must work exactly there.
 
-Now try changing $$\gamma_1$$ while $$\theta = 0$$:
+**Two unknowns (ESTAR).** At $$\theta = 0$$, $$\gamma_1 = -0.1$$ and $$\gamma_1 = -5$$ both predict a next move of 0. No data can choose between them, so $$\gamma_1$$ cannot be estimated, and neither can its t-value. (Like measuring a spring's stiffness while it is unhooked.)
 
-- $$\gamma_1 = -0.1$$ predicts a next move of $$0$$ (plus the kick).
-- $$\gamma_1 = -5$$ also predicts a next move of $$0$$.
-
-The predictions are identical, so no data can choose between them. One of the two unknowns has no effect at all. The fit has nothing to grab, and the usual t-test cannot be used. (Like measuring a spring's stiffness while the spring is unhooked.)
-
-KSS (Kapetanios, Shin and Snell) avoid this. Near the boring case $$\theta$$ is small, so a Taylor expansion of the switch is accurate. After it, $$\gamma_1$$ and $$\theta$$ appear only as one product, $$\delta = \gamma_1\theta$$:
+**One unknown (KSS).** For small $$\theta$$, a Taylor expansion merges the two unknowns into one, $$\delta = \gamma_1\theta$$:
 
 $$
 \begin{gathered}
@@ -442,18 +437,7 @@ $$
 \end{gathered}
 $$
 
-Here $$\varepsilon^*_t$$ is the kick plus the dropped Taylor terms.
-
-Under no pull, $$\delta = \gamma_1 \cdot 0 = 0$$ too. The difference is how many unknowns the data must pin down. Now there is one, and every value of it shows in the data:
-
-- $$\delta = 0$$ predicts a next move of $$0$$.
-- $$\delta = -0.0001$$ predicts $$-0.0001\,S_{t-1}^3$$, which differs from 0 whenever $$S_{t-1} \ne 0$$.
-
-So the data can always estimate $$\delta$$, including when the true value is 0.
-
-**We no longer ask for $$\gamma_1$$ itself.** $$\delta = 0$$ could come from $$\theta = 0$$ or from $$\gamma_1 = 0$$, and we do not care which. Both mean "no pull". The test only needs to know whether there is a pull, and $$\delta$$ answers exactly that. In the spring picture: we no longer ask for the stiffness, only for the force, and a force of zero is a perfectly good measurement.
-
-The approximation costs little. Under $$H_0$$ it is exact. Close to $$H_0$$, where a pull is hardest to detect, it is accurate. Far from $$H_0$$ it is rough, but there the pull is strong and is caught anyway. The test is DF-style, on one coefficient:
+($$\varepsilon^*_t$$ is the kick plus the dropped Taylor terms.) Now every value of $$\delta$$ shows in the data: $$\delta = 0$$ predicts 0, while $$\delta = -0.0001$$ predicts $$-0.0001\,S_{t-1}^3$$. So $$\delta$$ can always be estimated, even when it is 0. We do not need $$\gamma_1$$ itself: $$\delta = 0$$ means no pull, whichever factor is zero. The Taylor step is exact under $$H_0$$, and accurate near it, where a pull is hardest to detect. The test is DF-style, on one coefficient:
 
 $$
 H_0:\ \delta = 0\qquad\text{vs}\qquad H_1:\ \delta < 0
