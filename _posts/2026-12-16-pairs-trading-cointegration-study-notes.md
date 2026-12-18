@@ -316,6 +316,11 @@ The paper writes $$\beta = \sum_i\phi_i$$ in (6). The test is the same four step
 
 **Idea:** for a pair, we first build the spread by choosing $$\beta$$ and $$\alpha$$, then test it. The fit itself makes the spread look tidy, so the test needs a stricter bar.
 
+<figure>
+  <img src="/assets/img/pairs-trading/eg-fit-then-test.png" alt="Two panels. Top: one unrelated random walk, shown minus its mean, drifts and crosses zero once, while the spread built from it and a second unrelated walk with a fitted hedge ratio crosses zero 31 times. Bottom: two overlapping histograms of the t-value; the Engle-Granger one, where the hedge ratio is fitted first, sits about 1.5 to the left of the Dickey-Fuller one. The Engle-Granger 5 percent line is at minus 3.34, while the Dickey-Fuller line at minus 1.95 would pass 56 percent of unrelated pairs.">
+  <figcaption>Simulated. (a) Two unrelated random walks: one of them alone crosses its mean once, but the spread built with the fitted hedge ratio crosses zero 31 times and gets τ = −2.69, enough to pass the DF 99% line (−2.58). (b) Over 10,000 runs, fitting β moves the pile of τ left: the Engle-Granger 5% line is −3.34, while the DF line −1.95 would pass 56% of unrelated pairs.</figcaption>
+</figure>
+
 Step 1, OLS on (29):
 
 $$
@@ -332,17 +337,9 @@ $$
 \sum_t \hat S_t = 0,\qquad \sum_t P^2_t\,\hat S_t = 0\quad\text{(normal equations)}
 $$
 
+These two conditions, the normal equations, define the least-squares fit: in the sample, the spread averages to zero and is uncorrelated with $$P^2$$.
+
 Step 2: the ADF test (2)–(6) on $$\hat S_t$$, without a constant.
-
-Example (arithmetic only): $$P^2 = (10, 12, 11, 14, 13, 15)$$, $$P^1 = (23, 26, 25, 30, 29, 31)$$.
-
-$$
-\bar P^2 = 12.5,\quad \bar P^1 = 27.33,\quad \hat\beta = \frac{29.0}{17.5} = 1.657,\quad \hat\alpha = 27.33 - 1.657\times 12.5 = 6.62
-$$
-
-$$
-\hat S = (-0.19,\ -0.51,\ 0.15,\ 0.18,\ 0.84,\ -0.48),\qquad \sum_t \hat S_t = 0\ \ \text{(up to rounding)}
-$$
 
 **Why the critical values change.** $$(\hat\alpha, \hat\beta)$$ minimise $$\sum_t \hat S_t^2$$ on the same data that is then tested, and the normal equations force $$\hat S_t$$ to have mean zero in the sample. So $$\hat S_t$$ must cross 0, whether the prices are related or not. The null distribution has to copy the whole procedure:
 
@@ -350,7 +347,7 @@ $$
 H_0:\ P^1, P^2\ \text{independent random walks}\;\longrightarrow\;\text{fit (29)}\;\longrightarrow\;\hat S_t\;\longrightarrow\;\tau
 $$
 
-A simulated example with unrelated walks ($$n = 500$$): $$P^1$$ crossed its own mean once, $$\hat S$$ crossed zero 31 times, and $$\tau(\hat S) = -2.69$$.
+This is the four steps again; only step 1 changes: simulate two independent random walks, fit (29), then test $$\hat S_t$$.
 
 | Null procedure ($$n = 500$$, $$M = 10^4$$) | Median $$\tau$$ | $$\tau_{10\%}$$ | $$\tau_{5\%}$$ | $$\tau_{1\%}$$ |
 |---|---|---|---|---|
@@ -361,7 +358,7 @@ A simulated example with unrelated walks ($$n = 500$$): $$P^1$$ crossed its own 
 Under the EG null, using the wrong line:
 
 $$
-P(\tau < -1.95) \approx 55\%,\qquad P(\tau < -2.58) \approx 25\%
+P(\tau < -1.95) \approx 56\%,\qquad P(\tau < -2.58) \approx 25\%
 $$
 
 An ADF with a constant on $$\hat S_t$$, judged by its usual line $$-2.86$$ (the default of `adfuller` in statsmodels), passes about 14% of unrelated pairs at a nominal 5%. The statsmodels function `coint` uses the EG lines. With more fitted weights the line gets stricter: for 3 variables, $$\tau_{5\%} \approx -3.74$$.
