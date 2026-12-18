@@ -449,7 +449,9 @@ Under no pull, $$\delta = \gamma_1 \cdot 0 = 0$$ too. The difference is how many
 - $$\delta = 0$$ predicts a next move of $$0$$.
 - $$\delta = -0.0001$$ predicts $$-0.0001\,S_{t-1}^3$$, which differs from 0 whenever $$S_{t-1} \ne 0$$.
 
-So the data can always estimate $$\delta$$, including when the true value is 0. We do not need $$\gamma_1$$ and $$\theta$$ separately. $$\delta = 0$$ means no pull, whichever of the two is zero. In the spring picture: we no longer ask for the stiffness, only for the force, and a force of zero is a perfectly good measurement.
+So the data can always estimate $$\delta$$, including when the true value is 0.
+
+**We no longer ask for $$\gamma_1$$ itself.** $$\delta = 0$$ could come from $$\theta = 0$$ or from $$\gamma_1 = 0$$, and we do not care which. Both mean "no pull". The test only needs to know whether there is a pull, and $$\delta$$ answers exactly that. In the spring picture: we no longer ask for the stiffness, only for the force, and a force of zero is a perfectly good measurement.
 
 The approximation costs little. Under $$H_0$$ it is exact. Close to $$H_0$$, where a pull is hardest to detect, it is accurate. Far from $$H_0$$ it is rough, but there the pull is strong and is caught anyway. The test is DF-style, on one coefficient:
 
