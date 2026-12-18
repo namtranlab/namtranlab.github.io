@@ -294,19 +294,23 @@ $$
 S_t = \Big(\sum_{i=1}^{p}\phi_i\Big)S_{t-1} + \sum_{j=1}^{p-1}\gamma_j\,\Delta S_{t-j} + \varepsilon_t,\qquad \gamma_j = -\sum_{i=j+1}^{p}\phi_i \qquad (5)
 $$
 
+Here the $$\gamma_j$$ carry the short-term patterns; they are not the DF pull $$\gamma_1$$ of (2) (the paper reuses the symbol).
+
 Subtract $$S_{t-1}$$:
 
 $$
 \Delta S_t = \Big(\sum_{i=1}^{p}\phi_i - 1\Big)S_{t-1} + \sum_{j=1}^{p-1}\gamma_j\,\Delta S_{t-j} + \varepsilon_t
 $$
 
-A unit root means the characteristic equation $$m^p - \phi_1 m^{p-1} - \cdots - \phi_p = 0$$ has the root $$m = 1$$, that is $$\sum_i\phi_i = 1$$:
+The rewrite gathers the whole pull into one coefficient, $$\sum_i\phi_i - 1$$, on $$S_{t-1}$$; the extra $$\Delta S_{t-j}$$ terms only carry the short-term patterns. With $$p = 1$$ it is exactly the DF regression (2).
+
+Trying $$S_t = m^t$$ in (3) without kicks gives the characteristic equation $$m^p - \phi_1 m^{p-1} - \cdots - \phi_p = 0$$. A root with $$\lvert m\rvert < 1$$ is a gap that fades; a **unit root** $$m = 1$$ is a gap that never fades. Setting $$m = 1$$ gives $$\sum_i\phi_i = 1$$, the same "no pull" as $$\gamma_1 = 0$$ in (2):
 
 $$
 H_0:\ \sum_{i=1}^{p}\phi_i = 1\qquad\text{vs}\qquad H_1:\ \sum_{i=1}^{p}\phi_i < 1 \qquad (6)
 $$
 
-The paper writes $$\beta = \sum_i\phi_i$$ in (6). $$\tau$$ is the t-statistic of the $$S_{t-1}$$ coefficient, with the critical values above. With a constant in the regression, $$\tau_{10\%}, \tau_{5\%}, \tau_{1\%} \approx -2.57, -2.86, -3.43$$.
+The paper writes $$\beta = \sum_i\phi_i$$ in (6). The test is the same four steps with the same lines: $$\tau$$ is the t-statistic of the $$S_{t-1}$$ coefficient, and the extra terms do not change the table. In practice $$p$$ is chosen automatically (statsmodels' `adfuller` uses AIC by default). With a constant in the regression, $$\tau_{10\%}, \tau_{5\%}, \tau_{1\%} \approx -2.57, -2.86, -3.43$$.
 
 ### Engle-Granger: fit, then test
 
