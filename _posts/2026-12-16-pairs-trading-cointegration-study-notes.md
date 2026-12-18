@@ -314,7 +314,7 @@ The paper writes $$\beta = \sum_i\phi_i$$ in (6). The test is the same four step
 
 ### Engle-Granger: fit, then test
 
-**Idea:** for a pair, we first build the spread by choosing $$\beta$$ and $$\alpha$$, then test it. The fit itself makes the spread look tidy, so the test needs a stricter bar.
+**Idea:** the DF test checks a spread we already have. For a pair we do not have it yet: the spread depends on the hedge ratio $$\beta$$ (and $$\alpha$$), and with the wrong $$\beta$$ even two truly tied coins give a wandering spread. Engle-Granger works in two steps: choose $$\beta$$ and $$\alpha$$ by regression (the tidiest spread in the formation window, and the hedge ratio we will trade), then run the DF test on that spread. The paper does this every week for every pair of coins and keeps the pairs that pass at 1%. The catch: the fit makes the spread look tidy even for unrelated coins, so the test needs a stricter bar, −3.34 instead of −1.95 at 95% (with $$\beta$$ fixed in advance, such as $$\beta = 1$$, the plain DF lines apply).
 
 <figure>
   <img src="/assets/img/pairs-trading/eg-fit-then-test.png" alt="Two panels. Top: one unrelated random walk, shown minus its mean, drifts and crosses zero once, while the spread built from it and a second unrelated walk with a fitted hedge ratio crosses zero 31 times. Bottom: two overlapping histograms of the t-value; the Engle-Granger one, where the hedge ratio is fitted first, sits about 1.5 to the left of the Dickey-Fuller one. The Engle-Granger 5 percent line is at minus 3.34, while the Dickey-Fuller line at minus 1.95 would pass 56 percent of unrelated pairs.">
