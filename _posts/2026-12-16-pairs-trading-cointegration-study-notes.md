@@ -538,15 +538,12 @@ Johansen scores every recipe $$\mathbf{w}$$. The score $$\hat\nu$$ is the $$R^2$
    - $$\hat\nu = 0$$: knowing $$S$$ tells nothing about the next move. It is all random kicks.
    - $$\hat\nu = 0.2$$: knowing $$S$$ explains 20% of the next moves. The other 80% are kicks.
    - $$\hat\nu = 1$$: knowing $$S$$ gives the next move exactly. That never happens with real data, so $$\hat\nu < 1$$.
-3. **Try two recipes on two coins whose true spread is $$P^1 - P^2$$.**
-   - Recipe $$(1, -1)$$, the spread. When $$S$$ is large, coin 1 tends to fall and coin 2 tends to rise (table below). So the spread predicts the direction of the moves, and its score is clearly above 0, say $$\hat\nu_1 = 0.20$$.
-   - Recipe $$(1, 1)$$, the overall level. A high level says nothing about whether the coins rise or fall next, because the level is a random walk. Its score is about 0, say $$\hat\nu_2 = 0.003$$, which is noise.
+3. **Compare two recipes.** Take two coins whose true spread is $$P^1 - P^2$$:
 
-| $$S_{t-1}$$ | typical $$\Delta P^1_t$$ | typical $$\Delta P^2_t$$ |
-|---|---|---|
-| +10 | −0.5 | +0.2 |
-| 0 | 0 | 0 |
-| −10 | +0.5 | −0.2 |
+| Recipe | Its spread | Does it predict the next move? | Score $$\hat\nu$$ |
+|---|---|---|---|
+| $$(1, -1)$$ | $$P^1 - P^2$$ | Yes. A wide spread closes: coin 1 tends to fall, coin 2 to rise | about 0.20 |
+| $$(1, 1)$$ | $$P^1 + P^2$$, the overall level (both coins up or down together) | No. The level is a random walk, so a high level says nothing about the next move | about 0 (noise) |
 
 Johansen does not try recipes one by one. Among all recipes, $$\hat\nu_1$$ is the highest score. The recipe that earns it, $$\mathbf{w}_1$$, gives the best spread. Among the recipes whose spread moves independently of the first one, $$\hat\nu_2$$ is the highest score, and so on. Scaled versions such as $$(2, -2)$$ are the same recipe, and near-copies such as $$(1, -0.9)$$ only find the first spread again, so they are left out. Each new score must come from a genuinely new spread.
 
