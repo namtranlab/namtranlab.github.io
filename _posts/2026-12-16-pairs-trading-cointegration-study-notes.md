@@ -576,14 +576,6 @@ Try $$n = 3$$ coins, $$T = 500$$ steps and $$\hat\nu = (0.20,\ 0.01,\ 0.002)$$. 
 
 Each test is the same four steps as before. The boring case of the first test, $$r = 0$$, is $$n$$ independent random walks, the Engle-Granger null for $$n$$ coins. Step 1 simulates it, runs the whole recipe search and records $$LR$$, and the 95% quantile is the line. The logic is the same as ADF, only the number differs. ADF uses the distribution of the t-value $$\tau$$ under the boring case: a real pull pushes $$\tau$$ far to the left, so we reject when it falls below the line. Johansen uses the distribution of $$LR$$: a real spread pushes $$LR$$ far to the right, so we reject when it rises above the line.
 
-**In the paper (Scenario 2).** The basket spread is (23), with $$\mathbf{w}$$ from the eigenvector. The weights are scaled so that the smallest $$\lvert w_i\rvert$$ is 1, then rounded. A basket is kept if $$p < 10\%$$ and its unit value is below about 3 XBT. Among those, the one with the smallest $$t_{1/2}$$ is traded. Week 1:
-
-| | USD | ETHp | ETH | EOS | LTC | XRP | BCH | TRX | ADA |
-|---|---|---|---|---|---|---|---|---|---|
-| $$w_i$$ | −801 | −1668 | 3 | −54 | 35 | −5 | 1 | 8392 | 957 |
-
-The weights look wild, but they count contracts, not money. Prices are in XBT, and they differ by orders of magnitude: TRX traded at a few millionths of an XBT, BCH at a few hundredths. So 8392 TRX and 1 BCH are positions of similar value. What matters is weight × price.
-
 **A caution.** With $$n$$ fitted weights, chance alone more easily produces a spread that looks stationary. This is the Engle-Granger lesson again: with 3 coins instead of 2, the EG 5% line moves from −3.34 to −3.74. Johansen's lines already allow for fitting $$\mathbf{w}$$. They do not allow for the search on top: the paper tries many baskets every week and keeps the best one.
 
 ## Mean reversion and half-life {#mean-reversion-and-half-life}
@@ -822,6 +814,14 @@ If $$\lvert\hat\beta\rvert < 1$$, the paper divides (1) by $$\lvert\hat\beta\rve
 $$
 S_t = w_1P^1_t + w_2P^2_t + \cdots + w_9P^9_t,\qquad w_i \in \mathbb{Z},\quad \min_i\lvert w_i\rvert = 1 \qquad (23)
 $$
+
+For a basket, the weights come from the Johansen eigenvector, scaled so that the smallest $$\lvert w_i\rvert$$ is 1, then rounded. A basket is kept if $$p < 10\%$$ and its unit value is below about 3 XBT. The one with the smallest $$t_{1/2}$$ is traded. Week 1:
+
+| | USD | ETHp | ETH | EOS | LTC | XRP | BCH | TRX | ADA |
+|---|---|---|---|---|---|---|---|---|---|
+| $$w_i$$ | −801 | −1668 | 3 | −54 | 35 | −5 | 1 | 8392 | 957 |
+
+The weights count contracts, not money. TRX traded at a few millionths of an XBT and BCH at a few hundredths, so 8392 TRX and 1 BCH are positions of similar value. What matters is weight × price.
 
 ### Z-score
 
