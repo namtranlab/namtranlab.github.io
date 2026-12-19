@@ -53,8 +53,9 @@ toc:
 | $$\Pi_0,\ \Pi_i,\ \Pi,\ \Gamma_i,\ r$$ | VAR/VECM matrices, cointegration rank |
 | $$\mathbf{a}$$ | Adjustment speeds, $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$ |
 | $$\hat\nu_i$$ | Johansen eigenvalues: how strongly each candidate spread predicts the next price moves, from 0 to 1 |
-| $$\theta,\ \mu,\ \sigma,\ W_t$$ | OU speed, mean, volatility, Wiener process |
-| $$t_{1/2},\ \Delta t$$ | Half-life, time step |
+| $$\theta,\ \mu,\ \sigma,\ W_t$$ | OU speed (pull per unit time), level, kick size, sum of the kicks |
+| $$a,\ b$$ | Constant and slope of the half-life regression (15). The slope $$b$$ is the DF pull |
+| $$t_{1/2},\ k_{1/2},\ \Delta t$$ | Half-life in time, half-life in steps, time step |
 | $$a,\ b$$ | Intercept and slope of the calibration regression |
 | $$Z^{score}_t,\ \overline{S_t},\ \hat\sigma(S_t),\ N$$ | Z-score, rolling mean, rolling standard deviation, window |
 | $$\lambda,\ \text{EMA}_t,\ N_{SMA}$$ | EMA smoothing factor, the EMA itself, equivalent simple window |
@@ -582,131 +583,79 @@ Each test is the same four steps as before. The boring case of the first test, $
 
 Paper §5.2.
 
-### From the DF regression to the OU process
+A spread that passes the tests comes back to its level. This section asks how fast. The answer is one number, the **half-life**: the time for a gap to shrink by half. The paper uses it twice, to pick the spread that returns fastest and to set the z-score window.
 
-Add a mean $$\mu$$ to (3), and write the pull per bar of length $$\Delta t$$ as a rate:
+### Half-life from the DF regression
 
-$$
-\begin{gathered}
-\gamma_1 = -\theta\,\Delta t \\
-\Rightarrow\ \Delta S_t = \theta(\mu - S_{t-1})\,\Delta t + \text{shock}
-\end{gathered}
-$$
+**Idea:** the slope that DF tests also measures the speed of the return. Each step, the spread keeps the same fraction of its gap, so the gap decays exponentially, like a radioactive sample.
 
-In continuous time:
+Run the DF regression with a constant:
 
 $$
-dS_t = \theta(\mu - S_t)\,dt + \sigma\,dW_t,\qquad \theta > 0 \qquad (15)
+\Delta S_t = a + b\,S_{t-1} + \varepsilon_t \qquad (15)
 $$
 
-$$W_t$$ is a Wiener process: $$W_0 = 0$$, independent increments, $$W_t - W_s \sim \mathcal N(0, t-s)$$.
-
-Why the shock scales as $$\sqrt{\Delta t}$$: suppose $$\operatorname{Std}(\Delta W) = \Delta t^{\,q}$$. Over a horizon $$T$$ there are $$T/\Delta t$$ independent steps, so
+The slope $$b$$ is the DF pull $$\gamma_1$$ of (3), negative for a spread that comes back. The constant sets the level $$\mu = -a/b$$, where $$\Delta S_t = 0$$ on average. In terms of the gap $$S_t - \mu$$, (15) reads $$\mathbb{E}[S_t - \mu] = (1 + b)(S_{t-1} - \mu)$$: each step keeps a fraction $$1 + b$$ of the gap. After $$k$$ steps:
 
 $$
-\operatorname{Var}\Big(\sum_{k=1}^{T/\Delta t}\Delta W_k\Big) = \frac{T}{\Delta t}\,\Delta t^{\,2q} = T\,\Delta t^{\,2q-1}
-\;\xrightarrow{\ \Delta t\to 0\ }\;
-\begin{cases}
-0, & q > \tfrac12 \\
-T, & q = \tfrac12 \\
-\infty, & q < \tfrac12
-\end{cases}
+\mathbb{E}[S_{t+k} - \mu] = (1 + b)^k\,(S_t - \mu) \qquad (16)
 $$
 
-Only $$q = 1/2$$ gives a finite, non-zero randomness. Then $$\Delta W/\Delta t \sim \Delta t^{-1/2} \to \infty$$, so $$dW_t/dt$$ does not exist, and (15) is shorthand for the bar rule:
+Try $$1 + b = 0.97$$ and a gap of 10:
+
+| Steps $$k$$ | 0 | 1 | 10 | 23 | 46 |
+|---|---|---|---|---|---|
+| Expected gap | 10 | 9.7 | 7.4 | **5.0** | 2.5 |
+
+The gap halves after about 23 steps, and halves again after 23 more. Setting $$(1 + b)^k = 1/2$$ gives the half-life in steps:
 
 $$
-\begin{gathered}
-S_t - S_{t-1} = \theta(\mu - S_{t-1})\,\Delta t + \sigma\sqrt{\Delta t}\,W_{t-1}, \\
-W_{t-1} \sim \mathcal N(0,1) \qquad (16)
-\end{gathered}
+k_{1/2} = \frac{-\ln 2}{\ln(1 + b)} \approx \frac{\ln 2}{\lvert b\rvert} \qquad (17)
 $$
 
-### Solution, mean and half-life
+The shortcut $$\ln 2/\lvert b\rvert$$ is accurate when the pull per step is small, which is always the case on minute data:
 
-Integrating factor. The ordinary product rule applies, because $$e^{\theta t}$$ is not random:
+| $$1 + b$$ | 0.5 | 0.9 | 0.99 | 0.999 |
+|---|---|---|---|---|
+| Exact $$-\ln 2/\ln(1+b)$$ | 1.00 | 6.58 | 68.97 | 692.8 |
+| Shortcut $$\ln 2/\lvert b\rvert$$ | 1.39 | 6.93 | 69.31 | 693.1 |
 
-$$
-d\big(e^{\theta t}S_t\big) = e^{\theta t}\,dS_t + \theta e^{\theta t}S_t\,dt = \theta\mu\,e^{\theta t}\,dt + \sigma e^{\theta t}\,dW_t
-$$
+**Half-life and the DF power table.** The three spreads of the power table, $$\phi_1 = 0.99, 0.97, 0.95$$, have half-lives of 69, 23 and 13.5 steps. In $$n = 500$$ steps, that is about 7, 22 and 37 half-lives. The DF test at 1% caught them 8%, 69% and 99% of the time. A slow spread shows few half-lives in the sample, so its pull is hard to tell from luck.
 
-Integrate from $$s$$ to $$T$$:
+### The continuous-time version (OU)
 
-$$
-e^{\theta T}S_T - e^{\theta s}S_s = \mu\big(e^{\theta T} - e^{\theta s}\big) + \sigma\int_s^T e^{\theta u}\,dW_u \qquad (17)
-$$
-
-$$
-S_T = e^{-\theta(T-s)}S_s + \mu\big(1 - e^{-\theta(T-s)}\big) + \sigma\int_s^T e^{-\theta(T-u)}\,dW_u \qquad (18)
-$$
-
-The mean (the $$dW$$ integral has mean 0):
+The paper writes the same model in continuous time, as an Ornstein-Uhlenbeck (OU) process:
 
 $$
-\begin{gathered}
-\mathbb{E}[S_t \mid s_0] = s_0 e^{-\theta t} + \mu\big(1 - e^{-\theta t}\big) \\
-\Leftrightarrow\ \mathbb{E}[S_t \mid s_0] - \mu = (s_0 - \mu)\,e^{-\theta t} \qquad (19)
-\end{gathered}
+dS_t = \theta(\mu - S_t)\,dt + \sigma\,dW_t,\qquad \theta > 0 \qquad (18)
 $$
 
-The half-life:
+In plain terms, over one bar of length $$\Delta t$$: the spread moves toward $$\mu$$ by $$\theta \times \text{gap} \times \Delta t$$, plus a random kick of typical size $$\sigma\sqrt{\Delta t}$$ ($$W_t$$ is the sum of those kicks). Comparing with (15) gives $$b = -\theta\,\Delta t$$, so $$\theta$$ is the pull per unit of time.
+
+The expected gap decays exponentially in time, the continuous version of (16), and the half-life follows:
 
 $$
-\begin{gathered}
-(s_0 - \mu)\,e^{-\theta t_{1/2}} = \frac{s_0 - \mu}{2} \\
-\Rightarrow\ t_{1/2} = \frac{\ln 2}{\theta} \qquad (20)
-\end{gathered}
+\mathbb{E}[S_t - \mu] = (S_0 - \mu)\,e^{-\theta t} \qquad (19)
 $$
 
-The variance (added here). Increments are independent, so variances add, $$\operatorname{Var}\big(\int f\,dW\big) = \int f^2\,du$$:
-
 $$
-\operatorname{Var}(S_T \mid S_s) = \sigma^2\int_s^T e^{-2\theta(T-u)}\,du = \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta(T-s)}\big)\;\to\;\frac{\sigma^2}{2\theta}
+t_{1/2} = \frac{\ln 2}{\theta} \qquad (20)
 $$
 
-So the stationary width of the spread is $$\sigma/\sqrt{2\theta}$$, the scale that $$Z^{score}_t$$ measures in (24).
+The pull and the kicks balance at a typical width $$\sigma/\sqrt{2\theta}$$ around $$\mu$$ (the stationary standard deviation). This is the scale that $$Z^{score}_t$$ measures in (24).
 
-### Calibration by OLS
-
-Regress on (16), with $$y_t = S_t - S_{t-1}$$ and $$x_t = S_{t-1}$$:
-
-$$
-\begin{gathered}
-y_t = a + b\,x_t + \varepsilon_t,\quad a = \theta\mu\,\Delta t, \\
-b = -\theta\,\Delta t, \\
-\varepsilon_t = \sigma\sqrt{\Delta t}\,W_{t-1}
-\end{gathered}
-$$
+From the fit of (15):
 
 $$
 \begin{gathered}
 \hat\theta = -\frac{\hat b}{\Delta t},\quad \hat\mu = -\frac{\hat a}{\hat b}, \\
-\hat\sigma = \frac{\hat\sigma_\varepsilon}{\sqrt{\Delta t}}, \\
-\hat t_{1/2} = \frac{\ln 2}{\hat\theta} \qquad (21)
+\hat\sigma = \frac{\hat\sigma_\varepsilon}{\sqrt{\Delta t}},\quad \hat t_{1/2} = \frac{\ln 2}{\hat\theta} \qquad (21)
 \end{gathered}
 $$
 
-The exact version, from (18) over one bar ($$T - s = \Delta t$$):
+### Example
 
-$$
-\begin{gathered}
-S_t = e^{-\theta\Delta t}S_{t-1} + \mu\big(1 - e^{-\theta\Delta t}\big) + \eta_t \\
-\Rightarrow\ 1 + b = e^{-\theta\Delta t},\quad a = -\mu b \\
-\Rightarrow\ \theta = -\frac{\ln(1+b)}{\Delta t} = -\frac{b}{\Delta t} + O(b^2), \\
-\mu = -\frac{a}{b}\ \text{(exact)}
-\end{gathered}
-$$
-
-Counted in bars: $$\mathbb{E}[S_{t+k} - \mu] = (1+b)^k(S_t - \mu)$$, so $$k_{1/2} = -\ln 2/\ln(1+b) \approx \ln 2/\lvert b\rvert$$.
-
-| $$1 + b$$ | $$b$$ | $$-\ln 2/\ln(1+b)$$ | $$\ln 2/\lvert b\rvert$$ |
-|---|---|---|---|
-| 0.5 | −0.5 | 1.00 | 1.39 |
-| 0.9 | −0.1 | 6.58 | 6.93 |
-| 0.99 | −0.01 | 68.97 | 69.31 |
-| 0.999 | −0.001 | 692.8 | 693.1 |
-
-Example: $$\Delta t = 1$$ min and $$\hat b = -5\times 10^{-4}$$.
+One-minute bars, $$\Delta t = 1$$ min, and $$\hat b = -5\times 10^{-4}$$:
 
 $$
 \begin{gathered}
@@ -715,18 +664,7 @@ $$
 \end{gathered}
 $$
 
-With $$\hat b = -(5 \pm 2)\times 10^{-4}$$, $$t_{1/2}$$ ranges over $$[16.5,\ 38.5]$$ h.
-
-$$\hat a$$ for an EG spread: from $$\sum_t \hat S_t = 0$$,
-
-$$
-\begin{gathered}
-\bar x \approx 0,\quad \bar y = \frac{\hat S_n - \hat S_1}{n-1} \approx 0 \\
-\Rightarrow\ \hat a = \bar y - \hat b\,\bar x \approx 0
-\end{gathered}
-$$
-
-For an uncentred spread (for example $$\beta = 1$$ with no $$\hat\alpha$$), $$\hat a \neq 0$$ and $$\hat\mu = -\hat a/\hat b$$ locates the mean.
+The half-life is uncertain. If $$\hat b = -(5 \pm 2)\times 10^{-4}$$, then $$t_{1/2}$$ lies anywhere from 16.5 h to 38.5 h.
 
 The paper uses $$\hat t_{1/2}$$ twice: to select the spread (smallest $$t_{1/2}$$) and to set the z-score window, (29)–(30). It does not state the unit of $$\Delta t$$.
 
