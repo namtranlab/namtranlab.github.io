@@ -782,17 +782,17 @@ The paper uses $$\hat t_{1/2}$$ twice: to select the spread (smallest $$t_{1/2}$
 
 Paper §3–4 and §6.
 
-### Market, data and costs
+The last two sections built the tools: a test that says whether a spread comes back, and a half-life that says how fast. This section turns them into a strategy. Each week, the strategy picks one spread, watches how far it strays from its recent average, bets on its return when it strays far, and closes the bet when it comes back. First, the market it trades in.
 
-Paper §3–4.
+### Market, data and costs
 
 | Item | Value |
 |---|---|
-| Exchange | BitMEX (derivatives only at the time, so shorting is as easy as buying) |
-| Sample | 27 Sep 2018 to 2 Oct 2019; 1-minute bars of close, volume, best bid and best ask |
-| Schedule | Formation 3 months, trading 1 week, roll 1 week; trading weeks start 26 Dec 2018 to 18 Sep 2019 (39 weeks) |
-| Unit of account | XBT (bitcoin); about 1 XBT of capital per week |
-| Software | Python (statsmodels, arch); R for the nonlinear tests |
+| Exchange | BitMEX. It traded only derivatives at the time, so selling short was as easy as buying. |
+| Sample | 27 Sep 2018 to 2 Oct 2019. One-minute bars of close, volume, best bid and best ask. |
+| Schedule | Formation 3 months, trading 1 week, then roll forward 1 week. The trading weeks start from 26 Dec 2018 to 18 Sep 2019, 39 weeks in all. |
+| Unit of account | XBT (bitcoin). About 1 XBT of capital per week. |
+| Software | Python (statsmodels, arch). R for the nonlinear tests. |
 
 | Contract | Type | Quoted in | Label in results |
 |---|---|---|---|
@@ -800,7 +800,15 @@ Paper §3–4.
 | ETH/USD | Quanto perpetual | USD, settled in XBT | ETHp, ETH(P) |
 | ETH, EOS, LTC, XRP, BCH, TRX, ADA | Quarterly futures (Z18, H19, M19, U19) | XBT | ETH, ETH(F), EOS, … |
 
-Fees and funding:
+The paper runs three scenarios:
+
+| Scenario | What is traded | Test |
+|---|---|---|
+| 1 | One pair per week, the passing pair with the shortest half-life | Engle-Granger (ADF) or KSS, at 1% |
+| 2 | One basket per week, of up to 9 contracts | Johansen, at 10% |
+| 3 | Each of the 28 pairs on its own, all year | None. It assumes the best pair is known in advance (hindsight). |
+
+**Fees.** A *maker* places a limit order that waits in the order book. It adds liquidity, and BitMEX paid makers a rebate. A *taker* sends a market order that fills at once against the book. It removes liquidity and pays a fee. Perpetual contracts also pay or receive *funding* every 8 hours, which keeps their price close to the index:
 
 $$
 \begin{gathered}
@@ -809,7 +817,7 @@ f_{\text{maker}} = -0.025\%,\quad f_{\text{taker}} = +0.075\%, \\
 \end{gathered}
 $$
 
-A round trip of a pair is 4 fills (open and close each leg). With notional $$V$$ per leg and relative bid-ask spread $$s$$:
+**The cost of one round trip.** A pair trade has two legs, and each leg is opened and closed, so a round trip is 4 fills. Take notional $$V$$ per leg and a relative bid-ask spread $$s$$. Each fill pays the fee $$f$$. A taker fill also crosses half the bid-ask spread, $$s/2$$:
 
 $$
 \begin{gathered}
@@ -818,17 +826,19 @@ C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big) \\
 \end{gathered}
 $$
 
-Maker versus taker: 0.40% of $$V$$ per round trip, before the bid-ask spread.
+So the same trade earns 0.10% of $$V$$ as a maker and pays at least 0.30% as a taker. The gap of 0.40% per round trip, before the bid-ask spread, decides much of the results.
 
-Execution model in the paper:
+**How the paper fills orders.**
 
-- the signal uses bars $$t-1$$ and $$t-2$$, and the order is placed from bar $$t$$, so there is at least one bar of delay;
-- a limit order fills only if the quoted size at that price covers it;
-- otherwise a market order is used (Scenario 3: 51 to 479 market orders per pair, out of 1,850 to 3,262 trades).
+- The signal uses bars $$t-1$$ and $$t-2$$, and the order is placed from bar $$t$$. So there is at least one bar of delay, and no look-ahead.
+- A limit order fills only if the quoted size at that price covers it.
+- Otherwise, a market order is used. In Scenario 3, that happened 51 to 479 times per pair, out of 1,850 to 3,262 trades.
 
-Two limits of this model: queue priority (a trade printed at your price is not necessarily your fill) and adverse selection (limit orders fill more often when the price moves against you).
+This fill model has two known limits. The first is queue priority: when a trade prints at your price, it is not necessarily your order that filled, since others may be ahead in the queue. The second is adverse selection: limit orders tend to fill when the price moves against you, so filled trades are worse on average than all signals.
 
 ### The weekly loop
+
+Each week runs the same steps. The formation window picks and measures the spread, and the trading week trades it:
 
 ```
 for each week w = 1, …, 39:
@@ -843,27 +853,33 @@ for each week w = 1, …, 39:
     7. trade        open at |Z| = 2, close at |Z| = 1
 ```
 
-Steps 1–4 are covered in the two previous sections; steps 5–7 below.
+Steps 1–4 are covered in the two previous sections. Steps 5–7 follow, after a note on the weights.
 
 ### Spreads and weights
+
+**Idea:** contracts trade in whole units, so the weights of the spread must be whole numbers.
+
+The spread from the formation window:
 
 $$
 S_t = P^1_t - \beta P^2_t - \alpha \qquad (1)
 $$
 
-$$\hat\beta$$ and $$\hat\alpha$$ come from the formation window and stay frozen for the trading week. Integer weights:
+$$\hat\beta$$ and $$\hat\alpha$$ come from the formation window and stay frozen for the trading week. The traded spread uses integer weights:
 
 $$
 S^{modified}_t = w_1P^1_t + w_2P^2_t + c,\qquad w_i \in \mathbb{Z} \qquad (22)
 $$
 
-If $$\lvert\hat\beta\rvert < 1$$, the paper divides (1) by $$\lvert\hat\beta\rvert$$ before rounding. One reading: $$w_1 = \operatorname{round}(1/\lvert\hat\beta\rvert)$$, $$w_2 = -\operatorname{sign}(\hat\beta)$$, $$c = -\hat\alpha/\lvert\hat\beta\rvert$$.
+When $$\lvert\hat\beta\rvert < 1$$, rounding $$\hat\beta$$ itself would give 0 or 1, which loses the hedge. So the paper first divides (1) by $$\lvert\hat\beta\rvert$$, then rounds. One reading: $$w_1 = \operatorname{round}(1/\lvert\hat\beta\rvert)$$, $$w_2 = -\operatorname{sign}(\hat\beta)$$, $$c = -\hat\alpha/\lvert\hat\beta\rvert$$. For example, $$\hat\beta = 0.48$$ and $$\hat\alpha = 3$$ give $$S/0.48 = 2.08\,P^1 - P^2 - 6.25$$, so $$w_1 = 2$$, $$w_2 = -1$$ and $$c = -6.25$$: trade 2 contracts of coin 1 against 1 of coin 2.
+
+For a basket of up to 9 contracts (Scenario 2):
 
 $$
 S_t = w_1P^1_t + w_2P^2_t + \cdots + w_9P^9_t,\qquad w_i \in \mathbb{Z},\quad \min_i\lvert w_i\rvert = 1 \qquad (23)
 $$
 
-For a basket, the weights come from the Johansen eigenvector, scaled so that the smallest $$\lvert w_i\rvert$$ is 1, then rounded. A basket is kept if $$p < 10\%$$ and its unit value is below about 3 XBT. The one with the smallest $$t_{1/2}$$ is traded. Week 1:
+The weights come from the Johansen eigenvector, scaled so that the smallest $$\lvert w_i\rvert$$ is 1, then rounded. A basket is kept if $$p < 10\%$$ and its unit value is below about 3 XBT. The one with the smallest $$t_{1/2}$$ is traded. Week 1:
 
 | | USD | ETHp | ETH | EOS | LTC | XRP | BCH | TRX | ADA |
 |---|---|---|---|---|---|---|---|---|---|
@@ -873,6 +889,8 @@ The weights count contracts, not money. TRX traded at a few millionths of an XBT
 
 ### Z-score
 
+**Idea:** to decide when a spread is "far", measure its distance from its recent average in units of its typical width. That distance is the z-score.
+
 $$
 \begin{gathered}
 Z^{score}_t = \frac{S_t - \overline{S_t}}{\hat\sigma(S_t)},\quad \overline{S_t} = \frac1N\sum_{i=t-N+1}^{t}S_i, \\
@@ -880,11 +898,15 @@ Z^{score}_t = \frac{S_t - \overline{S_t}}{\hat\sigma(S_t)},\quad \overline{S_t} 
 \end{gathered}
 $$
 
-The paper prints $$S_i$$ in the numerator of the z-score; $$S_t$$ is meant. The mean is rolling, so the "home" follows slow drift while $$\hat\beta$$ and $$\hat\alpha$$ stay frozen.
+Both the average and the width are taken over the last $$N$$ bars. For example, with $$\overline{S_t} = 0$$ and $$\hat\sigma = 5$$, a spread at $$S_t = -10$$ has $$Z = -2$$: two widths below its average. $$\hat\sigma$$ estimates the OU width $$\sigma/\sqrt{2\theta}$$ from the last section.
 
-### The window N from theta
+Two notes. The paper prints $$S_i$$ in the numerator, but $$S_t$$ is meant. And the average is rolling: the "home" of the spread follows slow drift during the week, while $$\hat\beta$$ and $$\hat\alpha$$ stay frozen.
 
-The EMA:
+### The window $$N$$ from $$\hat\theta$$
+
+**Idea:** the window $$N$$ must match the speed of the spread. Too short, and the average chases the spread, so a real gap looks small. Too long, and the average is stale. The paper ties $$N$$ to the half-life in three steps: an exponential average with the same half-life as the spread, then a simple average with the same mean age.
+
+**Step 1: the exponential average (EMA).** Each new bar gets weight $$\lambda$$, and the old average keeps the rest:
 
 $$
 \begin{gathered}
@@ -893,7 +915,7 @@ $$
 \end{gathered}
 $$
 
-Unrolled:
+Unrolled, a bar $$k$$ steps old has weight $$\lambda(1-\lambda)^k$$, and the weights add up to 1:
 
 $$
 \begin{gathered}
@@ -902,11 +924,13 @@ $$
 \end{gathered}
 $$
 
-The weight beyond lag $$k$$, and the half-life of the weights:
+The weights decay exponentially, like the gap of a spread. The total weight on bars older than $$k$$ is
 
 $$
 \sum_{j\ge k}\lambda(1-\lambda)^j = (1-\lambda)^k \qquad (27)
 $$
+
+so the weights have a half-life too:
 
 $$
 \begin{gathered}
@@ -916,7 +940,9 @@ $$
 \end{gathered}
 $$
 
-Matching the OU half-life (20), $$\ln 2/\lambda = \ln 2/\hat\theta$$, so $$\lambda = \hat\theta$$ (per bar). The equivalent simple window:
+**Step 2: match the half-lives.** Set the memory of the average equal to the half-life of the spread, (20): $$\ln 2/\lambda = \ln 2/\hat\theta$$, so $$\lambda = \hat\theta$$, with $$\hat\theta$$ per bar. The average then forgets at the same speed as the spread returns.
+
+**Step 3: a simple average with the same mean age.** The z-score (24) uses a simple average over $$N$$ bars, not an EMA. The paper picks $$N$$ so that both averages have the same mean age of their weights (their centre of mass in time):
 
 $$
 \begin{gathered}
@@ -925,7 +951,7 @@ $$
 \end{gathered}
 $$
 
-The paper justifies (30) by giving both averages the same centre of mass, that is the same mean age of the weights. The derivation (added here), with $$r = 1 - \lambda$$ and $$\sum_{k\ge0} r^k = 1/(1-r)$$:
+The derivation (added here). For the EMA, with $$r = 1 - \lambda$$ and $$\sum_{k\ge0} r^k = 1/(1-r)$$:
 
 $$
 \begin{gathered}
@@ -933,6 +959,8 @@ $$
 \Rightarrow\ \text{EMA mean age} = \lambda\,\frac{r}{(1-r)^2} = \frac{1-\lambda}{\lambda}
 \end{gathered}
 $$
+
+For the simple average, the $$N$$ bars have ages $$0, 1, \dots, N-1$$ with equal weight:
 
 $$
 \begin{gathered}
@@ -942,7 +970,7 @@ $$
 \end{gathered}
 $$
 
-The result:
+**The result.** With $$\lambda = \hat\theta$$, the window is about three half-lives:
 
 $$
 N = \frac{2}{\hat\theta} - 1 = \frac{2}{\ln 2}\,t_{1/2} - 1 \approx 2.9\,t_{1/2}
@@ -954,7 +982,11 @@ $$
 | 0.2 | 4 | 9 |
 | $$5\times10^{-4}$$ | 1999 | 3999 (about 2.8 days of minutes) |
 
+The last row is the 1-minute example of the last section: a half-life of 23 h gives a window of about 4000 minutes, close to 3 days.
+
 ### Trading rules
+
+**Idea:** open a trade when the spread is 2 widths from its average, and close it when it is back within 1 width. When $$Z \le -2$$ the spread is unusually low, so buy it: buy coin 1 and sell $$\hat\beta$$ of coin 2. When $$Z \ge +2$$ it is unusually high, so sell it.
 
 The signal uses $$Z_{t-1}$$ and $$Z_{t-2}$$ (with $$Z = Z^{score}$$), and the order is placed at $$t$$, so there is no look-ahead.
 
@@ -965,9 +997,9 @@ The signal uses $$Z_{t-1}$$ and $$Z_{t-2}$$ (with $$Z = Z^{score}$$), and the or
 | Enter short | $$Z_{t-1} < +2,\ Z_{t-2} > +2$$ | $$Z_{t-2} < +2,\ Z_{t-1} > +2$$ | $$Z$$ rises through +2 |
 | Exit short | $$Z_{t-1} > +1,\ Z_{t-2} < +1$$ | $$Z_{t-2} > +1,\ Z_{t-1} < +1$$ | $$Z$$ falls through +1 |
 
-The text says a position opens when $$Z$$ diverges beyond 2 standard deviations and closes when it drops back within 1. The swapped column matches the text in all four rows, so the printed indices are most likely interchanged. Read literally, the printed entries fire when $$Z$$ crosses back inside $$\pm 2$$, after the turn: a variant worth testing.
+The text says a position opens when $$Z$$ moves beyond 2 widths and closes when it comes back within 1. The swapped column matches the text in all four rows, so the printed time indices are most likely interchanged. Read literally, the printed rules fire when $$Z$$ crosses back inside $$\pm 2$$, after the turn. That is a different strategy, and a variant worth testing.
 
-The position $$q_t \in \{-1, 0, +1\}$$:
+The position $$q_t \in \{-1, 0, +1\}$$ (short, flat, long) follows the signals:
 
 $$
 q_t =
@@ -981,11 +1013,15 @@ $$
 
 ### Profit per trade and costs
 
+**Idea:** a trade earns the change of the spread between open and close. In units of the width, that is the distance $$Z$$ travels, from −2 to −1.
+
 Since $$S_t = \overline{S_t} + Z_t\,\hat\sigma(S_t)$$, if $$\overline{S}$$ and $$\hat\sigma$$ stay constant over the trade:
 
 $$
 \text{PnL}_{\text{long}} = S_{t_c} - S_{t_o} = \hat\sigma\,(Z_{t_c} - Z_{t_o}) = \hat\sigma\,\big(-1 - (-2)\big) = \hat\sigma\qquad\text{(exit at 0 instead: } 2\hat\sigma)
 $$
+
+So each completed trade earns about one width, $$\hat\sigma$$.
 
 Example: a pair with $$\beta = 2$$ and $$\alpha = 5$$, so $$S_t = P^1_t - 2P^2_t - 5$$, with $$\overline{S} = 0$$ and $$\hat\sigma(S) = 2$$. At $$t = 4$$, $$P^1 = 117$$ and $$P^2 = 54$$, so $$S = +4$$ and $$Z = +2$$: short the spread. At $$t = 5$$, $$P^1 = 119$$ and $$P^2 = 57$$, so $$S = 0$$: close.
 
@@ -999,9 +1035,9 @@ $$
 q\,(S_{t_c} - S_{t_o}) = -1\times(0 - 4) = +4 = 2\hat\sigma
 $$
 
-Both coins rose between $$t = 4$$ and $$t = 5$$, yet the short spread made money, because coin 1 rose by less than twice coin 2. In the mirror case, $$S = -4$$ ($$Z = -2$$): buy 1 of coin 1, sell 2 of coin 2, and earn as $$S$$ rises back to 0.
+Both coins rose between $$t = 4$$ and $$t = 5$$, yet the short spread made money, because coin 1 rose by less than twice coin 2. The trade bets on the gap between the coins, not on their direction. In the mirror case, $$S = -4$$ ($$Z = -2$$): buy 1 of coin 1, sell 2 of coin 2, and earn as $$S$$ rises back to 0.
 
-Against the round-trip cost from "Market, data and costs" above:
+**Against the costs.** A trade earns about $$\hat\sigma$$ and pays the round-trip cost from "Market, data and costs". It is worth taking only if
 
 $$
 \begin{gathered}
@@ -1010,7 +1046,11 @@ $$
 \end{gathered}
 $$
 
+With taker fees, the width of the spread must be at least 0.3% of the position size, or the fees eat the whole profit. With maker rebates, every trade earns 0.1% on top, whatever the spread does.
+
 ### When Z returns but the trade loses
+
+**Idea:** $$Z$$ is measured against a moving average. If the average itself drifts, $$Z$$ can come back to −1 while the spread has fallen further. The trade then closes "on signal" at a loss.
 
 Without assuming constant $$\overline{S}$$ and $$\hat\sigma$$:
 
@@ -1022,13 +1062,17 @@ $$
 \end{gathered}
 $$
 
-Example: entry at $$S = -10$$ ($$\overline{S} = 0$$, $$\hat\sigma = 5$$, $$Z = -2$$); exit at $$S = -25$$ ($$\overline{S} = -20$$, $$\hat\sigma = 5$$, $$Z = -1$$). Then $$\text{PnL} = -20 + 5 = -15$$.
+A long trade loses when the average falls by more than one width during the trade.
 
-The paper uses no stop-loss. Candidates:
+Example: entry at $$S = -10$$, with $$\overline{S} = 0$$, $$\hat\sigma = 5$$ and $$Z = -2$$. Exit at $$S = -25$$, with $$\overline{S} = -20$$, $$\hat\sigma = 5$$ and $$Z = -1$$. Then $$\text{PnL} = -20 + 5 = -15$$. $$Z$$ came back, but the spread did not: it broke away, and the average followed it down.
+
+The paper uses no stop-loss. Three simple candidates:
 
 $$
 \lvert Z_t\rvert > z_{\text{stop}},\qquad t - t_o > k\,t_{1/2},\qquad q\,(S_t - S_{t_o}) < -L
 $$
+
+They close the trade when $$Z$$ goes too far (for example beyond 4), when the trade lasts much longer than the half-life (it should have closed by now), or when the loss passes a fixed limit $$L$$.
 
 ## Results and assessment {#results-and-assessment}
 
@@ -1131,18 +1175,6 @@ About 2,200 XBT of maker volume on about 1 XBT of capital is roughly 56 XBT trad
 Figure 7 (Scenario 2 PnL by contract, end of sample, ±0.01 XBT): TRX 0.41, ADA 0.37, XRP 0.29, ETH future 0.19, ETH perpetual 0.11, BCH 0.08, LTC 0.04, XBT perpetual −0.02, EOS −0.04; sum 1.43 (reported 1.44). TRX, ADA and XRP give 1.07 XBT, about 74% of the total.
 
 Figure 4 shows weeks 33–35 for XRP/XBT against ADA/XBT: the spread is of order $$10^{-6}$$ XBT per unit, and the $$\pm 2$$ and $$\pm 1$$ bands drift with the rolling mean.
-
-### Assessment
-
-- **Sound:** walk-forward design (each week uses formation data only); fills are checked against the quoted size.
-- **Rebates:** switching from maker to taker changes the cost per round trip by $$4V(0.075\% + 0.025\%) = 0.40\%\,V$$. By the estimate above, taker fees turn all three versions into losses.
-- **Fills:** queue priority and adverse selection are not modelled. The best pairs (TRX, ADA and XRP futures) were likely thin markets; this is my assessment, since the paper reports no volumes. TRX–ADA used the most market orders (479).
-- **Scenario 3 uses hindsight:** the paper says it assumes the best pair is known in advance. Each pair is judged on the whole year, and with 28 pairs the best Sharpe ratio is inflated by selection.
-- **Benchmark:** buy-and-hold means holding altcoins measured in XBT (−25% to −65%); holding XBT itself is 0% in XBT terms.
-- **Scope:** one exchange, one year, and no stop-loss (single-pair maximum drawdowns down to −45%).
-- **BTC/ETH:** no direct result. The only ETH-only pair, ETH(P)–ETH(F), had $$SR = 0.29$$.
-
-The paper's own conclusions: a basket spread improves the risk-adjusted return; the choice of pair matters a lot (Sharpe 0.29 to 20.38); TRX, ADA and XRP look like better candidates; jumps cause most false signals. Suggested future work: jump prediction with machine learning, Markov switching or Bayesian models, other exchanges and coins.
 
 ## References {#references}
 
