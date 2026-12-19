@@ -502,7 +502,7 @@ $$
 \end{gathered}
 $$
 
-Write $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$. $$\mathbf{w}$$ builds the spreads, $$\mathbf{w}^\top\mathbf{P}_t$$. $$\mathbf{a}$$ says how strongly each coin reacts to them. The rank $$r$$ counts the independent spreads:
+Write $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$. The pull then works in two steps, $$\Pi\mathbf{P}_{t-1} = \mathbf{a}\,(\mathbf{w}^\top\mathbf{P}_{t-1}) = \mathbf{a}\,S_{t-1}$$. First the **recipe** $$\mathbf{w}$$ mixes the prices into one number, the spread $$S_{t-1}$$. Then the **reaction** $$\mathbf{a}$$ turns it into a push on each coin: coin $$i$$ moves by $$a_i S_{t-1}$$ on average. $$\Pi$$ sees the prices only through the spreads, so its rank $$r$$ counts them:
 
 | $$r = \operatorname{rank}(\Pi)$$ | $$\Pi$$ | Meaning |
 |---|---|---|
@@ -521,7 +521,24 @@ $$
 
 The spread reverts if and only if $$a_1 - \beta a_2 < 0$$. Example: $$S_{t-1} = 10$$, $$a_1 = -0.05$$, $$a_2 = +0.02$$, $$\beta = 1$$ give $$\mathbb{E}[\Delta P^1_t] = -0.5$$, $$\mathbb{E}[\Delta P^2_t] = +0.2$$, so $$\mathbb{E}[\Delta S_t] = -0.7$$. The spread closes from both sides.
 
-**How $$r$$ is found.** Johansen computes $$n$$ numbers $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$, one per candidate spread, with the eigenvectors as the candidate weights $$\mathbf{w}$$. Each $$\hat\nu_i$$ works like a squared correlation: it measures how strongly that candidate spread predicts the next price moves. Near 0 means no pull. Large means a real pull. The trace test asks whether the remaining $$\hat\nu$$ are just noise:
+Note the shift from DF. DF watched only the spread and its pull. Here the pull acts on each **price**, but its size is set by the **spread**. Weighted by $$\mathbf{w}$$, the pushes add up to the DF pull on the spread:
+
+$$
+\Delta S_t = \mathbf{w}^\top\Delta\mathbf{P}_t = (\mathbf{w}^\top\mathbf{a})\,S_{t-1} + \cdots,\qquad \gamma_1 = \mathbf{w}^\top\mathbf{a}
+$$
+
+In the example, $$\gamma_1 = -0.05 - 0.02 = -0.07$$, and $$-0.07 \times 10 = -0.7$$. In physics terms: two masses joined by a spring. The spring pushes on each mass, the push is set by the stretch, and the stretch relaxes. DF looks only at the stretch. Johansen looks at each mass, which also shows who does the correcting (here coin 1, $$-0.5$$ against $$+0.2$$).
+
+**How $$r$$ is found.** The rank cannot be read off the estimate $$\hat\Pi$$. Noise makes its rows never exactly proportional, so $$\hat\Pi$$ always has full rank. The question is whether the extra directions are real or noise.
+
+Johansen scores every recipe $$\mathbf{w}$$: how well does $$S = \mathbf{w}^\top\mathbf{P}_{t-1}$$ predict the next moves $$\Delta\mathbf{P}_t$$? The score $$\hat\nu$$ works like a squared correlation, from 0 to 1. For two coins with true spread $$P^1 - P^2$$:
+
+- Recipe $$(1, -1)$$, the spread: it predicts the moves. Score $$\hat\nu_1 = 0.20$$.
+- Recipe $$(1, 1)$$, the overall level: a random walk that predicts nothing. Score $$\hat\nu_2 = 0.003$$, which is noise.
+
+$$\hat\nu_1$$ is the best score over all recipes. $$\hat\nu_2$$ is the best among recipes unrelated to the first, and so on. This search is an eigenvalue problem. The eigenvalues are the scores $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$, and the eigenvectors are the recipes $$\mathbf{w}$$.
+
+The trace test turns the leftover scores into one number. For small $$\hat\nu$$, $$-\ln(1-\hat\nu) \approx \hat\nu$$, so it is about $$T$$ times the predictive power left after the first $$r$$ spreads:
 
 $$
 \begin{gathered}
@@ -529,6 +546,8 @@ LR_{\text{trace}}(r) = -T\sum_{i=r+1}^{n}\ln\big(1 - \hat\nu_i\big), \\
 H_0:\ \operatorname{rank}(\Pi) \le r,\quad r = 0, 1, \dots
 \end{gathered}
 $$
+
+A noise score shrinks like $$1/T$$, so $$T\hat\nu$$ stays a few units. A real score stays near its value, so $$T\hat\nu$$ grows with the data. Small $$LR$$ means the leftovers are noise. Large $$LR$$ means a real spread is hiding among them.
 
 Try $$n = 3$$ coins, $$T = 500$$ steps and $$\hat\nu = (0.20,\ 0.01,\ 0.002)$$. The 5% lines (with a constant) are about 29.8 for $$r = 0$$ and 15.5 for $$r \le 1$$:
 
