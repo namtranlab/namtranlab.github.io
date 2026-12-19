@@ -557,7 +557,7 @@ $$
 
 The eigenvalues are the scores $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$, and the eigenvectors are the recipes $$\mathbf{w}$$, independent of each other by construction. In physics terms, it is the variational principle: the ground state minimizes the energy, the first excited state minimizes it among states orthogonal to the ground state, and both come from $$H\psi = E\psi$$. Here the score is maximized instead.
 
-The trace test turns the leftover scores into one number. For small $$\hat\nu$$, $$-\ln(1-\hat\nu) \approx \hat\nu$$, so it is about $$T$$ times the predictive power left after the first $$r$$ spreads:
+**The trace test.** Rank the scores, best first, and draw a line after the first $$r$$. The spreads above the line are accepted as real. The scores below it are the leftovers, and the test asks whether anything real is still hiding there. It adds up the leftovers and scales the sum by $$T$$, the number of steps. (Each score enters as $$-\ln(1-\hat\nu) \approx \hat\nu$$.) A small sum means only noise is left, so we stop at $$r$$. A large sum means a real spread is still there, so we move the line down one step and test again.
 
 $$
 \begin{gathered}
@@ -566,12 +566,12 @@ H_0:\ \operatorname{rank}(\Pi) \le r,\quad r = 0, 1, \dots
 \end{gathered}
 $$
 
-A noise score shrinks like $$1/T$$, so $$T\hat\nu$$ stays a few units. A real score stays near its value, so $$T\hat\nu$$ grows with the data. Small $$LR$$ means the leftovers are noise. Large $$LR$$ means a real spread is hiding among them.
+The factor $$T$$ separates the two cases. A noise score shrinks like $$1/T$$, so $$T\hat\nu$$ stays a few units. A real score does not shrink, so $$T\hat\nu$$ grows with the data.
 
 Try $$n = 3$$ coins, $$T = 500$$ steps and $$\hat\nu = (0.20,\ 0.01,\ 0.002)$$. The 5% lines (with a constant) are about 29.8 for $$r = 0$$ and 15.5 for $$r \le 1$$:
 
-- Test $$r = 0$$: all three terms, $$LR = -500\,[\ln 0.80 + \ln 0.99 + \ln 0.998] \approx 118$$. Far above 29.8, so reject "no spread".
-- Test $$r \le 1$$: only the two small terms, $$LR = -500\,[\ln 0.99 + \ln 0.998] \approx 6$$. Below 15.5, so stop.
+- Line before $$\hat\nu_1$$ ($$r = 0$$): all three scores are leftovers. $$LR = -500\,[\ln 0.80 + \ln 0.99 + \ln 0.998] \approx 118$$. Far above 29.8, so a real spread is hiding. Move the line down.
+- Line after $$\hat\nu_1$$ ($$r \le 1$$): the leftovers are 0.01 and 0.002. $$LR = -500\,[\ln 0.99 + \ln 0.998] \approx 6$$. Below 15.5, so only noise is left. Stop.
 - Result: $$r = 1$$. One spread, with the weights of the eigenvector of $$\hat\nu_1$$.
 
 The lines come from a null simulation that also fits $$\mathbf{w}$$, as in Engle-Granger.
