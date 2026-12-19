@@ -527,16 +527,38 @@ $$
 \Delta S_t = \mathbf{w}^\top\Delta\mathbf{P}_t = (\mathbf{w}^\top\mathbf{a})\,S_{t-1} + \cdots,\qquad \gamma_1 = \mathbf{w}^\top\mathbf{a}
 $$
 
-In the example, $$\gamma_1 = -0.05 - 0.02 = -0.07$$, and $$-0.07 \times 10 = -0.7$$. In physics terms: two masses joined by a spring. The spring pushes on each mass, the push is set by the stretch, and the stretch relaxes. DF looks only at the stretch. Johansen looks at each mass, which also shows who does the correcting (here coin 1, $$-0.5$$ against $$+0.2$$).
+In the example, $$\gamma_1 = -0.05 - 0.02 = -0.07$$, and $$-0.07 \times 10 = -0.7$$.
 
 **How $$r$$ is found.** The rank cannot be read off the estimate $$\hat\Pi$$. Noise makes its rows never exactly proportional, so $$\hat\Pi$$ always has full rank. The question is whether the extra directions are real or noise.
 
-Johansen scores every recipe $$\mathbf{w}$$: how well does $$S = \mathbf{w}^\top\mathbf{P}_{t-1}$$ predict the next moves $$\Delta\mathbf{P}_t$$? The score $$\hat\nu$$ works like a squared correlation, from 0 to 1. For two coins with true spread $$P^1 - P^2$$:
+Johansen scores every recipe $$\mathbf{w}$$. The score $$\hat\nu$$ is the $$R^2$$ of a prediction: the share of the next price moves that you can guess from that recipe's spread.
 
-- Recipe $$(1, -1)$$, the spread: it predicts the moves. Score $$\hat\nu_1 = 0.20$$.
-- Recipe $$(1, 1)$$, the overall level: a random walk that predicts nothing. Score $$\hat\nu_2 = 0.003$$, which is noise.
+1. **Pick a recipe, build its spread.** Compute $$S_{t-1} = \mathbf{w}^\top\mathbf{P}_{t-1}$$ at every step. That gives one number per step, as in DF.
+2. **Ask whether this spread tells us the next moves.** Regress the next moves $$\Delta\mathbf{P}_t$$ on $$S_{t-1}$$. The share of the moves it explains is the score:
+   - $$\hat\nu = 0$$: knowing $$S$$ tells nothing about the next move. It is all random kicks.
+   - $$\hat\nu = 0.2$$: knowing $$S$$ explains 20% of the next moves. The other 80% are kicks.
+   - $$\hat\nu = 1$$: knowing $$S$$ gives the next move exactly. That never happens with real data, so $$\hat\nu < 1$$.
+3. **Try two recipes on two coins whose true spread is $$P^1 - P^2$$.**
+   - Recipe $$(1, -1)$$, the spread. When $$S$$ is large, coin 1 tends to fall and coin 2 tends to rise (table below). So the spread predicts the direction of the moves, and its score is clearly above 0, say $$\hat\nu_1 = 0.20$$.
+   - Recipe $$(1, 1)$$, the overall level. A high level says nothing about whether the coins rise or fall next, because the level is a random walk. Its score is about 0, say $$\hat\nu_2 = 0.003$$, which is noise.
 
-$$\hat\nu_1$$ is the best score over all recipes. $$\hat\nu_2$$ is the best among recipes unrelated to the first, and so on. This search is an eigenvalue problem. The eigenvalues are the scores $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$, and the eigenvectors are the recipes $$\mathbf{w}$$.
+| $$S_{t-1}$$ | typical $$\Delta P^1_t$$ | typical $$\Delta P^2_t$$ |
+|---|---|---|
+| +10 | −0.5 | +0.2 |
+| 0 | 0 | 0 |
+| −10 | +0.5 | −0.2 |
+
+Johansen does not try recipes one by one. Among all recipes, $$\hat\nu_1$$ is the highest score. The recipe that earns it, $$\mathbf{w}_1$$, gives the best spread. Among the recipes whose spread moves independently of the first one, $$\hat\nu_2$$ is the highest score, and so on. Scaled versions such as $$(2, -2)$$ are the same recipe, and near-copies such as $$(1, -0.9)$$ only find the first spread again, so they are left out. Each new score must come from a genuinely new spread.
+
+One eigenvalue calculation finds them all at once, as least squares finds the best slope without trying every slope. The score of a recipe is a ratio, the part of the next moves its spread explains over the spread's own variance. Maximizing it over $$\mathbf{w}$$ gives an eigenvalue problem:
+
+$$
+\text{score}(\mathbf{w}) = \frac{\mathbf{w}^\top A\,\mathbf{w}}{\mathbf{w}^\top B\,\mathbf{w}}
+\quad\Rightarrow\quad
+A\,\mathbf{w} = \nu\,B\,\mathbf{w}
+$$
+
+The eigenvalues are the scores $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$, and the eigenvectors are the recipes $$\mathbf{w}$$, independent of each other by construction. In physics terms, it is the variational principle: the ground state minimizes the energy, the first excited state minimizes it among states orthogonal to the ground state, and both come from $$H\psi = E\psi$$. Here the score is maximized instead.
 
 The trace test turns the leftover scores into one number. For small $$\hat\nu$$, $$-\ln(1-\hat\nu) \approx \hat\nu$$, so it is about $$T$$ times the predictive power left after the first $$r$$ spreads:
 
