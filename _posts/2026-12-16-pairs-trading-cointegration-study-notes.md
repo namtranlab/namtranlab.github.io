@@ -1101,11 +1101,17 @@ They close the trade when $$Z$$ goes too far (for example beyond 4), when the tr
 
 ## Results and assessment {#results-and-assessment}
 
-Paper §7–8. The Sharpe ratio, with risk-free rate 0:
+Paper §7–8.
+
+Three questions: did the strategy make money, is the result real, and where did the money come from? The short answer: yes, it made money within the sample, and the result is well above noise. But much of the profit is maker rebates, not trading. With taker fees instead, every version loses money.
+
+**The Sharpe ratio** measures return per unit of risk. It is the yearly return divided by the yearly swing of the returns (the risk-free rate is taken as 0):
 
 $$
 SR = \frac{R_{\text{ann}}}{\sigma_{\text{ann}}} \qquad (75)
 $$
+
+For example, $$SR = 7$$ means the yearly return is 7 times its yearly swing. Real strategies rarely sustain more than about 2, so the 7 to 8 below is extraordinary. That is why the checks further down matter.
 
 | | Scenario 1 (ADF) | Scenario 1 (KSS) | Scenario 2 (Johansen) |
 |---|---|---|---|
@@ -1127,9 +1133,11 @@ Scenario 3, a selection from the 28 pairs:
 | BCH–ADA | 79% | 2390 | 2.84 | −21% | 283% | 28% | 10.21 |
 | TRX–ADA | 82% | 3122 | 3.63 | −24% | 362% | 18% | 20.38 |
 
+The range, from 0.29 to 20.38, shows that the choice of pair matters a lot. But Scenario 3 assumes the best pair is known in advance. Each pair is judged on the whole year, and with 28 pairs the best Sharpe ratio is inflated by selection. So 20.38 is an upper bound, not a forecast.
+
 ### Checks
 
-The ratios are internally consistent (reported values in parentheses):
+The reported ratios match their own inputs. A monthly return times 12 gives the yearly return, and dividing by the yearly swing gives the Sharpe ratio (reported values in parentheses):
 
 $$
 \begin{gathered}
@@ -1139,7 +1147,7 @@ $$
 \end{gathered}
 $$
 
-Sampling error of the Sharpe ratio (Lo, 2002), with $$T$$ in years and a small per-period Sharpe ratio $$SR_p$$:
+A Sharpe ratio measured over a short sample is itself noisy. Its standard error is about $$1/\sqrt{\text{years}}$$ (Lo, 2002, with $$T$$ in years and a small per-period Sharpe ratio $$SR_p$$). The sample is 39 weeks, about 0.75 years:
 
 $$
 \begin{gathered}
@@ -1149,7 +1157,7 @@ SE(SR) \approx \sqrt{\frac{1 + SR_p^2/2}{T}} \approx \frac{1}{\sqrt T} \\
 \end{gathered}
 $$
 
-So within the sample the result is about 6 standard errors from zero. The doubts are about whether it can be repeated.
+So within the sample the result is about 6 standard errors from zero: not luck. The open question is whether it can be repeated, and that depends on where the profit came from.
 
 Scenario 2's profit splits as
 
@@ -1157,7 +1165,7 @@ $$
 1.44\ \text{XBT} = 0.81\ \text{(rebates)} + 0.63\ \text{(spread trades)} \qquad (78)
 $$
 
-### What the figures add
+### Where the profit comes from
 
 <figure>
   <img src="/assets/img/pairs-trading/paper-fig5.png" alt="Line chart from the paper, December 2018 to September 2019. Two solid lines show realised profit without commission profits for Scenario 1 with the ADF test (blue, ending near 1.0 XBT) and the KSS test (red, ending near 0.9 XBT). Two dotted lines show the commission profits (rebates), rising almost straight to about 0.55 XBT (ADF) and 0.33 XBT (KSS).">
@@ -1185,13 +1193,20 @@ SR_{\text{KSS}} \approx \frac{12\times(0.92/9)}{25.8\%} \approx 4.8 \qquad (79)
 \end{gathered}
 $$
 
-Implied volume and break-even fee. A rebate of 0.025% per maker fill implies the maker notional $$N_{\text{maker}}$$; the inequality holds because the few market orders paid fees that reduce the net rebate:
+**What if the trades paid taker fees?** The rebates tell us how much was traded. Step by step, for Scenario 1 with ADF:
+
+1. The rebates are 0.55 XBT, at 0.025% per maker fill. So the maker trading volume $$N_{\text{maker}}$$ was at least 0.55 / 0.025% = 2,200 XBT.
+2. Paying the taker fee of 0.075% on that volume instead costs at least 1.65 XBT.
+3. That is more than the 1.00 XBT earned by the spread trades, so the result turns into a loss of at least 0.65 XBT.
+4. The strategy breaks even only if the fee per fill is below 1.00 / 2,200 = 0.045%.
+
+In formulas, the volume is "at least" because the few market orders paid fees, which reduce the net rebate:
 
 $$
 N_{\text{maker}} \ge \frac{\text{rebates}}{0.025\%} \qquad (80)
 $$
 
-Paying the taker fee on that notional instead, with $$f^*$$ the break-even fee per fill:
+Paying the taker fee on that volume instead, with $$f^*$$ the break-even fee per fill:
 
 $$
 \begin{gathered}
@@ -1206,14 +1221,14 @@ $$
 | Scenario 1, KSS | 0.92 | 0.33 | ≥ 1,320 | ≥ 0.99 | ≤ −0.07 | ≤ 0.070% |
 | Scenario 2 | 0.63 | 0.81 | ≥ 3,240 | ≥ 2.43 | ≤ −1.80 | ≤ 0.019% |
 
-About 2,200 XBT of maker volume on about 1 XBT of capital is roughly 56 XBT traded per week. With taker fees all three versions lose money, before even counting the bid-ask spread that market orders pay. The edge exists only with maker fills and rebates.
+About 2,200 XBT of maker volume on about 1 XBT of capital is roughly 56 XBT traded per week. With taker fees, all three versions lose money, even before counting the bid-ask spread that market orders pay. The edge exists only with maker fills and rebates.
 
 <figure>
   <img src="/assets/img/pairs-trading/paper-fig7.png" alt="Line chart from the paper of Scenario 2 profit by contract, December 2018 to September 2019. TRX ends highest near 0.41 XBT, ADA near 0.37 and XRP near 0.29. ETH, ETHp, BCH and LTC end lower, and USD and EOS end slightly below zero.">
   <figcaption>Figure 7 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, reproduced unchanged under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "P&amp;L of the second scenario separately for each coin". Three contracts, TRX, ADA and XRP, carry most of the basket's profit.</figcaption>
 </figure>
 
-Figure 7 (Scenario 2 PnL by contract, end of sample, ±0.01 XBT): TRX 0.41, ADA 0.37, XRP 0.29, ETH future 0.19, ETH perpetual 0.11, BCH 0.08, LTC 0.04, XBT perpetual −0.02, EOS −0.04; sum 1.43 (reported 1.44). TRX, ADA and XRP give 1.07 XBT, about 74% of the total.
+Figure 7 gives Scenario 2's profit by contract, read at the end of the sample (±0.01 XBT): TRX 0.41, ADA 0.37, XRP 0.29, ETH future 0.19, ETH perpetual 0.11, BCH 0.08, LTC 0.04, XBT perpetual −0.02, EOS −0.04. The sum is 1.43 (reported 1.44). TRX, ADA and XRP give 1.07 XBT, about 74% of the total.
 
 <figure>
   <img src="/assets/img/pairs-trading/paper-fig4.png" alt="Three panels from the paper, one per trading week 33 to 35 in August 2019, for the pair XRP/XBT and ADA/XBT. Each shows the spread value, the open and close thresholds for long and short trades as drifting lines, and dots for open-long, open-short and close signals.">
@@ -1221,6 +1236,8 @@ Figure 7 (Scenario 2 PnL by contract, end of sample, ±0.01 XBT): TRX 0.41, ADA 
 </figure>
 
 Figure 4 shows weeks 33–35 for XRP/XBT against ADA/XBT: the spread is of order $$10^{-6}$$ XBT per unit, and the $$\pm 2$$ and $$\pm 1$$ bands drift with the rolling mean.
+
+**In short.** The method finds real mean reversion in crypto spreads. But the paper's profit depends on maker rebates and on optimistic limit-order fills. A fair test needs taker costs, realistic fills and out-of-sample data. That is the next step: a walk-forward backtest.
 
 ## References {#references}
 
