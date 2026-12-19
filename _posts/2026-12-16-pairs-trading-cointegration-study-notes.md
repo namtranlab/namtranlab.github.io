@@ -620,7 +620,25 @@ The shortcut $$\ln 2/\lvert b\rvert$$ is accurate when the pull per step is smal
 | Exact $$-\ln 2/\ln(1+b)$$ | 1.00 | 6.58 | 68.97 | 692.8 |
 | Shortcut $$\ln 2/\lvert b\rvert$$ | 1.39 | 6.93 | 69.31 | 693.1 |
 
-**Half-life and the DF power table.** The three spreads of the power table, $$\phi_1 = 0.99, 0.97, 0.95$$, have half-lives of 69, 23 and 13.5 steps. In $$n = 500$$ steps, that is about 7, 22 and 37 half-lives. The DF test at 1% caught them 8%, 69% and 99% of the time. A slow spread shows few half-lives in the sample, so its pull is hard to tell from luck.
+**Half-life and the DF power table.** The test sees a pull only by watching the spread come back, again and again. So what matters is how many half-lives fit in the sample. A spread with few half-lives comes back only a handful of times, as a random walk also does by luck.
+
+The size of the t-value shows this. From the DF section, $$\tau = \hat b/SE$$ with $$SE = \sigma/\sqrt{\sum_t S_{t-1}^2}$$. A stationary spread has variance $$\sigma^2/(1 - \phi_1^2) \approx \sigma^2/(2\lvert b\rvert)$$ for $$\phi_1$$ near 1, so $$\sum_t S_{t-1}^2 \approx n\sigma^2/(2\lvert b\rvert)$$. The kick size $$\sigma$$ cancels:
+
+$$
+\tau \approx b\,\sqrt{\frac{n}{2\lvert b\rvert}} = -\sqrt{\frac{n\,\lvert b\rvert}{2}}
+\approx -\sqrt{\frac{\ln 2}{2}\cdot\frac{n}{k_{1/2}}}
+\approx -0.59\,\sqrt{\text{half-lives in the sample}}
+$$
+
+This simple formula matches the simulated power table ($$n = 500$$):
+
+| $$\phi_1$$ | Half-life $$k_{1/2}$$ | Half-lives in 500 steps | $$\tau$$ by formula | Median $$\tau$$, simulated | Caught at 1% |
+|---|---|---|---|---|---|
+| 0.99 | 69 | 7 | −1.6 | −1.7 | 8% |
+| 0.97 | 23 | 22 | −2.7 | −2.8 | 69% |
+| 0.95 | 13.5 | 37 | −3.6 | −3.6 | 99% |
+
+To reach the 1% line (−2.58), $$0.59\sqrt{\text{half-lives}} > 2.58$$, so a pair needs **about 20 half-lives** in the formation window to be detected reliably. The paper's window is 3 months, about 2160 h. A 23 h half-life fits about 94 times and is easy to detect. A one-week half-life fits about 13 times and is often missed. Shorter bars do not help: what counts is the number of half-lives, not the number of bars.
 
 ### The continuous-time version (OU)
 
