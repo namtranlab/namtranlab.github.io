@@ -642,9 +642,13 @@ To reach the 1% line (−2.58), $$0.59\sqrt{\text{half-lives}} > 2.58$$, so a pa
 
 ### The continuous-time version (OU)
 
-**Idea:** the slope $$b$$ is a pull per bar, so it depends on the bar size we chose. The same spread gives a different $$b$$ on 1-minute bars than on 1-hour bars. A speed per unit of time does not.
+**Why OU, after the last part?** The last part already gives the half-life, from the DF slope $$b$$ and (17). Nothing new is needed to compute it. The OU model adds three things the strategy uses:
 
-Take a spread whose gap closes 3% per hour:
+1. **A speed that does not depend on the bar size.** The slope $$b$$ is a pull per bar, so the same spread gives a different $$b$$ on 1-minute bars than on 1-hour bars. The OU speed $$\theta$$ is a pull per unit of time, so half-lives can be compared in hours, whatever the bars.
+2. **The width of the spread**, $$\sigma/\sqrt{2\theta}$$: how far the spread typically strays from its level. The z-score in the trading strategy measures the spread in units of this width.
+3. **The paper's language.** The paper states the model as an OU process and sets the z-score window from $$\theta$$, (29)–(30).
+
+Start with the first point. Take a spread whose gap closes 3% per hour:
 
 | Bar size | Pull per bar $$b$$ | Half-life in bars | Half-life in time |
 |---|---|---|---|
