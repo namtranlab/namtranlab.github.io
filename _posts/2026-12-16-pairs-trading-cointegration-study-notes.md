@@ -574,7 +574,7 @@ Try $$n = 3$$ coins, $$T = 500$$ steps and $$\hat\nu = (0.20,\ 0.01,\ 0.002)$$. 
 - Line after $$\hat\nu_1$$ ($$r \le 1$$): the leftovers are 0.01 and 0.002. $$LR = -500\,[\ln 0.99 + \ln 0.998] \approx 6$$. Below 15.5, so only noise is left. Stop.
 - Result: $$r = 1$$. One spread, with the weights of the eigenvector of $$\hat\nu_1$$.
 
-The lines come from a null simulation that also fits $$\mathbf{w}$$, as in Engle-Granger.
+Each test is the same four steps as before. The boring case of the first test, $$r = 0$$, is $$n$$ independent random walks, the Engle-Granger null for $$n$$ coins. Step 1 simulates it, runs the whole recipe search and records $$LR$$, and the 95% quantile is the line. One difference: a real spread makes $$LR$$ large, so we reject when $$LR$$ is above the line, not below it.
 
 **In the paper (Scenario 2).** The basket spread is (23), with $$\mathbf{w}$$ from the eigenvector. The weights are scaled so that the smallest $$\lvert w_i\rvert$$ is 1, then rounded. A basket is kept if $$p < 10\%$$ and its unit value is below about 3 XBT. Among those, the one with the smallest $$t_{1/2}$$ is traded. Week 1:
 
