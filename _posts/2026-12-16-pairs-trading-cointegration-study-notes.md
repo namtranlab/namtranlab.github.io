@@ -642,27 +642,58 @@ To reach the 1% line (−2.58), $$0.59\sqrt{\text{half-lives}} > 2.58$$, so a pa
 
 ### The continuous-time version (OU)
 
-The paper writes the same model in continuous time, as an Ornstein-Uhlenbeck (OU) process:
+**Idea:** the slope $$b$$ is a pull per bar, so it depends on the bar size we chose. The same spread gives a different $$b$$ on 1-minute bars than on 1-hour bars. A speed per unit of time does not.
+
+Take a spread whose gap closes 3% per hour:
+
+| Bar size | Pull per bar $$b$$ | Half-life in bars | Half-life in time |
+|---|---|---|---|
+| 1 hour | −0.03 | 23 | 23 h |
+| 1 minute | −0.0005 | 1386 | 23 h |
+
+The pull per unit of time is the same in both rows, $$\theta = -b/\Delta t = 0.03\ \text{h}^{-1}$$. The paper writes the model with this $$\theta$$, as an Ornstein-Uhlenbeck (OU) process:
 
 $$
 dS_t = \theta(\mu - S_t)\,dt + \sigma\,dW_t,\qquad \theta > 0 \qquad (18)
 $$
 
-In plain terms, over one bar of length $$\Delta t$$: the spread moves toward $$\mu$$ by $$\theta \times \text{gap} \times \Delta t$$, plus a random kick of typical size $$\sigma\sqrt{\Delta t}$$ ($$W_t$$ is the sum of those kicks). Comparing with (15) gives $$b = -\theta\,\Delta t$$, so $$\theta$$ is the pull per unit of time.
-
-The expected gap decays exponentially in time, the continuous version of (16), and the half-life follows:
+Read it as the bar rule for a short bar $$\Delta t$$:
 
 $$
+\Delta S = \underbrace{\theta\,(\mu - S)\,\Delta t}_{\text{pull toward }\mu} + \underbrace{\text{kick of size } \sigma\sqrt{\Delta t}}_{\text{noise}}
+$$
+
+**The pull part** is (15) in other words: $$\theta\mu\,\Delta t - \theta\Delta t\,S = a + b\,S$$ gives $$b = -\theta\,\Delta t$$ and $$a = \theta\mu\,\Delta t$$. The two models are the same. OU only writes the per-bar numbers as a rate times $$\Delta t$$.
+
+**The kick part** scales as $$\sqrt{\Delta t}$$, not $$\Delta t$$, because independent kicks add their variances, not their sizes. Slice one hour into 60 one-minute kicks of size $$s$$: the hourly variance is $$60\,s^2$$, so the hourly size is $$\sqrt{60}\,s$$. For the noise over one hour not to depend on how we slice it, the variance of one kick must be proportional to $$\Delta t$$, so its size goes like $$\sqrt{\Delta t}$$. This is Brownian motion, the diffusion law $$\langle x^2\rangle \propto t$$. $$W_t$$ is the running sum of the kicks, and $$\sigma$$ is the kick size per $$\sqrt{\text{unit time}}$$.
+
+**The decay.** In bars, the gap keeps a fraction $$1 + b = 1 - \theta\Delta t$$ per bar, (16). Over a time $$t$$ there are $$t/\Delta t$$ bars, and for short bars this becomes an exponential (the compound-interest limit, $$(1 + x/n)^n \to e^x$$):
+
+$$
+(1 - \theta\,\Delta t)^{t/\Delta t} \;\xrightarrow{\ \Delta t \to 0\ }\; e^{-\theta t}
+\quad\Rightarrow\quad
 \mathbb{E}[S_t - \mu] = (S_0 - \mu)\,e^{-\theta t} \qquad (19)
 $$
+
+Setting $$e^{-\theta t} = \tfrac12$$:
 
 $$
 t_{1/2} = \frac{\ln 2}{\theta} \qquad (20)
 $$
 
-The pull and the kicks balance at a typical width $$\sigma/\sqrt{2\theta}$$ around $$\mu$$ (the stationary standard deviation). This is the scale that $$Z^{score}_t$$ measures in (24).
+It is the half-life of (17) in time instead of bars: $$t_{1/2} = k_{1/2}\,\Delta t$$.
 
-From the fit of (15):
+**The width.** The kicks spread the spread out, and the pull squeezes it back. They balance at a steady width. In one bar, the kick adds variance $$\sigma^2\Delta t$$. The pull shrinks the gap by a factor $$1 - \theta\Delta t$$, so it shrinks the variance by $$(1 - \theta\Delta t)^2 \approx 1 - 2\theta\Delta t$$, which removes $$2\theta\Delta t \times \operatorname{Var}$$. At balance the two are equal:
+
+$$
+\sigma^2\,\Delta t = 2\theta\,\Delta t\,\operatorname{Var}
+\quad\Rightarrow\quad
+\operatorname{Var} = \frac{\sigma^2}{2\theta},\qquad \text{width} = \frac{\sigma}{\sqrt{2\theta}}
+$$
+
+The width is the typical distance of the spread from $$\mu$$. A stronger pull (larger $$\theta$$) makes the spread narrower, and bigger kicks (larger $$\sigma$$) make it wider. In physics, it is a particle diffusing in a harmonic trap. This is the scale that $$Z^{score}_t$$ measures in (24).
+
+**The estimates.** Everything comes from one fit of (15). The kick in one bar has size $$\sigma\sqrt{\Delta t}$$, and the regression measures it as the residual size $$\hat\sigma_\varepsilon$$:
 
 $$
 \begin{gathered}
@@ -682,7 +713,7 @@ $$
 \end{gathered}
 $$
 
-The half-life is uncertain. If $$\hat b = -(5 \pm 2)\times 10^{-4}$$, then $$t_{1/2}$$ lies anywhere from 16.5 h to 38.5 h.
+The half-life is uncertain, and the uncertainty is lopsided. If $$\hat b = -(5 \pm 2)\times 10^{-4}$$, then $$\lvert b\rvert = 7\times10^{-4}$$ gives 16.5 h (6.6 h shorter), and $$\lvert b\rvert = 3\times10^{-4}$$ gives 38.5 h (15.4 h longer). Because $$t_{1/2} \propto 1/\lvert b\rvert$$, an error in $$b$$ stretches the half-life more on the slow side. A spread may be much slower than it looks.
 
 The paper uses $$\hat t_{1/2}$$ twice: to select the spread (smallest $$t_{1/2}$$) and to set the z-score window, (29)–(30). It does not state the unit of $$\Delta t$$.
 
