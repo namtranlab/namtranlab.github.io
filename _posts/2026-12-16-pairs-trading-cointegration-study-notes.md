@@ -721,6 +721,79 @@ The half-life is uncertain, and the uncertainty is lopsided. If $$\hat b = -(5 \
 
 The paper uses $$\hat t_{1/2}$$ twice: to select the spread (smallest $$t_{1/2}$$) and to set the z-score window, (29)–(30). It does not state the unit of $$\Delta t$$.
 
+### For the curious: the stochastic-calculus route
+
+This part is optional. It derives the same results, (19), (20) and the width $$\sigma/\sqrt{2\theta}$$, the formal way, with the OU equation (18) solved exactly.
+
+**1. The Wiener process.** $$W_t$$ is the limit of the running sum of kicks: $$W_0 = 0$$, its increments over separate intervals are independent, and $$W_t - W_s \sim \mathcal N(0,\ t - s)$$. Why the variance grows like $$t - s$$: suppose one kick over a step $$\Delta t$$ has size $$\Delta t^{\,q}$$. Over a time $$T$$ there are $$T/\Delta t$$ independent kicks, and their variances add:
+
+$$
+\operatorname{Var}\Big(\sum_{k=1}^{T/\Delta t}\Delta W_k\Big) = \frac{T}{\Delta t}\,\Delta t^{\,2q} = T\,\Delta t^{\,2q-1}
+\;\xrightarrow{\ \Delta t\to 0\ }\;
+\begin{cases}
+0, & q > \tfrac12 \\
+T, & q = \tfrac12 \\
+\infty, & q < \tfrac12
+\end{cases}
+$$
+
+Only $$q = 1/2$$ keeps a finite, non-zero randomness, so a kick has size $$\sqrt{\Delta t}$$.
+
+**2. Why (18) is written with $$dW_t$$, not $$dW_t/dt$$.** The slope of $$W$$ over a step is $$\Delta W/\Delta t \sim \Delta t^{-1/2}$$, which blows up as $$\Delta t \to 0$$. So $$W_t$$ has no derivative, and (18) is shorthand for an integral equation:
+
+$$
+S_T = S_s + \int_s^T \theta(\mu - S_u)\,du + \sigma\int_s^T dW_u
+$$
+
+An integral against $$dW$$ (an Itô integral) is the limit of sums $$\sum_k f(t_k)\,(W_{t_{k+1}} - W_{t_k})$$. The function $$f$$ is taken at the start of each step: it may use the past, never the kick that comes next.
+
+**3. The integrating factor.** As for an ordinary linear ODE, multiply by $$e^{\theta t}$$. The ordinary product rule applies here. In general, Itô's product rule has an extra term, $$d(XY) = X\,dY + Y\,dX + dX\,dY$$, and $$dX\,dY$$ survives only when both factors carry a $$dW$$, because $$(dW)^2 = dt$$ while $$dt\,dW$$ and $$(dt)^2$$ are negligible. $$e^{\theta t}$$ has no $$dW$$, so the extra term is 0:
+
+$$
+d\big(e^{\theta t}S_t\big) = e^{\theta t}\,dS_t + \theta e^{\theta t}S_t\,dt = \theta\mu\,e^{\theta t}\,dt + \sigma e^{\theta t}\,dW_t
+$$
+
+The $$S_t$$ terms cancel, which is the point of the factor. Integrate from $$s$$ to $$T$$ and divide by $$e^{\theta T}$$:
+
+$$
+S_T = e^{-\theta(T-s)}S_s + \mu\big(1 - e^{-\theta(T-s)}\big) + \sigma\int_s^T e^{-\theta(T-u)}\,dW_u
+$$
+
+The first two terms are the old gap decaying toward $$\mu$$. The last term is the sum of all kicks since $$s$$, each one faded by $$e^{-\theta(T-u)}$$: old kicks are mostly forgotten.
+
+**4. The mean.** Each kick has mean 0, and its weight is known before it happens, so the $$dW$$ integral has mean 0:
+
+$$
+\mathbb{E}[S_T \mid S_s] - \mu = (S_s - \mu)\,e^{-\theta(T-s)}
+$$
+
+This is (19), and (20) follows.
+
+**5. The variance.** The kicks are independent, so their variances add. A kick over $$du$$ has variance $$du$$, and it enters with weight $$f(u)$$, so (Itô isometry):
+
+$$
+\operatorname{Var}\Big(\int_s^T f(u)\,dW_u\Big) = \int_s^T f(u)^2\,du
+$$
+
+With $$f(u) = \sigma e^{-\theta(T-u)}$$:
+
+$$
+\operatorname{Var}(S_T \mid S_s) = \sigma^2\int_s^T e^{-2\theta(T-u)}\,du = \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta(T-s)}\big)\;\xrightarrow{\ T\to\infty\ }\;\frac{\sigma^2}{2\theta}
+$$
+
+It starts at 0 (the spread is known at time $$s$$), grows, and settles at $$\sigma^2/(2\theta)$$, the width found above by the balance argument.
+
+**6. The exact bar rule.** Take one bar, $$T - s = \Delta t$$:
+
+$$
+\begin{gathered}
+S_t = e^{-\theta\Delta t}S_{t-1} + \mu\big(1 - e^{-\theta\Delta t}\big) + \eta_t, \\
+\eta_t \sim \mathcal N\Big(0,\ \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta\Delta t}\big)\Big)
+\end{gathered}
+$$
+
+This is exactly the regression (15), with $$1 + b = e^{-\theta\Delta t}$$ and $$a = -\mu b$$. So $$\theta = -\ln(1 + b)/\Delta t$$ exactly, and $$-b/\Delta t$$ is its first-order approximation. Then $$\ln 2/\theta = \Delta t \cdot \big(-\ln 2/\ln(1+b)\big)$$: the exact half-life in (17) is the exact OU half-life, counted in bars.
+
 ## The trading strategy {#the-trading-strategy}
 
 Paper §3–4 and §6.
