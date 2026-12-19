@@ -669,17 +669,51 @@ $$
 
 **The pull part** is (15) in other words: $$\theta\mu\,\Delta t - \theta\Delta t\,S = a + b\,S$$ gives $$b = -\theta\,\Delta t$$ and $$a = \theta\mu\,\Delta t$$. The two models are the same. OU only writes the per-bar numbers as a rate times $$\Delta t$$.
 
-**The kick part** scales as $$\sqrt{\Delta t}$$, not $$\Delta t$$, because independent kicks add their variances, not their sizes. Slice one hour into 60 one-minute kicks of size $$s$$: the hourly variance is $$60\,s^2$$, so the hourly size is $$\sqrt{60}\,s$$. For the noise over one hour not to depend on how we slice it, the variance of one kick must be proportional to $$\Delta t$$, so its size goes like $$\sqrt{\Delta t}$$. This is Brownian motion, the diffusion law $$\langle x^2\rangle \propto t$$. $$W_t$$ is the running sum of the kicks, and $$\sigma$$ is the kick size per $$\sqrt{\text{unit time}}$$.
+**The kick part: the Wiener process.** The kicks scale as $$\sqrt{\Delta t}$$, not $$\Delta t$$, because independent kicks add their variances, not their sizes. Slice one hour into 60 one-minute kicks of size $$s$$: the hourly variance is $$60\,s^2$$, so the hourly size is $$\sqrt{60}\,s$$.
 
-**The decay.** In bars, the gap keeps a fraction $$1 + b = 1 - \theta\Delta t$$ per bar, (16). Over a time $$t$$ there are $$t/\Delta t$$ bars, and for short bars this becomes an exponential (the compound-interest limit, $$(1 + x/n)^n \to e^x$$):
+More generally, suppose one kick over a step $$\Delta t$$ has size $$\Delta t^{\,q}$$. Over a time $$T$$ there are $$T/\Delta t$$ independent kicks, and their variances add:
 
 $$
-(1 - \theta\,\Delta t)^{t/\Delta t} \;\xrightarrow{\ \Delta t \to 0\ }\; e^{-\theta t}
-\quad\Rightarrow\quad
+\operatorname{Var}\Big(\sum_{k=1}^{T/\Delta t}\Delta W_k\Big) = \frac{T}{\Delta t}\,\Delta t^{\,2q} = T\,\Delta t^{\,2q-1}
+\;\xrightarrow{\ \Delta t\to 0\ }\;
+\begin{cases}
+0, & q > \tfrac12 \\
+T, & q = \tfrac12 \\
+\infty, & q < \tfrac12
+\end{cases}
+$$
+
+Only $$q = 1/2$$ keeps a finite, non-zero randomness as the bars shrink. The running sum of such kicks is the Wiener process $$W_t$$ (Brownian motion, the diffusion law $$\langle x^2\rangle \propto t$$): $$W_0 = 0$$, its increments over separate intervals are independent, and $$W_t - W_s \sim \mathcal N(0,\ t - s)$$. $$\sigma$$ is the kick size per $$\sqrt{\text{unit time}}$$.
+
+**Why (18) is written with $$dW_t$$, not $$dW_t/dt$$.** The slope of $$W$$ over a step is $$\Delta W/\Delta t \sim \Delta t^{-1/2}$$, which blows up as $$\Delta t \to 0$$. So $$W_t$$ has no derivative, and (18) is shorthand for an integral equation:
+
+$$
+S_T = S_s + \int_s^T \theta(\mu - S_u)\,du + \sigma\int_s^T dW_u
+$$
+
+An integral against $$dW$$ (an Itô integral) is the limit of sums $$\sum_k f(t_k)\,(W_{t_{k+1}} - W_{t_k})$$. The function $$f$$ is taken at the start of each step: it may use the past, never the kick that comes next.
+
+**Solving (18): the integrating factor.** As for an ordinary linear ODE, multiply by $$e^{\theta t}$$. The ordinary product rule applies here. In general, Itô's product rule has an extra term, $$d(XY) = X\,dY + Y\,dX + dX\,dY$$, and $$dX\,dY$$ survives only when both factors carry a $$dW$$, because $$(dW)^2 = dt$$ while $$dt\,dW$$ and $$(dt)^2$$ are negligible. $$e^{\theta t}$$ has no $$dW$$, so the extra term is 0:
+
+$$
+d\big(e^{\theta t}S_t\big) = e^{\theta t}\,dS_t + \theta e^{\theta t}S_t\,dt = \theta\mu\,e^{\theta t}\,dt + \sigma e^{\theta t}\,dW_t
+$$
+
+The $$S_t$$ terms cancel, which is the point of the factor. Integrate from $$s$$ to $$T$$ and divide by $$e^{\theta T}$$:
+
+$$
+S_T = e^{-\theta(T-s)}S_s + \mu\big(1 - e^{-\theta(T-s)}\big) + \sigma\int_s^T e^{-\theta(T-u)}\,dW_u
+$$
+
+The first two terms are the old gap decaying toward $$\mu$$. The last term is the sum of all kicks since $$s$$, each one faded by $$e^{-\theta(T-u)}$$: old kicks are mostly forgotten.
+
+**The decay and the half-life.** Each kick has mean 0, and its weight is known before it happens, so the $$dW$$ integral has mean 0. With $$s = 0$$ and $$T = t$$:
+
+$$
 \mathbb{E}[S_t - \mu] = (S_0 - \mu)\,e^{-\theta t} \qquad (19)
 $$
 
-Setting $$e^{-\theta t} = \tfrac12$$:
+The same result comes from the bars of (16). The gap keeps a fraction $$1 + b = 1 - \theta\Delta t$$ per bar, there are $$t/\Delta t$$ bars in a time $$t$$, and $$(1 - \theta\Delta t)^{t/\Delta t} \to e^{-\theta t}$$ as $$\Delta t \to 0$$ (the compound-interest limit). Setting $$e^{-\theta t} = \tfrac12$$:
 
 $$
 t_{1/2} = \frac{\ln 2}{\theta} \qquad (20)
@@ -695,9 +729,32 @@ $$
 \operatorname{Var} = \frac{\sigma^2}{2\theta},\qquad \text{width} = \frac{\sigma}{\sqrt{2\theta}}
 $$
 
-The width is the typical distance of the spread from $$\mu$$. A stronger pull (larger $$\theta$$) makes the spread narrower, and bigger kicks (larger $$\sigma$$) make it wider. In physics, it is a particle diffusing in a harmonic trap. This is the scale that $$Z^{score}_t$$ measures in (24).
+The exact solution gives the same width, and also how it builds up. The kicks are independent, so their variances add. A kick over $$du$$ has variance $$du$$ and enters with weight $$f(u)$$ (the Itô isometry):
 
-**The estimates.** Everything comes from one fit of (15). The kick in one bar has size $$\sigma\sqrt{\Delta t}$$, and the regression measures it as the residual size $$\hat\sigma_\varepsilon$$:
+$$
+\operatorname{Var}\Big(\int_s^T f(u)\,dW_u\Big) = \int_s^T f(u)^2\,du
+$$
+
+With $$f(u) = \sigma e^{-\theta(T-u)}$$:
+
+$$
+\operatorname{Var}(S_T \mid S_s) = \sigma^2\int_s^T e^{-2\theta(T-u)}\,du = \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta(T-s)}\big)\;\xrightarrow{\ T\to\infty\ }\;\frac{\sigma^2}{2\theta}
+$$
+
+It starts at 0 (the spread is known at time $$s$$), grows, and settles at $$\sigma^2/(2\theta)$$. The width is the typical distance of the spread from $$\mu$$. A stronger pull (larger $$\theta$$) makes the spread narrower, and bigger kicks (larger $$\sigma$$) make it wider. In physics, it is a particle diffusing in a harmonic trap. This is the scale that $$Z^{score}_t$$ measures in (24).
+
+**The exact bar rule.** Take one bar, $$T - s = \Delta t$$, in the exact solution:
+
+$$
+\begin{gathered}
+S_t = e^{-\theta\Delta t}S_{t-1} + \mu\big(1 - e^{-\theta\Delta t}\big) + \eta_t, \\
+\eta_t \sim \mathcal N\Big(0,\ \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta\Delta t}\big)\Big)
+\end{gathered}
+$$
+
+This is exactly the regression (15), with $$1 + b = e^{-\theta\Delta t}$$ and $$a = -\mu b$$. So $$\theta = -\ln(1 + b)/\Delta t$$ exactly, and $$-b/\Delta t$$ is its first-order approximation. Then $$\ln 2/\theta = \Delta t \cdot \big(-\ln 2/\ln(1+b)\big)$$: the exact half-life in (17) is the exact OU half-life, counted in bars.
+
+**The estimates.** In practice, everything comes from one fit of (15), with the first-order forms. The kick in one bar has size $$\sigma\sqrt{\Delta t}$$, and the regression measures it as the residual size $$\hat\sigma_\varepsilon$$:
 
 $$
 \begin{gathered}
@@ -720,79 +777,6 @@ $$
 The half-life is uncertain, and the uncertainty is lopsided. If $$\hat b = -(5 \pm 2)\times 10^{-4}$$, then $$\lvert b\rvert = 7\times10^{-4}$$ gives 16.5 h (6.6 h shorter), and $$\lvert b\rvert = 3\times10^{-4}$$ gives 38.5 h (15.4 h longer). Because $$t_{1/2} \propto 1/\lvert b\rvert$$, an error in $$b$$ stretches the half-life more on the slow side. A spread may be much slower than it looks.
 
 The paper uses $$\hat t_{1/2}$$ twice: to select the spread (smallest $$t_{1/2}$$) and to set the z-score window, (29)–(30). It does not state the unit of $$\Delta t$$.
-
-### For the curious: the stochastic-calculus route
-
-This part is optional. It derives the same results, (19), (20) and the width $$\sigma/\sqrt{2\theta}$$, the formal way, with the OU equation (18) solved exactly.
-
-**1. The Wiener process.** $$W_t$$ is the limit of the running sum of kicks: $$W_0 = 0$$, its increments over separate intervals are independent, and $$W_t - W_s \sim \mathcal N(0,\ t - s)$$. Why the variance grows like $$t - s$$: suppose one kick over a step $$\Delta t$$ has size $$\Delta t^{\,q}$$. Over a time $$T$$ there are $$T/\Delta t$$ independent kicks, and their variances add:
-
-$$
-\operatorname{Var}\Big(\sum_{k=1}^{T/\Delta t}\Delta W_k\Big) = \frac{T}{\Delta t}\,\Delta t^{\,2q} = T\,\Delta t^{\,2q-1}
-\;\xrightarrow{\ \Delta t\to 0\ }\;
-\begin{cases}
-0, & q > \tfrac12 \\
-T, & q = \tfrac12 \\
-\infty, & q < \tfrac12
-\end{cases}
-$$
-
-Only $$q = 1/2$$ keeps a finite, non-zero randomness, so a kick has size $$\sqrt{\Delta t}$$.
-
-**2. Why (18) is written with $$dW_t$$, not $$dW_t/dt$$.** The slope of $$W$$ over a step is $$\Delta W/\Delta t \sim \Delta t^{-1/2}$$, which blows up as $$\Delta t \to 0$$. So $$W_t$$ has no derivative, and (18) is shorthand for an integral equation:
-
-$$
-S_T = S_s + \int_s^T \theta(\mu - S_u)\,du + \sigma\int_s^T dW_u
-$$
-
-An integral against $$dW$$ (an Itô integral) is the limit of sums $$\sum_k f(t_k)\,(W_{t_{k+1}} - W_{t_k})$$. The function $$f$$ is taken at the start of each step: it may use the past, never the kick that comes next.
-
-**3. The integrating factor.** As for an ordinary linear ODE, multiply by $$e^{\theta t}$$. The ordinary product rule applies here. In general, Itô's product rule has an extra term, $$d(XY) = X\,dY + Y\,dX + dX\,dY$$, and $$dX\,dY$$ survives only when both factors carry a $$dW$$, because $$(dW)^2 = dt$$ while $$dt\,dW$$ and $$(dt)^2$$ are negligible. $$e^{\theta t}$$ has no $$dW$$, so the extra term is 0:
-
-$$
-d\big(e^{\theta t}S_t\big) = e^{\theta t}\,dS_t + \theta e^{\theta t}S_t\,dt = \theta\mu\,e^{\theta t}\,dt + \sigma e^{\theta t}\,dW_t
-$$
-
-The $$S_t$$ terms cancel, which is the point of the factor. Integrate from $$s$$ to $$T$$ and divide by $$e^{\theta T}$$:
-
-$$
-S_T = e^{-\theta(T-s)}S_s + \mu\big(1 - e^{-\theta(T-s)}\big) + \sigma\int_s^T e^{-\theta(T-u)}\,dW_u
-$$
-
-The first two terms are the old gap decaying toward $$\mu$$. The last term is the sum of all kicks since $$s$$, each one faded by $$e^{-\theta(T-u)}$$: old kicks are mostly forgotten.
-
-**4. The mean.** Each kick has mean 0, and its weight is known before it happens, so the $$dW$$ integral has mean 0:
-
-$$
-\mathbb{E}[S_T \mid S_s] - \mu = (S_s - \mu)\,e^{-\theta(T-s)}
-$$
-
-This is (19), and (20) follows.
-
-**5. The variance.** The kicks are independent, so their variances add. A kick over $$du$$ has variance $$du$$, and it enters with weight $$f(u)$$, so (Itô isometry):
-
-$$
-\operatorname{Var}\Big(\int_s^T f(u)\,dW_u\Big) = \int_s^T f(u)^2\,du
-$$
-
-With $$f(u) = \sigma e^{-\theta(T-u)}$$:
-
-$$
-\operatorname{Var}(S_T \mid S_s) = \sigma^2\int_s^T e^{-2\theta(T-u)}\,du = \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta(T-s)}\big)\;\xrightarrow{\ T\to\infty\ }\;\frac{\sigma^2}{2\theta}
-$$
-
-It starts at 0 (the spread is known at time $$s$$), grows, and settles at $$\sigma^2/(2\theta)$$, the width found above by the balance argument.
-
-**6. The exact bar rule.** Take one bar, $$T - s = \Delta t$$:
-
-$$
-\begin{gathered}
-S_t = e^{-\theta\Delta t}S_{t-1} + \mu\big(1 - e^{-\theta\Delta t}\big) + \eta_t, \\
-\eta_t \sim \mathcal N\Big(0,\ \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta\Delta t}\big)\Big)
-\end{gathered}
-$$
-
-This is exactly the regression (15), with $$1 + b = e^{-\theta\Delta t}$$ and $$a = -\mu b$$. So $$\theta = -\ln(1 + b)/\Delta t$$ exactly, and $$-b/\Delta t$$ is its first-order approximation. Then $$\ln 2/\theta = \Delta t \cdot \big(-\ln 2/\ln(1+b)\big)$$: the exact half-life in (17) is the exact OU half-life, counted in bars.
 
 ## The trading strategy {#the-trading-strategy}
 
