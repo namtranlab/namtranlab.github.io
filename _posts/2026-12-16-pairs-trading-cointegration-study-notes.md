@@ -248,7 +248,7 @@ so the normal table would double the false passes at a nominal 5%. For example, 
 
 A random walk passes by mistake with probability $$\alpha$$ (a false pass). The chance of catching a real reversion is the test's **power**, simulated here ($$n = 500$$):
 
-| True $$\phi_1$$ | Median $$\tau$$ | $$\alpha = 10\%$$ | $$\alpha = 5\%$$ | $$\alpha = 1\%$$ |
+| True $$\phi_1$$ | Median $$\tau$$ | DF says stationary ($$\alpha = 10\%$$) | DF says stationary ($$\alpha = 5\%$$) | DF says stationary ($$\alpha = 1\%$$) |
 |---|---|---|---|---|
 | 1 ($$H_0$$) | −0.5 | 10% | 5% | 1% |
 | 0.99 | −1.7 | 53% | 32% | 8% |
@@ -676,15 +676,22 @@ $$
 \end{gathered}
 $$
 
-This simple formula matches the simulated power table ($$n = 500$$):
+**How to read the table.** The catch rate comes from comparing the typical $$\tau$$ with the DF 1% line, $$-2.58$$ (99% confidence, from the DF table). Each sample's $$\tau$$ scatters around the typical value, because the kicks are random. When the typical $$\tau$$ sits at the line, about half the samples cross it. The further past the line, the closer the catch rate is to 100%. The further short of it, the closer to 0%.
 
-| $$\phi_1$$ | Half-life $$k_{1/2}$$ | Half-lives in 500 steps | $$\tau$$ by formula | Median $$\tau$$, simulated | Caught at 1% |
+The formula against the simulated power table ($$n = 500$$):
+
+| $$\phi_1$$ | Half-life $$k_{1/2}$$ | Half-lives in 500 steps | $$\tau$$ by formula | Median $$\tau$$, simulated | DF says stationary (1% level) |
 |---|---|---|---|---|---|
+| 1 (random walk) | ∞ | 0 | 0 | −0.5 | 1% |
 | 0.99 | 69 | 7 | −1.6 | −1.7 | 8% |
 | 0.97 | 23 | 22 | −2.7 | −2.8 | 69% |
 | 0.95 | 13.5 | 37 | −3.6 | −3.6 | 99% |
 
-To reach the 1% line (−2.58), $$0.59\sqrt{\text{half-lives}} > 2.58$$, so a pair needs **about 20 half-lives** in the formation window to be detected reliably. The paper's window is 3 months, about 2160 h. A 23 h half-life fits about 94 times and is easy to detect. A one-week half-life fits about 13 times and is often missed. Shorter bars do not help: what counts is the number of half-lives, not the number of bars.
+The first row is the boring case. A random walk has no pull and no half-life, so the formula gives 0. The simulated median is −0.5 because the DF pile leans left (see the DF section), and DF wrongly says "stationary" for 1% of random walks, as the line was chosen to do.
+
+So the formula's real use is for cases nobody simulated: other pairs, windows and bar sizes. Count the half-lives, get the typical $$\tau$$, and compare it with the line. The typical $$\tau$$ reaches the 1% line (−2.58) when $$0.59\sqrt{\text{half-lives}} = 2.58$$, at about 19 half-lives, where about half the real spreads are caught. So a pair needs **about 20 half-lives** in the formation window to be detected reliably, and more to be caught almost always.
+
+This is for a given spread. A fitted pair spread is judged by the stricter Engle-Granger line, −3.90 at 1%, and $$0.59\sqrt{\text{half-lives}} = 3.90$$ gives about 44 half-lives. Fitting also makes a real spread look a little tidier, which helps, so the true number is somewhat lower. Roughly, a fitted pair needs about twice as many half-lives, around 40. The paper's window is 3 months, about 2160 h. A 23 h half-life fits about 94 times and is easy to detect. A one-week half-life fits about 13 times and is often missed. Shorter bars do not help: what counts is the number of half-lives, not the number of bars.
 
 ### The continuous-time version (OU)
 
