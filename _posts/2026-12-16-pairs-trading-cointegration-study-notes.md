@@ -106,10 +106,10 @@ Four ingredients, each one part of the paper:
 
 | Need | Tool in the paper | Equations |
 |---|---|---|
-| Weights $$w_i$$ | OLS for a pair; Johansen eigenvector for a basket | (1), (30)–(32), (58) |
+| Weights $$w_i$$ | OLS for a pair; Johansen eigenvector for a basket | (1), (30)–(32), (63) |
 | $$S_t$$ mean-reverting | ADF or KSS for a pair; Johansen rank for a basket | (3)–(32) |
-| Speed of reversion | OU model, $$t_{1/2} = \ln 2/\theta$$ | (37)–(53) |
-| When to trade | $$Z^{score}_t$$ over a window $$N = 2/\hat\theta - 1$$; thresholds $$\pm 2$$, $$\pm 1$$ | (59)–(65) |
+| Speed of reversion | OU model, $$t_{1/2} = \ln 2/\theta$$ | (37)–(58) |
+| When to trade | $$Z^{score}_t$$ over a window $$N = 2/\hat\theta - 1$$; thresholds $$\pm 2$$, $$\pm 1$$ | (64)–(70) |
 
 ## Unit roots and cointegration {#unit-roots-and-cointegration}
 
@@ -603,7 +603,7 @@ $$
 \Delta S_t = a + b\,S_{t-1} + \varepsilon_t \qquad (37)
 $$
 
-The slope $$b$$ is the DF pull $$\gamma_1$$ of (5), negative for a spread that comes back. The constant sets the level $$\mu = -a/b$$, where $$\Delta S_t = 0$$ on average. In terms of the gap $$S_t - \mu$$, (37) reads $$\mathbb{E}[S_t - \mu] = (1 + b)(S_{t-1} - \mu)$$: each step keeps a fraction $$1 + b$$ of the gap. After $$k$$ steps:
+The slope $$b$$ is the DF pull $$\gamma_1$$ of (5), negative for a spread that comes back. The constant $$a$$ allows the spread's level to be somewhere other than 0. It sets the level $$\mu = -a/b$$, where $$\Delta S_t = 0$$ on average. In terms of the gap $$S_t - \mu$$, (37) reads $$\mathbb{E}[S_t - \mu] = (1 + b)(S_{t-1} - \mu)$$: each step keeps a fraction $$1 + b$$ of the gap. After $$k$$ steps:
 
 $$
 \mathbb{E}[S_{t+k} - \mu] = (1 + b)^k\,(S_t - \mu) \qquad (38)
@@ -630,12 +630,50 @@ The shortcut $$\ln 2/\lvert b\rvert$$ is accurate when the pull per step is smal
 
 **Half-life and the DF power table.** The test sees a pull only by watching the spread come back, again and again. So what matters is how many half-lives fit in the sample. A spread with few half-lives comes back only a handful of times, as a random walk also does by luck.
 
-The size of the t-value shows this. From the DF section, $$\tau = \hat b/SE$$ with $$SE = \sigma/\sqrt{\sum_t S_{t-1}^2}$$. A stationary spread has variance $$\sigma^2/(1 - \phi_1^2) \approx \sigma^2/(2\lvert b\rvert)$$ for $$\phi_1$$ near 1, so $$\sum_t S_{t-1}^2 \approx n\sigma^2/(2\lvert b\rvert)$$. The kick size $$\sigma$$ cancels:
+The size of the t-value shows this. From the DF section,
 
 $$
-\tau \approx b\,\sqrt{\frac{n}{2\lvert b\rvert}} = -\sqrt{\frac{n\,\lvert b\rvert}{2}}
+\tau = \frac{\hat b}{SE},\qquad SE = \frac{\sigma}{\sqrt{\sum_t S_{t-1}^2}} \qquad (40)
+$$
+
+$$\tau$$ is large when the spread spends a lot of time away from 0, so we need the size of $$\sum_t S_{t-1}^2$$, in three steps.
+
+**The variance of a stationary spread.** Measure the spread from its level, so its mean is 0, and take the variance of both sides of $$S_t = \phi_1 S_{t-1} + \varepsilon_t$$. The kick $$\varepsilon_t$$ is new, so it is independent of $$S_{t-1}$$, and independent variances add:
+
+$$
+\operatorname{Var}(S_t) = \phi_1^2\,\operatorname{Var}(S_{t-1}) + \sigma^2 \qquad (41)
+$$
+
+Read it as a balance, like water in a leaky bucket. The pull shrinks the old variance (only a fraction $$\phi_1^2$$ survives each step), and the kick adds new variance ($$+\sigma^2$$ each step). A stationary spread has reached the steady level, where the two cancel and the variance $$V$$ is the same at $$t$$ and $$t - 1$$:
+
+$$
+V = \phi_1^2\,V + \sigma^2
+\quad\Rightarrow\quad
+V = \frac{\sigma^2}{1 - \phi_1^2} \qquad (42)
+$$
+
+**For a weak pull.** Factor $$1 - \phi_1^2 = (1 - \phi_1)(1 + \phi_1)$$. Here $$1 - \phi_1 = \lvert b\rvert$$, and $$1 + \phi_1 \approx 2$$ when $$\phi_1$$ is close to 1:
+
+$$
+V \approx \frac{\sigma^2}{2\lvert b\rvert} \qquad (43)
+$$
+
+The weaker the pull, the farther the spread wanders. As $$b \to 0$$, $$V \to \infty$$: the random walk wanders without limit.
+
+**From the variance to the sum.** The law of large numbers says that the average of many draws of a random quantity comes close to its expected value. Here each $$S_{t-1}^2$$ has expected value $$V$$, so the average $$\frac1n\sum_t S_{t-1}^2$$ comes close to $$V$$, and the sum comes close to $$nV$$. Neighbouring values of $$S$$ are not independent, since today's spread is mostly yesterday's. The average still settles at $$V$$, but more slowly: it needs many half-lives, not just many steps.
+
+$$
+\sum_t S_{t-1}^2 \approx n\,V \approx \frac{n\,\sigma^2}{2\lvert b\rvert} \qquad (44)
+$$
+
+**Put it together.** The kick size $$\sigma$$ cancels:
+
+$$
+\begin{gathered}
+\tau \approx b\,\sqrt{\frac{n}{2\lvert b\rvert}} = -\sqrt{\frac{n\,\lvert b\rvert}{2}} \\
 \approx -\sqrt{\frac{\ln 2}{2}\cdot\frac{n}{k_{1/2}}}
-\approx -0.59\,\sqrt{\text{half-lives in the sample}} \qquad (40)
+\approx -0.59\,\sqrt{\text{half-lives in the sample}} \qquad (45)
+\end{gathered}
 $$
 
 This simple formula matches the simulated power table ($$n = 500$$):
@@ -654,7 +692,7 @@ To reach the 1% line (−2.58), $$0.59\sqrt{\text{half-lives}} > 2.58$$, so a pa
 
 1. **A speed that does not depend on the bar size.** The slope $$b$$ is a pull per bar, so the same spread gives a different $$b$$ on 1-minute bars than on 1-hour bars. The OU speed $$\theta$$ is a pull per unit of time, so half-lives can be compared in hours, whatever the bars.
 2. **The width of the spread**, $$\sigma/\sqrt{2\theta}$$: how far the spread typically strays from its level. The z-score in the trading strategy measures the spread in units of this width.
-3. **The paper's language.** The paper states the model as an OU process and sets the z-score window from $$\theta$$, (64)–(65).
+3. **The paper's language.** The paper states the model as an OU process and sets the z-score window from $$\theta$$, (69)–(70).
 
 Start with the first point. Take a spread whose gap closes 3% per hour:
 
@@ -666,7 +704,7 @@ Start with the first point. Take a spread whose gap closes 3% per hour:
 The pull per unit of time is the same in both rows, $$\theta = -b/\Delta t = 0.03\ \text{h}^{-1}$$. The paper writes the model with this $$\theta$$, as an Ornstein-Uhlenbeck (OU) process:
 
 $$
-dS_t = \theta(\mu - S_t)\,dt + \sigma\,dW_t,\qquad \theta > 0 \qquad (41)
+dS_t = \theta(\mu - S_t)\,dt + \sigma\,dW_t,\qquad \theta > 0 \qquad (46)
 $$
 
 Read it as the bar rule for a short bar $$\Delta t$$:
@@ -674,7 +712,7 @@ Read it as the bar rule for a short bar $$\Delta t$$:
 $$
 \begin{gathered}
 \Delta S = \underbrace{\theta\,(\mu - S)\,\Delta t}_{\text{pull toward }\mu} \\
-+ \underbrace{\text{kick of size } \sigma\sqrt{\Delta t}}_{\text{noise}} \qquad (42)
++ \underbrace{\text{kick of size } \sigma\sqrt{\Delta t}}_{\text{noise}} \qquad (47)
 \end{gathered}
 $$
 
@@ -691,25 +729,25 @@ $$
 0, & q > \tfrac12 \\
 T, & q = \tfrac12 \\
 \infty, & q < \tfrac12
-\end{cases} \qquad (43)
+\end{cases} \qquad (48)
 $$
 
 Only $$q = 1/2$$ keeps a finite, non-zero randomness as the bars shrink. The running sum of such kicks is the Wiener process $$W_t$$ (Brownian motion, the diffusion law $$\langle x^2\rangle \propto t$$): $$W_0 = 0$$, its increments over separate intervals are independent, and $$W_t - W_s \sim \mathcal N(0,\ t - s)$$. $$\sigma$$ is the kick size per $$\sqrt{\text{unit time}}$$.
 
-**Why (41) is written with $$dW_t$$, not $$dW_t/dt$$.** The slope of $$W$$ over a step is $$\Delta W/\Delta t \sim \Delta t^{-1/2}$$, which blows up as $$\Delta t \to 0$$. So $$W_t$$ has no derivative, and (41) is shorthand for an integral equation:
+**Why (46) is written with $$dW_t$$, not $$dW_t/dt$$.** The slope of $$W$$ over a step is $$\Delta W/\Delta t \sim \Delta t^{-1/2}$$, which blows up as $$\Delta t \to 0$$. So $$W_t$$ has no derivative, and (46) is shorthand for an integral equation:
 
 $$
-S_T = S_s + \int_s^T \theta(\mu - S_u)\,du + \sigma\int_s^T dW_u \qquad (44)
+S_T = S_s + \int_s^T \theta(\mu - S_u)\,du + \sigma\int_s^T dW_u \qquad (49)
 $$
 
 An integral against $$dW$$ (an Itô integral) is the limit of sums $$\sum_k f(t_k)\,(W_{t_{k+1}} - W_{t_k})$$. The function $$f$$ is taken at the start of each step: it may use the past, never the kick that comes next.
 
-**Solving (41): the integrating factor.** As for an ordinary linear ODE, multiply by $$e^{\theta t}$$. The ordinary product rule applies here. In general, Itô's product rule has an extra term, $$d(XY) = X\,dY + Y\,dX + dX\,dY$$, and $$dX\,dY$$ survives only when both factors carry a $$dW$$, because $$(dW)^2 = dt$$ while $$dt\,dW$$ and $$(dt)^2$$ are negligible. $$e^{\theta t}$$ has no $$dW$$, so the extra term is 0:
+**Solving (46): the integrating factor.** As for an ordinary linear ODE, multiply by $$e^{\theta t}$$. The ordinary product rule applies here. In general, Itô's product rule has an extra term, $$d(XY) = X\,dY + Y\,dX + dX\,dY$$, and $$dX\,dY$$ survives only when both factors carry a $$dW$$, because $$(dW)^2 = dt$$ while $$dt\,dW$$ and $$(dt)^2$$ are negligible. $$e^{\theta t}$$ has no $$dW$$, so the extra term is 0:
 
 $$
 \begin{gathered}
 d\big(e^{\theta t}S_t\big) = e^{\theta t}\,dS_t + \theta e^{\theta t}S_t\,dt \\
-= \theta\mu\,e^{\theta t}\,dt + \sigma e^{\theta t}\,dW_t \qquad (45)
+= \theta\mu\,e^{\theta t}\,dt + \sigma e^{\theta t}\,dW_t \qquad (50)
 \end{gathered}
 $$
 
@@ -718,7 +756,7 @@ The $$S_t$$ terms cancel, which is the point of the factor. Integrate from $$s$$
 $$
 \begin{gathered}
 S_T = e^{-\theta(T-s)}S_s + \mu\big(1 - e^{-\theta(T-s)}\big) \\
-+ \sigma\int_s^T e^{-\theta(T-u)}\,dW_u \qquad (46)
++ \sigma\int_s^T e^{-\theta(T-u)}\,dW_u \qquad (51)
 \end{gathered}
 $$
 
@@ -727,13 +765,13 @@ The first two terms are the old gap decaying toward $$\mu$$. The last term is th
 **The decay and the half-life.** Each kick has mean 0, and its weight is known before it happens, so the $$dW$$ integral has mean 0. With $$s = 0$$ and $$T = t$$:
 
 $$
-\mathbb{E}[S_t - \mu] = (S_0 - \mu)\,e^{-\theta t} \qquad (47)
+\mathbb{E}[S_t - \mu] = (S_0 - \mu)\,e^{-\theta t} \qquad (52)
 $$
 
 The same result comes from the bars of (38). The gap keeps a fraction $$1 + b = 1 - \theta\Delta t$$ per bar, there are $$t/\Delta t$$ bars in a time $$t$$, and $$(1 - \theta\Delta t)^{t/\Delta t} \to e^{-\theta t}$$ as $$\Delta t \to 0$$ (the compound-interest limit). Setting $$e^{-\theta t} = \tfrac12$$:
 
 $$
-t_{1/2} = \frac{\ln 2}{\theta} \qquad (48)
+t_{1/2} = \frac{\ln 2}{\theta} \qquad (53)
 $$
 
 It is the half-life of (39) in time instead of bars: $$t_{1/2} = k_{1/2}\,\Delta t$$.
@@ -744,14 +782,14 @@ $$
 \begin{gathered}
 \sigma^2\,\Delta t = 2\theta\,\Delta t\,\operatorname{Var} \\
 \Rightarrow\ \operatorname{Var} = \frac{\sigma^2}{2\theta}, \\
-\text{width} = \frac{\sigma}{\sqrt{2\theta}} \qquad (49)
+\text{width} = \frac{\sigma}{\sqrt{2\theta}} \qquad (54)
 \end{gathered}
 $$
 
 The exact solution gives the same width, and also how it builds up. The kicks are independent, so their variances add. A kick over $$du$$ has variance $$du$$ and enters with weight $$f(u)$$ (the Itô isometry):
 
 $$
-\operatorname{Var}\Big(\int_s^T f(u)\,dW_u\Big) = \int_s^T f(u)^2\,du \qquad (50)
+\operatorname{Var}\Big(\int_s^T f(u)\,dW_u\Big) = \int_s^T f(u)^2\,du \qquad (55)
 $$
 
 With $$f(u) = \sigma e^{-\theta(T-u)}$$:
@@ -759,18 +797,18 @@ With $$f(u) = \sigma e^{-\theta(T-u)}$$:
 $$
 \begin{gathered}
 \operatorname{Var}(S_T \mid S_s) = \sigma^2\int_s^T e^{-2\theta(T-u)}\,du \\
-= \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta(T-s)}\big)\;\xrightarrow{\ T\to\infty\ }\;\frac{\sigma^2}{2\theta} \qquad (51)
+= \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta(T-s)}\big)\;\xrightarrow{\ T\to\infty\ }\;\frac{\sigma^2}{2\theta} \qquad (56)
 \end{gathered}
 $$
 
-It starts at 0 (the spread is known at time $$s$$), grows, and settles at $$\sigma^2/(2\theta)$$. The width is the typical distance of the spread from $$\mu$$. A stronger pull (larger $$\theta$$) makes the spread narrower, and bigger kicks (larger $$\sigma$$) make it wider. In physics, it is a particle diffusing in a harmonic trap. This is the scale that $$Z^{score}_t$$ measures in (59).
+It starts at 0 (the spread is known at time $$s$$), grows, and settles at $$\sigma^2/(2\theta)$$. The width is the typical distance of the spread from $$\mu$$. A stronger pull (larger $$\theta$$) makes the spread narrower, and bigger kicks (larger $$\sigma$$) make it wider. In physics, it is a particle diffusing in a harmonic trap. This is the scale that $$Z^{score}_t$$ measures in (64).
 
 **The exact bar rule.** Take one bar, $$T - s = \Delta t$$, in the exact solution:
 
 $$
 \begin{gathered}
 S_t = e^{-\theta\Delta t}S_{t-1} + \mu\big(1 - e^{-\theta\Delta t}\big) + \eta_t, \\
-\eta_t \sim \mathcal N\Big(0,\ \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta\Delta t}\big)\Big) \qquad (52)
+\eta_t \sim \mathcal N\Big(0,\ \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta\Delta t}\big)\Big) \qquad (57)
 \end{gathered}
 $$
 
@@ -781,7 +819,7 @@ This is exactly the regression (37), with $$1 + b = e^{-\theta\Delta t}$$ and $$
 $$
 \begin{gathered}
 \hat\theta = -\frac{\hat b}{\Delta t},\quad \hat\mu = -\frac{\hat a}{\hat b}, \\
-\hat\sigma = \frac{\hat\sigma_\varepsilon}{\sqrt{\Delta t}},\quad \hat t_{1/2} = \frac{\ln 2}{\hat\theta} \qquad (53)
+\hat\sigma = \frac{\hat\sigma_\varepsilon}{\sqrt{\Delta t}},\quad \hat t_{1/2} = \frac{\ln 2}{\hat\theta} \qquad (58)
 \end{gathered}
 $$
 
@@ -792,13 +830,13 @@ One-minute bars, $$\Delta t = 1$$ min, and $$\hat b = -5\times 10^{-4}$$:
 $$
 \begin{gathered}
 \hat\theta = 5\times10^{-4}\ \text{min}^{-1} = 0.03\ \text{h}^{-1}, \\
-\hat t_{1/2} = \frac{0.693}{5\times10^{-4}} = 1386\ \text{min} \approx 23.1\ \text{h} \qquad (54)
+\hat t_{1/2} = \frac{0.693}{5\times10^{-4}} = 1386\ \text{min} \approx 23.1\ \text{h} \qquad (59)
 \end{gathered}
 $$
 
 The half-life is uncertain, and the uncertainty is lopsided. If $$\hat b = -(5 \pm 2)\times 10^{-4}$$, then $$\lvert b\rvert = 7\times10^{-4}$$ gives 16.5 h (6.6 h shorter), and $$\lvert b\rvert = 3\times10^{-4}$$ gives 38.5 h (15.4 h longer). Because $$t_{1/2} \propto 1/\lvert b\rvert$$, an error in $$b$$ stretches the half-life more on the slow side. A spread may be much slower than it looks.
 
-The paper uses $$\hat t_{1/2}$$ twice: to select the spread (smallest $$t_{1/2}$$) and to set the z-score window, (64)–(65). It does not state the unit of $$\Delta t$$.
+The paper uses $$\hat t_{1/2}$$ twice: to select the spread (smallest $$t_{1/2}$$) and to set the z-score window, (69)–(70). It does not state the unit of $$\Delta t$$.
 
 ## The trading strategy {#the-trading-strategy}
 
@@ -835,7 +873,7 @@ The paper runs three scenarios:
 $$
 \begin{gathered}
 f_{\text{maker}} = -0.025\%,\quad f_{\text{taker}} = +0.075\%, \\
-\text{funding} = \pm 0.01\%\ \text{per 8 h (perpetuals)} \qquad (55)
+\text{funding} = \pm 0.01\%\ \text{per 8 h (perpetuals)} \qquad (60)
 \end{gathered}
 $$
 
@@ -844,7 +882,7 @@ $$
 $$
 \begin{gathered}
 C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big) \\
-\Rightarrow\ \frac{C_{\text{rt}}}{V} \approx \begin{cases} -0.10\%, & \text{all maker (no spread crossed)} \\ +0.30\% + 2s, & \text{all taker} \end{cases} \qquad (56)
+\Rightarrow\ \frac{C_{\text{rt}}}{V} \approx \begin{cases} -0.10\%, & \text{all maker (no spread crossed)} \\ +0.30\% + 2s, & \text{all taker} \end{cases} \qquad (61)
 \end{gathered}
 $$
 
@@ -867,11 +905,11 @@ for each week w = 1, …, 39:
   formation window: previous 3 months of 1-minute bars
     1. weights      (1)   S_t = P¹_t − β P²_t − α          → β̂, α̂ by OLS
     2. stationary?  (5)–(17) ADF or (27) KSS at 1%   |  basket: (32) Johansen at 10%
-    3. speed        (53)  ΔS_t = a + b S_{t−1} + ε_t    → θ̂ = −b̂/Δt,  t½ = ln2/θ̂
+    3. speed        (58)  ΔS_t = a + b S_{t−1} + ε_t    → θ̂ = −b̂/Δt,  t½ = ln2/θ̂
     4. select       the passing spread with the smallest t½
   trading window: next week, β̂ and α̂ frozen
-    5. window       (64)–(65)  λ = θ̂,  N = 2/λ − 1
-    6. signal       (59)  Z_t = (S_t − S̄_t) / σ̂(S_t)
+    5. window       (69)–(70)  λ = θ̂,  N = 2/λ − 1
+    6. signal       (64)  Z_t = (S_t − S̄_t) / σ̂(S_t)
     7. trade        open at |Z| = 2, close at |Z| = 1
 ```
 
@@ -890,7 +928,7 @@ $$
 $$\hat\beta$$ and $$\hat\alpha$$ come from the formation window and stay frozen for the trading week. The traded spread uses integer weights:
 
 $$
-S^{modified}_t = w_1P^1_t + w_2P^2_t + c,\qquad w_i \in \mathbb{Z} \qquad (57)
+S^{modified}_t = w_1P^1_t + w_2P^2_t + c,\qquad w_i \in \mathbb{Z} \qquad (62)
 $$
 
 When $$\lvert\hat\beta\rvert < 1$$, rounding $$\hat\beta$$ itself would give 0 or 1, which loses the hedge. So the paper first divides (1) by $$\lvert\hat\beta\rvert$$, then rounds. One reading: $$w_1 = \operatorname{round}(1/\lvert\hat\beta\rvert)$$, $$w_2 = -\operatorname{sign}(\hat\beta)$$, $$c = -\hat\alpha/\lvert\hat\beta\rvert$$. For example, $$\hat\beta = 0.48$$ and $$\hat\alpha = 3$$ give $$S/0.48 = 2.08\,P^1 - P^2 - 6.25$$, so $$w_1 = 2$$, $$w_2 = -1$$ and $$c = -6.25$$: trade 2 contracts of coin 1 against 1 of coin 2.
@@ -898,7 +936,7 @@ When $$\lvert\hat\beta\rvert < 1$$, rounding $$\hat\beta$$ itself would give 0 o
 For a basket of up to 9 contracts (Scenario 2):
 
 $$
-S_t = w_1P^1_t + w_2P^2_t + \cdots + w_9P^9_t,\qquad w_i \in \mathbb{Z},\quad \min_i\lvert w_i\rvert = 1 \qquad (58)
+S_t = w_1P^1_t + w_2P^2_t + \cdots + w_9P^9_t,\qquad w_i \in \mathbb{Z},\quad \min_i\lvert w_i\rvert = 1 \qquad (63)
 $$
 
 The weights come from the Johansen eigenvector, scaled so that the smallest $$\lvert w_i\rvert$$ is 1, then rounded. A basket is kept if $$p < 10\%$$ and its unit value is below about 3 XBT. The one with the smallest $$t_{1/2}$$ is traded. Week 1:
@@ -916,7 +954,7 @@ The weights count contracts, not money. TRX traded at a few millionths of an XBT
 $$
 \begin{gathered}
 Z^{score}_t = \frac{S_t - \overline{S_t}}{\hat\sigma(S_t)},\quad \overline{S_t} = \frac1N\sum_{i=t-N+1}^{t}S_i, \\
-\hat\sigma(S_t) = \sqrt{\frac{1}{N-1}\sum_{i=t-N+1}^{t}\big(S_i - \overline{S_t}\big)^2} \qquad (59)
+\hat\sigma(S_t) = \sqrt{\frac{1}{N-1}\sum_{i=t-N+1}^{t}\big(S_i - \overline{S_t}\big)^2} \qquad (64)
 \end{gathered}
 $$
 
@@ -933,7 +971,7 @@ Two notes. The paper prints $$S_i$$ in the numerator, but $$S_t$$ is meant. And 
 $$
 \begin{gathered}
 \text{EMA}_t = \lambda S_t + (1 - \lambda)\,\text{EMA}_{t-1},\quad \text{EMA}_1 = S_1, \\
-0 < \lambda < 1 \qquad (60)
+0 < \lambda < 1 \qquad (65)
 \end{gathered}
 $$
 
@@ -942,14 +980,14 @@ Unrolled, a bar $$k$$ steps old has weight $$\lambda(1-\lambda)^k$$, and the wei
 $$
 \begin{gathered}
 \text{EMA}_t = \lambda\sum_{k\ge0}(1-\lambda)^k S_{t-k}, \\
-\sum_{k\ge0}\lambda(1-\lambda)^k = \frac{\lambda}{1-(1-\lambda)} = 1 \qquad (61)
+\sum_{k\ge0}\lambda(1-\lambda)^k = \frac{\lambda}{1-(1-\lambda)} = 1 \qquad (66)
 \end{gathered}
 $$
 
 The weights decay exponentially, like the gap of a spread. The total weight on bars older than $$k$$ is
 
 $$
-\sum_{j\ge k}\lambda(1-\lambda)^j = (1-\lambda)^k \qquad (62)
+\sum_{j\ge k}\lambda(1-\lambda)^j = (1-\lambda)^k \qquad (67)
 $$
 
 so the weights have a half-life too:
@@ -957,19 +995,19 @@ so the weights have a half-life too:
 $$
 \begin{gathered}
 (1-\lambda)^{t_{1/2}} = \frac12 \\
-\Rightarrow\ t_{1/2} = \frac{\ln 0.5}{\ln(1-\lambda)}\ \ (63) \\
-\approx\ \frac{\ln 2}{\lambda}\ \ (64)
+\Rightarrow\ t_{1/2} = \frac{\ln 0.5}{\ln(1-\lambda)}\ \ (68) \\
+\approx\ \frac{\ln 2}{\lambda}\ \ (69)
 \end{gathered}
 $$
 
-**Step 2: match the half-lives.** Set the memory of the average equal to the half-life of the spread, (48): $$\ln 2/\lambda = \ln 2/\hat\theta$$, so $$\lambda = \hat\theta$$, with $$\hat\theta$$ per bar. The average then forgets at the same speed as the spread returns.
+**Step 2: match the half-lives.** Set the memory of the average equal to the half-life of the spread, (53): $$\ln 2/\lambda = \ln 2/\hat\theta$$, so $$\lambda = \hat\theta$$, with $$\hat\theta$$ per bar. The average then forgets at the same speed as the spread returns.
 
-**Step 3: a simple average with the same mean age.** The z-score (59) uses a simple average over $$N$$ bars, not an EMA. The paper picks $$N$$ so that both averages have the same mean age of their weights (their centre of mass in time):
+**Step 3: a simple average with the same mean age.** The z-score (64) uses a simple average over $$N$$ bars, not an EMA. The paper picks $$N$$ so that both averages have the same mean age of their weights (their centre of mass in time):
 
 $$
 \begin{gathered}
 \lambda_{EMA} = \frac{2}{N_{SMA} + 1} \\
-\Leftrightarrow\ N_{SMA} = \frac{2}{\lambda_{EMA}} - 1 \qquad (65)
+\Leftrightarrow\ N_{SMA} = \frac{2}{\lambda_{EMA}} - 1 \qquad (70)
 \end{gathered}
 $$
 
@@ -978,7 +1016,7 @@ The derivation (added here). For the EMA, with $$r = 1 - \lambda$$ and $$\sum_{k
 $$
 \begin{gathered}
 \sum_{k\ge0}k\,r^k = r\,\frac{d}{dr}\frac{1}{1-r} = \frac{r}{(1-r)^2} \\
-\Rightarrow\ \text{EMA mean age} = \lambda\,\frac{r}{(1-r)^2} = \frac{1-\lambda}{\lambda} \qquad (66)
+\Rightarrow\ \text{EMA mean age} = \lambda\,\frac{r}{(1-r)^2} = \frac{1-\lambda}{\lambda} \qquad (71)
 \end{gathered}
 $$
 
@@ -988,14 +1026,14 @@ $$
 \begin{gathered}
 \text{SMA mean age} = \frac1N\sum_{k=0}^{N-1}k = \frac{N-1}{2} \\
 \Rightarrow\ \frac{N-1}{2} = \frac{1-\lambda}{\lambda} \\
-\Leftrightarrow\ N = \frac{2}{\lambda} - 1 \qquad (67)
+\Leftrightarrow\ N = \frac{2}{\lambda} - 1 \qquad (72)
 \end{gathered}
 $$
 
 **The result.** With $$\lambda = \hat\theta$$, the window is about three half-lives:
 
 $$
-N = \frac{2}{\hat\theta} - 1 = \frac{2}{\ln 2}\,t_{1/2} - 1 \approx 2.9\,t_{1/2} \qquad (68)
+N = \frac{2}{\hat\theta} - 1 = \frac{2}{\ln 2}\,t_{1/2} - 1 \approx 2.9\,t_{1/2} \qquad (73)
 $$
 
 | $$\lambda$$ | Mean age $$(1-\lambda)/\lambda$$ | $$N = 2/\lambda - 1$$ |
@@ -1030,7 +1068,7 @@ q_t =
 -1, & q_{t-1} = 0\ \text{and enter short} \\
 0, & (q_{t-1} = +1\ \text{and exit long})\ \text{or}\ (q_{t-1} = -1\ \text{and exit short}) \\
 q_{t-1}, & \text{otherwise}
-\end{cases} \qquad (69)
+\end{cases} \qquad (74)
 $$
 
 ### Profit per trade and costs
@@ -1042,7 +1080,7 @@ Since $$S_t = \overline{S_t} + Z_t\,\hat\sigma(S_t)$$, if $$\overline{S}$$ and $
 $$
 \begin{gathered}
 \text{PnL}_{\text{long}} = S_{t_c} - S_{t_o} = \hat\sigma\,(Z_{t_c} - Z_{t_o}) \\
-= \hat\sigma\,\big(-1 - (-2)\big) = \hat\sigma\qquad\text{(exit at 0 instead: } 2\hat\sigma) \qquad (70)
+= \hat\sigma\,\big(-1 - (-2)\big) = \hat\sigma\qquad\text{(exit at 0 instead: } 2\hat\sigma) \qquad (75)
 \end{gathered}
 $$
 
@@ -1057,7 +1095,7 @@ Example: a pair with $$\beta = 2$$ and $$\alpha = 5$$, so $$S_t = P^1_t - 2P^2_t
 | **Total** | | | **+4** |
 
 $$
-q\,(S_{t_c} - S_{t_o}) = -1\times(0 - 4) = +4 = 2\hat\sigma \qquad (71)
+q\,(S_{t_c} - S_{t_o}) = -1\times(0 - 4) = +4 = 2\hat\sigma \qquad (76)
 $$
 
 Both coins rose between $$t = 4$$ and $$t = 5$$, yet the short spread made money, because coin 1 rose by less than twice coin 2. The trade bets on the gap between the coins, not on their direction. In the mirror case, $$S = -4$$ ($$Z = -2$$): buy 1 of coin 1, sell 2 of coin 2, and earn as $$S$$ rises back to 0.
@@ -1067,7 +1105,7 @@ Both coins rose between $$t = 4$$ and $$t = 5$$, yet the short spread made money
 $$
 \begin{gathered}
 \hat\sigma(S) > C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big) \\
-\Rightarrow\ \frac{\hat\sigma(S)}{V} > 0.30\%\ \ \text{(taker, } s \to 0) \qquad (72)
+\Rightarrow\ \frac{\hat\sigma(S)}{V} > 0.30\%\ \ \text{(taker, } s \to 0) \qquad (77)
 \end{gathered}
 $$
 
@@ -1083,7 +1121,7 @@ $$
 \begin{gathered}
 \text{PnL}_{\text{long}} = \big(\overline{S_{t_c}} - \overline{S_{t_o}}\big) + \big(Z_{t_c}\hat\sigma_{t_c} - Z_{t_o}\hat\sigma_{t_o}\big) \\
 \overset{\hat\sigma\ \text{const}}{=}\; \Delta\overline{S} + \hat\sigma \\
-\Rightarrow\ \text{PnL}_{\text{long}} < 0 \iff \Delta\overline{S} < -\hat\sigma \qquad (73)
+\Rightarrow\ \text{PnL}_{\text{long}} < 0 \iff \Delta\overline{S} < -\hat\sigma \qquad (78)
 \end{gathered}
 $$
 
@@ -1094,7 +1132,7 @@ Example: entry at $$S = -10$$, with $$\overline{S} = 0$$, $$\hat\sigma = 5$$ and
 The paper uses no stop-loss. Three simple candidates:
 
 $$
-\lvert Z_t\rvert > z_{\text{stop}},\qquad t - t_o > k\,t_{1/2},\qquad q\,(S_t - S_{t_o}) < -L \qquad (74)
+\lvert Z_t\rvert > z_{\text{stop}},\qquad t - t_o > k\,t_{1/2},\qquad q\,(S_t - S_{t_o}) < -L \qquad (79)
 $$
 
 They close the trade when $$Z$$ goes too far (for example beyond 4), when the trade lasts much longer than the half-life (it should have closed by now), or when the loss passes a fixed limit $$L$$.
@@ -1108,7 +1146,7 @@ Three questions: did the strategy make money, is the result real, and where did 
 **The Sharpe ratio** measures return per unit of risk. It is the yearly return divided by the yearly swing of the returns (the risk-free rate is taken as 0):
 
 $$
-SR = \frac{R_{\text{ann}}}{\sigma_{\text{ann}}} \qquad (75)
+SR = \frac{R_{\text{ann}}}{\sigma_{\text{ann}}} \qquad (80)
 $$
 
 For example, $$SR = 7$$ means the yearly return is 7 times its yearly swing. Real strategies rarely sustain more than about 2, so the 7 to 8 below is extraordinary. That is why the checks further down matter.
@@ -1143,7 +1181,7 @@ $$
 \begin{gathered}
 \frac{12\times 17.3\%}{30.0\%} = 6.92\ (6.96), \\
 \frac{12\times 13.9\%}{25.8\%} = 6.47\ (6.57), \\
-\frac{10.17}{34.72} = 0.29,\quad \frac{362.18}{17.77} = 20.38 \qquad (76)
+\frac{10.17}{34.72} = 0.29,\quad \frac{362.18}{17.77} = 20.38 \qquad (81)
 \end{gathered}
 $$
 
@@ -1153,7 +1191,7 @@ $$
 \begin{gathered}
 SE(SR) \approx \sqrt{\frac{1 + SR_p^2/2}{T}} \approx \frac{1}{\sqrt T} \\
 = \frac{1}{\sqrt{0.75}} \approx 1.2 \\
-\Rightarrow\ SR \approx 7.0 \pm 1.2 \qquad (77)
+\Rightarrow\ SR \approx 7.0 \pm 1.2 \qquad (82)
 \end{gathered}
 $$
 
@@ -1162,7 +1200,7 @@ So within the sample the result is about 6 standard errors from zero: not luck. 
 Scenario 2's profit splits as
 
 $$
-1.44\ \text{XBT} = 0.81\ \text{(rebates)} + 0.63\ \text{(spread trades)} \qquad (78)
+1.44\ \text{XBT} = 0.81\ \text{(rebates)} + 0.63\ \text{(spread trades)} \qquad (83)
 $$
 
 ### Where the profit comes from
@@ -1189,7 +1227,7 @@ So the reported mean monthly returns include the rebates. The nine monthly bars 
 $$
 \begin{gathered}
 SR_{\text{ADF}} \approx \frac{12\times(1.00/9)}{30.0\%} \approx 4.4, \\
-SR_{\text{KSS}} \approx \frac{12\times(0.92/9)}{25.8\%} \approx 4.8 \qquad (79)
+SR_{\text{KSS}} \approx \frac{12\times(0.92/9)}{25.8\%} \approx 4.8 \qquad (84)
 \end{gathered}
 $$
 
@@ -1203,7 +1241,7 @@ $$
 In formulas, the volume is "at least" because the few market orders paid fees, which reduce the net rebate:
 
 $$
-N_{\text{maker}} \ge \frac{\text{rebates}}{0.025\%} \qquad (80)
+N_{\text{maker}} \ge \frac{\text{rebates}}{0.025\%} \qquad (85)
 $$
 
 Paying the taker fee on that volume instead, with $$f^*$$ the break-even fee per fill:
@@ -1211,7 +1249,7 @@ Paying the taker fee on that volume instead, with $$f^*$$ the break-even fee per
 $$
 \begin{gathered}
 \text{PnL}_{\text{taker}} \le \text{PnL}_{\text{spread}} - 0.075\%\,N_{\text{maker}}, \\
-f^* \le \frac{\text{PnL}_{\text{spread}}}{N_{\text{maker}}} \qquad (81)
+f^* \le \frac{\text{PnL}_{\text{spread}}}{N_{\text{maker}}} \qquad (86)
 \end{gathered}
 $$
 
