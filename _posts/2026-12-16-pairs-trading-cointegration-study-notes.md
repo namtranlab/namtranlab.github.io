@@ -35,7 +35,7 @@ toc:
 |---|---|
 | $$P^i_t$$ | Price of contract $$i$$ at minute $$t$$ |
 | $$\mathbf{P}_t$$ | Price vector $$(P^1_t,\dots,P^n_t)^\top$$ |
-| $$S_t$$ | Spread |
+| $$S_t$$ | Spread of the pair or basket: what we trade. In price units. Not the bid-ask spread $$s$$ |
 | $$\beta,\ \alpha$$ | Hedge ratio and intercept, by OLS |
 | $$w_i,\ c$$ | Integer weights and constant of the spread |
 | $$q$$ | Position in the spread: $$-1$$, $$0$$ or $$+1$$ |
@@ -44,9 +44,9 @@ toc:
 | $$\gamma_j$$ | Coefficients of the lagged differences in the ADF (there, $$\gamma_1$$ is one of these, not the pull) |
 | $$\varepsilon_t$$ | Shock (random kick) |
 | $$\sigma_\varepsilon$$ | Standard deviation of the shock |
-| $$\hat\gamma_1,\ \hat\beta,\ \dots$$ | A hat marks an estimate from data; without the hat, the true unknown value |
+| $$\hat\gamma_1,\ \hat\beta,\ \dots$$ | A hat marks an estimate from data. Without the hat, it is the true unknown value |
 | $$\tau$$ | DF t-statistic, $$\hat\gamma_1/SE(\hat\gamma_1)$$ |
-| $$\alpha$$ | Significance level (same letter as the intercept; the context tells them apart) |
+| $$\alpha$$ | Significance level (same letter as the intercept, but the context tells them apart) |
 | $$\tau_\alpha$$ | Critical value of $$\tau$$ at level $$\alpha$$ |
 | $$G(\,\cdot\,;\theta,c)$$ | Switch of the nonlinear models: the fraction of the linear pull that is on, from 0 (off) to 1 (fully on). For ESTAR, $$\theta$$ is its speed and $$c$$ its centre (not the OU speed or the spread constant) |
 | $$\delta = \gamma_1\theta$$ | KSS coefficient |
@@ -56,12 +56,13 @@ toc:
 | $$\theta,\ \mu,\ \sigma,\ W_t$$ | OU speed (pull per unit time), level, kick size, sum of the kicks |
 | $$a,\ b$$ | Constant and slope of the half-life regression (37). The slope $$b$$ is the DF pull |
 | $$t_{1/2},\ k_{1/2},\ \Delta t$$ | Half-life in time, half-life in steps, time step |
-| $$a,\ b$$ | Intercept and slope of the calibration regression |
+| $$\sigma/\sqrt{2\theta}$$ | Width: how far the spread typically strays from its level. In price units, not a time |
 | $$Z^{score}_t,\ \overline{S_t},\ \hat\sigma(S_t),\ N$$ | Z-score, rolling mean, rolling standard deviation, window |
 | $$\lambda,\ \text{EMA}_t,\ N_{SMA}$$ | EMA smoothing factor, the EMA itself, equivalent simple window |
-| $$f$$ | Fee rate per fill |
-| $$s$$ | Relative bid-ask spread |
-| $$V$$ | Notional per leg |
+| $$f$$ | Exchange fee per fill, as a share of the money traded. Negative for a maker rebate |
+| $$s$$ | Bid-ask spread of one coin, relative to its price: a trading cost. Not the pair spread $$S_t$$ |
+| $$V$$ | Notional per leg: the money in each of the two coins |
+| $$C_{\text{rt}}$$ | Cost of one round trip (4 fills): fees plus bid-ask cost |
 
 ## The big picture {#the-big-picture}
 
@@ -106,10 +107,10 @@ Four ingredients, each one part of the paper:
 
 | Need | Tool in the paper | Equations |
 |---|---|---|
-| Weights $$w_i$$ | OLS for a pair; Johansen eigenvector for a basket | (1), (30)–(32), (70) |
-| $$S_t$$ mean-reverting | ADF or KSS for a pair; Johansen rank for a basket | (3)–(32) |
+| Weights $$w_i$$ | OLS for a pair, Johansen eigenvector for a basket | (1), (30)–(32), (70) |
+| $$S_t$$ mean-reverting | ADF or KSS for a pair, Johansen rank for a basket | (3)–(32) |
 | Speed of reversion | OU model, $$t_{1/2} = \ln 2/\theta$$ | (37)–(65) |
-| When to trade | $$Z^{score}_t$$ over a window $$N = 2/\hat\theta - 1$$; thresholds $$\pm 2$$, $$\pm 1$$ | (71)–(77) |
+| When to trade | $$Z^{score}_t$$ over a window $$N = 2/\hat\theta - 1$$, with thresholds $$\pm 2$$, $$\pm 1$$ | (71)–(77) |
 
 ## Unit roots and cointegration {#unit-roots-and-cointegration}
 
@@ -162,13 +163,13 @@ Since $$\mathbb{E}[\Delta S_t \mid S_{t-1}] = \gamma_1 S_{t-1}$$, $$\gamma_1 < 0
 
 **Idea:** measure the pull from data by fitting a straight line (least squares), then ask how sure we are of it. The answer is a t-value $$\tau$$ (the measured pull divided by its typical error).
 
-The paper gives only regression (5) and reports p-values from software. The derivation below is added here; it is what `adfuller` in statsmodels computes.
+The paper gives only regression (5) and reports p-values from software. The derivation below is added here. It is what `adfuller` in statsmodels computes.
 
 Write $$x_t = S_{t-1}$$ and $$y_t = \Delta S_t$$, for $$t = 1,\dots,n$$. Each step gives one point $$(x_t, y_t)$$: where the spread was, and how it moved next. $$\gamma_1$$ is the slope of the line through these points.
 
 <figure>
   <img src="/assets/img/pairs-trading/pull-is-the-slope.png" alt="Two scatter plots of the next move of a series against where the series was, each with a fitted line through the origin. Left, a stationary series with phi equal to 0.8: the cloud tilts down, with fitted slope minus 0.19 and t-value minus 6.5. Right, a random walk: the cloud is flat, with slope minus 0.001 and t-value minus 0.2, and it spreads over a much wider range of positions.">
-  <figcaption>Simulated example. Each point is one step: where the series was (horizontal) and how it moved next (vertical). (a) Stationary: high values tend to fall and low values to rise, so the cloud tilts down; the slope is 6.5 standard errors below 0. (b) Random walk: the next move does not depend on where the walk was, so the cloud is flat. The random walk also wanders much further from 0 (note the wider horizontal axis).</figcaption>
+  <figcaption>Simulated example. Each point is one step: where the series was (horizontal) and how it moved next (vertical). (a) Stationary: high values tend to fall and low values to rise, so the cloud tilts down. The slope is 6.5 standard errors below 0. (b) Random walk: the next move does not depend on where the walk was, so the cloud is flat. The random walk also wanders much further from 0 (note the wider horizontal axis).</figcaption>
 </figure>
 
 $$\hat\gamma_1$$ is the least-squares fit of the points to $$y_t = \gamma_1 x_t + \varepsilon_t$$:
@@ -191,15 +192,15 @@ $$\tau$$ counts how many standard errors the measured pull lies below 0 (in phys
 
 This is the same structure as the t-statistic of a mean, $$\operatorname{Var}(\bar x) = \sigma^2/n \Rightarrow t = \bar x/(s/\sqrt n)$$, with $$\sum_t x_t^2$$ in the role of $$n$$.
 
-It is worth noting that $$\tau$$ is itself random. With the same $$x_t$$, a new set of kicks $$\varepsilon_t$$ gives a new series $$y_t$$, and so a new $$\tau$$. Repeat this many times with no real pull ($$\gamma_1 = 0$$) and the $$\tau$$ values form a distribution. In the usual t-test, with $$x_t$$ fixed, it is the normal bell curve (a weighted sum of independent normal kicks is normal; with few points it is a Student-t). The next part shows why our case is different.
+It is worth noting that $$\tau$$ is itself random. With the same $$x_t$$, a new set of kicks $$\varepsilon_t$$ gives a new series $$y_t$$, and so a new $$\tau$$. Repeat this many times with no real pull ($$\gamma_1 = 0$$) and the $$\tau$$ values form a distribution. In the usual t-test, with $$x_t$$ fixed, it is the normal bell curve (a weighted sum of independent normal kicks is normal, and with few points it is a Student-t). The next part shows why our case is different.
 
 ### The null distribution and critical values
 
 **Idea:** even a pure random walk shows some pull by luck. Simulate many random walks, see how large $$\tau$$ gets by chance, and only believe a pull that is larger than that (the critical value).
 
 <figure>
-  <img src="/assets/img/pairs-trading/null-distribution.png" alt="Histogram of the t-value tau from 10,000 simulated random walks. The histogram peaks near minus 0.5 and sits to the left of a dashed normal bell curve centred at 0. A solid vertical line at minus 1.95 marks the Dickey-Fuller critical value; the bars to its left, 5.1 percent of the walks, are dark. A dotted line at minus 1.645 marks the normal-table cut, which 10.1 percent of the walks would pass.">
-  <figcaption>Simulated: 10,000 random walks of 500 steps. The pile of τ leans left of the normal bell curve: even with no pull, the measured slope tends to come out slightly negative. Cutting the pile at −1.95 lets 5% of random walks through by luck; the normal-table cut at −1.645 would let through about 10%.</figcaption>
+  <img src="/assets/img/pairs-trading/null-distribution.png" alt="Histogram of the t-value tau from 10,000 simulated random walks. The histogram peaks near minus 0.5 and sits to the left of a dashed normal bell curve centred at 0. A solid vertical line at minus 1.95 marks the Dickey-Fuller critical value. The bars to its left, 5.1 percent of the walks, are dark. A dotted line at minus 1.645 marks the normal-table cut, which 10.1 percent of the walks would pass.">
+  <figcaption>Simulated: 10,000 random walks of 500 steps. The pile of τ leans left of the normal bell curve: even with no pull, the measured slope tends to come out slightly negative. Cutting the pile at −1.95 lets 5% of random walks through by luck. The normal-table cut at −1.645 would let through about 10%.</figcaption>
 </figure>
 
 Under $$H_0$$, $$x_t$$ is built from the past shocks and grows:
@@ -230,7 +231,7 @@ p(\tau_{\text{obs}}) = \frac1M\sum_m \mathbf{1}\{\tau^{(m)} \le \tau_{\text{obs}
 \end{gathered}
 $$
 
-Here $$\mathbf{1}\{\cdot\}$$ is 1 when the condition holds and 0 otherwise, so each sum counts simulated walks. The simulation does not use $$\alpha$$; $$\alpha$$ only chooses where to cut.
+Here $$\mathbf{1}\{\cdot\}$$ is 1 when the condition holds and 0 otherwise, so each sum counts simulated walks. The simulation does not use $$\alpha$$, which only chooses where to cut.
 
 | $$\alpha$$ | Confidence $$1-\alpha$$ | Our simulation ($$n = 500$$, $$M = 10^4$$) | Published DF table | Bell curve $$\mathcal N(0,1)$$ (usual t-test) |
 |---|---|---|---|---|
@@ -238,7 +239,7 @@ Here $$\mathbf{1}\{\cdot\}$$ is 1 when the condition holds and 0 otherwise, so e
 | 5% | 95% | −1.95 | −1.95 | −1.645 |
 | 1% | 99% | −2.58 | −2.58 | −2.33 |
 
-Each column gives the quantile at level $$\alpha$$: the value with a share $$\alpha$$ of the distribution below it. The published DF table is the same simulation done once, with many more runs; it is what software such as statsmodels uses.
+Each column gives the quantile at level $$\alpha$$: the value with a share $$\alpha$$ of the distribution below it. The published DF table is the same simulation done once, with many more runs. It is what software such as statsmodels uses.
 
 $$
 P(\tau < -1.645 \mid H_0) \approx 10\% \qquad (12)
@@ -289,7 +290,7 @@ S_t = \Big(\sum_{i=1}^{p}\phi_i\Big)S_{t-1} + \sum_{j=1}^{p-1}\gamma_j\,\Delta S
 \end{gathered}
 $$
 
-Here the $$\gamma_j$$ carry the short-term patterns; they are not the DF pull $$\gamma_1$$ of (5) (the paper reuses the symbol).
+Here the $$\gamma_j$$ carry the short-term patterns. They are not the DF pull $$\gamma_1$$ of (5) (the paper reuses the symbol).
 
 Subtract $$S_{t-1}$$:
 
@@ -297,9 +298,9 @@ $$
 \Delta S_t = \Big(\sum_{i=1}^{p}\phi_i - 1\Big)S_{t-1} + \sum_{j=1}^{p-1}\gamma_j\,\Delta S_{t-j} + \varepsilon_t \qquad (16)
 $$
 
-The rewrite gathers the whole pull into one coefficient, $$\sum_i\phi_i - 1$$, on $$S_{t-1}$$; the extra $$\Delta S_{t-j}$$ terms only carry the short-term patterns. With $$p = 1$$ it is exactly the DF regression (5).
+The rewrite gathers the whole pull into one coefficient, $$\sum_i\phi_i - 1$$, on $$S_{t-1}$$. The extra $$\Delta S_{t-j}$$ terms only carry the short-term patterns. With $$p = 1$$ it is exactly the DF regression (5).
 
-Trying $$S_t = m^t$$ in (13) without kicks gives the characteristic equation $$m^p - \phi_1 m^{p-1} - \cdots - \phi_p = 0$$. A root with $$\lvert m\rvert < 1$$ is a gap that fades; a **unit root** $$m = 1$$ is a gap that never fades. Setting $$m = 1$$ gives $$\sum_i\phi_i = 1$$, the same "no pull" as $$\gamma_1 = 0$$ in (5):
+Trying $$S_t = m^t$$ in (13) without kicks gives the characteristic equation $$m^p - \phi_1 m^{p-1} - \cdots - \phi_p = 0$$. A root with $$\lvert m\rvert < 1$$ is a gap that fades. A **unit root** $$m = 1$$ is a gap that never fades. Setting $$m = 1$$ gives $$\sum_i\phi_i = 1$$, the same "no pull" as $$\gamma_1 = 0$$ in (5):
 
 $$
 H_0:\ \sum_{i=1}^{p}\phi_i = 1\qquad\text{vs}\qquad H_1:\ \sum_{i=1}^{p}\phi_i < 1 \qquad (17)
@@ -312,7 +313,7 @@ The test is the same four steps with the same lines: $$\tau$$ is the t-statistic
 **Idea:** the DF test checks a spread we already have. For a pair we do not have it yet: the spread depends on the hedge ratio $$\beta$$ (and $$\alpha$$), and with the wrong $$\beta$$ even two truly tied coins give a wandering spread. Engle-Granger works in two steps: choose $$\beta$$ and $$\alpha$$ by regression (the tidiest spread in the formation window, and the hedge ratio we will trade), then run the DF test on that spread. The paper does this every week for every pair of coins and keeps the pairs that pass at 1%. The catch: the fit makes the spread look tidy even for unrelated coins, so the test needs a stricter bar, −3.34 instead of −1.95 at 95% (with $$\beta$$ fixed in advance, such as $$\beta = 1$$, the plain DF lines apply).
 
 <figure>
-  <img src="/assets/img/pairs-trading/eg-fit-then-test.png" alt="Two panels. Top: one unrelated random walk, shown minus its mean, drifts and crosses zero once, while the spread built from it and a second unrelated walk with a fitted hedge ratio crosses zero 31 times. Bottom: two overlapping histograms of the t-value; the Engle-Granger one, where the hedge ratio is fitted first, sits about 1.5 to the left of the Dickey-Fuller one. The Engle-Granger 5 percent line is at minus 3.34, while the Dickey-Fuller line at minus 1.95 would pass 56 percent of unrelated pairs.">
+  <img src="/assets/img/pairs-trading/eg-fit-then-test.png" alt="Two panels. Top: one unrelated random walk, shown minus its mean, drifts and crosses zero once, while the spread built from it and a second unrelated walk with a fitted hedge ratio crosses zero 31 times. Bottom: two overlapping histograms of the t-value. The Engle-Granger one, where the hedge ratio is fitted first, sits about 1.5 to the left of the Dickey-Fuller one. The Engle-Granger 5 percent line is at minus 3.34, while the Dickey-Fuller line at minus 1.95 would pass 56 percent of unrelated pairs.">
   <figcaption>Simulated. (a) Two unrelated random walks: one of them alone crosses its mean once, but the spread built with the fitted hedge ratio crosses zero 31 times and gets τ = −2.69, enough to pass the DF 99% line (−2.58). (b) Over 10,000 runs, fitting β moves the pile of τ left: the Engle-Granger 5% line is −3.34, while the DF line −1.95 would pass 56% of unrelated pairs.</figcaption>
 </figure>
 
@@ -339,9 +340,9 @@ These two conditions, the normal equations, define the least-squares fit: in the
 
 Step 2 runs the DF/ADF test, (5)–(17), on that single series $$\hat S_t$$, exactly as before (without a constant):
 
-- regress $$\Delta\hat S_t$$ on $$\hat S_{t-1}$$ (plus a few past changes, for the ADF);
-- compute $$\tau$$, the measured pull divided by its error;
-- compare it with the line (the stricter Engle-Granger line, below).
+- regress $$\Delta\hat S_t$$ on $$\hat S_{t-1}$$ (plus a few past changes, for the ADF)
+- compute $$\tau$$, the measured pull divided by its error
+- compare it with the line (the stricter Engle-Granger line, below)
 
 **Why the critical values change.** $$(\hat\alpha, \hat\beta)$$ minimise $$\sum_t \hat S_t^2$$ on the same data that is then tested, and the normal equations force $$\hat S_t$$ to have mean zero in the sample. So $$\hat S_t$$ must cross 0, whether the prices are related or not. The null distribution has to copy the whole procedure:
 
@@ -352,7 +353,7 @@ H_0:\ P^1, P^2\ \text{independent random walks} \\
 \end{gathered}
 $$
 
-This is the four steps again; only step 1 changes: simulate two independent random walks, fit (1), then test $$\hat S_t$$. The two simulations differ in one way:
+This is the four steps again. Only step 1 changes: simulate two independent random walks, fit (1), then test $$\hat S_t$$. The two simulations differ in one way:
 
 - **DF simulation:** the series $$S_t$$ is generated directly as a random walk. It is truly a random walk, and the test sees it as it is.
 - **Engle-Granger simulation:** $$P^1$$ and $$P^2$$ are random walks with no link, so no hedge ratio could make a truly stationary spread from them. The fit only finds the $$\hat\beta$$ that makes this particular sample look tidiest. So $$\hat S_t$$ only looks stationary: the look is an artifact of fitting to the same data that is tested.
@@ -378,7 +379,7 @@ An ADF with a constant on $$\hat S_t$$, judged by its usual line $$-2.86$$ (the 
 
 Spurious regression, from the same simulation: the $$R^2$$ of $$P^1$$ on $$P^2$$ had a median of 0.17, and $$P(R^2 > 0.5) \approx 16\%$$.
 
-In the paper: raw prices; ADF on $$\hat S_t$$ without constant or trend; 1% level. Which critical values were used is not stated. The regression direction matters ($$P^1$$ on $$P^2$$ is not $$P^2$$ on $$P^1$$); Johansen avoids the choice.
+The paper uses raw prices and runs the ADF on $$\hat S_t$$ without constant or trend, at the 1% level. It does not state which critical values it used. The regression direction matters ($$P^1$$ on $$P^2$$ is not $$P^2$$ on $$P^1$$). Johansen avoids the choice.
 
 In-sample versus out-of-sample: $$\hat\beta, \hat\alpha$$ minimise $$\sum_t \hat S_t^2$$ in the formation window only. In the trading week nothing forces $$\hat S_t$$ toward 0.
 
@@ -512,9 +513,11 @@ Write $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$. The pull then works in two steps, $
 
 | $$r = \operatorname{rank}(\Pi)$$ | $$\Pi$$ | Meaning |
 |---|---|---|
-| 0 | $$\Pi = 0$$ | No level term: $$n$$ independent random walks, no cointegration |
-| $$0 < r < n$$ | $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$, with $$\mathbf{a}$$ and $$\mathbf{w}$$ of size $$n\times r$$ | $$r$$ stationary spreads $$\mathbf{w}^\top\mathbf{P}_t$$ |
+| 0 | $$\Pi = 0$$ | No pull on the levels: every combination wanders, no cointegration |
+| $$0 < r < n$$ | $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$, with $$\mathbf{a}$$ and $$\mathbf{w}$$ of size $$n\times r$$ | $$r$$ independent recipes (the columns of $$\mathbf{w}$$), each giving a stationary spread |
 | $$n$$ | Full rank | $$\mathbf{P}_t$$ itself stationary |
+
+"Independent" means that no recipe can be built from the others. Take three coins A, B and C, where A − B and B − C both come back to their level. A − C comes back too, but it is only the sum of the first two, so it is not counted: $$r = 2$$.
 
 Two prices, $$r = 1$$, $$\mathbf{w} = (1, -\beta)^\top$$, so $$S_t = \mathbf{w}^\top\mathbf{P}_t = P^1_t - \beta P^2_t$$:
 
