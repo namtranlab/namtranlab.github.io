@@ -546,7 +546,7 @@ In the example, $$\gamma_1 = -0.05 - 0.02 = -0.07$$, and $$-0.07 \times 10 = -0.
 Johansen scores every recipe $$\mathbf{w}$$. The score $$\hat\nu$$ is the $$R^2$$ of a prediction: the share of the next price moves that you can guess from that recipe's spread.
 
 1. **Pick a recipe, build its spread.** Compute $$S_{t-1} = \mathbf{w}^\top\mathbf{P}_{t-1}$$ at every step. That gives one number per step, as in DF.
-2. **Ask whether this spread tells us the next moves.** Regress the next moves $$\Delta\mathbf{P}_t$$ on $$S_{t-1}$$. The share of the moves it explains is the score:
+2. **Ask whether this spread tells us the next moves.** Regress the next moves $$\Delta\mathbf{P}_t$$ on $$S_{t-1}$$. The share of the moves it explains is the score. (With several coins, it is the share for the mix of their moves that this spread predicts best.)
    - $$\hat\nu = 0$$: knowing $$S$$ tells nothing about the next move. It is all random kicks.
    - $$\hat\nu = 0.2$$: knowing $$S$$ explains 20% of the next moves. The other 80% are kicks.
    - $$\hat\nu = 1$$: knowing $$S$$ gives the next move exactly. That never happens with real data, so $$\hat\nu < 1$$.
@@ -559,7 +559,7 @@ Johansen scores every recipe $$\mathbf{w}$$. The score $$\hat\nu$$ is the $$R^2$
 
 Johansen does not try recipes one by one. Among all recipes, $$\hat\nu_1$$ is the highest score. The recipe that earns it, $$\mathbf{w}_1$$, gives the best spread. Among the recipes whose spread moves independently of the first one, $$\hat\nu_2$$ is the highest score, and so on. Scaled versions such as $$(2, -2)$$ are the same recipe, and near-copies such as $$(1, -0.9)$$ only find the first spread again, so they are left out. Each new score must come from a genuinely new spread.
 
-One eigenvalue calculation finds them all at once, as least squares finds the best slope without trying every slope. The score of a recipe is a ratio, the part of the next moves its spread explains over the spread's own variance. Maximizing it over $$\mathbf{w}$$ gives an eigenvalue problem:
+One eigenvalue calculation finds them all at once, as least squares finds the best slope without trying every slope. The score of a recipe is a ratio: the part of the spread's variance that is tied to the next moves, over the spread's whole variance. Maximizing it over $$\mathbf{w}$$ gives an eigenvalue problem:
 
 $$
 \text{score}(\mathbf{w}) = \frac{\mathbf{w}^\top A\,\mathbf{w}}{\mathbf{w}^\top B\,\mathbf{w}}
@@ -587,6 +587,8 @@ Try $$n = 3$$ coins, $$T = 500$$ steps and $$\hat\nu = (0.20,\ 0.01,\ 0.002)$$. 
 - Result: $$r = 1$$. One spread, with the weights of the eigenvector of $$\hat\nu_1$$.
 
 Each test is the same four steps as before. The boring case of the first test, $$r = 0$$, is $$n$$ independent random walks, the Engle-Granger null for $$n$$ coins. Step 1 simulates it, runs the whole recipe search and records $$LR$$, and the 95% quantile is the line. The logic is the same as ADF, only the number differs. ADF uses the distribution of the t-value $$\tau$$ under the boring case: a real pull pushes $$\tau$$ far to the left, so we reject when it falls below the line. Johansen uses the distribution of $$LR$$: a real spread pushes $$LR$$ far to the right, so we reject when it rises above the line.
+
+One detail (added here): the published lines 29.8 and 15.5 are for walks **with a drift**, like prices in a rising market. For walks without a drift, a simulation gives about 32 and 18. Judged by the published lines, about 8% and 12% of those walks pass, not 5%.
 
 **A caution.** With $$n$$ fitted weights, chance alone more easily produces a spread that looks stationary. This is the Engle-Granger lesson again: with 3 coins instead of 2, the EG 5% line moves from −3.34 to −3.74. Johansen's lines already allow for fitting $$\mathbf{w}$$. They do not allow for the search on top: the paper tries many baskets every week and keeps the best one.
 
@@ -1015,7 +1017,7 @@ Z^{score}_t = \frac{S_t - \overline{S_t}}{\hat\sigma(S_t)},\quad \overline{S_t} 
 \end{gathered}
 $$
 
-Both the average and the width are taken over the last $$N$$ bars. For example, with $$\overline{S_t} = 0$$ and $$\hat\sigma = 5$$, a spread at $$S_t = -10$$ has $$Z = -2$$: two widths below its average. $$\hat\sigma$$ estimates the OU width $$\sigma/\sqrt{2\theta}$$ from the last section.
+Both the average and the width are taken over the last $$N$$ bars. For example, with $$\overline{S_t} = 0$$ and $$\hat\sigma = 5$$, a spread at $$S_t = -10$$ has $$Z = -2$$: two widths below its average. $$\hat\sigma$$ estimates the OU width $$\sigma/\sqrt{2\theta}$$ from the last section. With a window of only 3 half-lives it usually comes out too small, at about 60% of that width, because the spread has not shown its full range yet.
 
 Two notes. The paper prints $$S_i$$ in the numerator, but $$S_t$$ is meant. And the average is rolling: the "home" of the spread follows slow drift during the week, while $$\hat\beta$$ and $$\hat\alpha$$ stay frozen.
 
@@ -1101,6 +1103,8 @@ $$
 
 The last row is the 1-minute example of the last section: a half-life of 23 h gives a window of about 4000 minutes, close to 3 days.
 
+Matching the half-lives is a rule of thumb, not a proof that this window earns the most. "Profit per trade and costs" below shows its price.
+
 ### Trading rules
 
 **Idea:** open a trade when the spread is 2 widths from its average, and close it when it is back within 1 width. When $$Z \le -2$$ the spread is unusually low, so buy it: buy coin 1 and sell $$\hat\beta$$ of coin 2. When $$Z \ge +2$$ it is unusually high, so sell it.
@@ -1141,7 +1145,7 @@ $$
 \end{gathered}
 $$
 
-So each completed trade earns about one width, $$\hat\sigma$$.
+So with a fixed average, each completed trade earns about one width, $$\hat\sigma$$. With the paper's rolling average it earns much less, as shown below.
 
 Example: a pair with $$\beta = 2$$ and $$\alpha = 5$$, so $$S_t = P^1_t - 2P^2_t - 5$$, with $$\overline{S} = 0$$ and $$\hat\sigma(S) = 2$$. At $$t = 4$$, $$P^1 = 117$$ and $$P^2 = 54$$, so $$S = +4$$ and $$Z = +2$$: short the spread. At $$t = 5$$, $$P^1 = 119$$ and $$P^2 = 57$$, so $$S = 0$$: close.
 
@@ -1157,7 +1161,7 @@ $$
 
 Both coins rose between $$t = 4$$ and $$t = 5$$, yet the short spread made money, because coin 1 rose by less than twice coin 2. The trade bets on the gap between the coins, not on their direction. In the mirror case, $$S = -4$$ ($$Z = -2$$): buy 1 of coin 1, sell 2 of coin 2, and earn as $$S$$ rises back to 0.
 
-**Against the costs.** A trade earns about $$\hat\sigma$$ and pays the round-trip cost from "Market, data and costs". It is worth taking only if
+**Against the costs.** In this best case, a trade earns about $$\hat\sigma$$ and pays the round-trip cost from "Market, data and costs". It is worth taking only if
 
 $$
 \begin{gathered}
@@ -1167,6 +1171,21 @@ $$
 $$
 
 With taker fees, the width of the spread must be at least 0.3% of the position size, or the fees eat the whole profit. With maker rebates, every trade earns 0.1% on top, whatever the spread does.
+
+**What the rolling average takes away.** Equation (82) assumes that the average and the width stand still during the trade. With the paper's window of about 3 half-lives they do not. A simulation (added here) shows the price. Take a long spread that truly comes back, with the half-life of the 1-minute example (1386 bars), and trade it with the rules above. The profit per trade, in true widths $$\sigma/\sqrt{2\theta}$$:
+
+| | Average and width fixed | Rolling, as in the paper |
+|---|---|---|
+| From $$Z$$ returning | 1.04 | 0.42 |
+| From the average moving | 0 | −0.18 |
+| **Profit per trade** | **1.04** | **0.24** |
+
+Two things eat the profit:
+
+1. **The rolling width is too small.** In 3 half-lives the spread does not show its full range. When a trade opens, the measured $$\hat\sigma$$ is only about half of the true width. So $$Z = -2$$ is really one true width away, not two.
+2. **The average walks toward the spread** while the trade is open. Part of the gap closes without earning anything.
+
+So a trade earns only about a quarter of the true width (about a third on hourly bars). The cost condition is then much harder to meet. With taker fees, the true width must be at least about 1.2% of the position size, not 0.3%. A longer window earns more per trade but trades less often. So $$N$$ is a setting to test on past data, not a law.
 
 ### When Z returns but the trade loses
 
