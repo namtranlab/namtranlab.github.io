@@ -1013,7 +1013,9 @@ P(\tau < -2.58) \approx 25\% \qquad (21)
 \end{gathered}
 $$
 
-More than half of the unrelated pairs would get a stamp of approval. Ouch. Software can walk into the same trap: `adfuller` with its default settings (a constant, and the line $$-2.86$$) passes about 14% of unrelated pairs when it promises 5%. The function `coint` uses the right lines. And the more weights we fit, the stricter the line: for 3 coins, $$\tau_{5\%} \approx -3.74$$.
+More than half of the unrelated pairs would get a stamp of approval. Ouch. Software can walk into the same trap. The function `adfuller` only sees the finished spread. It does not know that a fit made it, so by default it uses −2.86, and it passes about 15% of unrelated pairs when it promises 5%. The function `coint` gets the two prices and does the fit itself, so it uses the right line, −3.34.
+
+With 3 coins the line is even stricter. The spread is then $$P^1_t - \beta_2 P^2_t - \beta_3 P^3_t - \alpha$$, so the fit has two hedge ratios to play with instead of one. It can make unrelated coins look even tidier, and the 5% line moves to −3.74.
 
 One more warning from the same simulation: two unrelated walks often *look* related. The $$R^2$$ of $$P^1$$ on $$P^2$$ had a median of 0.17, and $$P(R^2 > 0.5) \approx 16\%$$. This is called a **spurious regression**. A pretty $$R^2$$ between two prices proves nothing.
 
