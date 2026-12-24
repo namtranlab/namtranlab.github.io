@@ -92,7 +92,7 @@ The idea sounds almost too easy. Find two coins that move together. Wait until t
 
 ## About the code {#about-the-code}
 
-The code is not from the paper. I added it, with a lot of help from Claude :) It is folded away, so click on a title to open it. Each block computes the equations just above it, and numbers in the comments, such as (8), point to them. The code of a figure sits right below the figure. The blocks build on each other, so run them from top to bottom. The commands that draw the figures are left out, except for [Figure 4](#figure-4).
+The code is not from the paper. I added it, with a lot of help from Claude :) It is folded away, so click on a title to open it. Each block computes the equations just above it, and numbers in the comments, such as (8), point to them. The code of a figure sits right below the figure, and everything after the line `# --- plot` only draws it. The blocks build on each other, so run them from top to bottom. Only the four figures from the paper have no code.
 
 There are two kinds of data:
 
@@ -102,14 +102,16 @@ There are two kinds of data:
 {% details Setup: imports and prices %}
 
 ```python
-import glob
+import glob, warnings
 from itertools import permutations
 import numpy as np, pandas as pd
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt, matplotlib.dates as mdates
 from scipy.linalg import eigh
 from scipy.signal import lfilter
 from statsmodels.tsa.stattools import adfuller, coint
 from statsmodels.tsa.vector_ar.vecm import coint_johansen
+
+warnings.simplefilter("ignore", FutureWarning)   # adfuller, harmless here
 
 def load(coin):
     """Hourly closing prices of one coin in USDT, 2024."""
@@ -128,7 +130,45 @@ print(f"{len(prices):,} hourly prices per coin")
 8,784 hourly prices per coin
 ```
 
-The monthly files, such as `BTCUSDT-1h-2024-01.csv`, go into the folder `data/csv`. Tested with Python 3.11 and statsmodels 0.15.
+The monthly files, such as `BTCUSDT-1h-2024-01.csv`, go into the folder `data/csv`. Tested with Python 3.11, matplotlib 3.11 and statsmodels 0.15.
+
+{% enddetails %}
+
+{% details Setup: how the figures look %}
+
+```python
+BLUE, ORANGE, AQUA, YELLOW = "#257de0", "#f47230", "#00b894", "#f2a600"
+INK, GREY, LIGHT = "#191919", "#666666", "#c2c2c2"
+RING = dict(mec="white", mew=1.5, zorder=5)      # a white ring for markers
+
+plt.rcParams.update({
+    "figure.figsize": (7.4, 3.5), "font.size": 11,
+    "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
+    "axes.grid": True, "grid.color": "#e7e7e7", "grid.linewidth": 0.6,
+    "axes.axisbelow": True, "axes.edgecolor": LIGHT,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.titlelocation": "left", "axes.titlesize": 11,
+    "axes.titlecolor": INK, "axes.labelcolor": GREY,
+    "xtick.color": GREY, "ytick.color": GREY, "legend.frameon": False,
+    "legend.fontsize": 9.5, "legend.labelcolor": INK,
+    "lines.dashed_pattern": (5, 3), "lines.dotted_pattern": (1.5, 2.5)})
+
+def dress(ax, title="", x="", y="", note=""):
+    """Title, axis names, and a small grey note above the title."""
+    ax.set_title(title)
+    ax.set_xlabel(x)
+    ax.set_ylabel(y)
+    ax.annotate(note, (0, 1), (0, 23), "axes fraction", "offset points",
+                color=GREY, fontsize=9.5)
+    if y is None:                                # a pile needs no y axis
+        ax.set_yticks([])
+        ax.spines["left"].set_visible(False)
+
+def write(ax, x, y, text, dx=5, dy=0, **style):
+    """A small text next to the point (x, y)."""
+    style = {"color": INK, "fontsize": 9.5, "va": "center"} | style
+    ax.annotate(text, (x, y), (dx, dy), textcoords="offset points", **style)
+```
 
 {% enddetails %}
 
@@ -160,7 +200,7 @@ The game is simple. Find a pair, or a basket of coins, whose spread is stationar
 Let's build such a pair ourselves. Coin 2 is a random walk. Coin 1 is 2 times coin 2, plus 5, plus a gap that keeps closing:
 
 <figure id="figure-1">
-  <img src="/assets/img/pairs-trading/trading-the-spread.png" width="1486" height="1270" alt="Simulated example in two panels. Top: the price of coin 1 and twice the price of coin 2 plus 5 wander upward together, and the small vertical gap between the two lines is the spread. Bottom: the spread moves around zero between dashed lines at plus and minus 4 (Z equals plus or minus 2) and dotted lines at plus and minus 2 (Z equals plus or minus 1). It is sold when it rises through plus 4, bought when it falls through minus 4, and each trade is closed when it crosses back through plus or minus 2.">
+  <img src="/assets/img/pairs-trading/trading-the-spread.png" width="1491" height="1248" alt="Simulated example in two panels. Top: the price of coin 1 and twice the price of coin 2 plus 5 wander upward together, and the small vertical gap between the two lines is the spread. Bottom: the spread moves around zero between dashed lines at plus and minus 4 (Z equals plus or minus 2) and dotted lines at plus and minus 2 (Z equals plus or minus 1). It is sold when it rises through plus 4, bought when it falls through minus 4, and each trade is closed when it crosses back through plus or minus 2.">
   <figcaption><strong>Figure 1.</strong> Simulated example (β = 2, α = 5). Top: each price wanders, but the two move together. Bottom: the gap between them. Z counts how many typical widths it is away from its average. Sell the spread when it rises through Z = +2, buy it when it falls through Z = −2, and close when it comes back through Z = ±1. </figcaption>
 </figure>
 
@@ -185,6 +225,56 @@ def crossings(x):
     return int(np.sum(np.diff(np.sign(x - x.mean())) != 0))
 
 print("crossings:  coin 1", crossings(P1), "  spread", crossings(S))
+
+trades, q = [], 0                                   # q: +1 buy, -1 sell
+for t in range(n):                                  # the width is 2, so:
+    if q == 0 and abs(S[t]) >= 4:                   # Z beyond 2: open
+        q, start = -np.sign(S[t]), t
+    elif q != 0 and q * S[t] >= -2:                 # Z back at 1: close
+        trades.append((q, start, t))
+        q = 0
+
+# --- plot
+fig, (top, low) = plt.subplots(2, 1, figsize=(7.2, 6.4), sharex=True,
+                               gridspec_kw={"hspace": 0.14})
+top.plot(P1, color=BLUE, label=r"$P^1_t$  (coin 1)")
+top.plot(beta * P2 + alpha, color=ORANGE,
+         label=r"$2P^2_t + 5$  (coin 2, hedged)")
+t = trades[0][1]                                    # one gap, as an arrow
+arrow = dict(arrowstyle="<->", color=INK, shrinkA=0, shrinkB=0)
+top.annotate("", (t, P1[t]), (t, P1[t] - S[t]), arrowprops=arrow)
+top.annotate(r"the gap is the spread $S_t$", (t - 1, P1[t] - S[t] / 2),
+             (22, 117), arrowprops=dict(arrowstyle="-", color=GREY))
+top.legend(loc="upper left")
+dress(top, "(a) Each price wanders, but the two move together", y="price",
+      note=r"Simulated: $\beta$ = 2, $\alpha$ = 5, width of the spread 2")
+
+low.axhline(0, color=LIGHT, lw=1)
+low.plot(S, color=INK, lw=1.3)
+for z, text in [(2, "Z = +2  open short"), (1, "Z = +1  close"),
+                (0, "average"), (-1, "Z = −1  close"),
+                (-2, "Z = −2  open long")]:
+    write(low, n - 1, 2 * z, text, dx=7, color=GREY, fontsize=9)
+    if z != 0:
+        dash = "--" if abs(z) == 2 else ":"
+        low.axhline(2 * z, color=GREY, lw=0.9, ls=dash)
+for side, marker, color, text in [(-1, "v", AQUA, "sell the spread"),
+                                  (1, "^", YELLOW, "buy the spread")]:
+    opens = [start for q, start, stop in trades if q == side]
+    low.plot(opens, S[opens], marker, color=color, ms=9, label=text, **RING)
+    for q, start, stop in trades:
+        if q == side:
+            low.axvspan(start, stop, color=color, alpha=0.18, lw=0)
+closes = [stop for q, start, stop in trades]
+low.plot(closes, S[closes], "o", color=INK, ms=7, label="close", **RING)
+low.legend(loc="upper left", bbox_to_anchor=(0, -0.17), ncol=3)
+low.set_xlim(0, n - 1)
+low.set_ylim(-7.4, 7.4)
+low.set_yticks(range(-6, 7, 2))
+dress(low, "(b) The spread comes back: sell it high, buy it low, close near"
+      " the average", "time (minutes)",
+      r"spread $S_t = P^1_t - 2P^2_t - 5$")
+plt.show()
 ```
 
 {% enddetails %}
@@ -269,7 +359,7 @@ $$
 Let's watch four series that get exactly the same kicks. Only $$\phi_1$$ is different:
 
 <figure id="figure-2">
-  <img src="/assets/img/pairs-trading/same-kicks.png" width="1423" height="776" loading="lazy" alt="Two panels. Left: four simulated series that share the same 400 kicks. With phi equal to 0.5 and 0.9 they stay near 0, with 0.99 the series drifts up to 19, and with phi equal to 1 it drifts up to 33. Right: the variance over 5,000 series on a log scale. It settles near 1.3, 5.3 and 50 for phi equal to 0.5, 0.9 and 0.99, and keeps growing to 400 for phi equal to 1. A dotted line, formula 4, lies on top of each curve.">
+  <img src="/assets/img/pairs-trading/same-kicks.png" width="1423" height="781" loading="lazy" alt="Two panels. Left: four simulated series that share the same 400 kicks. With phi equal to 0.5 and 0.9 they stay near 0, with 0.99 the series drifts up to 19, and with phi equal to 1 it drifts up to 33. Right: the variance over 5,000 series on a log scale. It settles near 1.3, 5.3 and 50 for phi equal to 0.5, 0.9 and 0.99, and keeps growing to 400 for phi equal to 1. A dotted line, formula 4, lies on top of each curve.">
   <figcaption><strong>Figure 2.</strong> Simulated. (a) The same 400 kicks with four values of φ₁. With 0.5 and 0.9 the series stays near 0. With φ₁ = 1 nothing holds it back. (b) The variance over 5,000 such series, on a log scale. For φ₁ &lt; 1 old kicks fade, so it settles. For the random walk it grows forever.</figcaption>
 </figure>
 
@@ -289,21 +379,36 @@ rng = np.random.default_rng(4)
 one_set = rng.normal(0, 1, 400)            # the same kicks for every phi
 many_sets = rng.normal(0, 1, (5000, 400))  # 5,000 series, for the variance
 
-for phi in (0.5, 0.9, 0.99, 1):
-    last = ar1(phi, many_sets)[:, -1]
-    formula = 400 if phi == 1 else (1 - phi**800) / (1 - phi**2)  # (4)
-    print(f"phi = {phi:<4}  variance after 400 steps {last.var():5.1f}"
-          f"   formula (4) {formula:5.1f}")
+# --- plot
+fig, (left, right) = plt.subplots(1, 2, figsize=(7.4, 3.7),
+                                  gridspec_kw={"wspace": 0.27})
+t = np.arange(1, 401)
+for phi, color in [(0.5, YELLOW), (0.9, AQUA), (0.99, BLUE), (1, ORANGE)]:
+    variance = ar1(phi, many_sets).var(axis=0)[1:]
+    formula = t if phi == 1 else (1 - phi**(2 * t)) / (1 - phi**2)     # (4)
+    left.plot(ar1(phi, one_set), color=color, lw=1.4,
+              label=rf"$\phi_1$ = {phi}")
+    right.plot(t, variance, color=color, lw=2)
+    right.plot(t, formula, color=INK, lw=1.1, ls=":",
+               label="formula (4)" if phi == 1 else None)
+    write(right, 400, variance[-1], rf"$\phi_1$ = {phi}")
+
+left.legend(loc="upper left", ncol=2, columnspacing=1.2)
+left.set_xlim(0, 400)
+left.set_ylim(-12, 55)
+right.legend(loc="upper left")
+right.set_xlim(0, 400)
+right.set_yscale("log")
+right.set_ylim(0.8, 1500)
+right.set_yticks([1, 10, 100], ["1", "10", "100"])
+right.minorticks_off()
+dress(left, r"(a) Same kicks, different $\phi_1$", "step", r"$S_t$",
+      "Simulated: kicks with standard deviation 1")
+dress(right, "(b) Variance over 5,000 series", "step")
+plt.show()
 ```
 
 {% enddetails %}
-
-```text
-phi = 0.5   variance after 400 steps   1.3   formula (4)   1.3
-phi = 0.9   variance after 400 steps   5.2   formula (4)   5.3
-phi = 0.99  variance after 400 steps  49.7   formula (4)  50.2
-phi = 1     variance after 400 steps 401.1   formula (4) 400.0
-```
 
 Now a small trick that the whole section lives on. Subtract $$S_{t-1}$$ from both sides:
 
@@ -353,7 +458,7 @@ If you know the t-statistic of a mean, this is the same animal. There, $$\operat
 Let's try (7) and (8) on two series, one with a pull and one without:
 
 <figure id="figure-3">
-  <img src="/assets/img/pairs-trading/pull-is-the-slope.png" width="1280" height="797" loading="lazy" alt="Two scatter plots of the next move of a series against where the series was, each with a fitted line through the origin. Left, a stationary series with phi equal to 0.8: the cloud tilts down, with fitted slope minus 0.19 and t-value minus 6.5. Right, a random walk: the cloud is flat, with slope minus 0.001 and t-value minus 0.3, and it spreads over a much wider range of positions.">
+  <img src="/assets/img/pairs-trading/pull-is-the-slope.png" width="1280" height="812" loading="lazy" alt="Two scatter plots of the next move of a series against where the series was, each with a fitted line through the origin. Left, a stationary series with phi equal to 0.8: the cloud tilts down, with fitted slope minus 0.193 and t-value minus 6.5. Right, a random walk: the cloud is flat, with slope minus 0.001 and t-value minus 0.3, and it spreads over a much wider range of positions.">
   <figcaption><strong>Figure 3.</strong> Simulated example. Each point is one step: where the series was (horizontal) and how it moved next (vertical). (a) Stationary: high values tend to fall and low values to rise, so the cloud tilts down. The slope is 6.5 standard errors below 0. (b) Random walk: the next move does not depend on where the walk was, so the cloud is flat. The random walk also wanders much further from 0 (note the wider horizontal axis).</figcaption>
 </figure>
 
@@ -372,22 +477,37 @@ def df_tau(S):
     """Dickey-Fuller (5): how it moved next, against where it was."""
     return slope_tau(S[..., :-1], np.diff(S))
 
-for phi, seed in [(0.8, 6), (1, 1006)]:                  # the two panels
-    S = ar1(phi, np.random.default_rng(seed).normal(0, 1, 400))
-    slope, tau = df_tau(S)
+pull = ar1(0.8, np.random.default_rng(6).normal(0, 1, 400))
+walk = ar1(1, np.random.default_rng(1006).normal(0, 1, 400))
+for S in (pull, walk):
     software = adfuller(S, regression="n", maxlag=0, autolag=None)[0]
-    print(f"phi = {phi:<3}  slope {slope:6.3f}   tau {tau:5.2f}"
-          f"   statsmodels {software:5.2f}")
+    assert np.isclose(df_tau(S)[1], software)   # stops if the two differ
+
+# --- plot
+fig, (left, right) = plt.subplots(1, 2, figsize=(7.4, 3.9), sharey=True,
+                                  gridspec_kw={"wspace": 0.08})
+for ax, S in [(left, pull), (right, walk)]:
+    slope, tau = df_tau(S)
+    x, y = S[:-1], np.diff(S)                            # a point per step
+    ends = np.array([x.min(), x.max()])
+    ax.axhline(0, color=LIGHT, lw=0.9)
+    ax.axvline(0, color=LIGHT, lw=0.9)
+    ax.scatter(x, y, s=12, color=BLUE, alpha=0.45, lw=0)
+    ax.plot(ends, slope * ends, color=INK, lw=1.8)
+    ax.text(0.97, 0.95, rf"slope $\hat\gamma_1 = {slope:.3f}$" "\n"
+            rf"$\tau = {tau:.1f}$", ha="right", va="top",
+            transform=ax.transAxes)
+dress(left, r"(a) Stationary ($\phi_1$ = 0.8): tilts down",
+      r"where the spread was, $S_{t-1}$", r"next move, $\Delta S_t$",
+      "Simulated: 400 steps, kicks with standard deviation 1")
+dress(right, r"(b) Random walk ($\phi_1$ = 1): flat",
+      r"where the spread was, $S_{t-1}$")
+plt.show()
 ```
 
 {% enddetails %}
 
-```text
-phi = 0.8  slope -0.193   tau -6.51   statsmodels -6.51
-phi = 1    slope -0.001   tau -0.29   statsmodels -0.29
-```
-
-Our few lines and the big library give the same $$\tau$$. No magic in the box.
+The code also asks `adfuller` for its $$\tau$$, and the two agree. No magic in the box.
 
 Now a twist: $$\tau$$ itself is random. Keep the same $$x_t$$, roll new kicks $$\varepsilon_t$$, and you get a new $$y_t$$, and so a new $$\tau$$. Do this many times with no real pull ($$\gamma_1 = 0$$), and the $$\tau$$ values form a pile. In the usual t-test, where $$x_t$$ is fixed, the pile is the friendly normal bell curve. (A weighted sum of independent normal kicks is normal. With few points it is a Student-t.) Our pile is less friendly, as the next part shows.
 
@@ -416,7 +536,7 @@ $$
 Let's compare two crowds of 10,000 series, with no pull in either. In the boring case, $$x$$ is the walk itself, so it is built from the earlier kicks. In the usual t-test, $$x$$ is a walk too, but it has nothing to do with the kicks in $$y$$:
 
 <figure id="figure-4">
-  <img src="/assets/img/pairs-trading/null-distribution.png" width="1195" height="901" loading="lazy" alt="Two overlapping histograms of the t-value tau, from 10,000 simulated series each, with no pull in either. The usual t-test gives a symmetric bell curve centred at 0. The boring case, random walks, peaks near minus 0.7 and leans to the left. A solid line at minus 1.95 cuts off 5 percent of the random walks. A dashed line at minus 1.645 cuts off 5 percent of the usual t-values, but about 10 percent of the random walks.">
+  <img src="/assets/img/pairs-trading/null-distribution.png" width="1195" height="905" loading="lazy" alt="Two overlapping histograms of the t-value tau, from 10,000 simulated series each, with no pull in either. The usual t-test gives a symmetric bell curve centred at 0. The boring case, random walks, peaks near minus 0.7 and leans to the left. A solid line at minus 1.95 cuts off 5 percent of the random walks. A dashed line at minus 1.645 cuts off 5 percent of the usual t-values, but about 10 percent of the random walks.">
   <figcaption><strong>Figure 4.</strong> Simulated, with no pull in either pile. The usual t-test (orange) gives the normal bell curve around 0. The boring case (blue) leans left: even with no pull, the measured slope tends to come out slightly negative. The solid line at −1.95 lets 5% of the random walks through by luck. The dashed line at −1.645, from the normal table, would let through about 10%.</figcaption>
 </figure>
 
@@ -433,13 +553,21 @@ x = np.cumsum(rng.normal(0, 1, (M, n)), axis=1)      # the usual t-test:
 y = rng.normal(0, 1, (M, n))                         # kicks unrelated to x
 usual = slope_tau(x, y)[1]
 
+# --- plot
 bins = np.arange(-4.5, 4.01, 0.125)
-plt.hist(pile, bins, density=True, alpha=0.4, label="boring case")
-plt.hist(usual, bins, density=True, histtype="step", label="usual t-test")
-plt.axvline(-1.95, color="C0")                       # cuts off 5% of blue
-plt.axvline(-1.645, color="C1", ls="--")             # cuts off 5% of orange
-plt.xlabel("tau")
-plt.legend()
+fig, ax = plt.subplots(figsize=(7.4, 3.8))
+ax.hist(pile, bins, density=True, color=BLUE, alpha=0.4,
+        label="boring case: x is the walk itself")
+ax.hist(usual, bins, density=True, color=ORANGE, lw=1.7, histtype="step",
+        label="usual t-test: x is unrelated to the kicks")
+ax.axvline(-1.95, color=BLUE, lw=1.7,
+           label="cuts off 5% of the boring case, −1.95")
+ax.axvline(-1.645, color=ORANGE, lw=1.7, ls="--",
+           label="cuts off 5% of the usual t-test, −1.645")
+ax.legend(loc="upper left", bbox_to_anchor=(0, -0.17), ncol=2)
+ax.set_xlim(-4.5, 4)
+dress(ax, "No pull in either, but the boring case leans left", r"$\tau$",
+      y=None, note="Simulated: 10,000 series of 500 steps in each pile")
 plt.show()
 ```
 
@@ -505,7 +633,7 @@ With the bell curve we would promise 5% false passes and deliver 10%. Another ex
 So far we only worried about false passes, random walks that get through by luck (with probability $$\alpha$$). What about the opposite mistake, a real pull that we miss? The chance to catch a real one is called the **power** of the test. Let's measure it ($$n = 500$$):
 
 <figure id="figure-5">
-  <img src="/assets/img/pairs-trading/sliding-piles.png" width="1187" height="1006" loading="lazy" alt="Four stacked histograms of tau with one fixed vertical line at minus 2.58. For a random walk, 1 percent of the pile is left of the line. For phi equal to 0.99, 0.97 and 0.95 the pile slides to the left, and 8, 67 and 99 percent are left of the line.">
+  <img src="/assets/img/pairs-trading/sliding-piles.png" width="1187" height="1011" loading="lazy" alt="Four stacked histograms of tau with one fixed vertical line at minus 2.58. For a random walk, 1 percent of the pile is left of the line. For phi equal to 0.99, 0.97 and 0.95 the pile slides to the left, and 8, 67 and 99 percent are left of the line.">
   <figcaption><strong>Figure 5.</strong> Simulated. Each row is a pile of 10,000 values of τ for one φ₁, with the 1% line. The line never moves. In the first row the truth is a random walk, so the orange 1% are false passes. In the second row the spread does come back, by 1% per step, but DF misses 92% of these cases. In the last row it catches 99%.</figcaption>
 </figure>
 
@@ -517,6 +645,29 @@ piles = {}
 for phi in (1, 0.99, 0.97, 0.95):                     # the rows of Figure 5
     S = ar1(phi, rng.normal(0, 1, (M, 500)))
     piles[phi] = df_tau(S)[1]                         # 10,000 values of tau
+
+# --- plot
+line = -2.58                                          # the DF line at 1%
+bins = line + 0.12 * np.arange(-32, 47)
+fig, axs = plt.subplots(4, 1, figsize=(7.4, 5.2), sharex=True,
+                        gridspec_kw={"hspace": 0.16})
+for ax, (phi, tau) in zip(axs, piles.items()):
+    ax.hist(tau, bins, color="#d4d4d4")
+    ax.hist(tau[tau < line], bins, color=ORANGE)
+    ax.axvline(line, color=GREY, lw=1.4, ls="--")
+    truth = "random walk" if phi == 1 else "comes back"
+    ax.text(1, 0.78, rf"$\phi_1$ = {phi}, {truth}", ha="right",
+            transform=ax.transAxes)
+    ax.text(1, 0.54, f"{np.mean(tau < line):.0%} left of the line",
+            ha="right", color=GREY, fontsize=10, transform=ax.transAxes)
+    dress(ax, y=None)
+write(axs[0], line, 540, "1% line, −2.58", dx=-4, ha="right", color=GREY)
+dress(axs[0], "The line stays. The pile slides left as the pull gets"
+      " stronger", y=None,
+      note="Simulated: 10,000 series of 500 steps in each row")
+dress(axs[3], x=r"$\tau$", y=None)
+axs[3].set_xlim(-6.4, 3)
+plt.show()
 ```
 
 {% enddetails %}
@@ -604,7 +755,7 @@ The rest is the same four steps with the same lines. $$\tau$$ is the t-statistic
 **Can a bouncing price fool the test?** Take a pure random walk, and let the traded price bounce around it, the way real trades jump between the buy price and the sell price. There is no pull anywhere. But an up-tick is often followed by a down-tick, and plain DF falls for it:
 
 <figure id="figure-6">
-  <img src="/assets/img/pairs-trading/bounce.png" width="1241" height="745" loading="lazy" alt="Two panels. Left: a true price, which is a random walk, and a traded price that jumps above and below it at every step. Right: the share of 1,500 such walks that pass the test at the 5 percent level, against the number of past moves in the regression. Plain DF passes 32 percent. With 1, 2 and 3 past moves the share falls to 11, 7 and 5 percent, and it stays near the promised 5 percent after that.">
+  <img src="/assets/img/pairs-trading/bounce.png" width="1241" height="750" loading="lazy" alt="Two panels. Left: a true price, which is a random walk, and a traded price that jumps above and below it at every step. Right: the share of 1,500 such walks that pass the test at the 5 percent level, against the number of past moves in the regression. Plain DF passes 32 percent. With 1, 2 and 3 past moves the share falls to 11, 7 and 5 percent, and it stays near the promised 5 percent after that.">
   <figcaption><strong>Figure 6.</strong> Simulated. (a) The true price is a random walk. The traded price bounces around it. (b) At the 5% level, 5% of random walks should pass. Plain DF passes 32%. With 3 past moves in the regression, the mistake is gone.</figcaption>
 </figure>
 
@@ -631,6 +782,29 @@ passes = [np.mean([adf_tau(S, k) < -1.95 for S in traded]) for k in lags]
 moves = np.diff(traded)
 link = np.mean(moves[:, 1:] * moves[:, :-1]) / np.mean(moves**2)
 print(f"correlation of one move with the next: {link:.2f}")
+
+# --- plot
+fig, (left, right) = plt.subplots(1, 2, gridspec_kw={"wspace": 0.24})
+left.plot(true_walk[0, :60], color=GREY, lw=1.8, label="true price")
+left.plot(traded[0, :60], "o-", color=ORANGE, lw=0.8, ms=3.6,
+          label="traded price")
+left.legend(loc="upper left", ncol=2, columnspacing=1.2)
+left.set_ylim(-7.1, 6.6)
+
+right.axhline(0.05, color=GREY, lw=1.4, ls="--")
+right.plot(lags, passes, "o-", color=BLUE, lw=2, ms=7, **RING)
+write(right, 0, passes[0], f"plain DF: {passes[0]:.0%}", dx=8)
+write(right, 10.3, 0.05, "5%, what the test promises", dx=0, dy=9,
+      ha="right", color=GREY)
+right.set_xticks(range(0, 11, 2))
+right.set_xlim(-0.5, 10.5)
+right.set_ylim(0, 0.37)
+right.set_yticks([0, 0.1, 0.2, 0.3], ["0%", "10%", "20%", "30%"])
+dress(left, "(a) The traded price bounces", "step",
+      note="Simulated: random walks, so there is no pull")
+dress(right, "(b) Walks that pass by mistake",
+      "past moves in the regression")
+plt.show()
 ```
 
 {% enddetails %}
@@ -695,7 +869,7 @@ The two sums that are zero are called the normal equations, and every least-squa
 Let's be nasty and fit two random walks that have no link at all:
 
 <figure id="figure-7">
-  <img src="/assets/img/pairs-trading/fit-looks-tidy.png" width="1258" height="715" loading="lazy" alt="Two lines over 500 steps. One unrelated random walk, shown minus its average, drifts from 40 down to minus 20 and crosses zero once. The spread built from it and a second unrelated walk, with a fitted hedge ratio, moves around zero and crosses it 31 times.">
+  <img src="/assets/img/pairs-trading/fit-looks-tidy.png" width="1258" height="719" loading="lazy" alt="Two lines over 500 steps. One unrelated random walk, shown minus its average, drifts from 40 down to minus 20 and crosses zero once. The spread built from it and a second unrelated walk, with a fitted hedge ratio, moves around zero and crosses it 31 times.">
   <figcaption><strong>Figure 7.</strong> Simulated: two unrelated random walks. One of them alone (grey) crosses its average once. The spread built with the fitted hedge ratio (blue) crosses zero 31 times and gets τ = −2.69, enough to pass the DF 1% line (−2.58).</figcaption>
 </figure>
 
@@ -714,17 +888,24 @@ rng = np.random.default_rng(10)
 walk1 = np.cumsum(rng.normal(0, 1, 500))
 walk2 = np.cumsum(rng.normal(0, 1, 500))       # no link with walk 1
 S = fit_pair(walk1, walk2)[2]
-print("crossings:  walk 1 alone", crossings(walk1),
-      "  fitted spread", crossings(S))
-print(f"tau of the fitted spread:  {df_tau(S)[1]:.2f}")
+tau = df_tau(S)[1]
+
+# --- plot
+fig, ax = plt.subplots(figsize=(7.4, 3.3))
+ax.axhline(0, color=LIGHT, lw=1)
+ax.plot(walk1 - walk1.mean(), color=GREY, lw=1.4,
+        label=f"walk 1 minus its average: {crossings(walk1)} crossing")
+ax.plot(S, color=BLUE,
+        label=f"fitted spread: {crossings(S)} crossings,"
+              rf" $\tau = {tau:.2f}$")
+ax.legend(loc="upper right")
+ax.set_xlim(0, 499)
+dress(ax, "After the fit, the spread looks tidy", "step",
+      note="Simulated: two unrelated random walks of 500 steps")
+plt.show()
 ```
 
 {% enddetails %}
-
-```text
-crossings:  walk 1 alone 1   fitted spread 31
-tau of the fitted spread:  -2.69
-```
 
 The fit made a tidy spread out of nothing. That should worry us.
 
@@ -751,7 +932,7 @@ The four steps again, and only step 1 is new: simulate two independent random wa
 The two differ by a single step, the fit. That step moves the whole pile to the left:
 
 <figure id="figure-8">
-  <img src="/assets/img/pairs-trading/fitting-moves-the-pile.png" width="1213" height="858" loading="lazy" alt="Two overlapping histograms of the t-value. The Engle-Granger one, where the hedge ratio is fitted first, sits about 1.5 to the left of the Dickey-Fuller one. The Engle-Granger 5 percent line is at minus 3.34. The Dickey-Fuller line at minus 1.95 would pass 56 percent of unrelated pairs.">
+  <img src="/assets/img/pairs-trading/fitting-moves-the-pile.png" width="1213" height="862" loading="lazy" alt="Two overlapping histograms of the t-value. The Engle-Granger one, where the hedge ratio is fitted first, sits about 1.5 to the left of the Dickey-Fuller one. The Engle-Granger 5 percent line is at minus 3.34. The Dickey-Fuller line at minus 1.95 would pass 56 percent of unrelated pairs.">
   <figcaption><strong>Figure 8.</strong> Simulated: 10,000 runs of each procedure. Fitting β moves the pile of τ to the left. The Engle-Granger 5% line is −3.34, while the DF line, −1.95, would pass 56% of unrelated pairs.</figcaption>
 </figure>
 
@@ -767,6 +948,25 @@ pile_DF, pile_EG = df_tau(one)[1], df_tau(fitted)[1]   #       then test
 for pile in (pile_DF, pile_EG):                        # rows of Table 4
     print(*np.quantile(pile, [0.50, 0.10, 0.05, 0.01]).round(2))
 print([f"{np.mean(pile_EG < line):.0%}" for line in (-1.95, -2.58)])  # (21)
+
+# --- plot
+bins = np.arange(-6, 3.01, 0.125)
+wrong = np.mean(pile_EG < -1.95)
+fig, ax = plt.subplots()
+for pile, color, text in [
+        (pile_DF, BLUE, "DF: one random walk, tested directly"),
+        (pile_EG, AQUA, "EG: two walks, fitted, then tested")]:
+    ax.hist(pile, bins, density=True, color=color, alpha=0.3, label=text)
+    ax.hist(pile, bins, density=True, color=color, histtype="step")
+ax.axvline(-1.95, color=BLUE, lw=1.7,
+           label=f"DF 5% line, −1.95: {wrong:.0%} of EG would pass")
+ax.axvline(-3.34, color=AQUA, lw=1.7, label="EG 5% line, −3.34")
+ax.legend(loc="upper left", bbox_to_anchor=(0, -0.19), ncol=2)
+ax.set_xlim(-6, 3)
+dress(ax, "Fitting moves the pile left, so the line must move left too",
+      r"$\tau$ when there is no link", y=None,
+      note="Simulated: 10,000 runs of each procedure, 500 steps each")
+plt.show()
 ```
 
 {% enddetails %}
@@ -830,7 +1030,7 @@ One more trap, **in-sample versus out-of-sample**. $$\hat\beta$$ and $$\hat\alph
 **On real prices:** fit ETH on BTC from January to March 2024, freeze $$\hat\beta$$ and $$\hat\alpha$$, and watch what the spread does in the next three months.
 
 <figure id="figure-9">
-  <img src="/assets/img/pairs-trading/frozen-hedge.png" width="1281" height="706" loading="lazy" alt="The ETH-BTC spread from January to June 2024, in widths. Until the end of March, where beta and alpha are fitted, it moves between minus 2.3 and plus 2.3 around 0. After that, with beta and alpha frozen, it falls to minus 4.3 in mid May and jumps back up on 20 May, when ETH rose 19 percent in a day and BTC only 8 percent.">
+  <img src="/assets/img/pairs-trading/frozen-hedge.png" width="1282" height="711" loading="lazy" alt="The ETH-BTC spread from January to June 2024, in widths. Until the end of March, where beta and alpha are fitted, it moves between minus 2.3 and plus 2.3 around 0. After that, with beta and alpha frozen, it falls to minus 4.3 in mid May and jumps back up on 20 May, when ETH rose 19 percent in a day and BTC only 8 percent.">
   <figcaption><strong>Figure 9.</strong> Real prices. Inside the window the average is exactly 0, because the fit forces it. After the window nothing forces it, and the spread moves away. This is why the paper fits again every week, and why only the frozen part is a fair test.</figcaption>
 </figure>
 
@@ -841,19 +1041,29 @@ window = prices.loc["2024-01":"2024-03"]
 later = prices.loc["2024-04":"2024-06"]
 alpha, beta, S_in = fit_pair(window["ETH"], window["BTC"])
 S_out = later["ETH"] - beta * later["BTC"] - alpha    # alpha, beta frozen
-
 width = S_in.std()
-for name, S in [("fitted window", S_in), ("next 3 months", S_out)]:
-    print(f"{name}:  average {abs(S.mean()) / width:.1f} widths from 0,"
-          f"  largest distance {abs(S).max() / width:.1f}")
+
+# --- plot
+fig, ax = plt.subplots()
+ax.axhline(0, color=LIGHT, lw=0.9)
+ax.axvline(later.index[0], color=GREY, lw=1.1, ls="--")
+ax.plot(window.index, S_in / width, color=BLUE, lw=1.2)
+ax.plot(later.index, S_out / width, color=ORANGE, lw=1.2)
+for day, text in [("2024-02-15", "fitted here"), ("2024-05-16", "frozen")]:
+    ax.text(pd.Timestamp(day), 4.4, rf"$\hat\beta$ and $\hat\alpha$ {text}",
+            ha="center")
+write(ax, pd.Timestamp("2024-05-23"), -3.3,
+      "20 May:\nETH +19% in a day,\nBTC only +8%", color=GREY)
+ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
+ax.set_xlim(window.index[0], later.index[-1])
+ax.set_ylim(-4.9, 5.4)
+dress(ax, "The spread is tidy only where it was fitted",
+      y="spread, in widths",
+      note="Binance hourly closing prices, ETH against BTC, 2024")
+plt.show()
 ```
 
 {% enddetails %}
-
-```text
-fitted window:  average 0.0 widths from 0,  largest distance 2.3
-next 3 months:  average 1.2 widths from 0,  largest distance 4.3
-```
 
 ### A pull with a dimmer switch: ESTAR and the KSS test
 
@@ -874,9 +1084,50 @@ G(S_{t-1};\theta,c) = 1 - e^{-\theta(S_{t-1}-c)^2} \qquad (23)
 $$
 
 <figure id="figure-10">
-  <img src="/assets/img/pairs-trading/estar-pull.png" width="1307" height="1413" loading="lazy" alt="Two panels against the gap S from minus 30 to 30, with the band from minus 10 to 10 shaded. Top: the switch G. Linear (DF) is 1 everywhere. The band switch is 0 inside the band and 1 outside. ESTAR rises smoothly from 0 at the centre to 1 far away. Bottom: the pull, the expected next move. The linear pull is a straight line through 0. The band model is flat at 0 inside the band and follows the line outside. ESTAR is nearly flat near 0, like a cubic, and joins the line far away.">
+  <img src="/assets/img/pairs-trading/estar-pull.png" width="1304" height="1400" loading="lazy" alt="Two panels against the gap S from minus 30 to 30, with the band from minus 10 to 10 shaded. Top: the switch G. Linear (DF) is 1 everywhere. The band switch is 0 inside the band and 1 outside. ESTAR rises smoothly from 0 at the centre to 1 far away. Bottom: the pull, the expected next move. The linear pull is a straight line through 0. The band model is flat at 0 inside the band and follows the line outside. ESTAR is nearly flat near 0, like a cubic, and joins the line far away.">
   <figcaption><strong>Figure 10.</strong> The three switches, with γ₁ = −0.1, band c = 10 and θ = 0.01. (a) The switch G. (b) The pull γ₁GS, which is panel (a) times the straight blue line. For large gaps all three agree. Near the level they differ: DF pulls a little, the band model does not pull at all, and ESTAR pulls almost nothing.</figcaption>
 </figure>
+
+{% details Code: the three switches %}
+
+```python
+gamma1, theta, c = -0.1, 0.01, 10
+gap = np.linspace(-30, 30, 1201)
+always = np.ones(1201)                                # DF
+band = np.where(abs(gap) > c, 1, 0)                   # off inside the band
+estar = 1 - np.exp(-theta * gap**2)                   # (23), centre 0
+
+# --- plot
+fig, (top, low) = plt.subplots(2, 1, figsize=(7.4, 8.0),
+                               gridspec_kw={"hspace": 0.4})
+for G, color, switch, pull in [
+        (always, BLUE, r"Linear (DF): $G = 1$, always on",
+         r"Linear (DF): $\gamma_1 S$"),
+        (band, ORANGE, r"Band: hard switch, off for $|S| \leq c$",
+         r"Band: $\gamma_1 S$ outside the band, 0 inside"),
+        (estar, AQUA, r"ESTAR: smooth switch $1 - e^{-\theta S^2}$",
+         r"ESTAR: $\gamma_1 G S \approx \gamma_1\theta S^3$ near 0")]:
+    top.plot(gap, G, color=color, lw=2, label=switch)
+    low.plot(gap, gamma1 * G * gap, color=color, lw=2, label=pull)   # (22)
+
+low.axhline(0, color=LIGHT, lw=0.9, zorder=0)
+for ax in (top, low):
+    ax.axvspan(-c, c, color="#f4f4f4", lw=0, zorder=0)
+    ax.set_xlim(-30, 30)
+top.legend(loc="upper center")
+top.set_ylim(-0.05, 1.8)
+top.set_yticks([0, 0.5, 1])
+low.legend(loc="upper right")
+write(low, 0, -2.6, "band: no pull", dx=0, ha="center", color=GREY)
+dress(top, r"(a) The switch $G$: how much of the linear pull is on",
+      y=r"switch $G$")
+dress(low, r"(b) The pull $\gamma_1 G S$ (expected next move)",
+      r"gap $S_{t-1}$ (distance from the level)",
+      r"expected next move $\mathbb{E}[\Delta S_t \mid S_{t-1}]$")
+plt.show()
+```
+
+{% enddetails %}
 
 Put the centre at $$c = 0$$, and the whole model is
 
@@ -1071,7 +1322,7 @@ So $$\Pi$$ sees the prices only through the spreads, and its rank $$r$$ counts t
 Here are three coins, first with one tie (A with B), then with two (A with B, and B with C):
 
 <figure id="figure-11">
-  <img src="/assets/img/pairs-trading/two-ties.png" width="1296" height="869" loading="lazy" alt="Six panels. Top row, one tie: A minus B comes back to 0, while B minus C and A minus C wander down to about minus 40. Bottom row, two ties: A minus B, B minus C and A minus C all come back to 0.">
+  <img src="/assets/img/pairs-trading/two-ties.png" width="1297" height="873" loading="lazy" alt="Six panels. Top row, one tie: A minus B comes back to 0, while B minus C and A minus C wander down to about minus 40. Bottom row, two ties: A minus B, B minus C and A minus C all come back to 0.">
   <figcaption><strong>Figure 11.</strong> Simulated. With one tie (top) only A − B comes back. With two ties (bottom) all three come back. But A − C is the sum of the other two, so it is not a new recipe, and r = 2.</figcaption>
 </figure>
 
@@ -1089,6 +1340,26 @@ one_tie = np.array([[1], [-1], [0]])               # one recipe:  A - B
 two_ties = np.array([[1, 0], [-1, 1], [0, -1]])    # two: A - B and B - C
 coins = [simulate_coins(-0.05 * w, w, 600, np.random.default_rng(5))
          for w in (one_tie, two_ties)]
+
+# --- plot
+fig, axs = plt.subplots(2, 3, figsize=(7.4, 4.3), sharex=True, sharey=True,
+                        gridspec_kw={"wspace": 0.08, "hspace": 0.14})
+for i, P in enumerate(coins):                      # one row per model
+    A, B, C = P.T
+    for j, gap in enumerate((A - B, B - C, A - C)):
+        ax, back = axs[i, j], i == 1 or j == 0     # what theory says
+        ax.axhline(0, color=LIGHT, lw=0.9)
+        ax.plot(gap, color=BLUE if back else ORANGE, lw=1)
+        write(ax, 0, -42, "comes back" if back else "wanders", dx=0,
+              color=GREY)
+dress(axs[0, 0], "A − B", y="one tie,  r = 1",
+      note="Simulated: three coins, 600 steps")
+dress(axs[0, 1], "B − C")
+dress(axs[0, 2], "A − C")
+dress(axs[1, 0], x="step", y="two ties,  r = 2")
+dress(axs[1, 1], x="step")
+dress(axs[1, 2], x="step")
+plt.show()
 ```
 
 {% enddetails %}
@@ -1175,7 +1446,7 @@ The eigenvalues are the scores, $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$
 With two coins we *can* taste every recipe $$(1, -h)$$ and draw its score. The eigenvalue calculation jumps straight to the top:
 
 <figure id="figure-12">
-  <img src="/assets/img/pairs-trading/score-curve.png" width="1318" height="755" loading="lazy" alt="The score of every recipe against h from minus 4 to 5. The curve is flat and low on the left, rises to one sharp top of 0.047 at h equal to 0.97, close to the true value 1, and falls again. The least-squares value, h equal to 0.85, sits a little to the left of the top. A dotted line marks the lowest score, 0.003.">
+  <img src="/assets/img/pairs-trading/score-curve.png" width="1318" height="758" loading="lazy" alt="The score of every recipe against h from minus 4 to 5. The curve is flat and low on the left, rises to one sharp top of 0.047 at h equal to 0.97, close to the true value 1, and falls again. The least-squares value, h equal to 0.85, sits a little to the left of the top. A dotted line marks the lowest score, 0.003.">
   <figcaption><strong>Figure 12.</strong> Simulated, with true recipe h = 1. The curve has one sharp top, and the eigenvector sits on it. With two coins, ν̂₁ is the highest point of the curve and ν̂₂ the lowest. In this sample least squares gives a hedge ratio that is too small.</figcaption>
 </figure>
 
@@ -1197,22 +1468,41 @@ a, w = np.array([[-0.05], [0.02]]), np.array([[1], [-1]])
 pair = simulate_coins(a, w, 1000, np.random.default_rng(11))
 A, B = johansen_matrices(pair)
 nu, recipes = eigh(A, B)                             # (35), lowest first
-
 software = coint_johansen(pair, det_order=0, k_ar_diff=1)
-print("scores by hand:   ", *nu[::-1].round(4))
-print("statsmodels:      ", *software.eig.round(4))
+assert np.allclose(nu[::-1], software.eig)           # stops if they differ
+
+def score(h):
+    """The score (35) of the recipe (1, -h)."""
+    w = np.array([1, -h])
+    return (w @ A @ w) / (w @ B @ w)
+
 h_best = -recipes[1, -1] / recipes[0, -1]            # recipe as (1, -h)
-h_ols = fit_pair(pair[:, 0], pair[:, 1])[1]
-print(f"hedge ratio h, truth 1:  Johansen {h_best:.2f}, OLS {h_ols:.2f}")
+h_ols = fit_pair(pair[:, 0], pair[:, 1])[1]          # least squares
+
+# --- plot
+h = np.linspace(-4, 5, 1801)
+fig, ax = plt.subplots()
+ax.axvline(1, color=GREY, lw=1.2, ls="--")
+ax.axhline(nu[0], color=GREY, lw=1.1, ls=":")
+ax.plot(h, [score(x) for x in h], color=BLUE, lw=2)
+ax.plot(h_best, nu[-1], "o", color=ORANGE, ms=8, **RING)
+ax.plot(h_ols, score(h_ols), "s", color=INK, ms=7, **RING)
+write(ax, h_best, nu[-1], f"best recipe, h = {h_best:.2f}\n"
+      rf"score $\hat\nu_1$ = {nu[-1]:.3f}", dx=14, dy=-6)
+write(ax, h_ols, score(h_ols), f"least squares,\nh = {h_ols:.2f}", dx=-12,
+      ha="right")
+write(ax, 1, 0.0535, "the truth", dx=3, color=GREY)
+write(ax, 5, nu[0], rf"lowest score, $\hat\nu_2$ = {nu[0]:.3f}",
+      dx=-3, dy=8, ha="right", color=GREY)
+ax.set_xlim(-4, 5)
+ax.set_ylim(0, 0.055)
+dress(ax, r"The score of every recipe $(1, -h)$",
+      r"$h$, so the spread is $P^1 - h P^2$", r"score $\hat\nu$",
+      r"Simulated: 1,000 steps, true recipe $h$ = 1")
+plt.show()
 ```
 
 {% enddetails %}
-
-```text
-scores by hand:    0.0474 0.0032
-statsmodels:       0.0474 0.0032
-hedge ratio h, truth 1:  Johansen 0.97, OLS 0.85
-```
 
 **The trace test: is anything good left in the fridge?** Rank the scores, best first, and draw a line after the first $$r$$. The spreads above the line are accepted as real. The scores below it are the leftovers, and the test asks whether something real is still hiding in there. It adds up the leftovers and multiplies the sum by $$T$$, the number of steps. (Each score enters as $$-\ln(1-\hat\nu) \approx \hat\nu$$.) A small sum means that only noise is left, so we stop at $$r$$. A large sum means that a real spread is still there, so we move the line down one step and test again.
 
@@ -1363,7 +1653,7 @@ The shortcut $$\ln 2/\lvert b\rvert$$ is fine when the pull per step is small, a
 Let's put 5,000 spreads at 10, let them go, and follow their average:
 
 <figure id="figure-13">
-  <img src="/assets/img/pairs-trading/gap-halves.png" width="1298" height="790" loading="lazy" alt="Twelve single simulated spreads that start at 10 and scatter widely between minus 11 and 12, and the average of 5,000 spreads, which decays smoothly. Orange dots mark the average after each half-life of 23 steps: 10, 5, 2.5 and 1.25. The dotted formula 38 lies on the average.">
+  <img src="/assets/img/pairs-trading/gap-halves.png" width="1298" height="796" loading="lazy" alt="Twelve single simulated spreads that start at 10 and scatter widely between minus 11 and 12, and the average of 5,000 spreads, which decays smoothly. Orange dots mark the average after each half-life of 23 steps: 10, 5, 2.5 and 1.25. The dotted formula 38 lies on the average.">
   <figcaption><strong>Figure 13.</strong> Simulated, with 1 + b = 0.97. A single spread is noisy. The average follows (38): 10, 5, 2.5, 1.25. Each halving takes the same 23 steps.</figcaption>
 </figure>
 
@@ -1374,19 +1664,31 @@ b = -0.03
 kicks = np.random.default_rng(10).normal(0, 1, (5000, 150))
 paths = ar1(1 + b, kicks, S0=10)                     # all start at 10
 average = paths.mean(axis=0)
-for k in (0, 23, 46, 69):
-    print(f"step {k:2}:  average gap {average[k]:5.2f}"
-          f"   formula (38) {10 * (1 + b)**k:5.2f}")
+
+# --- plot
+k = np.arange(151)
+marks = np.array([0, 23, 46, 69])                    # one half-life is 23
+fig, ax = plt.subplots(figsize=(7.4, 3.8))
+ax.axhline(0, color=LIGHT, lw=0.9)
+ax.plot(paths[:12].T, color="#cfcfcf", lw=0.7)
+ax.plot([], [], color="#cfcfcf", label="12 single spreads")
+ax.plot(k, average, color=BLUE, lw=3, label="average of 5,000")
+ax.plot(k, 10 * (1 + b)**k, color=INK, lw=1.3, ls=":", label="formula (38)")
+ax.plot(marks, average[marks], "o", color=ORANGE, ms=8,
+        label="each half-life", **RING)
+for x, text in zip(marks, ("10", "5", "2.5", "1.25")):
+    write(ax, x, average[x], text, dy=11, fontsize=11)
+ax.legend(loc="upper right", ncol=2, columnspacing=1.4)
+ax.set_xticks(range(0, 151, 23))
+ax.set_xlim(0, 150)
+ax.set_ylim(-11, 19)
+dress(ax, "Every half-life, the average gap halves", "steps",
+      "gap from the level",
+      "Simulated: 1 + b = 0.97, kicks with standard deviation 1")
+plt.show()
 ```
 
 {% enddetails %}
-
-```text
-step  0:  average gap 10.00   formula (38) 10.00
-step 23:  average gap  4.92   formula (38)  4.96
-step 46:  average gap  2.46   formula (38)  2.46
-step 69:  average gap  1.22   formula (38)  1.22
-```
 
 **How many half-lives does the test need?** The DF test can only notice a pull by watching the spread come back, again and again. What counts is how many half-lives fit in the sample. With only a few of them, the spread comes back a handful of times, and a random walk also does that by luck. This is the secret behind [Figure 5](#figure-5).
 
@@ -1487,7 +1789,7 @@ Is the paper's window long enough? It is 3 months, about 2160 h. A 23 h half-lif
 **Let's put the formula to the test.** Take samples of 250, 1,000 and 4,000 steps, with pulls chosen so that 4 to 70 half-lives fit in. Test each spread as it is. Then hide it inside a pair, fit $$\beta$$, and test again:
 
 <figure id="figure-14">
-  <img src="/assets/img/pairs-trading/half-lives.png" width="1241" height="808" loading="lazy" alt="Two panels against the number of half-lives in the sample, from 4 to 70. Left: the median tau falls from minus 1.4 to minus 5 along formula 45, and the markers for 250, 1,000 and 4,000 steps lie on top of each other. Right: the share of real spreads that pass at the 1 percent level. A given spread reaches 50 percent at 18 half-lives, a fitted pair at 36.">
+  <img src="/assets/img/pairs-trading/half-lives.png" width="1241" height="811" loading="lazy" alt="Two panels against the number of half-lives in the sample, from 4 to 70. Left: the median tau falls from minus 1.4 to minus 5 along formula 45, and the markers for 250, 1,000 and 4,000 steps lie on top of each other. Right: the share of real spreads that pass at the 1 percent level. A given spread reaches 50 percent at 18 half-lives, a fitted pair at 36.">
   <figcaption><strong>Figure 14.</strong> Simulated. Each marker shape is a different sample length, and the three shapes lie on top of each other. Only the number of half-lives counts. (a) The median τ follows (45). (b) A given spread is caught half the time at 18 half-lives. A fitted pair needs 36, because its line is stricter.</figcaption>
 </figure>
 
@@ -1508,19 +1810,39 @@ for n in (250, 1000, 4000):                          # length of the sample
                      "given": np.mean(given < -2.58),
                      "fitted": np.mean(pair_fit < -3.90)})
 power = pd.DataFrame(rows)
-
 caught = power.groupby("halves")[["given", "fitted"]].mean()
-for case in caught:
+
+# --- plot
+fig, (left, right) = plt.subplots(1, 2, figsize=(7.4, 3.9),
+                                  gridspec_kw={"wspace": 0.22})
+for n, marker, ms in [(250, "o", 9.5), (1000, "s", 6.2), (4000, "^", 3.8)]:
+    r = power[power["n"] == n].set_index("halves")
+    hollow = dict(marker=marker, ms=ms, mfc="none", mew=1.2, ls="")
+    left.plot(r["tau"], color=BLUE, label=f"{n:,} steps", **hollow)
+    right.plot(r["given"], color=BLUE, **hollow)
+    right.plot(r["fitted"], color=ORANGE, **hollow)
+
+x = np.linspace(2, 73, 300)
+left.plot(x, -0.59 * np.sqrt(x), color=INK, lw=1.3, label="formula (45)")
+right.axhline(0.5, color=GREY, lw=1.2, ls="--")
+for case, color, text, dx, dy in [("given", BLUE, "spread given", -20, 8),
+                                  ("fitted", ORANGE, "pair fitted", 7, -8)]:
+    right.plot(caught[case], color=color, lw=1.6, label=text)
     half = np.interp(0.5, caught[case], caught.index)
-    print(f"spread {case}: caught half the time at {half:.0f} half-lives")
+    right.plot(half, 0.5, "o", color=INK, ms=7, **RING)
+    write(right, half, 0.5, f"{half:.0f}", dx, dy, fontsize=11)
+
+left.legend(loc="upper right")
+right.legend(loc="lower right")
+right.set_yticks([0, 0.25, 0.5, 0.75, 1])
+right.yaxis.set_major_formatter("{x:.0%}")
+dress(left, r"(a) Median $\tau$", "half-lives in the sample",
+      note="Simulated: 1,500 spreads for each marker")
+dress(right, "(b) Real spreads that pass at 1%", "half-lives in the sample")
+plt.show()
 ```
 
 {% enddetails %}
-
-```text
-spread given: caught half the time at 18 half-lives
-spread fitted: caught half the time at 36 half-lives
-```
 
 In practice: three months are 2,160 hours. If 36 half-lives must fit in, the half-life is at most 60 hours. Slower pairs are missed more often than not, even when their pull is real.
 
@@ -1639,7 +1961,7 @@ $$
 Zoom into a smooth curve, and it becomes a straight line. Zoom into $$W$$, and it stays just as jagged, like a coastline:
 
 <figure id="figure-15">
-  <img src="/assets/img/pairs-trading/zoom.png" width="1227" height="671" loading="lazy" alt="Six panels. Top row: a smooth curve, which becomes a straight line when zoomed in 30 and 1,000 times. Bottom row: a Wiener process, which looks equally jagged at every zoom.">
+  <img src="/assets/img/pairs-trading/zoom.png" width="1228" height="678" loading="lazy" alt="Six panels. Top row: a smooth curve, which becomes a straight line when zoomed in 30 and 1,000 times. Bottom row: a Wiener process, which looks equally jagged at every zoom.">
   <figcaption><strong>Figure 15.</strong> Simulated. Zoomed in, the smooth curve is a straight line, and that line is its slope. W looks just as jagged at every zoom, so it has no slope anywhere.</figcaption>
 </figure>
 
@@ -1657,6 +1979,24 @@ for name, x in [("smooth curve", smooth), ("W", W)]:
     slopes = [np.mean(abs(np.diff(x[::h]))) * steps / h
               for h in (100_000, 1000, 10)]
     print(f"{name:12}", *[f"{s:7.1f}" for s in slopes])
+
+# --- plot
+fig, axs = plt.subplots(2, 3, figsize=(7.4, 3.6),
+                        gridspec_kw={"wspace": 0.08, "hspace": 0.12})
+for i, zoom in enumerate((1, 30, 1000)):
+    size = steps // zoom
+    part = slice(0, size, size // 1000)              # about 1,000 points
+    axs[0, i].plot(time[part], smooth[part], color=ORANGE, lw=1.8)
+    axs[1, i].plot(time[part], W[part], color=BLUE, lw=0.9)
+for ax in axs.flat:
+    ax.set_xticks([])
+    ax.set_yticks([])
+dress(axs[0, 0], "the whole interval", y="smooth curve",
+      note="Simulated: 1,000,000 kicks in one unit of time")
+dress(axs[0, 1], "zoomed in 30 times")
+dress(axs[0, 2], "zoomed in 1,000 times")
+dress(axs[1, 0], y=r"Wiener process $W$")
+plt.show()
 ```
 
 {% enddetails %}
@@ -1773,7 +2113,7 @@ In plain words: the first two terms are the old gap on its way home to $$\mu$$. 
 Let's use the same kicks in two ways, bar by bar with (47), and in one jump with (55):
 
 <figure id="figure-16">
-  <img src="/assets/img/pairs-trading/two-ways.png" width="1279" height="777" loading="lazy" alt="A simulated spread over 150 hours that starts at 25, far above its level of 10. A blue line is computed bar by bar. Orange dots, computed in one jump every 6 hours, all lie on the line. A dashed curve shows the smooth decay toward 10 without kicks.">
+  <img src="/assets/img/pairs-trading/two-ways.png" width="1279" height="781" loading="lazy" alt="A simulated spread over 150 hours that starts at 25, far above its level of 10. A blue line is computed bar by bar. Orange dots, computed in one jump every 6 hours, all lie on the line. A dashed curve shows the smooth decay toward 10 without kicks.">
   <figcaption><strong>Figure 16.</strong> Simulated. The dots land on the line. So the spread is the path without kicks, plus every kick faded by its age. A kick from 23 hours ago counts half. A kick from last week is almost forgotten.</figcaption>
 </figure>
 
@@ -1796,20 +2136,26 @@ def jump_to(T):                                      # way 2: one jump
     return old * S0 + mu * (1 - old) + np.sum(fade * kicks[past])  # (55)
 
 hours = np.arange(0, 151, 6)
-jumps = np.array([jump_to(T) for T in hours])
-print(f"largest difference: {abs(jumps - S[hours * 60]).max():.3f}")
-for age in (23, 46, 168):
-    print(f"a kick that is {age:3} h old counts {np.exp(-theta * age):.2f}")
+jumps = [jump_to(T) for T in hours]
+
+# --- plot
+fig, ax = plt.subplots(figsize=(7.4, 3.7))
+ax.axhline(mu, color=LIGHT, lw=1.1)
+ax.plot(t, S, color=BLUE, lw=1.1, label="bar by bar, (47)")
+ax.plot(t, mu + (S0 - mu) * np.exp(-theta * t), color=INK, lw=1.4, ls="--",
+        label="without kicks, (52)")
+ax.plot(hours, jumps, "o", color=ORANGE, ms=6.5, label="one jump, (55)",
+        **RING)
+ax.legend(loc="upper right")
+write(ax, 150, mu, r"level $\mu$", dx=0, dy=8, ha="right", color=GREY)
+ax.set_xlim(0, 151)
+dress(ax, "The same spread, computed in two ways", "hours", r"$S_t$",
+      r"Simulated: $\theta$ = 0.03 per hour, $\mu$ = 10, $\sigma$ = 1,"
+      " one-minute bars")
+plt.show()
 ```
 
 {% enddetails %}
-
-```text
-largest difference: 0.001
-a kick that is  23 h old counts 0.50
-a kick that is  46 h old counts 0.25
-a kick that is 168 h old counts 0.01
-```
 
 **Result one: the half-life.** Each kick has mean 0, and its weight is known before it happens, so the $$dW$$ integral has mean 0. With $$s = 0$$ and $$T = t$$:
 
@@ -1878,7 +2224,7 @@ A small warning, because they are easy to mix up: the half-life is a *time*, and
 Let's fill the bucket bar by bar with (59), and compare it with (63) and with 20,000 simulated spreads:
 
 <figure id="figure-17">
-  <img src="/assets/img/pairs-trading/leaky-bucket.png" width="1323" height="777" loading="lazy" alt="Two panels over 150 hours. Left: 25 simulated spreads that start at 0, with two blue curves that open up to plus and minus one width, 4.1. Right: the variance. The simulated spreads, the bucket and the exact formula lie on top of each other, rise quickly and level off at 16.7. The variance of a random walk goes straight up and leaves the plot.">
+  <img src="/assets/img/pairs-trading/leaky-bucket.png" width="1323" height="781" loading="lazy" alt="Two panels over 150 hours. Left: 25 simulated spreads that start at 0, with two blue curves that open up to plus and minus one width, 4.1. Right: the variance. The simulated spreads, the bucket and the exact formula lie on top of each other, rise quickly and level off at 16.7. The variance of a random walk goes straight up and leaves the plot.">
   <figcaption><strong>Figure 17.</strong> Simulated. (a) 25 spreads that start at the level, with one width on each side. (b) The 20,000 spreads, the bucket and the exact formula agree. A random walk has no leak, so its variance never stops growing.</figcaption>
 </figure>
 
@@ -1891,23 +2237,40 @@ bucket = np.zeros(601)
 for i in range(600):                                 # (59): leak, then pour
     bucket[i+1] = (1 - theta * dt)**2 * bucket[i] + dt
 exact = (1 - np.exp(-2 * theta * t)) / (2 * theta)   # (63)
+width = 1 / np.sqrt(2 * theta)                       # (61)
 
 rng = np.random.default_rng(20)
 paths = ar1(1 - theta * dt, np.sqrt(dt) * rng.normal(0, 1, (20_000, 600)))
-print(f"width: formula (61) {1 / np.sqrt(2 * theta):.2f},"
-      f" simulated {paths[:, -1].std():.2f}")
-for k in (0.5, 1, 2):                                # (63) at k half-lives
-    print(f"after {k:3} half-lives the variance is at {1 - 0.25**k:.0%}")
+
+# --- plot
+fig, (left, right) = plt.subplots(1, 2, figsize=(7.4, 3.7),
+                                  gridspec_kw={"wspace": 0.22})
+left.plot(t, paths[:25].T, color="#cfcfcf", lw=0.6)
+box = dict(fc="white", ec="none", alpha=0.85, pad=1)
+for sign, text in [(1, "+1 width"), (-1, "−1 width")]:
+    left.plot(t, sign * np.sqrt(exact), color=BLUE, lw=2)
+    write(left, 148, sign * width, text, dx=0, dy=9 * sign, ha="right",
+          bbox=box)
+left.set_xlim(0, 150)
+left.set_ylim(-14, 14)
+
+right.plot(t, t, color=ORANGE, lw=1.8)               # no leak: t * sigma^2
+right.plot(t, paths.var(axis=0), color=BLUE, lw=4, alpha=0.45,
+           label="20,000 spreads")
+right.plot(t, bucket, color=INK, lw=1.4, ls="--", label="bucket, (59)")
+right.plot(t, exact, color=INK, lw=1.4, ls=":", label="exact, (63)")
+write(right, 28, 24.6, "random walk,\nno leak", dx=0)
+right.legend(loc="lower right")
+right.set_xlim(0, 150)
+right.set_ylim(0, 27)
+dress(left, "(a) 25 spreads", "hours", r"$S_t$",
+      r"Simulated: $\theta$ = 0.03 per hour, $\sigma$ = 1, start at the"
+      " level")
+dress(right, "(b) The variance fills up", "hours")
+plt.show()
 ```
 
 {% enddetails %}
-
-```text
-width: formula (61) 4.08, simulated 4.08
-after 0.5 half-lives the variance is at 50%
-after   1 half-lives the variance is at 75%
-after   2 half-lives the variance is at 94%
-```
 
 **Back to bars.** Real data come in bars, so take one bar, $$T - s = \Delta t$$, in the exact solution:
 
@@ -1999,7 +2362,7 @@ How sure are we about these 23 hours? Not very, and the error is lopsided. If $$
 Take a spread whose true half-life is 23.1 hours. Measure it 4,000 times on three weeks of hourly bars, and 4,000 times on three months:
 
 <figure id="figure-18">
-  <img src="/assets/img/pairs-trading/half-life-error.png" width="1212" height="730" loading="lazy" alt="Two overlapping histograms of 4,000 estimated half-lives, with a dashed line at the true value of 23.1 hours. With 3 weeks of data the pile is wide, peaks near 18 hours and has a long tail to the right. With 3 months it is narrower and peaks near 22 hours.">
+  <img src="/assets/img/pairs-trading/half-life-error.png" width="1212" height="734" loading="lazy" alt="Two overlapping histograms of 4,000 estimated half-lives, with a dashed line at the true value of 23.1 hours. With 3 weeks of data the pile is wide, peaks near 18 hours and has a long tail to the right. With 3 months it is narrower and peaks near 22 hours. 70 percent of the 3-week estimates and 57 percent of the 3-month estimates are too short.">
   <figcaption><strong>Figure 18.</strong> Simulated. The estimate is rough, and more often too short than too long. With three weeks of data, 7 out of 10 estimates are too short.</figcaption>
 </figure>
 
@@ -2013,19 +2376,28 @@ for name, hours in [("3 weeks", 504), ("3 months", 2160)]:
     start = rng.normal(0, 1, 4000) / np.sqrt(1 - phi**2)
     S = ar1(phi, rng.normal(0, 1, (4000, hours)), S0=start)
     b = fit_pair(np.diff(S), S[:, :-1])[1]           # the slope of (37)
-    estimates[name] = half_life = np.log(2) / -b
-    low, middle, high = np.quantile(half_life, [0.05, 0.50, 0.95])
-    print(f"{name:8}  middle {middle:.1f} h,"
-          f"  90% between {low:.1f} and {high:.1f} h,"
-          f"  too short {np.mean(half_life < 23.1):.0%}")
+    estimates[name] = np.log(2) / -b
+
+# --- plot
+bins = np.arange(61)
+fig, ax = plt.subplots(figsize=(7.4, 3.4))
+for (name, x), color in zip(estimates.items(), (ORANGE, BLUE)):
+    short = np.mean(x < 23.1)
+    ax.hist(x, bins, density=True, color=color, alpha=0.28,
+            label=f"{name} of hourly bars: {short:.0%} too short")
+    ax.hist(x, bins, density=True, color=color, histtype="step")
+ax.axvline(23.1, color=INK, lw=1.4, ls="--")
+write(ax, 23.1, 0.115, "true half-life, 23.1 h")
+ax.legend(loc="center right")
+ax.set_xlim(0, 60)
+ax.set_ylim(0, 0.119)
+dress(ax, "Short samples make a spread look faster than it is",
+      "estimated half-life (hours)", y=None,
+      note="Simulated: 4,000 estimates for each length of data")
+plt.show()
 ```
 
 {% enddetails %}
-
-```text
-3 weeks   middle 19.3 h,  90% between 11.3 and 34.5 h,  too short 70%
-3 months  middle 22.5 h,  90% between 16.9 and 29.9 h,  too short 57%
-```
 
 And then the strategy picks the pair with the **shortest** estimate, which makes it worse, because the luckiest error wins. Expect the chosen spread to be slower than it looked.
 
@@ -2380,7 +2752,7 @@ mean age for N = 66:  32.3 bars
 One spread, three windows. How much of the true width does each window see?
 
 <figure id="figure-19">
-  <img src="/assets/img/pairs-trading/three-windows.png" width="1297" height="1189" loading="lazy" alt="Three stacked panels of the same simulated spread with a rolling average and a band of 2 rolling widths on each side. With a window of 10 bars the average follows every move and the band is narrow. With 66 bars the average moves slowly and lags behind. With 600 bars the average is almost flat and the band is wide.">
+  <img src="/assets/img/pairs-trading/three-windows.png" width="1297" height="1195" loading="lazy" alt="Three stacked panels of the same simulated spread with a rolling average and a band of 2 rolling widths on each side. With a window of 10 bars the average follows every move and the band is narrow. With 66 bars the average moves slowly and lags behind. With 600 bars the average is almost flat and the band is wide.">
   <figcaption><strong>Figure 19.</strong> Simulated. The band is 2 rolling widths on each side, and we trade when the spread leaves it. (a) The average chases the spread, so even a big gap looks normal. (b) The paper's choice. (c) The average hardly moves. The true level here is 0 all the time, which favours the long window. On real spreads the level can shift, and then a long window is slow to notice.</figcaption>
 </figure>
 
@@ -2388,10 +2760,29 @@ One spread, three windows. How much of the true width does each window see?
 
 ```python
 S = ar1(0.97, np.random.default_rng(31).normal(0, 1, 100_000))
+S = pd.Series(S)
 true_width = 1 / np.sqrt(1 - 0.97**2)                # half-life 23 bars
 for N in (10, 66, 600):
-    share = pd.Series(S).rolling(N).std().mean() / true_width
+    share = S.rolling(N).std().mean() / true_width
     print(f"N = {N:3}:  rolling width {share:.0%} of the true one")
+
+# --- plot
+fig, axs = plt.subplots(3, 1, figsize=(7.4, 6.0), sharex=True, sharey=True,
+                        gridspec_kw={"hspace": 0.3})
+for ax, N in zip(axs, (10, 66, 600)):
+    mean, std = S.rolling(N).mean(), S.rolling(N).std()
+    ax.plot(S[700:1200], color=GREY, lw=0.9, label="spread")
+    ax.plot(mean[700:1200], color=BLUE, lw=2, label="rolling average")
+    ax.fill_between(S.index[700:1200], (mean - 2 * std)[700:1200],
+                    (mean + 2 * std)[700:1200], color=BLUE, alpha=0.13,
+                    lw=0, label="2 rolling widths on each side")
+axs[2].legend(loc="upper left", bbox_to_anchor=(0, -0.34), ncol=3)
+axs[2].set_xlim(700, 1199)
+dress(axs[0], "(a) N = 10: the average chases the spread", y=r"$S_t$",
+      note="Simulated: half-life 23 bars, true level 0")
+dress(axs[1], "(b) N = 66: about 3 half-lives, as in the paper", y=r"$S_t$")
+dress(axs[2], "(c) N = 600: the average hardly moves", "bar", r"$S_t$")
+plt.show()
 ```
 
 {% enddetails %}
@@ -2472,11 +2863,11 @@ $$Z$$ falls through −2 at bar 2, and the position starts at bar 3. $$Z$$ rises
 **The real week, steps 5 to 7.** Back to SOL on BTC, with $$\hat\beta$$ and $$\hat\alpha$$ frozen. Drum roll, please.
 
 <figure id="figure-20">
-  <img src="/assets/img/pairs-trading/one-week.png" width="1307" height="1110" loading="lazy" alt="Two panels for the week of 25 November 2024. Top: the SOL-BTC spread in USDT falls from 0 to minus 12, below a rolling average that falls from 3 to minus 6. Bottom: the z-score with dashed lines at plus and minus 2 and dotted lines at plus and minus 1. Three shaded periods mark long trades, each opened after Z falls below minus 2. Two close near or above minus 1, and the last is still open at the end of the week.">
+  <img src="/assets/img/pairs-trading/one-week.png" width="1307" height="1104" loading="lazy" alt="Two panels for the week of 25 November 2024. Top: the SOL-BTC spread in USDT falls from 0 to minus 12, below a rolling average that falls from 3 to minus 6. Bottom: the z-score with dashed lines at plus and minus 2 and dotted lines at plus and minus 1. Three shaded periods mark long trades, each opened after Z falls below minus 2. Two close near or above minus 1, and the last is still open at the end of the week.">
   <figcaption><strong>Figure 20.</strong> Real prices. The order goes in one bar after the signal, so Z at the entry is not exactly −2. The last trade was still open at the end of the week and is closed there. One good week proves nothing.</figcaption>
 </figure>
 
-{% details Helper: the bookkeeping of the trades %}
+{% details Helpers: the bookkeeping and the picture of a week %}
 
 ```python
 def trade_table(q, S, mean, std):
@@ -2494,6 +2885,38 @@ def trade_table(q, S, mean, std):
         "from Z": side * (Z[closes] * std[closes] - Z[opens] * std[opens]),
         "from average": side * (mean[closes] - mean[opens]),
         "width": std[opens]})
+
+def plot_week(S, mean, Z, trades, title, note):
+    """The spread and its z-score in one week, with the trades."""
+    fig, (top, low) = plt.subplots(2, 1, figsize=(7.4, 5.6), sharex=True,
+                                   gridspec_kw={"hspace": 0.2})
+    top.plot(S, color=INK, lw=1.3, label="spread")
+    top.plot(mean, color=BLUE, lw=1.8, ls="--", label="rolling average")
+    low.plot(Z, color=INK, lw=1.3)
+    low.axhline(0, color=LIGHT, lw=0.9)
+    for z in (-2, -1, 1, 2):
+        low.axhline(z, color=GREY, lw=1, ls="--" if abs(z) == 2 else ":")
+    for ax, line in [(top, S), (low, Z)]:
+        for side, marker, color, text in [(1, "^", YELLOW, "buy"),
+                                          (-1, "v", AQUA, "sell")]:
+            T = trades[trades["side"] == side]
+            for start, stop in zip(T["open"], T["close"]):
+                ax.axvspan(S.index[start], S.index[stop], color=color,
+                           alpha=0.18, lw=0)
+            if len(T):
+                ax.plot(line.iloc[T["open"]], marker, color=color, ms=9,
+                        label=text, clip_on=False, **RING)
+        ax.plot(line.iloc[trades["close"]], "o", color=INK, ms=7,
+                label="close", clip_on=False, **RING)
+    low.legend(*top.get_legend_handles_labels(), loc="upper left",
+               bbox_to_anchor=(0, -0.15), ncol=5, columnspacing=1.3)
+    low.xaxis.set_major_locator(mdates.DayLocator())
+    low.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
+    low.set_xlim(S.index[0], S.index[-1])
+    low.set_yticks([-2, -1, 0, 1, 2], ["−2", "−1", "0", "+1", "+2"])
+    dress(top, title, y="USDT", note=note)
+    dress(low, "(b) The z-score and the rules", y=r"$Z$")
+    return top
 ```
 
 {% enddetails %}
@@ -2520,6 +2943,12 @@ print(trades[["Z open", "Z close", "S open", "S close", "profit",
               "fees", "net"]].round(2).to_string(index=False))
 print(f"window N = {N} h,  both legs {money:.0f} USDT,"
       f"  net {trades['net'].sum():.2f} USDT")
+
+# --- plot
+plot_week(S, mean, Z, trades,
+          r"(a) The spread, with $\hat\beta$ and $\hat\alpha$ frozen",
+          f"Binance hourly closing prices, {y} on {x}, window N = {N} h")
+plt.show()
 ```
 
 {% enddetails %}
@@ -2597,7 +3026,7 @@ def run(half_life, bars, N=None):
 for half_life, bars in [(1386, 20_000_000), (23.1, 1_000_000)]:
     fixed = run(half_life, bars)
     rolling = run(half_life, bars, N=round(2.885 * half_life - 1))  # (80)
-    for trades in (fixed, rolling):
+    for trades in (fixed, rolling):                  # columns of Table 20
         print(*trades[["from Z", "from average", "profit", "width"]]
               .mean().round(2))
 ```
@@ -2624,7 +3053,7 @@ In the end, a trade earns only about a quarter of the true width (about a third 
 Let's turn that knob and try many windows on the hourly spread. A round trip costs 0.15 widths here. In the real week above it was 0.81 / 6.2 = 0.13.
 
 <figure id="figure-21">
-  <img src="/assets/img/pairs-trading/window-scan.png" width="1287" height="760" loading="lazy" alt="Two panels against the window length in half-lives, from 0.5 to 50 on a log scale. Left: the profit per trade rises from 0.06 to 1.1 true widths, and it is 0.34 at the paper's window of 2.9. Right: the profit per 1,000 bars. Before costs it peaks near 6 half-lives. After costs it is negative for windows of 1 half-life or less, 4.0 at the paper's window, and flat at almost 6 from about 6 to 30 half-lives.">
+  <img src="/assets/img/pairs-trading/window-scan.png" width="1287" height="764" loading="lazy" alt="Two panels against the window length in half-lives, from 0.5 to 50 on a log scale. Left: the profit per trade rises from 0.06 to 1.1 true widths, and it is 0.34 at the paper's window of 2.9. Right: the profit per 1,000 bars. Before costs it peaks near 6 half-lives. After costs it is negative for windows of 1 half-life or less, 4.0 at the paper's window, and flat at almost 6 from about 6 to 30 half-lives.">
   <figcaption><strong>Figure 21.</strong> Simulated. (a) A longer window earns more per trade. (b) It also trades less often. After costs, the best windows here are 6 to 30 half-lives long, not 2.9. But this level never moves, which favours long windows. Real levels shift.</figcaption>
 </figure>
 
@@ -2639,15 +3068,35 @@ for k in (0.5, 1, 1.5, 2, 2.9, 4, 6, 9, 14, 20, 30, 50):
     rows.append({"window": k, "each": each, "before": how_many * each,
                  "after": how_many * (each - cost)})
 scan = pd.DataFrame(rows).set_index("window")
-print(f"after costs:  {scan['after'][2.9]:.1f} at 2.9 half-lives,"
-      f"  {scan['after'][9]:.1f} at 9")
+
+# --- plot
+fig, (left, right) = plt.subplots(1, 2, figsize=(7.4, 3.6),
+                                  gridspec_kw={"wspace": 0.2})
+left.axhline(1, color=GREY, lw=1.2, ls="--")
+left.plot(scan["each"], "o-", color=BLUE, lw=2, ms=7, **RING)
+right.axhline(0, color=LIGHT, lw=0.9)
+right.plot(scan["before"], "o-", color="#b4b4b4", lw=2, ms=7, **RING)
+right.plot(scan["after"], "o-", color=BLUE, lw=2, ms=7, **RING)
+for ax in (left, right):
+    ax.axvline(2.9, color=ORANGE, lw=1.5, ls="--")
+    ax.set_xscale("log")
+    ax.set_xticks([0.5, 1, 3, 10, 30], ["0.5", "1", "3", "10", "30"])
+    ax.minorticks_off()
+    ax.set_xlim(0.42, 60)
+left.set_ylim(0, 1.25)
+write(left, 0.42, 1.06, "one width, (82)", color=GREY)
+write(left, 2.9, 0.12, "the paper's\nwindow")
+right.set_ylim(-5, 9)
+write(right, 7, 8.3, "before costs", dx=0)
+write(right, 7, 4.5, f"after costs of {cost}\nwidths per trade", dx=0)
+dress(left, "(a) Profit per trade", "window N, in half-lives",
+      "true widths",
+      "Simulated: hourly bars, half-life 23 bars, true level fixed")
+dress(right, "(b) Profit per 1,000 bars", "window N, in half-lives")
+plt.show()
 ```
 
 {% enddetails %}
-
-```text
-after costs:  4.0 at 2.9 half-lives,  5.9 at 9
-```
 
 ### When Z comes back but the money does not
 
@@ -2670,7 +3119,7 @@ With numbers: we enter at $$S = -10$$, with $$\overline{S} = 0$$, $$\hat\sigma =
 **On real prices:** this really happens. Take the week of 3 June 2024, BTC on ETH. The trade is a short, so it needs the spread to fall.
 
 <figure id="figure-22">
-  <img src="/assets/img/pairs-trading/losing-week.png" width="1331" height="1097" loading="lazy" alt="Two panels for the week of 3 June 2024. Top: the BTC-ETH spread is sold near 0 on 3 June, rises to almost 1,900 USDT, and is closed at 530 on 7 June for a loss of 520 USDT. The rolling average climbs from minus 1,300 to minus 300 during the trade. Bottom: the z-score rises to 3.7, then sinks through plus 1, which closes the trade.">
+  <img src="/assets/img/pairs-trading/losing-week.png" width="1331" height="1104" loading="lazy" alt="Two panels for the week of 3 June 2024. Top: the BTC-ETH spread is sold near 0 on 3 June, rises to almost 1,900 USDT, and is closed at 530 on 7 June for a loss of 520 USDT. The rolling average climbs from minus 1,300 to minus 300 during the trade. Bottom: the z-score rises to 3.7, then sinks through plus 1, which closes the trade.">
   <figcaption><strong>Figure 22.</strong> Real prices. The signal says success: Z came back from +2.35 to +0.67. The account says loss: −520 USDT. The spread did not come down to its average. The average went up to the spread.</figcaption>
 </figure>
 
@@ -2683,19 +3132,24 @@ alpha, beta, S = fit_pair(past["BTC"], past["ETH"])
 half_life = ou_fit(S)[1]
 N, S, mean, std, Z, q = trade_week("BTC", "ETH", alpha, beta,
                                    half_life, week)
-trade = trade_table(q, S, mean, std).iloc[0]         # q = -1, a short
-
-print(f"Z  from {trade['Z open']:+.2f} to {trade['Z close']:+.2f}")
-print(f"S  from {trade['S open']:+.0f} to {trade['S close']:+.0f} USDT")
+trades = trade_table(q, S, mean, std)
+trade = trades.iloc[0]                               # q = -1, a short
 print(f"profit {trade['profit']:+.0f} = {trade['from Z']:+.0f} from Z,"
       f" {trade['from average']:+.0f} from the average")
+
+# --- plot
+top = plot_week(S, mean, Z, trades[:1],
+                "(a) The spread runs away, and the average follows it",
+                "Binance hourly closing prices, BTC on ETH,"
+                f" window N = {N} h")
+write(top, S.index[int(trade["close"])], trade["S close"],
+      f"closed here, −{abs(trade['profit']):.0f} USDT", dx=4, dy=-14)
+plt.show()
 ```
 
 {% enddetails %}
 
 ```text
-Z  from +2.35 to +0.67
-S  from +11 to +530 USDT
 profit -520 = +511 from Z, -1031 from the average
 ```
 
@@ -2806,7 +3260,7 @@ Within the sample, the result is about 6 standard errors from zero. That is not 
 Let's hire some traders. Some have no skill, and some have a true Sharpe ratio of 7. We measure each of them over 39 weeks. Then we take the best of 28 traders with no skill, just as Scenario 3 takes the best of 28 pairs.
 
 <figure id="figure-23">
-  <img src="/assets/img/pairs-trading/sharpe-luck.png" width="1204" height="745" loading="lazy" alt="Three histograms of the measured Sharpe ratio. No skill: centred at 0, between about minus 3 and 3. The best of 28 with no skill: centred at 2.3, between about 1 and 4. True Sharpe ratio 7: centred at 7, between about 4 and 10.">
+  <img src="/assets/img/pairs-trading/sharpe-luck.png" width="1204" height="750" loading="lazy" alt="Three histograms of the measured Sharpe ratio. No skill: centred at 0, between about minus 3 and 3. The best of 28 with no skill: centred at 2.3, between about 1 and 4. True Sharpe ratio 7: centred at 7, between about 4 and 10.">
   <figcaption><strong>Figure 23.</strong> Simulated. The measurement is off by about ±1.2, as (89) says. A Sharpe ratio of 7 is far outside what luck gives. Choosing the best of 28 worthless pairs shows 2 to 3 from nothing.</figcaption>
 </figure>
 
@@ -2823,19 +3277,25 @@ def measured_sharpe(true, shape):
 no_skill = measured_sharpe(0, (10_000,))
 skill = measured_sharpe(7, (10_000,))
 best = measured_sharpe(0, (10_000, 28)).max(axis=1)  # best of 28, no skill
-print(f"error: {no_skill.std():.2f} (no skill), {skill.std():.2f} (true 7)")
-print(f"no skill, but measured above 2: {np.mean(no_skill > 2):.0%}")
-print(f"best of 28 with no skill: typically {np.median(best):.1f},"
-      f" above {np.quantile(best, 0.95):.1f} in 1 case out of 20")
+
+# --- plot
+bins = np.arange(-5, 12.01, 0.25)
+fig, ax = plt.subplots()
+for x, color in [(no_skill, "#b4b4b4"), (best, ORANGE), (skill, BLUE)]:
+    ax.hist(x, bins, density=True, color=color, alpha=0.3)
+    ax.hist(x, bins, density=True, color=color, histtype="step")
+write(ax, -0.9, 0.37, "no skill", dx=0, ha="right", fontsize=10)
+write(ax, 3.55, 0.64, "the best of 28\nwith no skill", dx=0, fontsize=10)
+write(ax, 8.2, 0.34, "true Sharpe ratio 7", dx=0, fontsize=10)
+ax.set_xlim(-5, 12)
+ax.set_ylim(0, 0.83)
+dress(ax, "How much luck fits into 39 weeks", "measured Sharpe ratio",
+      y=None, note="Simulated: 39 weeks of daily returns, 10,000 repeats"
+      " of each case")
+plt.show()
 ```
 
 {% enddetails %}
-
-```text
-error: 1.17 (no skill), 1.19 (true 7)
-no skill, but measured above 2: 4%
-best of 28 with no skill: typically 2.3, above 3.4 in 1 case out of 20
-```
 
 The best of 28 traders with no skill looks like a star, with a Sharpe ratio of 2 or 3, made from nothing. But not with 20.38. Selection alone does not explain the best pair of Scenario 3.
 
@@ -2903,11 +3363,11 @@ $$
 With (92) and (93) we can draw the profit of all three versions at any fee:
 
 <figure id="figure-26">
-  <img src="/assets/img/pairs-trading/any-fee.png" width="1519" height="852" loading="lazy" alt="Three falling lines: the profit over 39 weeks in XBT against the fee per fill, from the maker rebate of minus 0.025 percent to 0.08 percent. At the maker rebate all three are between 1.2 and 1.6. Scenario 2 crosses zero at 0.019 percent, Scenario 1 with ADF at 0.045 percent and Scenario 1 with KSS at 0.070 percent, all before the taker fee of 0.075 percent.">
+  <img src="/assets/img/pairs-trading/any-fee.png" width="1516" height="812" loading="lazy" alt="Three falling lines: the profit over 39 weeks in XBT against the fee per fill, from the maker rebate of minus 0.025 percent to 0.08 percent. At the maker rebate all three are between 1.2 and 1.6. Scenario 2 crosses zero at 0.019 percent, Scenario 1 with ADF at 0.045 percent and Scenario 1 with KSS at 0.070 percent, all before the taker fee of 0.075 percent.">
   <figcaption><strong>Figure 26.</strong> The paper's profit at any fee, from (92) and (93). At the maker rebate on the left, all three versions earn. All three lines cross zero before the taker fee on the right. The basket (Scenario 2) has the best Sharpe ratio in the paper and is the most fragile: it breaks even at 0.019% per fill.</figcaption>
 </figure>
 
-{% details Code: the profit with taker fees %}
+{% details Code: the profit at any fee %}
 
 ```python
 paper = {"Scenario 1, ADF": (1.00, 0.55),            # spread PnL, rebates
@@ -2917,6 +3377,29 @@ for pnl, rebates in paper.values():                  # rows of Table 24
     fees = TAKER * volume
     print(round(volume), round(fees, 2), round(pnl - fees, 2),
           f"{pnl / volume:.3%}")                     # (93)
+
+# --- plot
+fee = np.array([-0.00025, 0.0008])                   # from rebate to taker
+fig, ax = plt.subplots(figsize=(7.4, 3.9))
+ax.axhline(0, color=GREY, lw=1)
+for name, color in zip(paper, (BLUE, AQUA, ORANGE)):
+    pnl, rebates = paper[name]
+    volume = rebates / 0.00025
+    profit = pnl - fee * volume                      # (93) at any fee
+    ax.plot(fee, profit, color=color, lw=2)
+    ax.plot(pnl / volume, 0, "o", color=color, ms=8, **RING)
+    write(ax, fee[1], profit[1], name)
+for x, text in [(-0.00025, "maker rebate"), (0, "no fee"),
+                (0.00075, "taker fee")]:
+    ax.axvline(x, color=GREY, lw=1, ls=":")
+    ax.text(x, 1.93, text, ha="center", color=GREY, fontsize=9.5)
+ax.set_xticks([-0.00025, 0, 0.00025, 0.0005, 0.00075],
+              ["−0.025%", "0%", "0.025%", "0.050%", "0.075%"])
+ax.set_xlim(-0.0003, 0.0008)
+ax.set_ylim(-2.1, 1.85)
+dress(ax, x="fee per fill", y="profit over 39 weeks (XBT)")
+ax.set_title("The paper's profit at any fee (dots: break-even)", pad=22)
+plt.show()
 ```
 
 {% enddetails %}
