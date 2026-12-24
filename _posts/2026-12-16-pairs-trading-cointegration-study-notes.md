@@ -1252,7 +1252,15 @@ And again the same four steps. Only step 1 changes: the simulated random walks n
 
 The Engle-Granger lesson is back too: if we cheat by fitting first, the simulation must cheat in the same way. For a given spread, the lines are close to the published KSS (2003) table (first row of [Table 7](#table-7)). But the paper applies KSS to the fitted spread $$\hat S_t$$, and that needs the stricter lines of the second row:
 
-{% details Code: the KSS test %}
+**Table 7.** Median and critical values of $$\tau$$ for the KSS test, with a given spread and with a fitted one.
+{: .table-caption #table-7}
+
+| Null procedure ($$n = 500$$, $$M = 10^4$$) | Median $$\tau$$ | $$\tau_{10\%}$$ | $$\tau_{5\%}$$ | $$\tau_{1\%}$$ |
+|---|---|---|---|---|
+| KSS: one random walk used as $$S_t$$ | −0.99 | −1.92 | −2.21 | −2.80 |
+| KSS: two independent walks, fit (1), test $$\hat S_t$$ | −2.07 | −3.03 | −3.31 | −3.81 |
+
+{% details Code for Table 7 %}
 
 ```python
 def kss_tau(S):
@@ -1266,14 +1274,6 @@ print(f"{np.mean(pile < -2.80):.0%}")                 # the wrong line
 ```
 
 {% enddetails %}
-
-**Table 7.** Median and critical values of $$\tau$$ for the KSS test, with a given spread and with a fitted one.
-{: .table-caption #table-7}
-
-| Null procedure ($$n = 500$$, $$M = 10^4$$) | Median $$\tau$$ | $$\tau_{10\%}$$ | $$\tau_{5\%}$$ | $$\tau_{1\%}$$ |
-|---|---|---|---|---|
-| KSS: one random walk used as $$S_t$$ | −0.99 | −1.92 | −2.21 | −2.80 |
-| KSS: two independent walks, fit (1), test $$\hat S_t$$ | −2.07 | −3.03 | −3.31 | −3.81 |
 
 If we judge a fitted spread by the easy line, the one in the first row of [Table 7](#table-7) at 1% (−2.80), about 17% of unrelated pairs pass, not 1%. The KSS p-values in the paper's Table IV fit an even easier line, −2.58 from the usual t-test. About 24% of unrelated pairs pass that one.
 
