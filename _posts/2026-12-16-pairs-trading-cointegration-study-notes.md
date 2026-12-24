@@ -1250,6 +1250,8 @@ Each point enters the fit with the weight $$x_t^2 = S_{t-1}^6$$. The sixth power
 
 And again the same four steps. Only step 1 changes: the simulated random walks now go through the $$S_{t-1}^3$$ regression.
 
+For bouncing prices, KSS needs the past moves too, just like ADF: $$\Delta S_t = \delta S_{t-1}^3 + \sum_j \gamma_j\,\Delta S_{t-j} + \varepsilon_t$$. Only $$S_{t-1}$$ gets the cube, and the lines stay the same.
+
 The Engle-Granger lesson is back too: if we cheat by fitting first, the simulation must cheat in the same way. For a given spread, the lines are close to the published KSS (2003) table (first row of [Table 7](#table-7)). But the paper applies KSS to the fitted spread $$\hat S_t$$, and that needs the stricter lines of the second row:
 
 **Table 7.** Median and critical values of $$\tau$$ for the KSS test, with a given spread and with a fitted one.
@@ -1307,6 +1309,8 @@ for S in (linear, estar):                             # rows of Table 8
 It is a draw. Each test wins its home game: ADF catches the linear pull more often, and KSS catches the ESTAR pull more often.
 
 The paper sees something similar. It runs Scenario 1 (one pair per week) twice at the 1% level, once with ADF and once with KSS. The Sharpe ratios, which measure return per unit of risk, are close, 6.96 and 6.57, as [Table 8](#table-8) suggests.
+
+**Good practice for a pair:** fit first, then test the residual with ADF or KSS, with past moves, against the line for a fitted pair. Choose ADF or KSS before you look at the result. If we keep whichever passes, about 8% of unrelated pairs get through, not 5%.
 
 ### Johansen: all prices at once
 
