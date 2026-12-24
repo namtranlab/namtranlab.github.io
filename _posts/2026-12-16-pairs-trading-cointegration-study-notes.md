@@ -515,16 +515,17 @@ Now a twist: $$\tau$$ itself is random. Keep the same $$x_t$$, roll new kicks $$
 
 **The idea:** even a pure random walk shows some pull, just by luck. We simulate a crowd of random walks, see how large $$\tau$$ gets by chance, and only believe a pull that beats the crowd. The line it has to beat is called the **critical value**.
 
-Why can't we use the normal table here? Because in the boring case $$H_0$$, $$x_t$$ is a pile of old kicks, and none of them ever fades:
+Why can't we use the normal table here? Look at $$x$$ and $$y$$ when there is no pull. With $$\gamma_1 = 0$$ in (5), the next move is just a fresh kick. And $$x_t$$, where the walk was, is the sum of all the kicks before it (starting at 0):
 
 $$
 \begin{gathered}
-x_t = S_{t-1} = S_0 + \sum_{k=1}^{t-1}\varepsilon_k, \\
-\operatorname{Var}(x_t) = (t-1)\,\sigma_\varepsilon^2 \qquad (9)
+y_t = \Delta S_t = \varepsilon_t, \\
+x_t = S_{t-1} = \varepsilon_1 + \varepsilon_2 + \dots + \varepsilon_{t-1} \\
+= y_1 + y_2 + \dots + y_{t-1} \qquad (9)
 \end{gathered}
 $$
 
-This is the heart of the matter, and it takes a while to sink in. In the usual t-test, $$x_t$$ has nothing to do with the noise. Here $$x_t = S_{t-1}$$ carries the history of all earlier kicks, and **that history shifts the distribution of $$\tau$$ to the left**. The normal table does not work any more. We make our own, by simulating the boring case $$M$$ times (a Monte Carlo):
+So $$x$$ is made of the old $$y$$'s. In the usual t-test, $$x$$ knows nothing about $$y$$. This one difference **shifts the pile of $$\tau$$ to the left**: most walks come back a little by pure luck, and that looks exactly like a pull. The normal table does not work any more. We make our own, by simulating the boring case $$M$$ times (a Monte Carlo):
 
 $$
 \begin{gathered}
@@ -533,10 +534,10 @@ S^{(m)}_t = \sum_{k\le t}\varepsilon^{(m)}_k,\quad \tau^{(m)} = \tau\big(S^{(m)}
 \end{gathered}
 $$
 
-Let's compare two crowds of 10,000 series, with no pull in either. In the boring case, $$x$$ is the walk itself, so it is built from the earlier kicks. In the usual t-test, $$x$$ is a walk too, but it has nothing to do with the kicks in $$y$$:
+Let's compare two crowds of 10,000 series, with no pull in either. Both have the same $$y$$, fresh kicks, and in both $$x$$ is a random walk. The only difference is whose kicks $$x$$ adds up: its own $$y$$'s (the boring case) or other kicks (the usual t-test).
 
 <figure id="figure-4">
-  <img src="/assets/img/pairs-trading/null-distribution.png" width="1195" height="905" loading="lazy" alt="Two overlapping histograms of the t-value tau, from 10,000 simulated series each, with no pull in either. The usual t-test gives a symmetric bell curve centred at 0. The boring case, random walks, peaks near minus 0.7 and leans to the left. A solid line at minus 1.95 cuts off 5 percent of the random walks. A dashed line at minus 1.645 cuts off 5 percent of the usual t-values, but about 10 percent of the random walks.">
+  <img src="/assets/img/pairs-trading/null-distribution.png" width="1195" height="907" loading="lazy" alt="Two overlapping histograms of the t-value tau, from 10,000 simulated series each, with no pull in either. The usual t-test gives a symmetric bell curve centred at 0. The boring case, random walks, peaks near minus 0.7 and leans to the left. A solid line at minus 1.95 cuts off 5 percent of the random walks. A dashed line at minus 1.645 cuts off 5 percent of the usual t-values, but about 10 percent of the random walks.">
   <figcaption><strong>Figure 4.</strong> Simulated, with no pull in either pile. The usual t-test (orange) gives the normal bell curve around 0. The boring case (blue) leans left: even with no pull, the measured slope tends to come out slightly negative. The solid line at −1.95 lets 5% of the random walks through by luck. The dashed line at −1.645, from the normal table, would let through about 10%.</figcaption>
 </figure>
 
@@ -546,20 +547,21 @@ Let's compare two crowds of 10,000 series, with no pull in either. In the boring
 M, n = 10_000, 500
 rng = np.random.default_rng(2)
 
-walks = np.cumsum(rng.normal(0, 1, (M, n)), axis=1)  # the boring case (10):
-slope, pile = df_tau(walks)                          # x is the walk itself
+walks = np.cumsum(rng.normal(0, 1, (M, n)), axis=1)   # the S of (10)
+others = np.cumsum(rng.normal(0, 1, (M, n)), axis=1)  # from other kicks
 
-x = np.cumsum(rng.normal(0, 1, (M, n)), axis=1)      # the usual t-test:
-y = rng.normal(0, 1, (M, n))                         # kicks unrelated to x
-usual = slope_tau(x, y)[1]
+y = np.diff(walks)                         # (9): the next move, a kick
+# the same y in both cases, but x adds up different kicks:
+slope, pile = slope_tau(walks[:, :-1], y)  # its own y's (boring case)
+usual = slope_tau(others[:, :-1], y)[1]    # other kicks (usual t-test)
 
 # --- plot
 bins = np.arange(-4.5, 4.01, 0.125)
 fig, ax = plt.subplots(figsize=(7.4, 3.8))
 ax.hist(pile, bins, density=True, color=BLUE, alpha=0.4,
-        label="boring case: x is the walk itself")
+        label="boring case: x adds up its own y's")
 ax.hist(usual, bins, density=True, color=ORANGE, lw=1.7, histtype="step",
-        label="usual t-test: x is unrelated to the kicks")
+        label="usual t-test: x adds up other kicks")
 ax.axvline(-1.95, color=BLUE, lw=1.7,
            label="cuts off 5% of the boring case, −1.95")
 ax.axvline(-1.645, color=ORANGE, lw=1.7, ls="--",
