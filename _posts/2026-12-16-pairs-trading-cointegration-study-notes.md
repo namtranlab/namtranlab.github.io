@@ -884,6 +884,8 @@ $$
 \end{gathered}
 $$
 
+The 2 in $$P^2_t$$ is the number of the coin, not a square. Coin 2 is the $$x$$ of this fit and $$\hat S_t$$ is the residual, so the second sum is the usual $$\sum x \cdot \text{residual} = 0$$.
+
 The two sums that are zero are called the normal equations, and every least-squares fit obeys them. In the sample, they make the spread average to exactly zero and stay uncorrelated with $$P^2$$.
 
 Let's be nasty and fit two random walks that have no link at all:
