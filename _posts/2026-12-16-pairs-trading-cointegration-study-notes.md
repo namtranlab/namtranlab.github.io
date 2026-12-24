@@ -580,10 +580,13 @@ Do we need a new simulation for every coin? Luckily not. A real spread whose kic
 From the pile we read off the line $$\tau_\alpha$$ and the p-value:
 
 $$
+\tau_\alpha:\ \frac1M\sum_m \mathbf{1}\{\tau^{(m)} < \tau_\alpha\} = \alpha \qquad (11)
+$$
+
+$$
 \begin{gathered}
-\tau_\alpha:\ \frac1M\sum_m \mathbf{1}\{\tau^{(m)} < \tau_\alpha\} = \alpha, \\
 p(\tau_{\text{obs}}) = \frac1M\sum_m \mathbf{1}\{\tau^{(m)} \le \tau_{\text{obs}}\}, \\
-\tau_{\text{obs}} < \tau_\alpha \iff p < \alpha \qquad (11)
+\tau_{\text{obs}} < \tau_\alpha \iff p < \alpha \qquad (12)
 \end{gathered}
 $$
 
@@ -596,8 +599,8 @@ $$\mathbf{1}\{\cdot\}$$ is 1 when the condition is true and 0 otherwise, so each
 ```python
 lines = np.quantile(pile, [0.10, 0.05, 0.01]).round(2)           # (11)
 print("lines at 10%, 5% and 1%:", *lines)
-print(f"p-value of tau = -2.43:  {np.mean(pile <= -2.43):.1%}")
-print(f"below the normal line:   {np.mean(pile < -1.645):.0%}")  # (12)
+print(f"p-value of tau = -2.43:  {np.mean(pile <= -2.43):.1%}")  # (12)
+print(f"below the normal line:   {np.mean(pile < -1.645):.0%}")
 print(f"slopes below zero:       {np.mean(slope < 0):.0%}")
 change = abs(df_tau(100 * walks)[1] - pile).max()
 print(f"with kicks 100 times larger, tau changes by {change:.0e}")
@@ -624,13 +627,7 @@ The famous p-value is just a share of the pile. And the size of the kicks really
 | 5% | 95% | −1.95 | −1.95 | −1.645 |
 | 1% | 99% | −2.58 | −2.58 | −2.33 |
 
-Each column says where to cut: the value with a share $$\alpha$$ of the pile below it (its quantile). The published DF table is the same simulation, done once with many more runs, and software such as statsmodels uses it. The bell curve is the wrong tool here, because
-
-$$
-P(\tau < -1.645 \mid H_0) \approx 10\% \qquad (12)
-$$
-
-With the bell curve we would promise 5% false passes and deliver 10%. Another example: a spread with $$\tau = -2.43$$ has $$p \approx 1.5\%$$. That is good enough at $$\alpha = 5\%$$, but not at $$\alpha = 1\%$$.
+Each column says where to cut: the value with a share $$\alpha$$ of the pile below it (its quantile).
 
 So far we only worried about false passes, random walks that get through by luck (with probability $$\alpha$$). What about the opposite mistake, a real pull that we miss? The chance to catch a real one is called the **power** of the test. Let's measure it ($$n = 500$$):
 
@@ -754,7 +751,9 @@ The two forms are the same model, and the whole pull is one number, −0.05. The
 
 The rest is the same four steps with the same lines. $$\tau$$ is the t-statistic of the number in front of $$S_{t-1}$$, and the extra terms do not change the table. In practice the software chooses $$p$$ (`adfuller` in statsmodels uses AIC by default, a score that punishes extra terms). What does move the lines is a constant in the regression: $$\tau_{10\%}, \tau_{5\%}, \tau_{1\%} \approx -2.57, -2.86, -3.43$$.
 
-**Can a bouncing price fool the test?** Take a pure random walk, and let the traded price bounce around it, the way real trades jump between the buy price and the sell price. There is no pull anywhere. But an up-tick is often followed by a down-tick, and plain DF falls for it:
+**Can a bouncing price fool the test?** Real trades jump between the buy price and the sell price. Say the true price stands still at 100, and the trades happen at 99 or 101, by chance. After a 101, the next trade can only be the same or lower. After a 99, it can only be the same or higher. To plain DF this looks like a strong pull back to 100. But the true price never moved.
+
+Now let's do the same with a random walk. There is still no pull anywhere, only a bounce on top:
 
 <figure id="figure-6">
   <img src="/assets/img/pairs-trading/bounce.png" width="1241" height="750" loading="lazy" alt="Two panels. Left: a true price, which is a random walk, and a traded price that jumps above and below it at every step. Right: the share of 1,500 such walks that pass the test at the 5 percent level, against the number of past moves in the regression. Plain DF passes 32 percent. With 1, 2 and 3 past moves the share falls to 11, 7 and 5 percent, and it stays near the promised 5 percent after that.">
@@ -814,6 +813,10 @@ plt.show()
 ```text
 correlation of one move with the next: -0.33
 ```
+
+Each bounce is undone by the next trade. That is the −0.33: after a move up, the next move tends to go down.
+
+In panel (b) we test the same 1,500 walks again and again, each time with more past moves in the regression (16). None of them has a pull, so every pass is a mistake. Plain DF, with 0 past moves, takes the bounce for a pull. Once the regression sees the last few moves, it can tell the two apart.
 
 **On real prices:** a coin does not live around 0, so the regression gets a constant, and the 5% line is −2.86.
 
