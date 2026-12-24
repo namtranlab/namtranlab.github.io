@@ -1177,11 +1177,11 @@ $$
 
 For the physicists: the pull is a force. The linear pull $$\gamma_1 S$$ of (5) is a spring, so its potential is a parabola, $$V \propto S^2$$. The ESTAR pull near 0 is $$\gamma_1\theta S^3$$, so its potential is $$V \propto S^4$$, a bowl with a much flatter bottom. (Panel (b) of [Figure 10](#figure-10) plots the force, not the potential.)
 
-**The problem: two unknowns, and one of them hides.** ESTAR has two unknowns: $$\gamma_1$$, how strong the pull is, and $$\theta$$, how fast the switch turns on. The boring case is $$\theta = 0$$: the switch never turns on, and the model is a random walk. A test must work exactly there.
+**The problem: two unknowns, and one of them hides.** ESTAR has two unknowns: $$\gamma_1$$, how strong the pull is, and $$\theta$$, how fast the switch turns on. The boring case is $$\theta = 0$$: the switch never turns on, and the model is a random walk. To draw the line, we need the $$\tau$$ of many such walks. So the fit must also work for a random walk.
 
-**Two unknowns (ESTAR).** At $$\theta = 0$$, a weak pull $$\gamma_1 = -0.1$$ and a monster pull $$\gamma_1 = -5$$ both predict a next move of 0. No data in the world can choose between them, so $$\gamma_1$$ cannot be estimated, and neither can its t-value. It is like measuring the stiffness of a spring that nobody hooked up.
+**Two unknowns (the ESTAR model).** At $$\theta = 0$$, a weak pull $$\gamma_1 = -0.1$$ and a monster pull $$\gamma_1 = -5$$ both predict a next move of 0. No data in the world can choose between them, so $$\gamma_1$$ cannot be estimated, and neither can its t-value.
 
-**One unknown (KSS).** Here comes a trick that every physicist loves, the Taylor expansion. For small $$\theta$$ it melts the two unknowns into one, $$\delta = \gamma_1\theta$$:
+**One unknown (the KSS test).** Here comes a trick that every physicist loves, the Taylor expansion. For small $$\theta$$ it melts the two unknowns into one, $$\delta = \gamma_1\theta$$:
 
 $$
 \begin{gathered}
@@ -1198,7 +1198,11 @@ $$
 \end{gathered}
 $$
 
-($$\varepsilon^*_t$$ is the kick plus the Taylor terms that we dropped.) Now every value of $$\delta$$ leaves a mark in the data: $$\delta = 0$$ predicts 0, while $$\delta = -0.0001$$ predicts $$-0.0001\,S_{t-1}^3$$. We can always estimate $$\delta$$, even when it is 0. And we don't miss $$\gamma_1$$ at all, because $$\delta = 0$$ means no pull, whichever of the two factors is zero. The Taylor step is exact under $$H_0$$, and accurate near it, where a pull is hardest to detect. The test then looks like DF, with one coefficient:
+($$\varepsilon^*_t$$ is the kick plus the Taylor terms that we dropped.) Now every value of $$\delta$$ leaves a mark in the data: $$\delta = 0$$ predicts 0, while $$\delta = -0.0001$$ predicts $$-0.0001\,S_{t-1}^3$$. So the fit always finds one best $$\delta$$, also for a random walk.
+
+**We no longer ask for $$\gamma_1$$ itself.** $$\delta = 0$$ could come from $$\theta = 0$$ or from $$\gamma_1 = 0$$, and we do not care which. Both mean "no pull".
+
+The Taylor step is exact under $$H_0$$, and accurate near it, where a pull is hardest to detect. The test then looks like DF, with one coefficient:
 
 $$
 H_0:\ \delta = 0\qquad\text{vs}\qquad H_1:\ \delta < 0 \qquad (28)
