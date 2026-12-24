@@ -859,7 +859,7 @@ We can read this table in two directions:
 **The idea:** the DF test needs a spread, and for a pair of coins we don't have one yet. It depends on the hedge ratio $$\beta$$ (and on $$\alpha$$). With the wrong $$\beta$$, even two coins that are truly tied together give a wandering spread. Engle-Granger takes two steps:
 
 1. Choose $$\beta$$ and $$\alpha$$ by regression. That gives the tidiest spread in the formation window, and also the hedge ratio that we will trade.
-2. Run the DF test on that spread.
+2. Run the DF or ADF test on that spread.
 
 The paper does this every week for every pair of coins, and keeps the pairs that pass at 1%.
 
@@ -936,6 +936,8 @@ The fit made a tidy spread out of nothing. That should worry us.
 - regress $$\Delta\hat S_t$$ on $$\hat S_{t-1}$$ (plus a few past changes, for the ADF)
 - compute $$\tau$$, the measured pull divided by its error
 - compare it with the line (the stricter Engle-Granger line, below)
+
+**DF or ADF?** For real prices, ADF. When a price bounces, the spread bounces too, and plain DF takes that for a pull. The paper uses ADF here, and so does `coint` by default. Our examples use plain DF, because it is simpler and the simulated walks have no bounce. For the real pairs below, the past moves do not change any verdict.
 
 **Why does the line have to move?** Because we cheated a little. We chose $$\hat\alpha$$ and $$\hat\beta$$ to make $$\sum_t \hat S_t^2$$ as small as possible, on the same data that we test afterwards, and the normal equations force $$\hat S_t$$ to average to zero. So it must cross 0, whether the coins are related or not. To be fair, the random walks in our simulation must be allowed to cheat in the same way:
 
