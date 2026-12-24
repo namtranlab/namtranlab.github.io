@@ -16,8 +16,8 @@ authors:
       name: MSE, NTU
 
 toc:
-  - name: "Notation"
-  - name: "The big picture"
+  - name: "About the code"
+  - name: "The general idea of spread trading"
   - name: "Unit roots and cointegration"
   - name: "Mean reversion and half-life"
   - name: "The trading strategy"
@@ -78,49 +78,9 @@ _styles: >
   }
 ---
 
-> Masood Tadi and Irina Kortchemski, *Evaluation of Dynamic Cointegration-Based Pairs Trading Strategy in the Cryptocurrency Market*, Studies in Economics and Finance (2021). [arXiv:2109.10662](https://arxiv.org/abs/2109.10662)
+This is a walkthrough of the paper by [Tadi and Kortchemski (2021)](https://arxiv.org/abs/2109.10662) on pairs trading with cointegration in the cryptocurrency market.
 
-## Notation {#notation}
-
-### Symbols table
-
-**Table 1.** Symbols used in these notes.
-{: .table-caption #table-1}
-
-| Symbol | Meaning |
-|---|---|
-| $$P^i_t$$ | Price of contract $$i$$ at minute $$t$$ |
-| $$\mathbf{P}_t$$ | Price vector $$(P^1_t,\dots,P^n_t)^\top$$ |
-| $$S_t$$ | Spread of the pair or basket: what we trade. In price units. Not the bid-ask spread $$s$$ |
-| $$\beta,\ \alpha$$ | Hedge ratio and intercept, by OLS |
-| $$w_i,\ c$$ | Integer weights and constant of the spread |
-| $$q$$ | Position in the spread: $$-1$$, $$0$$ or $$+1$$ |
-| $$\phi_i,\ p$$ | AR coefficients, lag order |
-| $$\gamma_1 = \phi_1 - 1$$ | Dickey-Fuller coefficient (the pull) |
-| $$\gamma_j$$ | Coefficients of the lagged differences in the ADF (there, $$\gamma_1$$ is one of these, not the pull) |
-| $$\varepsilon_t$$ | Shock (random kick) |
-| $$\sigma_\varepsilon$$ | Standard deviation of the shock |
-| $$\hat\gamma_1,\ \hat\beta,\ \dots$$ | A hat marks an estimate from data. Without the hat, it is the true unknown value |
-| $$\tau$$ | DF t-statistic, $$\hat\gamma_1/SE(\hat\gamma_1)$$ |
-| $$\alpha$$ | Significance level (same letter as the intercept, but the context tells them apart) |
-| $$\tau_\alpha$$ | Critical value of $$\tau$$ at level $$\alpha$$ |
-| $$G(\,\cdot\,;\theta,c)$$ | Switch of the nonlinear models: the fraction of the linear pull that is on, from 0 (off) to 1 (fully on). For ESTAR, $$\theta$$ is its speed and $$c$$ its centre (not the OU speed or the spread constant) |
-| $$\delta = \gamma_1\theta$$ | KSS coefficient |
-| $$\Pi_0,\ \Pi_i,\ \Pi,\ \Gamma_i,\ r$$ | VAR/VECM matrices, cointegration rank |
-| $$\mathbf{a}$$ | Adjustment speeds, $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$ |
-| $$\hat\nu_i$$ | Johansen eigenvalues: how strongly each candidate spread predicts the next price moves, from 0 to 1 |
-| $$\theta,\ \mu,\ \sigma,\ W_t$$ | OU speed (pull per unit time), level, kick size, sum of the kicks |
-| $$a,\ b$$ | Constant and slope of the half-life regression (37). The slope $$b$$ is the DF pull |
-| $$t_{1/2},\ k_{1/2},\ \Delta t$$ | Half-life in time, half-life in steps, time step |
-| $$\sigma/\sqrt{2\theta}$$ | Width: how far the spread typically strays from its level. In price units, not a time |
-| $$Z^{score}_t,\ \overline{S_t},\ \hat\sigma(S_t),\ N$$ | Z-score, rolling mean, rolling standard deviation, window |
-| $$\lambda,\ \text{EMA}_t,\ N_{SMA}$$ | EMA smoothing factor, the EMA itself, equivalent simple window |
-| $$f$$ | Exchange fee per fill, as a share of the money traded. Negative for a maker rebate |
-| $$s$$ | Bid-ask spread of one coin, relative to its price: a trading cost. Not the pair spread $$S_t$$ |
-| $$V$$ | Notional per leg: the money in each of the two coins |
-| $$C_{\text{rt}}$$ | Cost of one round trip (4 fills): fees plus bid-ask cost |
-
-### About the code
+## About the code {#about-the-code}
 
 The code in these notes is added here. It is not from the paper. Each block computes the equations above it, and numbers in the comments, such as (8), point to them. The blocks build on each other, so run them from top to bottom. The commands that draw the figures are left out.
 
@@ -161,7 +121,7 @@ The monthly files, such as `BTCUSDT-1h-2024-01.csv`, are in the folder `data/csv
 
 {% enddetails %}
 
-## The big picture {#the-big-picture}
+## The general idea of spread trading {#the-general-idea-of-spread-trading}
 
 
 First we need to understand what is spread: A spread is a fixed combination of prices. For example, for a pair of coins we have spread:
@@ -170,8 +130,8 @@ $$
 S_t = P^1_t - \beta P^2_t - \alpha \qquad (1)
 $$
 
-**Table 2.** The terms of the spread (1).
-{: .table-caption #table-2}
+**Table 1.** The terms of the spread (1).
+{: .table-caption #table-1}
 
 | Term | Meaning |
 |---|---|
@@ -219,8 +179,8 @@ Coin 1 crosses its own average 7 times, the spread 31 times. A price wanders. A 
 
 One unit of the spread is 1 unit of coin 1 against $$\beta$$ units of coin 2, with opposite signs:
 
-**Table 3.** The two positions in the spread, and when each one profits.
-{: .table-caption #table-3}
+**Table 2.** The two positions in the spread, and when each one profits.
+{: .table-caption #table-2}
 
 | Position | Coin 1 | Coin 2 | Profits when |
 |---|---|---|---|
@@ -254,15 +214,17 @@ Coin 1 lost 5.40, and the trade still won 2.70. Only the sum of the two legs cou
 
 Four ingredients, each one part of the paper:
 
-**Table 4.** What the method needs, and the tool the paper uses for each part.
-{: .table-caption #table-4}
+**Table 3.** What the method needs, and the tool the paper uses for each part.
+{: .table-caption #table-3}
 
 | Need | Tool in the paper | Equations |
 |---|---|---|
 | Weights $$w_i$$ | OLS for a pair, Johansen eigenvector for a basket | (1), (30)–(32), (70) |
 | $$S_t$$ mean-reverting | ADF or KSS for a pair, Johansen rank for a basket | (3)–(32) |
-| Speed of reversion | OU model, $$t_{1/2} = \ln 2/\theta$$ | (37)–(65) |
-| When to trade | $$Z^{score}_t$$ over a window $$N = 2/\hat\theta - 1$$, with thresholds $$\pm 2$$, $$\pm 1$$ | (71)–(77) |
+| Speed of reversion | OU model with speed $$\theta$$, half-life $$t_{1/2} = \ln 2/\theta$$ | (37)–(65) |
+| When to trade | Z-score $$Z^{score}_t$$ over a window $$N = 2/\hat\theta - 1$$, with thresholds $$\pm 2$$, $$\pm 1$$ | (71)–(77) |
+
+A hat, as in $$\hat\theta$$, marks an estimate from data. Without the hat, it is the true, unknown value.
 
 ## Unit roots and cointegration {#unit-roots-and-cointegration}
 
@@ -448,7 +410,7 @@ p(\tau_{\text{obs}}) = \frac1M\sum_m \mathbf{1}\{\tau^{(m)} \le \tau_{\text{obs}
 \end{gathered}
 $$
 
-Here $$\mathbf{1}\{\cdot\}$$ is 1 when the condition holds and 0 otherwise, so each sum counts simulated walks. The simulation does not use $$\alpha$$, which only chooses where to cut.
+Here $$\mathbf{1}\{\cdot\}$$ is 1 when the condition holds and 0 otherwise, so each sum counts simulated walks. In (11), $$\alpha$$ is the significance level: the share of random walks that pass by luck. It is not the constant $$\alpha$$ of the spread (1). The simulation does not use it. It only chooses where to cut.
 
 **In code:** equations (10) to (12), with 10,000 random walks.
 
@@ -477,8 +439,8 @@ with kicks 100 times larger, tau changes by 2e-15
 
 So a p-value is just a share of the pile. And the size of the kicks does not matter: with kicks 100 times larger, $$\tau$$ is the same up to rounding.
 
-**Table 5.** Critical values of the DF test: our simulation, the published table and the bell curve.
-{: .table-caption #table-5}
+**Table 4.** Critical values of the DF test: our simulation, the published table and the bell curve.
+{: .table-caption #table-4}
 
 | $$\alpha$$ | Confidence $$1-\alpha$$ | Our simulation ($$n = 500$$, $$M = 10^4$$) | Published DF table | Bell curve $$\mathcal N(0,1)$$ (usual t-test) |
 |---|---|---|---|---|
@@ -503,11 +465,11 @@ for phi in (1, 0.99, 0.97, 0.95):
     S = ar1(phi, rng.normal(0, 1, (M, 500)))
     piles[phi] = tau = df_tau(S)[1]
     left = [f"{np.mean(tau < line):.0%}" for line in (-1.62, -1.95, -2.58)]
-    print(phi, round(np.median(tau), 1), *left)       # the rows of Table 6
+    print(phi, round(np.median(tau), 1), *left)       # the rows of Table 5
 ```
 
-**Table 6.** Power of the DF test: how often it says "stationary", for different true $$\phi_1$$ (simulated, $$n = 500$$).
-{: .table-caption #table-6}
+**Table 5.** Power of the DF test: how often it says "stationary", for different true $$\phi_1$$ (simulated, $$n = 500$$).
+{: .table-caption #table-5}
 
 | True $$\phi_1$$ | Median $$\tau$$ | DF says stationary ($$\alpha = 10\%$$) | DF says stationary ($$\alpha = 5\%$$) | DF says stationary ($$\alpha = 1\%$$) |
 |---|---|---|---|---|
@@ -518,7 +480,7 @@ for phi in (1, 0.99, 0.97, 0.95):
 
 <figure id="figure-5">
   <img src="/assets/img/pairs-trading/sliding-piles.png" width="1187" height="1006" loading="lazy" alt="Four stacked histograms of tau with one fixed vertical line at minus 2.58. For a random walk, 1 percent of the pile is left of the line. For phi equal to 0.99, 0.97 and 0.95 the pile slides to the left, and 8, 67 and 99 percent are left of the line.">
-  <figcaption><strong>Figure 5.</strong> Simulated. The piles of τ behind <a href="#table-6">Table 6</a>, with the 1% line. The line never moves. In the first row the truth is a random walk, so the orange 1% are false passes. In the second row the spread does come back, by 1% per step, but DF misses 92% of these cases. In the last row it catches 99%.</figcaption>
+  <figcaption><strong>Figure 5.</strong> Simulated. The piles of τ behind <a href="#table-5">Table 5</a>, with the 1% line. The line never moves. In the first row the truth is a random walk, so the orange 1% are false passes. In the second row the spread does come back, by 1% per step, but DF misses 92% of these cases. In the last row it catches 99%.</figcaption>
 </figure>
 
 $$p$$ is not $$P(H_0 \mid \text{data})$$. Not rejecting does not prove a unit root: power is low when $$\phi_1$$ is close to 1, which is always the case on minute data.
@@ -727,7 +689,7 @@ This is the four steps again. Only step 1 changes: simulate two independent rand
 - **DF simulation:** the series $$S_t$$ is generated directly as a random walk. It is truly a random walk, and the test sees it as it is.
 - **Engle-Granger simulation:** $$P^1$$ and $$P^2$$ are random walks with no link, so no hedge ratio could make a truly stationary spread from them. The fit only finds the $$\hat\beta$$ that makes this particular sample look tidiest. So $$\hat S_t$$ only looks stationary: the look is an artifact of fitting to the same data that is tested.
 
-Each row of [Table 7](#table-7) is a **null procedure**: the steps simulated under the boring case $$H_0$$ (no pull, or no link), repeated $$M = 10^4$$ times on series of $$n = 500$$ steps. The columns describe the resulting pile of $$\tau$$: its median and its cut lines.
+Each row of [Table 6](#table-6) is a **null procedure**: the steps simulated under the boring case $$H_0$$ (no pull, or no link), repeated $$M = 10^4$$ times on series of $$n = 500$$ steps. The columns describe the resulting pile of $$\tau$$: its median and its cut lines.
 
 **In code:** the two piles differ in one step, the fit.
 
@@ -738,13 +700,13 @@ two = np.cumsum(rng.normal(0, 1, (M, 2, n)), axis=2)   # EG: two, no link
 fitted = fit_pair(two[:, 0], two[:, 1])[2]             # (20): first fit,
 pile_DF, pile_EG = df_tau(one)[1], df_tau(fitted)[1]   #       then test
 
-for pile in (pile_DF, pile_EG):                        # rows of Table 7
+for pile in (pile_DF, pile_EG):                        # rows of Table 6
     print(*np.quantile(pile, [0.50, 0.10, 0.05, 0.01]).round(2))
 print([f"{np.mean(pile_EG < line):.0%}" for line in (-1.95, -2.58)])  # (21)
 ```
 
-**Table 7.** Median and critical values of $$\tau$$ under the DF and Engle-Granger null procedures.
-{: .table-caption #table-7}
+**Table 6.** Median and critical values of $$\tau$$ under the DF and Engle-Granger null procedures.
+{: .table-caption #table-6}
 
 | Null procedure ($$n = 500$$, $$M = 10^4$$) | Median $$\tau$$ | $$\tau_{10\%}$$ | $$\tau_{5\%}$$ | $$\tau_{1\%}$$ |
 |---|---|---|---|---|
@@ -923,40 +885,40 @@ Each point enters the fit with weight $$x_t^2 = S_{t-1}^6$$. This weight grows v
 
 The test follows the same four steps. Only step 1 changes: it runs the simulated random walks through the $$S_{t-1}^3$$ regression.
 
-The Engle-Granger lesson applies again: the simulation must copy the procedure we actually run. If the spread is given, the lines are close to the published KSS (2003) table (first row of [Table 8](#table-8)). The paper applies KSS to the fitted spread $$\hat S_t$$, and that needs the stricter lines of the second row:
+The Engle-Granger lesson applies again: the simulation must copy the procedure we actually run. If the spread is given, the lines are close to the published KSS (2003) table (first row of [Table 7](#table-7)). The paper applies KSS to the fitted spread $$\hat S_t$$, and that needs the stricter lines of the second row:
 
 ```python
 def kss_tau(S):
     """KSS (29): like DF, but x is the cube of where the spread was."""
     return slope_tau(S[..., :-1]**3, np.diff(S))
 
-for series in (one, fitted):                          # rows of Table 8
+for series in (one, fitted):                          # rows of Table 7
     pile = kss_tau(series)[1]
     print(*np.quantile(pile, [0.50, 0.10, 0.05, 0.01]).round(2))
 print(f"{np.mean(pile < -2.80):.0%}")                 # the wrong line
 ```
 
-**Table 8.** Median and critical values of $$\tau$$ for the KSS test, with a given spread and with a fitted one.
-{: .table-caption #table-8}
+**Table 7.** Median and critical values of $$\tau$$ for the KSS test, with a given spread and with a fitted one.
+{: .table-caption #table-7}
 
 | Null procedure ($$n = 500$$, $$M = 10^4$$) | Median $$\tau$$ | $$\tau_{10\%}$$ | $$\tau_{5\%}$$ | $$\tau_{1\%}$$ |
 |---|---|---|---|---|
 | KSS: one random walk used as $$S_t$$ | −0.99 | −1.92 | −2.21 | −2.80 |
 | KSS: two independent walks, fit (1), test $$\hat S_t$$ | −2.07 | −3.03 | −3.31 | −3.81 |
 
-If the fitted spread is judged by the first-row line of [Table 8](#table-8) at 1% (−2.80), about 17% of unrelated pairs pass, not 1%. The paper does not say which lines it used.
+If the fitted spread is judged by the first-row line of [Table 7](#table-7) at 1% (−2.80), about 17% of unrelated pairs pass, not 1%. The paper does not say which lines it used.
 
 Power, simulated ($$n = 500$$, $$\alpha = 5\%$$):
 
-**Table 9.** Power of ADF and KSS on a linear pull and on an ESTAR pull (simulated, $$n = 500$$, $$\alpha = 5\%$$).
-{: .table-caption #table-9}
+**Table 8.** Power of ADF and KSS on a linear pull and on an ESTAR pull (simulated, $$n = 500$$, $$\alpha = 5\%$$).
+{: .table-caption #table-8}
 
 | True model | ADF | KSS |
 |---|---|---|
 | Linear, $$\phi_1 = 0.97$$ | 97% | 75% |
 | ESTAR (24), $$\gamma_1 = -1$$, $$\theta = 0.0003$$ | 67% | 85% |
 
-{% details Code for Table 9 %}
+{% details Code for Table 8 %}
 
 ```python
 kicks = np.random.default_rng(6).normal(0, 1, (5000, 500))
@@ -966,7 +928,7 @@ for t in range(500):
     G = 1 - np.exp(-0.0003 * estar[:, t]**2)          # theta = 0.0003
     estar[:, t+1] = estar[:, t] - G * estar[:, t] + kicks[:, t]
 
-for S in (linear, estar):                             # rows of Table 9
+for S in (linear, estar):                             # rows of Table 8
     ADF, KSS = df_tau(S)[1] < -1.95, kss_tau(S)[1] < -2.21
     print(f"{ADF.mean():.0%} {KSS.mean():.0%}")
 ```
@@ -975,7 +937,7 @@ for S in (linear, estar):                             # rows of Table 9
 
 Each test wins on its own kind of pull. ADF catches the linear pull more often, and KSS catches the ESTAR pull more often. Neither test is better overall.
 
-In the paper, Scenario 1 is run twice at the 1% level, once with ADF and once with KSS. The Sharpe ratios are close, 6.96 and 6.57, as [Table 9](#table-9) suggests.
+In the paper, Scenario 1 is run twice at the 1% level, once with ADF and once with KSS. The Sharpe ratios are close, 6.96 and 6.57, as [Table 8](#table-8) suggests.
 
 ### Johansen: all prices at once
 
@@ -1004,8 +966,8 @@ $$
 
 Write $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$. The pull then works in two steps, $$\Pi\mathbf{P}_{t-1} = \mathbf{a}\,(\mathbf{w}^\top\mathbf{P}_{t-1}) = \mathbf{a}\,S_{t-1}$$. First the **recipe** $$\mathbf{w}$$ mixes the prices into one number, the spread $$S_{t-1}$$. Then the **reaction** $$\mathbf{a}$$ turns it into a push on each coin: coin $$i$$ moves by $$a_i S_{t-1}$$ on average. $$\Pi$$ sees the prices only through the spreads, so its rank $$r$$ counts them:
 
-**Table 10.** What the rank $$r$$ of $$\Pi$$ says about the prices.
-{: .table-caption #table-10}
+**Table 9.** What the rank $$r$$ of $$\Pi$$ says about the prices.
+{: .table-caption #table-9}
 
 | $$r = \operatorname{rank}(\Pi)$$ | $$\Pi$$ | Meaning |
 |---|---|---|
@@ -1091,8 +1053,8 @@ Johansen scores every recipe $$\mathbf{w}$$. The score $$\hat\nu$$ is the $$R^2$
    - $$\hat\nu = 1$$: knowing $$S$$ gives the next move exactly. That never happens with real data, so $$\hat\nu < 1$$.
 3. **Compare two recipes.** Take two coins whose true spread is $$P^1 - P^2$$:
 
-**Table 11.** Two recipes for the same two coins, and their scores.
-{: .table-caption #table-11}
+**Table 10.** Two recipes for the same two coins, and their scores.
+{: .table-caption #table-10}
 
 | Recipe | Its spread | Does it predict the next move? | Score $$\hat\nu$$ |
 |---|---|---|---|
@@ -1261,8 +1223,8 @@ $$
 
 Try $$1 + b = 0.97$$ and a gap of 10:
 
-**Table 12.** How a gap of 10 closes when $$1 + b = 0.97$$.
-{: .table-caption #table-12}
+**Table 11.** How a gap of 10 closes when $$1 + b = 0.97$$.
+{: .table-caption #table-11}
 
 | Steps $$k$$ | 0 | 1 | 10 | 23 | 46 |
 |---|---|---|---|---|---|
@@ -1276,8 +1238,8 @@ $$
 
 The shortcut $$\ln 2/\lvert b\rvert$$ is accurate when the pull per step is small, which is always the case on minute data:
 
-**Table 13.** Half-life in steps: the exact formula and the shortcut in (39).
-{: .table-caption #table-13}
+**Table 12.** Half-life in steps: the exact formula and the shortcut in (39).
+{: .table-caption #table-12}
 
 | $$1 + b$$ | 0.5 | 0.9 | 0.99 | 0.999 |
 |---|---|---|---|---|
@@ -1308,7 +1270,7 @@ step 69:  average gap  1.22   formula (38)  1.22
   <figcaption><strong>Figure 12.</strong> Simulated, with 1 + b = 0.97. A single spread is noisy. The average follows (38): 10, 5, 2.5, 1.25. Each halving takes the same 23 steps.</figcaption>
 </figure>
 
-**Half-life and the DF power table ([Table 6](#table-6)).** The test sees a pull only by watching the spread come back, again and again. So what matters is how many half-lives fit in the sample. A spread with few half-lives comes back only a handful of times, as a random walk also does by luck.
+**Half-life and the DF power table ([Table 5](#table-5)).** The test sees a pull only by watching the spread come back, again and again. So what matters is how many half-lives fit in the sample. A spread with few half-lives comes back only a handful of times, as a random walk also does by luck.
 
 The size of the t-value shows this. From the DF section,
 
@@ -1378,14 +1340,14 @@ V = 16.9, average of S^2 over the first
 tau = b / SE = -2.76
 ```
 
-In this run the average is still 30% too low after 1,000 steps, which is 44 half-lives. And with $$nV$$ in place of the sum, $$\tau = -2.76$$. The simulated median in [Table 6](#table-6) is −2.8.
+In this run the average is still 30% too low after 1,000 steps, which is 44 half-lives. And with $$nV$$ in place of the sum, $$\tau = -2.76$$. The simulated median in [Table 5](#table-5) is −2.8.
 
-**How to read [Table 14](#table-14).** The catch rate comes from comparing the typical $$\tau$$ with the DF 1% line, $$-2.58$$ (99% confidence, from [Table 5](#table-5)). Each sample's $$\tau$$ scatters around the typical value, because the kicks are random. When the typical $$\tau$$ sits at the line, about half the samples cross it. The further past the line, the closer the catch rate is to 100%. The further short of it, the closer to 0%.
+**How to read [Table 13](#table-13).** The catch rate comes from comparing the typical $$\tau$$ with the DF 1% line, $$-2.58$$ (99% confidence, from [Table 4](#table-4)). Each sample's $$\tau$$ scatters around the typical value, because the kicks are random. When the typical $$\tau$$ sits at the line, about half the samples cross it. The further past the line, the closer the catch rate is to 100%. The further short of it, the closer to 0%.
 
-The formula against the simulated power of [Table 6](#table-6) ($$n = 500$$):
+The formula against the simulated power of [Table 5](#table-5) ($$n = 500$$):
 
-**Table 14.** Formula (45) against the simulation: half-lives in the sample, typical $$\tau$$ and catch rate.
-{: .table-caption #table-14}
+**Table 13.** Formula (45) against the simulation: half-lives in the sample, typical $$\tau$$ and catch rate.
+{: .table-caption #table-13}
 
 | $$\phi_1$$ | Half-life $$k_{1/2}$$ | Half-lives in 500 steps | $$\tau$$ by formula | Median $$\tau$$, simulated | DF says stationary (1% level) |
 |---|---|---|---|---|---|
@@ -1438,14 +1400,14 @@ In practice: three months are 2,160 hours. If 36 half-lives must fit in, the hal
 
 **Why OU, after the last part?** The last part already gives the half-life, from the DF slope $$b$$ and (39). Nothing new is needed to compute it. The OU model adds three things the strategy uses:
 
-1. **A speed that does not depend on the bar size.** The slope $$b$$ is a pull per bar, so the same spread gives a different $$b$$ on 1-minute bars than on 1-hour bars. The OU speed $$\theta$$ is a pull per unit of time, so half-lives can be compared in hours, whatever the bars.
+1. **A speed that does not depend on the bar size.** The slope $$b$$ is a pull per bar, so the same spread gives a different $$b$$ on 1-minute bars than on 1-hour bars. The OU speed $$\theta$$ is a pull per unit of time, so half-lives can be compared in hours, whatever the bars. It is not the $$\theta$$ of the ESTAR switch (23).
 2. **The width of the spread**, $$\sigma/\sqrt{2\theta}$$: how far the spread typically strays from its level. The z-score in the trading strategy measures the spread in units of this width.
 3. **The paper's language.** The paper states the model as an OU process and sets the z-score window from $$\theta$$, (76)–(77).
 
 Start with the first point. Take a spread whose gap closes 3% per hour:
 
-**Table 15.** The same spread on hourly and on 1-minute bars.
-{: .table-caption #table-15}
+**Table 14.** The same spread on hourly and on 1-minute bars.
+{: .table-caption #table-14}
 
 | Bar size | Pull per bar $$b$$ | Half-life in bars | Half-life in time |
 |---|---|---|---|
@@ -1905,8 +1867,8 @@ The last two sections built the tools: a test that says whether a spread comes b
 
 ### Market, data and costs
 
-**Table 16.** Market, sample and schedule of the paper.
-{: .table-caption #table-16}
+**Table 15.** Market, sample and schedule of the paper.
+{: .table-caption #table-15}
 
 | Item | Value |
 |---|---|
@@ -1916,8 +1878,8 @@ The last two sections built the tools: a test that says whether a spread comes b
 | Unit of account | XBT (bitcoin). About 1 XBT of capital per week. |
 | Software | Python (statsmodels, arch). R for the nonlinear tests. |
 
-**Table 17.** Contracts traded in the paper.
-{: .table-caption #table-17}
+**Table 16.** Contracts traded in the paper.
+{: .table-caption #table-16}
 
 | Contract | Type | Quoted in | Label in results |
 |---|---|---|---|
@@ -1927,8 +1889,8 @@ The last two sections built the tools: a test that says whether a spread comes b
 
 The paper runs three scenarios:
 
-**Table 18.** The three scenarios of the paper.
-{: .table-caption #table-18}
+**Table 17.** The three scenarios of the paper.
+{: .table-caption #table-17}
 
 | Scenario | What is traded | Test |
 |---|---|---|
@@ -1945,7 +1907,7 @@ f_{\text{maker}} = -0.025\%,\quad f_{\text{taker}} = +0.075\%, \\
 \end{gathered}
 $$
 
-**The cost of one round trip.** A pair trade has two legs, and each leg is opened and closed, so a round trip is 4 fills. Take notional $$V$$ per leg and a relative bid-ask spread $$s$$. Each fill pays the fee $$f$$. A taker fill also crosses half the bid-ask spread, $$s/2$$:
+**The cost of one round trip.** A pair trade has two legs, and each leg is opened and closed, so a round trip is 4 fills. Take notional $$V$$ per leg (the money in each of the two coins) and a relative bid-ask spread $$s$$. Each fill pays the fee $$f$$. A taker fill also crosses half the bid-ask spread, $$s/2$$:
 
 $$
 \begin{gathered}
@@ -2094,8 +2056,8 @@ $$
 
 The weights come from the Johansen eigenvector, scaled so that the smallest $$\lvert w_i\rvert$$ is 1, then rounded. A basket is kept if $$p < 10\%$$ and its unit value is below about 3 XBT. The one with the smallest $$t_{1/2}$$ is traded. Week 1:
 
-**Table 19.** Basket weights of Scenario 2 in week 1, in number of contracts.
-{: .table-caption #table-19}
+**Table 18.** Basket weights of Scenario 2 in week 1, in number of contracts.
+{: .table-caption #table-18}
 
 | | USD | ETHp | ETH | EOS | LTC | XRP | BCH | TRX | ADA |
 |---|---|---|---|---|---|---|---|---|---|
@@ -2192,8 +2154,8 @@ $$
 N = \frac{2}{\hat\theta} - 1 = \frac{2}{\ln 2}\,t_{1/2} - 1 \approx 2.9\,t_{1/2} \qquad (80)
 $$
 
-**Table 20.** Smoothing factor $$\lambda$$, mean age and equivalent window $$N$$.
-{: .table-caption #table-20}
+**Table 19.** Smoothing factor $$\lambda$$, mean age and equivalent window $$N$$.
+{: .table-caption #table-19}
 
 | $$\lambda$$ | Mean age $$(1-\lambda)/\lambda$$ | $$N = 2/\lambda - 1$$ |
 |---|---|---|
@@ -2201,7 +2163,7 @@ $$
 | 0.2 | 4 | 9 |
 | $$5\times10^{-4}$$ | 1999 | 3999 (about 2.8 days of minutes) |
 
-The last row of [Table 20](#table-20) is the 1-minute example of the last section: a half-life of 23 h gives a window of about 4000 minutes, close to 3 days.
+The last row of [Table 19](#table-19) is the 1-minute example of the last section: a half-life of 23 h gives a window of about 4000 minutes, close to 3 days.
 
 Matching the half-lives is a rule of thumb, not a proof that this window earns the most. "Profit per trade and costs" below shows its price.
 
@@ -2254,8 +2216,8 @@ N = 600:  rolling width 94% of the true one
 
 The signal uses $$Z_{t-1}$$ and $$Z_{t-2}$$ (with $$Z = Z^{score}$$), and the order is placed at $$t$$, so there is no look-ahead.
 
-**Table 21.** Trading rules: as printed in the paper, and with the two time indices swapped.
-{: .table-caption #table-21}
+**Table 20.** Trading rules: as printed in the paper, and with the two time indices swapped.
+{: .table-caption #table-20}
 
 | Signal | As printed in the paper | With $$t-1 \leftrightarrow t-2$$ swapped | Meaning of the swapped rule |
 |---|---|---|---|
@@ -2264,7 +2226,7 @@ The signal uses $$Z_{t-1}$$ and $$Z_{t-2}$$ (with $$Z = Z^{score}$$), and the or
 | Enter short | $$Z_{t-1} < +2,\ Z_{t-2} > +2$$ | $$Z_{t-2} < +2,\ Z_{t-1} > +2$$ | $$Z$$ rises through +2 |
 | Exit short | $$Z_{t-1} > +1,\ Z_{t-2} < +1$$ | $$Z_{t-2} > +1,\ Z_{t-1} < +1$$ | $$Z$$ falls through +1 |
 
-The text says a position opens when $$Z$$ moves beyond 2 widths and closes when it comes back within 1. The swapped column of [Table 21](#table-21) matches the text in all four rows, so the printed time indices are most likely interchanged. Read literally, the printed rules fire when $$Z$$ crosses back inside $$\pm 2$$, after the turn. That is a different strategy, and a variant worth testing.
+The text says a position opens when $$Z$$ moves beyond 2 widths and closes when it comes back within 1. The swapped column of [Table 20](#table-20) matches the text in all four rows, so the printed time indices are most likely interchanged. Read literally, the printed rules fire when $$Z$$ crosses back inside $$\pm 2$$, after the turn. That is a different strategy, and a variant worth testing.
 
 The position $$q_t \in \{-1, 0, +1\}$$ (short, flat, long) follows the signals:
 
@@ -2387,8 +2349,8 @@ So with a fixed average, each completed trade earns about one width, $$\hat\sigm
 
 Example: a pair with $$\beta = 2$$ and $$\alpha = 5$$, so $$S_t = P^1_t - 2P^2_t - 5$$, with $$\overline{S} = 0$$ and $$\hat\sigma(S) = 2$$. At $$t = 4$$, $$P^1 = 117$$ and $$P^2 = 54$$, so $$S = +4$$ and $$Z = +2$$: short the spread. At $$t = 5$$, $$P^1 = 119$$ and $$P^2 = 57$$, so $$S = 0$$: close.
 
-**Table 22.** Worked example: profit of a short spread trade, leg by leg.
-{: .table-caption #table-22}
+**Table 21.** Worked example: profit of a short spread trade, leg by leg.
+{: .table-caption #table-21}
 
 | Leg | Open at $$t = 4$$ | Close at $$t = 5$$ | Profit |
 |---|---|---|---|
@@ -2436,8 +2398,8 @@ for half_life, bars in [(1386, 20_000_000), (23.1, 1_000_000)]:
               .mean().round(2))
 ```
 
-**Table 23.** Profit per trade in true widths, with a fixed and with a rolling average (simulated).
-{: .table-caption #table-23}
+**Table 22.** Profit per trade in true widths, with a fixed and with a rolling average (simulated).
+{: .table-caption #table-22}
 
 | | Fixed, 1-minute | Rolling, 1-minute | Fixed, hourly | Rolling, hourly |
 |---|---|---|---|---|
@@ -2567,10 +2529,10 @@ $$
 SR = \frac{R_{\text{ann}}}{\sigma_{\text{ann}}} \qquad (87)
 $$
 
-For example, $$SR = 7$$ means the yearly return is 7 times its yearly swing. Real strategies rarely sustain more than about 2, so the 7 to 8 in [Table 24](#table-24) is extraordinary. That is why the checks further down matter.
+For example, $$SR = 7$$ means the yearly return is 7 times its yearly swing. Real strategies rarely sustain more than about 2, so the 7 to 8 in [Table 23](#table-23) is extraordinary. That is why the checks further down matter.
 
-**Table 24.** Reported results of Scenarios 1 and 2.
-{: .table-caption #table-24}
+**Table 23.** Reported results of Scenarios 1 and 2.
+{: .table-caption #table-23}
 
 | | Scenario 1 (ADF) | Scenario 1 (KSS) | Scenario 2 (Johansen) |
 |---|---|---|---|
@@ -2584,8 +2546,8 @@ Scenario 1 had a maximum drawdown of about 0.15 XBT.
 
 Scenario 3, a selection from the 28 pairs:
 
-**Table 25.** Reported results of Scenario 3, for five of the 28 pairs.
-{: .table-caption #table-25}
+**Table 24.** Reported results of Scenario 3, for five of the 28 pairs.
+{: .table-caption #table-24}
 
 | Pair | Profitable days | Trades | PnL (XBT) | Max drawdown | $$R_{\text{ann}}$$ | $$\sigma_{\text{ann}}$$ | $$SR$$ |
 |---|---|---|---|---|---|---|---|
@@ -2668,8 +2630,8 @@ $$
 
 [Figure 23](#figure-23) plots Scenario 1's realised PnL without rebates and the rebates as separate lines. Read at the end of the sample (±0.02 XBT):
 
-**Table 26.** Scenario 1 profit split into spread PnL and rebates, read from [Figure 23](#figure-23).
-{: .table-caption #table-26}
+**Table 25.** Scenario 1 profit split into spread PnL and rebates, read from [Figure 23](#figure-23).
+{: .table-caption #table-25}
 
 | Scenario 1 | Spread PnL (XBT) | Rebates (XBT) | Total (XBT) | Total / 9 months | Rebate share |
 |---|---|---|---|---|---|
@@ -2717,15 +2679,15 @@ $$
 ```python
 paper = {"Scenario 1, ADF": (1.00, 0.55),            # spread PnL, rebates
          "Scenario 1, KSS": (0.92, 0.33), "Scenario 2": (0.63, 0.81)}
-for pnl, rebates in paper.values():                  # rows of Table 27
+for pnl, rebates in paper.values():                  # rows of Table 26
     volume = rebates / 0.00025                       # (92)
     fees = TAKER * volume
     print(round(volume), round(fees, 2), round(pnl - fees, 2),
           f"{pnl / volume:.3%}")                     # (93)
 ```
 
-**Table 27.** Upper bounds on the profit if every trade paid taker fees.
-{: .table-caption #table-27}
+**Table 26.** Upper bounds on the profit if every trade paid taker fees.
+{: .table-caption #table-26}
 
 | (XBT) | $$\text{PnL}_{\text{spread}}$$ | Rebates | $$N_{\text{maker}}$$ | Taker fees | $$\text{PnL}_{\text{taker}}$$ | $$f^*$$ |
 |---|---|---|---|---|---|---|
