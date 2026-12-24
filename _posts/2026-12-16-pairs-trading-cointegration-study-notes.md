@@ -218,13 +218,9 @@ Coin 1 lost 5.40, and the trade still won 2.70. One of the two coins may go the 
 
 ## Does it really come back? Unit roots and cointegration {#does-it-really-come-back-unit-roots-and-cointegration}
 
-(In the paper: §5.1.)
-
 Before we bet that a spread comes back, we want to know that it really does. Two coins can move together for months by pure luck, like two strangers walking down the same street. If their spread is really a random walk, there is no level to return to, and a losing trade can just keep losing.
 
 This section is a set of tests with one question: does the spread come back, or is it a random walk? They all play the same trick. Assume the boring case first, a random walk (statisticians say **unit root**). Measure how strongly the spread is pulled back. Only if the pull is too strong to be luck do we throw the boring case away.
-
-This feels backwards at first. We want to ask "does it come back?". The test asks "could pure luck look like this?".
 
 We start easy and go up one step at a time: one spread with a simple pull (Dickey-Fuller), a spread that we had to fit first (Engle-Granger), a pull that is weak near the level (KSS), and a whole basket of coins (Johansen).
 
