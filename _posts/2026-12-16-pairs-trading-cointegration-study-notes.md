@@ -85,7 +85,7 @@ The idea sounds almost too easy. Find two coins that move together. Wait until t
 
 ## About the code {#about-the-code}
 
-The code is not from the paper. I added it, with a lot of help from Claude :) Each block computes the equations just above it, and numbers in the comments, such as (8), point to them. The blocks build on each other, so run them from top to bottom. The commands that draw the figures are left out.
+The code is not from the paper. I added it, with a lot of help from Claude :) Each block computes the equations just above it, and numbers in the comments, such as (8), point to them. The blocks build on each other, so run them from top to bottom. The commands that draw the figures are left out, except for [Figure 4](#figure-4).
 
 There are two kinds of data:
 
@@ -98,6 +98,7 @@ There are two kinds of data:
 import glob
 from itertools import permutations
 import numpy as np, pandas as pd
+import matplotlib.pyplot as plt
 from scipy.linalg import eigh
 from scipy.signal import lfilter
 from statsmodels.tsa.stattools import adfuller, coint
@@ -371,12 +372,35 @@ Now a twist: $$\tau$$ itself is random. Keep the same $$x_t$$, roll new kicks $$
 
 **The idea:** even a pure random walk shows some pull, just by luck. We simulate a crowd of random walks, see how large $$\tau$$ gets by chance, and only believe a pull that beats the crowd. The line it has to beat is called the **critical value**.
 
+**In code:** two crowds of 10,000 series, with no pull in either. In the boring case, $$x$$ is the walk itself, so it is built from the earlier kicks. In the usual t-test, $$x$$ is a walk too, but it has nothing to do with the kicks in $$y$$.
+
+```python
+M, n = 10_000, 500
+rng = np.random.default_rng(2)
+
+walks = np.cumsum(rng.normal(0, 1, (M, n)), axis=1)  # the boring case (10):
+slope, pile = df_tau(walks)                          # x is the walk itself
+
+x = np.cumsum(rng.normal(0, 1, (M, n)), axis=1)      # the usual t-test:
+y = rng.normal(0, 1, (M, n))                         # kicks unrelated to x
+usual = slope_tau(x, y)[1]
+
+bins = np.arange(-4.5, 4.01, 0.125)
+plt.hist(pile, bins, density=True, alpha=0.4, label="boring case")
+plt.hist(usual, bins, density=True, histtype="step", label="usual t-test")
+plt.axvline(-1.95, color="C0")                       # cuts off 5% of blue
+plt.axvline(-1.645, color="C1", ls="--")             # cuts off 5% of orange
+plt.xlabel("tau")
+plt.legend()
+plt.show()
+```
+
 <figure id="figure-4">
-  <img src="/assets/img/pairs-trading/null-distribution.png" width="1296" height="1045" loading="lazy" alt="Histogram of the t-value tau from 10,000 simulated random walks. The histogram peaks near minus 0.5 and sits to the left of a dashed normal bell curve centred at 0. A solid vertical line at minus 1.95 marks the Dickey-Fuller critical value. The bars to its left, 5.1 percent of the walks, are dark. A dotted line at minus 1.645 marks the normal-table cut, which 9.7 percent of the walks would pass.">
-  <figcaption><strong>Figure 4.</strong> Simulated: 10,000 random walks of 500 steps. The pile of τ leans left of the normal bell curve: even with no pull, the measured slope tends to come out slightly negative. Cutting the pile at −1.95 lets 5% of random walks through by luck. The normal-table cut at −1.645 would let through about 10%.</figcaption>
+  <img src="/assets/img/pairs-trading/null-distribution.png" width="1195" height="901" loading="lazy" alt="Two overlapping histograms of the t-value tau, from 10,000 simulated series each, with no pull in either. The usual t-test gives a symmetric bell curve centred at 0. The boring case, random walks, peaks near minus 0.7 and leans to the left. A solid line at minus 1.95 cuts off 5 percent of the random walks. A dashed line at minus 1.645 cuts off 5 percent of the usual t-values, but about 10 percent of the random walks.">
+  <figcaption><strong>Figure 4.</strong> Simulated, with no pull in either pile. The usual t-test (orange) gives the normal bell curve around 0. The boring case (blue) leans left: even with no pull, the measured slope tends to come out slightly negative. The solid line at −1.95 lets 5% of the random walks through by luck. The dashed line at −1.645, from the normal table, would let through about 10%.</figcaption>
 </figure>
 
-If the boring case $$H_0$$ is true, $$x_t$$ is nothing but a pile of old kicks, and it grows:
+Why can't we use the normal table here? Because in the boring case $$H_0$$, $$x_t$$ is a pile of old kicks, and none of them ever fades:
 
 $$
 \begin{gathered}
@@ -408,14 +432,9 @@ $$
 
 $$\mathbf{1}\{\cdot\}$$ is 1 when the condition is true and 0 otherwise, so each sum just counts walks. $$\alpha$$ is the **significance level**: the share of random walks that we let pass by luck. (Same letter as the constant $$\alpha$$ of the spread (1), different job.) It is tempting to think that $$\alpha$$ goes into the simulation. It does not. The simulation comes first, and $$\alpha$$ only chooses where we draw the line.
 
-**In code:** equations (10) to (12), with a crowd of 10,000 random walks.
+**In code:** equations (11) and (12), read off the blue pile in [Figure 4](#figure-4).
 
 ```python
-M, n = 10_000, 500
-rng = np.random.default_rng(2)
-walks = np.cumsum(rng.normal(0, 1, (M, n)), axis=1)              # (10)
-slope, pile = df_tau(walks)
-
 lines = np.quantile(pile, [0.10, 0.05, 0.01]).round(2)           # (11)
 print("lines at 10%, 5% and 1%:", *lines)
 print(f"p-value of tau = -2.43:  {np.mean(pile <= -2.43):.1%}")
