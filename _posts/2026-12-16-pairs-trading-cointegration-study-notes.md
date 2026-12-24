@@ -372,6 +372,24 @@ Now a twist: $$\tau$$ itself is random. Keep the same $$x_t$$, roll new kicks $$
 
 **The idea:** even a pure random walk shows some pull, just by luck. We simulate a crowd of random walks, see how large $$\tau$$ gets by chance, and only believe a pull that beats the crowd. The line it has to beat is called the **critical value**.
 
+Why can't we use the normal table here? Because in the boring case $$H_0$$, $$x_t$$ is a pile of old kicks, and none of them ever fades:
+
+$$
+\begin{gathered}
+x_t = S_{t-1} = S_0 + \sum_{k=1}^{t-1}\varepsilon_k, \\
+\operatorname{Var}(x_t) = (t-1)\,\sigma_\varepsilon^2 \qquad (9)
+\end{gathered}
+$$
+
+This is the heart of the matter, and it takes a while to sink in. In the usual t-test, $$x_t$$ has nothing to do with the noise. Here $$x_t = S_{t-1}$$ carries the history of all earlier kicks, and **that history shifts the distribution of $$\tau$$ to the left**. The normal table does not work any more. We make our own, by simulating the boring case $$M$$ times (a Monte Carlo):
+
+$$
+\begin{gathered}
+\text{for } m = 1,\dots,M:\qquad \varepsilon^{(m)}_t \sim \mathcal N(0,1), \\
+S^{(m)}_t = \sum_{k\le t}\varepsilon^{(m)}_k,\quad \tau^{(m)} = \tau\big(S^{(m)}\big) \qquad (10)
+\end{gathered}
+$$
+
 **In code:** two crowds of 10,000 series, with no pull in either. In the boring case, $$x$$ is the walk itself, so it is built from the earlier kicks. In the usual t-test, $$x$$ is a walk too, but it has nothing to do with the kicks in $$y$$.
 
 ```python
@@ -399,24 +417,6 @@ plt.show()
   <img src="/assets/img/pairs-trading/null-distribution.png" width="1195" height="901" loading="lazy" alt="Two overlapping histograms of the t-value tau, from 10,000 simulated series each, with no pull in either. The usual t-test gives a symmetric bell curve centred at 0. The boring case, random walks, peaks near minus 0.7 and leans to the left. A solid line at minus 1.95 cuts off 5 percent of the random walks. A dashed line at minus 1.645 cuts off 5 percent of the usual t-values, but about 10 percent of the random walks.">
   <figcaption><strong>Figure 4.</strong> Simulated, with no pull in either pile. The usual t-test (orange) gives the normal bell curve around 0. The boring case (blue) leans left: even with no pull, the measured slope tends to come out slightly negative. The solid line at −1.95 lets 5% of the random walks through by luck. The dashed line at −1.645, from the normal table, would let through about 10%.</figcaption>
 </figure>
-
-Why can't we use the normal table here? Because in the boring case $$H_0$$, $$x_t$$ is a pile of old kicks, and none of them ever fades:
-
-$$
-\begin{gathered}
-x_t = S_{t-1} = S_0 + \sum_{k=1}^{t-1}\varepsilon_k, \\
-\operatorname{Var}(x_t) = (t-1)\,\sigma_\varepsilon^2 \qquad (9)
-\end{gathered}
-$$
-
-This is the heart of the matter, and it takes a while to sink in. In the usual t-test, $$x_t$$ has nothing to do with the noise. Here $$x_t = S_{t-1}$$ carries the history of all earlier kicks, and **that history shifts the distribution of $$\tau$$ to the left**. The normal table does not work any more. We make our own, by simulating the boring case $$M$$ times (a Monte Carlo):
-
-$$
-\begin{gathered}
-\text{for } m = 1,\dots,M:\qquad \varepsilon^{(m)}_t \sim \mathcal N(0,1), \\
-S^{(m)}_t = \sum_{k\le t}\varepsilon^{(m)}_k,\quad \tau^{(m)} = \tau\big(S^{(m)}\big) \qquad (10)
-\end{gathered}
-$$
 
 Do we need a new simulation for every coin? Luckily not. A real spread whose kicks have size $$\sigma_\varepsilon$$ is just $$\sigma_\varepsilon$$ times a walk with kicks of size 1. And $$\tau$$ does not care about scale: the same spread in dollars or in cents gives the same $$\tau$$. Somebody runs the simulation once, writes down one table, and it works for every spread on the planet.
 
