@@ -1312,6 +1312,8 @@ The paper sees something similar. It runs Scenario 1 (one pair per week) twice a
 
 **Good practice for a pair:** fit first, then test the residual with ADF or KSS, with past moves, against the line for a fitted pair. Choose ADF or KSS before you look at the result. If we keep whichever passes, about 8% of unrelated pairs get through, not 5%.
 
+Which one? Compare the typical gap with the trading fees, the money that the exchange takes for each order. For two different coins the fees are much smaller, so take ADF. If they are as large as the gap, take KSS.
+
 ### Johansen: all prices at once
 
 **The idea:** for a basket of coins, one regression is not enough. Johansen looks at all prices together and tells us two things: how many stationary spreads there are, and what each one is made of (its weights).
