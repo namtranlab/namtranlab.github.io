@@ -63,6 +63,9 @@ _styles: >
   d-article details {
     margin-bottom: 1.5rem;
   }
+  d-article details summary {
+    cursor: pointer;
+  }
   d-article figcaption {
     color: var(--global-text-color);
     opacity: 0.8;
@@ -76,6 +79,10 @@ _styles: >
     d-article div.highlighter-rouge pre, d-article div.highlighter-rouge pre code {
       font-size: 12px;
     }
+    d-article details div.highlighter-rouge pre {
+      padding-left: 6px;
+      padding-right: 6px;
+    }
   }
 ---
 
@@ -85,7 +92,7 @@ The idea sounds almost too easy. Find two coins that move together. Wait until t
 
 ## About the code {#about-the-code}
 
-The code is not from the paper. I added it, with a lot of help from Claude :) Each block computes the equations just above it, and numbers in the comments, such as (8), point to them. The blocks build on each other, so run them from top to bottom. The commands that draw the figures are left out, except for [Figure 4](#figure-4).
+The code is not from the paper. I added it, with a lot of help from Claude :) It is folded away, so click on a title to open it. Each block computes the equations just above it, and numbers in the comments, such as (8), point to them. The blocks build on each other, so run them from top to bottom. The commands that draw the figures are left out, except for [Figure 4](#figure-4).
 
 There are two kinds of data:
 
@@ -152,6 +159,8 @@ The game is simple. Find a pair, or a basket of coins, whose spread is stationar
 
 **In code:** let's build such a pair ourselves. Coin 2 is a random walk. Coin 1 is 2 times coin 2, plus 5, plus a gap that keeps closing:
 
+{% details Code: build a pair that is tied together %}
+
 ```python
 rng = np.random.default_rng(95)
 n, beta, alpha, keep = 300, 2, 5, 0.93
@@ -172,6 +181,8 @@ def crossings(x):
 
 print("crossings:  coin 1", crossings(P1), "  spread", crossings(S))
 ```
+
+{% enddetails %}
 
 ```text
 crossings:  coin 1 7   spread 31
@@ -202,6 +213,8 @@ $$
 
 **In code:** take the last trade in [Figure 1](#figure-1). It buys the spread at step 251 and closes at step 270.
 
+{% details Code: one trade, leg by leg %}
+
 ```python
 q, t_open, t_close = +1, 251, 270               # the last trade in Figure 1
 coin1 = q * (P1[t_close] - P1[t_open])          # bought 1, sold it later
@@ -210,6 +223,8 @@ change = q * (S[t_close] - S[t_open])           # the right side of (2)
 print(f"coin 1 {coin1:+.2f}   coin 2 {coin2:+.2f}"
       f"   sum {coin1 + coin2:+.2f}   change of the spread {change:+.2f}")
 ```
+
+{% enddetails %}
 
 ```text
 coin 1 -5.40   coin 2 +8.10   sum +2.70   change of the spread +2.70
@@ -253,6 +268,8 @@ $$
 
 **In code:** four series get exactly the same kicks. Only $$\phi_1$$ is different.
 
+{% details Code: four series with the same kicks %}
+
 ```python
 def ar1(phi, kicks, S0=0.0):
     """(3): S_t = phi * S_{t-1} + kick. One series, or one per row."""
@@ -273,6 +290,8 @@ for phi in (0.5, 0.9, 0.99, 1):
     print(f"phi = {phi:<4}  variance after 400 steps {last.var():5.1f}"
           f"   formula (4) {formula:5.1f}")
 ```
+
+{% enddetails %}
 
 ```text
 phi = 0.5   variance after 400 steps   1.3   formula (4)   1.3
@@ -338,6 +357,8 @@ If you know the t-statistic of a mean, this is the same animal. There, $$\operat
 
 **In code:** the slope (7) and the t-value (8) take only a few lines. The two series are the ones in [Figure 3](#figure-3).
 
+{% details Code: the slope and the t-value by hand %}
+
 ```python
 def slope_tau(x, y):
     """Fit y = slope * x. Return the slope (7) and its t-value (8)."""
@@ -358,6 +379,8 @@ for phi, seed in [(0.8, 6), (1, 1006)]:                  # the two panels
     print(f"phi = {phi:<3}  slope {slope:6.3f}   tau {tau:5.2f}"
           f"   statsmodels {software:5.2f}")
 ```
+
+{% enddetails %}
 
 ```text
 phi = 0.8  slope -0.193   tau -6.51   statsmodels -6.51
@@ -392,6 +415,8 @@ $$
 
 **In code:** two crowds of 10,000 series, with no pull in either. In the boring case, $$x$$ is the walk itself, so it is built from the earlier kicks. In the usual t-test, $$x$$ is a walk too, but it has nothing to do with the kicks in $$y$$.
 
+{% details Code: the two piles of Figure 4 %}
+
 ```python
 M, n = 10_000, 500
 rng = np.random.default_rng(2)
@@ -412,6 +437,8 @@ plt.xlabel("tau")
 plt.legend()
 plt.show()
 ```
+
+{% enddetails %}
 
 <figure id="figure-4">
   <img src="/assets/img/pairs-trading/null-distribution.png" width="1195" height="901" loading="lazy" alt="Two overlapping histograms of the t-value tau, from 10,000 simulated series each, with no pull in either. The usual t-test gives a symmetric bell curve centred at 0. The boring case, random walks, peaks near minus 0.7 and leans to the left. A solid line at minus 1.95 cuts off 5 percent of the random walks. A dashed line at minus 1.645 cuts off 5 percent of the usual t-values, but about 10 percent of the random walks.">
@@ -434,6 +461,8 @@ $$\mathbf{1}\{\cdot\}$$ is 1 when the condition is true and 0 otherwise, so each
 
 **In code:** equations (11) and (12), read off the blue pile in [Figure 4](#figure-4).
 
+{% details Code: read the lines and the p-value off the pile %}
+
 ```python
 lines = np.quantile(pile, [0.10, 0.05, 0.01]).round(2)           # (11)
 print("lines at 10%, 5% and 1%:", *lines)
@@ -443,6 +472,8 @@ print(f"slopes below zero:       {np.mean(slope < 0):.0%}")
 change = abs(df_tau(100 * walks)[1] - pile).max()
 print(f"with kicks 100 times larger, tau changes by {change:.0e}")
 ```
+
+{% enddetails %}
 
 ```text
 lines at 10%, 5% and 1%: -1.63 -1.95 -2.58
@@ -473,6 +504,8 @@ With the bell curve we would promise 5% false passes and deliver 10%. Another ex
 
 So far we only worried about false passes, random walks that get through by luck (with probability $$\alpha$$). What about the opposite mistake, a real pull that we miss? The chance to catch a real one is called the **power** of the test. Let's measure it ($$n = 500$$):
 
+{% details Code: the piles of Figure 5 %}
+
 ```python
 rng = np.random.default_rng(1)
 piles = {}
@@ -480,6 +513,8 @@ for phi in (1, 0.99, 0.97, 0.95):                     # the rows of Figure 5
     S = ar1(phi, rng.normal(0, 1, (M, 500)))
     piles[phi] = df_tau(S)[1]                         # 10,000 values of tau
 ```
+
+{% enddetails %}
 
 <figure id="figure-5">
   <img src="/assets/img/pairs-trading/sliding-piles.png" width="1187" height="1006" loading="lazy" alt="Four stacked histograms of tau with one fixed vertical line at minus 2.58. For a random walk, 1 percent of the pile is left of the line. For phi equal to 0.99, 0.97 and 0.95 the pile slides to the left, and 8, 67 and 99 percent are left of the line.">
@@ -568,6 +603,8 @@ The rest is the same four steps with the same lines. $$\tau$$ is the t-statistic
 
 **In code: can a bouncing price fool the test?** Take a pure random walk, and let the traded price bounce around it, the way real trades jump between the buy price and the sell price. There is no pull anywhere. But an up-tick is often followed by a down-tick, and plain DF falls for it.
 
+{% details Code: a bouncing price, and ADF %}
+
 ```python
 def adf_tau(S, lags):
     """(16): regress the move on S_{t-1} and on the last few moves."""
@@ -591,6 +628,8 @@ link = np.mean(moves[:, 1:] * moves[:, :-1]) / np.mean(moves**2)
 print(f"correlation of one move with the next: {link:.2f}")
 ```
 
+{% enddetails %}
+
 ```text
 correlation of one move with the next: -0.33
 ```
@@ -602,12 +641,16 @@ correlation of one move with the next: -0.33
 
 **On real prices:** a coin does not live around 0, so the regression gets a constant, and the 5% line is −2.86.
 
+{% details Code: test the real prices %}
+
 ```python
 for coin in prices:
     price, moves = prices[coin], prices[coin].diff().dropna()
     print(f"{coin}   tau of the price {adfuller(price)[0]:6.2f}"
           f"   tau of the hourly moves {adfuller(moves)[0]:7.2f}")
 ```
+
+{% enddetails %}
 
 ```text
 BTC   tau of the price  -1.00   tau of the hourly moves  -20.23
@@ -656,6 +699,8 @@ The two sums that are zero are called the normal equations, and every least-squa
 
 **In code:** let's be nasty and fit two random walks that have no link at all. This is the pair in [Figure 7a](#figure-7).
 
+{% details Code: fit two unrelated walks %}
+
 ```python
 def fit_pair(y, x):
     """Fit y = beta * x + alpha (18). Return alpha, beta, spread (19)."""
@@ -673,6 +718,8 @@ print("crossings:  walk 1 alone", crossings(walk1),
       "  fitted spread", crossings(S))
 print(f"tau of the fitted spread:  {df_tau(S)[1]:.2f}")
 ```
+
+{% enddetails %}
 
 ```text
 crossings:  walk 1 alone 1   fitted spread 31
@@ -705,6 +752,8 @@ The four steps again, and only step 1 is new: simulate two independent random wa
 
 **In code:** the two piles differ by a single step, the fit.
 
+{% details Code: the DF pile and the Engle-Granger pile %}
+
 ```python
 rng = np.random.default_rng(2)
 one = np.cumsum(rng.normal(0, 1, (M, n)), axis=1)      # DF: one walk
@@ -716,6 +765,8 @@ for pile in (pile_DF, pile_EG):                        # rows of Table 4
     print(*np.quantile(pile, [0.50, 0.10, 0.05, 0.01]).round(2))
 print([f"{np.mean(pile_EG < line):.0%}" for line in (-1.95, -2.58)])  # (21)
 ```
+
+{% enddetails %}
 
 **Table 4.** Median and critical values of $$\tau$$ under the DF and Engle-Granger null procedures.
 {: .table-caption #table-4}
@@ -743,6 +794,8 @@ And the paper? It uses raw prices and runs the ADF on $$\hat S_t$$ without const
 
 **On real pairs:** now BTC, ETH and SOL. We judge each spread twice, once with the DF table (wrong here) and once with the EG table.
 
+{% details Code: test the real pairs %}
+
 ```python
 pairs = [("ETH", "BTC"), ("SOL", "BTC"), ("SOL", "ETH")]
 rows = []
@@ -754,6 +807,8 @@ for y, x in pairs + [("BTC", "ETH")]:                 # the last: reversed
                  "p, DF table": wrong, "p, EG table": right})
 print(pd.DataFrame(rows).round(3).to_string(index=False))
 ```
+
+{% enddetails %}
 
 ```text
       pair    tau  p, DF table  p, EG table
@@ -769,6 +824,8 @@ One more trap, **in-sample versus out-of-sample**. $$\hat\beta$$ and $$\hat\alph
 
 **On real prices:** fit ETH on BTC from January to March 2024, freeze $$\hat\beta$$ and $$\hat\alpha$$, and watch what the spread does in the next three months.
 
+{% details Code: freeze the hedge ratio %}
+
 ```python
 window = prices.loc["2024-01":"2024-03"]
 later = prices.loc["2024-04":"2024-06"]
@@ -780,6 +837,8 @@ for name, S in [("fitted window", S_in), ("next 3 months", S_out)]:
     print(f"{name}:  average {abs(S.mean()) / width:.1f} widths from 0,"
           f"  largest distance {abs(S).max() / width:.1f}")
 ```
+
+{% enddetails %}
 
 ```text
 fitted window:  average 0.0 widths from 0,  largest distance 2.3
@@ -861,6 +920,8 @@ $$
 
 **In code:** ask a random walk which value it likes best. A smaller misfit is better.
 
+{% details Code: ESTAR against KSS %}
+
 ```python
 walk = np.cumsum(np.random.default_rng(9).normal(0, 1, 501))
 x, y = walk[:-1], np.diff(walk)                       # the boring case
@@ -876,6 +937,8 @@ print("ESTAR, theta = 0, gamma1 = -0.1, -1, -5:   ",
 print("KSS, delta = 0, -0.0001, -0.0002:          ",
       *[f"{error_kss(d):.1f}" for d in (0, -0.0001, -0.0002)])
 ```
+
+{% enddetails %}
 
 ```text
 ESTAR, theta = 0, gamma1 = -0.1, -1, -5:    518.5 518.5 518.5
@@ -899,6 +962,8 @@ And again the same four steps. Only step 1 changes: the simulated random walks n
 
 The Engle-Granger lesson is back too: if we cheat by fitting first, the simulation must cheat in the same way. For a given spread, the lines are close to the published KSS (2003) table (first row of [Table 5](#table-5)). But the paper applies KSS to the fitted spread $$\hat S_t$$, and that needs the stricter lines of the second row:
 
+{% details Code: the KSS test %}
+
 ```python
 def kss_tau(S):
     """KSS (29): like DF, but x is the cube of where the spread was."""
@@ -909,6 +974,8 @@ for series in (one, fitted):                          # rows of Table 5
     print(*np.quantile(pile, [0.50, 0.10, 0.05, 0.01]).round(2))
 print(f"{np.mean(pile < -2.80):.0%}")                 # the wrong line
 ```
+
+{% enddetails %}
 
 **Table 5.** Median and critical values of $$\tau$$ for the KSS test, with a given spread and with a fitted one.
 {: .table-caption #table-5}
@@ -998,6 +1065,8 @@ So $$\Pi$$ sees the prices only through the spreads, and its rank $$r$$ counts t
 
 **In code:** three coins, first with one tie (A with B), then with two (A with B, and B with C).
 
+{% details Code: three coins, with one tie and with two %}
+
 ```python
 def simulate_coins(a, w, steps, rng):
     """(32) with one lag: each move = a (w.P) + kicks."""
@@ -1011,6 +1080,8 @@ two_ties = np.array([[1, 0], [-1, 1], [0, -1]])    # two: A - B and B - C
 coins = [simulate_coins(-0.05 * w, w, 600, np.random.default_rng(5))
          for w in (one_tie, two_ties)]
 ```
+
+{% enddetails %}
 
 <figure id="figure-10">
   <img src="/assets/img/pairs-trading/two-ties.png" width="1296" height="869" loading="lazy" alt="Six panels. Top row, one tie: A minus B comes back to 0, while B minus C and A minus C wander down to about minus 40. Bottom row, two ties: A minus B, B minus C and A minus C all come back to 0.">
@@ -1041,6 +1112,8 @@ In our example, $$\gamma_1 = -0.05 - 0.02 = -0.07$$, and $$-0.07 \times 10 = -0.
 
 **In code:** the same example, with prices 110 and 100.
 
+{% details Code: the push in one step and in two %}
+
 ```python
 w = np.array([1.0, -1.0])                 # recipe: coin 1 minus coin 2
 a = np.array([-0.05, 0.02])               # reaction: push per unit of S
@@ -1051,6 +1124,8 @@ print("a (w.P) in two steps:   ", a * (w @ P))
 print("both prices 50 higher:  ", Pi @ (P + 50))
 print("rank of Pi:", np.linalg.matrix_rank(Pi), "  w.a:", (w @ a).round(2))
 ```
+
+{% enddetails %}
 
 ```text
 Pi P in one step:        [-0.5  0.2]
@@ -1094,6 +1169,8 @@ The eigenvalues are the scores, $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$
 
 **In code:** with two coins we *can* taste every recipe $$(1, -h)$$ and draw its score. The eigenvalue calculation jumps straight to the top.
 
+{% details Code: the score of every recipe %}
+
 ```python
 def johansen_matrices(P):
     """A and B of (35). A constant and the last move are removed first."""
@@ -1118,6 +1195,8 @@ h_best = -recipes[1, -1] / recipes[0, -1]            # recipe as (1, -h)
 h_ols = fit_pair(pair[:, 0], pair[:, 1])[1]
 print(f"hedge ratio h, truth 1:  Johansen {h_best:.2f}, OLS {h_ols:.2f}")
 ```
+
+{% enddetails %}
 
 ```text
 scores by hand:    0.0474 0.0032
@@ -1149,6 +1228,8 @@ Let's try it with $$n = 3$$ coins, $$T = 500$$ steps and the scores $$\hat\nu = 
 
 **In code:** the same sums, and then the pair of [Figure 11](#figure-11).
 
+{% details Code: the trace test %}
+
 ```python
 def trace_LR(scores, T, r):
     """(36): the scores after the first r, added up and scaled by T."""
@@ -1162,6 +1243,8 @@ print(f"simulated pair:  LR(0) = {trace_LR(nu[::-1], T, 0):.1f}"
       f"   LR(1) = {trace_LR(nu[::-1], T, 1):.1f}")
 print("5% lines for 2 coins:", *software.cvt[:, 1].round(1))
 ```
+
+{% enddetails %}
 
 ```text
 example:         LR(0) = 117.6   LR(1) = 6.0
@@ -1206,12 +1289,16 @@ for coins_n, line in [(3, 29.8), (2, 15.5)]:
 
 **On the real coins:** BTC, ETH and SOL together, all 8,784 hours of 2024.
 
+{% details Code: Johansen on the real coins %}
+
 ```python
 real = coint_johansen(prices.values, det_order=0, k_ar_diff=1)
 print("scores:    ", *[f"{score:.5f}" for score in real.eig])
 print("LR:        ", *real.lr1.round(1))
 print("5% lines:  ", *real.cvt[:, 1].round(1))
 ```
+
+{% enddetails %}
 
 ```text
 scores:     0.00129 0.00060 0.00002
@@ -1270,6 +1357,8 @@ The shortcut $$\ln 2/\lvert b\rvert$$ is fine when the pull per step is small, a
 
 **In code:** put 5,000 spreads at 10, let them go, and follow their average.
 
+{% details Code: watch a gap close %}
+
 ```python
 b = -0.03
 kicks = np.random.default_rng(10).normal(0, 1, (5000, 150))
@@ -1279,6 +1368,8 @@ for k in (0, 23, 46, 69):
     print(f"step {k:2}:  average gap {average[k]:5.2f}"
           f"   formula (38) {10 * (1 + b)**k:5.2f}")
 ```
+
+{% enddetails %}
 
 ```text
 step  0:  average gap 10.00   formula (38) 10.00
@@ -1342,6 +1433,8 @@ $$
 
 **In code:** how fast does the average of $$S^2$$ settle at $$V$$, and what $$\tau$$ does $$nV$$ give?
 
+{% details Code: how fast the average settles %}
+
 ```python
 phi, n = 0.97, 500
 V = 1 / (1 - phi**2)                                 # (42), kicks of size 1
@@ -1352,6 +1445,8 @@ for steps in (100, 1000, 10_000, 300_000):
 SE = 1 / np.sqrt(n * V)                              # (40) with (44)
 print(f"tau = b / SE = {(phi - 1) / SE:.2f}")
 ```
+
+{% enddetails %}
 
 ```text
 V = 16.9, average of S^2 over the first
@@ -1386,6 +1481,8 @@ Is the paper's window long enough? It is 3 months, about 2160 h. A 23 h half-lif
 
 **In code: let's put the formula to the test.** Take samples of 250, 1,000 and 4,000 steps, with pulls chosen so that 4 to 70 half-lives fit in. Test each spread as it is. Then hide it inside a pair, fit $$\beta$$, and test again.
 
+{% details Code: test the formula on many samples %}
+
 ```python
 rng = np.random.default_rng(14)
 rows = []
@@ -1407,6 +1504,8 @@ for case in caught:
     half = np.interp(0.5, caught[case], caught.index)
     print(f"spread {case}: caught half the time at {half:.0f} half-lives")
 ```
+
+{% enddetails %}
 
 ```text
 spread given: caught half the time at 18 half-lives
@@ -1459,6 +1558,8 @@ $$
 
 **In code:** one spread, simulated minute by minute for a year with $$\theta = 0.03$$ per hour, then fitted on four bar sizes.
 
+{% details Code: one spread on four bar sizes %}
+
 ```python
 theta, dt = 0.03, 1 / 60                             # per hour, one minute
 kicks = np.sqrt(dt) * np.random.default_rng(3).normal(0, 1, 365 * 24 * 60)
@@ -1470,6 +1571,8 @@ for minutes in (1, 10, 60, 240):
     print(f"{minutes:3} min bars:  b = {b:8.5f}   theta = {-b / hours:.3f}"
           f"   half-life {np.log(2) / -b * hours:.1f} h")
 ```
+
+{% enddetails %}
 
 ```text
   1 min bars:  b = -0.00052   theta = 0.031   half-life 22.1 h
@@ -1498,6 +1601,8 @@ Only $$q = 1/2$$ keeps a finite, non-zero randomness as the bars shrink. The run
 
 **In code:** cut one hour into 10, 100 and 1,000 bars, add up the kicks, and measure the variance of the sum.
 
+{% details Code: three ways to scale the kicks %}
+
 ```python
 rng = np.random.default_rng(16)
 print("bars    ", *[f"{bars:7}" for bars in (10, 100, 1000)])
@@ -1508,6 +1613,8 @@ for q in (1, 0.5, 0.25):
         var.append(kicks.sum(axis=1).var())          # (48) with T = 1
     print(f"q = {q:<4}", *[f"{v:7.3f}" for v in var])
 ```
+
+{% enddetails %}
 
 ```text
 bars          10     100    1000
@@ -1526,6 +1633,8 @@ $$
 
 **In code:** zoom into a smooth curve, and it becomes a straight line. Zoom into $$W$$, and it stays just as jagged, like a coastline.
 
+{% details Code: zoom into W %}
+
 ```python
 steps = 1_000_000
 time = np.linspace(0, 1, steps)
@@ -1539,6 +1648,8 @@ for name, x in [("smooth curve", smooth), ("W", W)]:
               for h in (100_000, 1000, 10)]
     print(f"{name:12}", *[f"{s:7.1f}" for s in slopes])
 ```
+
+{% enddetails %}
 
 ```text
 typical slope over a step of 0.1, 0.001 and 0.00001
@@ -1557,6 +1668,8 @@ What is an integral against $$dW$$, then? It is called an **Itô integral**, the
 
 **In code:** and what if we do peek? Take $$f = W$$ itself, once just before each kick and once just after it.
 
+{% details Code: choose before the kick, or after it %}
+
 ```python
 rng = np.random.default_rng(27)
 dW = rng.normal(0, 1, (20_000, 1000)) / np.sqrt(1000)  # one hour each row
@@ -1569,6 +1682,8 @@ print(f"f before the kick:  {np.sum(W_before * dW, axis=1).mean():+.2f}")
 print(f"f after the kick:   {np.sum(W_after * dW, axis=1).mean():+.2f}")
 print(f"sum of (dW)^2:      {squares.mean():+.2f} (+- {squares.std():.2f})")
 ```
+
+{% enddetails %}
 
 ```text
 average over 20,000 hours
@@ -1603,6 +1718,8 @@ The gap decays exponentially. Nice and quiet. Now the same method on the real eq
 
 **In code:** add up both kinds of products over one hour. Here $$X = e^{\theta t}$$ is smooth.
 
+{% details Code: products of small changes %}
+
 ```python
 rng = np.random.default_rng(28)
 for bars in (10, 1000, 100_000):
@@ -1611,6 +1728,8 @@ for bars in (10, 1000, 100_000):
     print(f"{bars:7,} bars:  sum of dX dW {abs(np.sum(dX * dW)):.4f}"
           f"   sum of dW dW {np.sum(dW * dW):.4f}")
 ```
+
+{% enddetails %}
 
 ```text
      10 bars:  sum of dX dW 0.0018   sum of dW dW 0.4523
@@ -1648,6 +1767,8 @@ In plain words: the first two terms are the old gap on its way home to $$\mu$$. 
 
 **In code:** the same kicks, used in two ways. Bar by bar with (47), and in one jump with (55).
 
+{% details Code: bar by bar, and in one jump %}
+
 ```python
 theta, mu, S0, dt = 0.03, 10.0, 25.0, 1 / 60
 t = np.arange(150 * 60 + 1) * dt                     # 150 hours of minutes
@@ -1670,6 +1791,8 @@ print(f"largest difference: {abs(jumps - S[hours * 60]).max():.3f}")
 for age in (23, 46, 168):
     print(f"a kick that is {age:3} h old counts {np.exp(-theta * age):.2f}")
 ```
+
+{% enddetails %}
 
 ```text
 largest difference: 0.001
@@ -1749,6 +1872,8 @@ A small warning, because they are easy to mix up: the half-life is a *time*, and
 
 **In code:** fill the bucket bar by bar with (59), and compare it with (63) and with 20,000 simulated spreads.
 
+{% details Code: fill the leaky bucket %}
+
 ```python
 theta, dt = 0.03, 0.25                               # quarter-hour bars
 t = np.arange(601) * dt
@@ -1764,6 +1889,8 @@ print(f"width: formula (61) {1 / np.sqrt(2 * theta):.2f},"
 for k in (0.5, 1, 2):                                # (63) at k half-lives
     print(f"after {k:3} half-lives the variance is at {1 - 0.25**k:.0%}")
 ```
+
+{% enddetails %}
 
 ```text
 width: formula (61) 4.08, simulated 4.08
@@ -1799,6 +1926,8 @@ $$
 
 **On real pairs:** one fit gives the half-life, which is a time, and the width, which is a price.
 
+{% details Code: half-life and width of the real pairs %}
+
 ```python
 def ou_fit(S, dt=1.0):
     """One fit of (37). Return theta, half-life and width, as in (65)."""
@@ -1818,6 +1947,8 @@ for y, x in pairs:
           f"  width {width:5.1f} USDT")
 ```
 
+{% enddetails %}
+
 ```text
 ETH on BTC:  half-life  931 h,  width 397.0 USDT
 SOL on BTC:  half-life  265 h,  width  14.9 USDT
@@ -1825,6 +1956,8 @@ SOL on ETH:  half-life 1091 h,  width  29.8 USDT
 ```
 
 **A trap: everything has a half-life.** The fit always returns a number, even when there is no pull at all. To see it, fit 500 pairs of unrelated random walks, each 8,784 hours long:
+
+{% details Code: half-lives of unrelated walks %}
 
 ```python
 rng = np.random.default_rng(23)
@@ -1836,6 +1969,8 @@ low, middle, high = np.quantile(half_life, [0.05, 0.50, 0.95])
 print(f"fake half-lives: middle {middle:.0f} h, 90% between"
       f" {low:.0f} and {high:.0f} h")
 ```
+
+{% enddetails %}
 
 ```text
 fake half-lives: middle 809 h, 90% between 311 and 3922 h
@@ -1858,6 +1993,8 @@ How sure are we about these 23 hours? Not very, and the error is lopsided. If $$
 
 **In code:** take a spread whose true half-life is 23.1 hours. Measure it 4,000 times on three weeks of hourly bars, and 4,000 times on three months.
 
+{% details Code: measure one half-life 4,000 times %}
+
 ```python
 phi = 0.5 ** (1 / 23.1)                              # the true half-life
 rng = np.random.default_rng(24)
@@ -1872,6 +2009,8 @@ for name, hours in [("3 weeks", 504), ("3 months", 2160)]:
           f"  90% between {low:.1f} and {high:.1f} h,"
           f"  too short {np.mean(half_life < 23.1):.0%}")
 ```
+
+{% enddetails %}
 
 ```text
 3 weeks   middle 19.3 h,  90% between 11.3 and 34.5 h,  too short 70%
@@ -1950,6 +2089,8 @@ The very same trade *earns* 0.10% of $$V$$ as a maker and *pays* at least 0.30% 
 
 **In code:** put 1,000 in each leg. The last case, $$s = 0.45\%$$, is one price step of TRX/BTC on Binance in 2024.
 
+{% details Code: the cost of a round trip %}
+
 ```python
 def round_trip_cost(V, f, s=0.0):
     """(68): four fills. Only a taker pays the bid-ask spread s."""
@@ -1962,6 +2103,8 @@ for name, f, s in [("maker", MAKER, 0), ("taker, s = 0", TAKER, 0),
                    ("taker, s = 0.45%", TAKER, 0.0045)]:
     print(f"{name:17} {round_trip_cost(1000, f, s):5.1f}")
 ```
+
+{% enddetails %}
 
 ```text
 cost with 1,000 in each leg
@@ -2002,6 +2145,8 @@ We did steps 1–4 in the last two sections. Steps 5–7 follow, after a short n
 
 **A real week, steps 1 to 4.** Let's play through the week of 25 November 2024, with the three months before it as the formation window. The paper asks for a pass at 1%. With these three coins almost no week passes at 1%, so the code uses 5%. And a confession: this week was chosen because it has several trades. It is a demonstration, not evidence that the strategy works.
 
+{% details Code: steps 1 to 4 for a real week %}
+
 ```python
 DAY, HOUR = pd.Timedelta(days=1), pd.Timedelta(hours=1)
 week = pd.Timestamp("2024-11-25", tz="UTC")
@@ -2024,6 +2169,8 @@ y, x, alpha, beta, p, half_life, width = passing.loc[fastest]
 print(f"chosen: {y} on {x},  1 / beta = {1 / beta:.0f}")
 ```
 
+{% enddetails %}
+
 ```text
   y   x  alpha   beta     p  half-life  width
 ETH BTC 1005.3 0.0238 0.067       85.0   94.6
@@ -2035,6 +2182,8 @@ chosen: SOL on BTC,  1 / beta = 341
 Only SOL on BTC passes. Its half-life is 58 hours. This is our pair for the week.
 
 **Should we get excited about one pass?** Run the same test in every week from April to December, in both directions.
+
+{% details Code: the same test for every week %}
 
 ```python
 p_values = []
@@ -2050,6 +2199,8 @@ for level in (0.01, 0.05, 0.10):
     print(f"passes at {level:3.0%}: {np.sum(p_values < level):2},"
           f"  expected by luck: {level * len(p_values):2.0f}")
 ```
+
+{% enddetails %}
 
 ```text
 234 tests
@@ -2223,6 +2374,8 @@ mean age for N = 66:  32.3 bars
 
 **In code:** one spread, three windows. How much of the true width does each window see?
 
+{% details Code: one spread, three windows %}
+
 ```python
 S = ar1(0.97, np.random.default_rng(31).normal(0, 1, 100_000))
 true_width = 1 / np.sqrt(1 - 0.97**2)                # half-life 23 bars
@@ -2230,6 +2383,8 @@ for N in (10, 66, 600):
     share = pd.Series(S).rolling(N).std().mean() / true_width
     print(f"N = {N:3}:  rolling width {share:.0%} of the true one")
 ```
+
+{% enddetails %}
 
 ```text
 N =  10:  rolling width 30% of the true one
@@ -2274,6 +2429,8 @@ $$
 
 **In code:** the swapped rule, and a short example that you can follow with your finger.
 
+{% details Code: the trading rule %}
+
 ```python
 def positions(Z, enter=2, leave=1):
     """(81): +1 long, -1 short, 0 flat. Uses only Z[t-2] and Z[t-1]."""
@@ -2296,6 +2453,8 @@ print("t", *[f"{t:4}" for t in range(len(Z))])
 print("Z", *[f"{z:4.1f}" for z in Z])
 print("q", *[f"{q:4}" for q in positions(Z)])
 ```
+
+{% enddetails %}
 
 ```text
 t    0    1    2    3    4    5    6    7    8    9   10   11
@@ -2329,6 +2488,8 @@ def trade_table(q, S, mean, std):
 
 {% enddetails %}
 
+{% details Code: steps 5 to 7 for the real week %}
+
 ```python
 def trade_week(y, x, alpha, beta, half_life, week):
     """Steps 5 to 7 for one week, with alpha and beta frozen."""
@@ -2350,6 +2511,8 @@ print(trades[["Z open", "Z close", "S open", "S close", "profit",
 print(f"window N = {N} h,  both legs {money:.0f} USDT,"
       f"  net {trades['net'].sum():.2f} USDT")
 ```
+
+{% enddetails %}
 
 ```text
  Z open  Z close  S open  S close  profit  fees   net
@@ -2411,6 +2574,8 @@ With taker fees, the width of the spread must be at least 0.3% of the position s
 
 **What the rolling average takes away.** Equation (82) was a bit too nice. It assumes that the average and the width stand still during the trade. With the paper's window of about 3 half-lives they do not. A simulation (added here) shows how much that costs. Take a long spread that truly comes back, with a half-life of 23.1 hours. Trade it with the rules above, once on 1-minute bars (1386 bars per half-life) and once on hourly bars. The profit per trade comes out in true widths $$\sigma/\sqrt{2\theta}$$:
 
+{% details Code: trade a long simulated spread %}
+
 ```python
 def run(half_life, bars, N=None):
     """Trade one long simulated spread. All results in true widths."""
@@ -2432,6 +2597,8 @@ for half_life, bars in [(1386, 20_000_000), (23.1, 1_000_000)]:
               .mean().round(2))
 ```
 
+{% enddetails %}
+
 **Table 20.** Profit per trade in true widths, with a fixed and with a rolling average (simulated).
 {: .table-caption #table-20}
 
@@ -2451,6 +2618,8 @@ In the end, a trade earns only about a quarter of the true width (about a third 
 
 **In code:** let's turn that knob. Try many windows on the hourly spread. A round trip costs 0.15 widths here. In the real week above it was 0.81 / 6.2 = 0.13.
 
+{% details Code: try many windows %}
+
 ```python
 cost, bars = 0.15, 1_000_000                         # cost in true widths
 rows = []
@@ -2463,6 +2632,8 @@ scan = pd.DataFrame(rows).set_index("window")
 print(f"after costs:  {scan['after'][2.9]:.1f} at 2.9 half-lives,"
       f"  {scan['after'][9]:.1f} at 9")
 ```
+
+{% enddetails %}
 
 ```text
 after costs:  4.0 at 2.9 half-lives,  5.9 at 9
@@ -2493,6 +2664,8 @@ With numbers: we enter at $$S = -10$$, with $$\overline{S} = 0$$, $$\hat\sigma =
 
 **On real prices:** this really happens. Take the week of 3 June 2024, BTC on ETH. The trade is a short, so it needs the spread to fall.
 
+{% details Code: a week when the trade loses %}
+
 ```python
 week = pd.Timestamp("2024-06-03", tz="UTC")
 past = prices.loc[week - 91 * DAY : week - HOUR]
@@ -2507,6 +2680,8 @@ print(f"S  from {trade['S open']:+.0f} to {trade['S close']:+.0f} USDT")
 print(f"profit {trade['profit']:+.0f} = {trade['from Z']:+.0f} from Z,"
       f" {trade['from average']:+.0f} from the average")
 ```
+
+{% enddetails %}
 
 ```text
 Z  from +2.35 to +0.67
@@ -2529,6 +2704,8 @@ The first one closes the trade when $$Z$$ goes too far (for example beyond 4). T
 
 **In code:** would an emergency exit have saved this trade? Apply all three, hour by hour.
 
+{% details Code: three stops for this trade %}
+
 ```python
 o, c = int(trade["open"]), int(trade["close"])
 profit = S.iloc[o] - S.values[o : c + 1]             # hour by hour, short
@@ -2541,6 +2718,8 @@ for name, hit in stops.items():
     print(f"{name}: ", f"{profit[hour]:.0f} USDT after {hour} h"
           if hit.any() else "never reached")
 ```
+
+{% enddetails %}
 
 ```text
 no stop:  -520 USDT after 101 h
@@ -2621,6 +2800,8 @@ Within the sample, the result is about 6 standard errors from zero. That is not 
 
 **In code:** let's hire some traders. Some have no skill, and some have a true Sharpe ratio of 7. We measure each of them over 39 weeks. Then we take the best of 28 traders with no skill, just as Scenario 3 takes the best of 28 pairs.
 
+{% details Code: traders with and without skill %}
+
 ```python
 rng = np.random.default_rng(41)
 
@@ -2637,6 +2818,8 @@ print(f"no skill, but measured above 2: {np.mean(no_skill > 2):.0%}")
 print(f"best of 28 with no skill: typically {np.median(best):.1f},"
       f" above {np.quantile(best, 0.95):.1f} in 1 case out of 20")
 ```
+
+{% enddetails %}
 
 ```text
 error: 1.17 (no skill), 1.19 (true 7)
@@ -2714,6 +2897,8 @@ $$
 
 **In code:** (92) and (93) for all three versions.
 
+{% details Code: the profit with taker fees %}
+
 ```python
 paper = {"Scenario 1, ADF": (1.00, 0.55),            # spread PnL, rebates
          "Scenario 1, KSS": (0.92, 0.33), "Scenario 2": (0.63, 0.81)}
@@ -2723,6 +2908,8 @@ for pnl, rebates in paper.values():                  # rows of Table 24
     print(round(volume), round(fees, 2), round(pnl - fees, 2),
           f"{pnl / volume:.3%}")                     # (93)
 ```
+
+{% enddetails %}
 
 **Table 24.** Upper bounds on the profit if every trade paid taker fees.
 {: .table-caption #table-24}
