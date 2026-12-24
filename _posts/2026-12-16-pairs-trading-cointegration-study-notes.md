@@ -92,7 +92,7 @@ The idea sounds almost too easy. Find two coins that move together. Wait until t
 
 ## About the code {#about-the-code}
 
-The code is not from the paper. I added it, with a lot of help from Claude :) It is folded away, so click on a title to open it. Each block computes the equations just above it, and numbers in the comments, such as (8), point to them. The blocks build on each other, so run them from top to bottom. The commands that draw the figures are left out, except for [Figure 4](#figure-4).
+The code is not from the paper. I added it, with a lot of help from Claude :) It is folded away, so click on a title to open it. Each block computes the equations just above it, and numbers in the comments, such as (8), point to them. The code of a figure sits right below the figure. The blocks build on each other, so run them from top to bottom. The commands that draw the figures are left out, except for [Figure 4](#figure-4).
 
 There are two kinds of data:
 
@@ -157,7 +157,12 @@ A spread is only worth trading if it is **stationary**: it moves around a fixed 
 
 The game is simple. Find a pair, or a basket of coins, whose spread is stationary. Buy the spread when it is unusually low. Sell it when it is unusually high. Close the bet when it is back near its average.
 
-**In code:** let's build such a pair ourselves. Coin 2 is a random walk. Coin 1 is 2 times coin 2, plus 5, plus a gap that keeps closing:
+Let's build such a pair ourselves. Coin 2 is a random walk. Coin 1 is 2 times coin 2, plus 5, plus a gap that keeps closing:
+
+<figure id="figure-1">
+  <img src="/assets/img/pairs-trading/trading-the-spread.png" width="1486" height="1270" alt="Simulated example in two panels. Top: the price of coin 1 and twice the price of coin 2 plus 5 wander upward together, and the small vertical gap between the two lines is the spread. Bottom: the spread moves around zero between dashed lines at plus and minus 4 (Z equals plus or minus 2) and dotted lines at plus and minus 2 (Z equals plus or minus 1). It is sold when it rises through plus 4, bought when it falls through minus 4, and each trade is closed when it crosses back through plus or minus 2.">
+  <figcaption><strong>Figure 1.</strong> Simulated example (β = 2, α = 5). Top: each price wanders, but the two move together. Bottom: the gap between them. Z counts how many typical widths it is away from its average. Sell the spread when it rises through Z = +2, buy it when it falls through Z = −2, and close when it comes back through Z = ±1. </figcaption>
+</figure>
 
 {% details Code: build a pair that is tied together %}
 
@@ -188,12 +193,7 @@ print("crossings:  coin 1", crossings(P1), "  spread", crossings(S))
 crossings:  coin 1 7   spread 31
 ```
 
-Coin 1 crosses its own average only 7 times. The spread does it 31 times. That is the whole difference: a price wanders, and a good spread keeps coming back. [Figure 1](#figure-1) shows both:
-
-<figure id="figure-1">
-  <img src="/assets/img/pairs-trading/trading-the-spread.png" width="1486" height="1270" alt="Simulated example in two panels. Top: the price of coin 1 and twice the price of coin 2 plus 5 wander upward together, and the small vertical gap between the two lines is the spread. Bottom: the spread moves around zero between dashed lines at plus and minus 4 (Z equals plus or minus 2) and dotted lines at plus and minus 2 (Z equals plus or minus 1). It is sold when it rises through plus 4, bought when it falls through minus 4, and each trade is closed when it crosses back through plus or minus 2.">
-  <figcaption><strong>Figure 1.</strong> Simulated example (β = 2, α = 5). Top: each price wanders, but the two move together. Bottom: the gap between them. Z counts how many typical widths it is away from its average. Sell the spread when it rises through Z = +2, buy it when it falls through Z = −2, and close when it comes back through Z = ±1. </figcaption>
-</figure>
+Coin 1 crosses its own average only 7 times. The spread does it 31 times. That is the whole difference: a price wanders, and a good spread keeps coming back.
 
 But how do you buy a distance? You take two positions at once. One unit of the spread is 1 unit of coin 1 against $$\beta$$ units of coin 2, in opposite directions:
 
@@ -266,7 +266,12 @@ S_t = \phi_1^{\,t} S_0 + \sum_{k=0}^{t-1}\phi_1^{\,k}\,\varepsilon_{t-k} \\
 \end{gathered}
 $$
 
-**In code:** four series get exactly the same kicks. Only $$\phi_1$$ is different.
+Let's watch four series that get exactly the same kicks. Only $$\phi_1$$ is different:
+
+<figure id="figure-2">
+  <img src="/assets/img/pairs-trading/same-kicks.png" width="1423" height="776" loading="lazy" alt="Two panels. Left: four simulated series that share the same 400 kicks. With phi equal to 0.5 and 0.9 they stay near 0, with 0.99 the series drifts up to 19, and with phi equal to 1 it drifts up to 33. Right: the variance over 5,000 series on a log scale. It settles near 1.3, 5.3 and 50 for phi equal to 0.5, 0.9 and 0.99, and keeps growing to 400 for phi equal to 1. A dotted line, formula 4, lies on top of each curve.">
+  <figcaption><strong>Figure 2.</strong> Simulated. (a) The same 400 kicks with four values of φ₁. With 0.5 and 0.9 the series stays near 0. With φ₁ = 1 nothing holds it back. (b) The variance over 5,000 such series, on a log scale. For φ₁ &lt; 1 old kicks fade, so it settles. For the random walk it grows forever.</figcaption>
+</figure>
 
 {% details Code: four series with the same kicks %}
 
@@ -300,11 +305,6 @@ phi = 0.99  variance after 400 steps  49.7   formula (4)  50.2
 phi = 1     variance after 400 steps 401.1   formula (4) 400.0
 ```
 
-<figure id="figure-2">
-  <img src="/assets/img/pairs-trading/same-kicks.png" width="1423" height="776" loading="lazy" alt="Two panels. Left: four simulated series that share the same 400 kicks. With phi equal to 0.5 and 0.9 they stay near 0, with 0.99 the series drifts up to 19, and with phi equal to 1 it drifts up to 33. Right: the variance over 5,000 series on a log scale. It settles near 1.3, 5.3 and 50 for phi equal to 0.5, 0.9 and 0.99, and keeps growing to 400 for phi equal to 1. A dotted line, formula 4, lies on top of each curve.">
-  <figcaption><strong>Figure 2.</strong> Simulated. (a) The same 400 kicks with four values of φ₁. With 0.5 and 0.9 the series stays near 0. With φ₁ = 1 nothing holds it back. (b) The variance over 5,000 such series, on a log scale. For φ₁ &lt; 1 old kicks fade, so it settles. For the random walk it grows forever.</figcaption>
-</figure>
-
 Now a small trick that the whole section lives on. Subtract $$S_{t-1}$$ from both sides:
 
 $$
@@ -330,11 +330,6 @@ The paper only shows regression (5) and then reports p-values from software. Let
 
 Call $$x_t = S_{t-1}$$ and $$y_t = \Delta S_t$$, for $$t = 1,\dots,n$$. Each step then gives one point $$(x_t, y_t)$$: where the spread was, and what it did next. The pull $$\gamma_1$$ is simply the slope of the line through these points.
 
-<figure id="figure-3">
-  <img src="/assets/img/pairs-trading/pull-is-the-slope.png" width="1280" height="797" loading="lazy" alt="Two scatter plots of the next move of a series against where the series was, each with a fitted line through the origin. Left, a stationary series with phi equal to 0.8: the cloud tilts down, with fitted slope minus 0.19 and t-value minus 6.5. Right, a random walk: the cloud is flat, with slope minus 0.001 and t-value minus 0.3, and it spreads over a much wider range of positions.">
-  <figcaption><strong>Figure 3.</strong> Simulated example. Each point is one step: where the series was (horizontal) and how it moved next (vertical). (a) Stationary: high values tend to fall and low values to rise, so the cloud tilts down. The slope is 6.5 standard errors below 0. (b) Random walk: the next move does not depend on where the walk was, so the cloud is flat. The random walk also wanders much further from 0 (note the wider horizontal axis).</figcaption>
-</figure>
-
 The least-squares fit of $$y_t = \gamma_1 x_t + \varepsilon_t$$ gives our estimate of the slope, $$\hat\gamma_1$$ (a hat always means "estimated from data"):
 
 $$
@@ -355,7 +350,12 @@ In plain words: $$\tau$$ counts how many error bars the measured pull lies below
 
 If you know the t-statistic of a mean, this is the same animal. There, $$\operatorname{Var}(\bar x) = \sigma^2/n \Rightarrow t = \bar x/(s/\sqrt n)$$. Here, $$\sum_t x_t^2$$ plays the role of $$n$$.
 
-**In code:** the slope (7) and the t-value (8) take only a few lines. The two series are the ones in [Figure 3](#figure-3).
+Let's try (7) and (8) on two series, one with a pull and one without:
+
+<figure id="figure-3">
+  <img src="/assets/img/pairs-trading/pull-is-the-slope.png" width="1280" height="797" loading="lazy" alt="Two scatter plots of the next move of a series against where the series was, each with a fitted line through the origin. Left, a stationary series with phi equal to 0.8: the cloud tilts down, with fitted slope minus 0.19 and t-value minus 6.5. Right, a random walk: the cloud is flat, with slope minus 0.001 and t-value minus 0.3, and it spreads over a much wider range of positions.">
+  <figcaption><strong>Figure 3.</strong> Simulated example. Each point is one step: where the series was (horizontal) and how it moved next (vertical). (a) Stationary: high values tend to fall and low values to rise, so the cloud tilts down. The slope is 6.5 standard errors below 0. (b) Random walk: the next move does not depend on where the walk was, so the cloud is flat. The random walk also wanders much further from 0 (note the wider horizontal axis).</figcaption>
+</figure>
 
 {% details Code: the slope and the t-value by hand %}
 
@@ -413,7 +413,12 @@ S^{(m)}_t = \sum_{k\le t}\varepsilon^{(m)}_k,\quad \tau^{(m)} = \tau\big(S^{(m)}
 \end{gathered}
 $$
 
-**In code:** two crowds of 10,000 series, with no pull in either. In the boring case, $$x$$ is the walk itself, so it is built from the earlier kicks. In the usual t-test, $$x$$ is a walk too, but it has nothing to do with the kicks in $$y$$.
+Let's compare two crowds of 10,000 series, with no pull in either. In the boring case, $$x$$ is the walk itself, so it is built from the earlier kicks. In the usual t-test, $$x$$ is a walk too, but it has nothing to do with the kicks in $$y$$:
+
+<figure id="figure-4">
+  <img src="/assets/img/pairs-trading/null-distribution.png" width="1195" height="901" loading="lazy" alt="Two overlapping histograms of the t-value tau, from 10,000 simulated series each, with no pull in either. The usual t-test gives a symmetric bell curve centred at 0. The boring case, random walks, peaks near minus 0.7 and leans to the left. A solid line at minus 1.95 cuts off 5 percent of the random walks. A dashed line at minus 1.645 cuts off 5 percent of the usual t-values, but about 10 percent of the random walks.">
+  <figcaption><strong>Figure 4.</strong> Simulated, with no pull in either pile. The usual t-test (orange) gives the normal bell curve around 0. The boring case (blue) leans left: even with no pull, the measured slope tends to come out slightly negative. The solid line at −1.95 lets 5% of the random walks through by luck. The dashed line at −1.645, from the normal table, would let through about 10%.</figcaption>
+</figure>
 
 {% details Code: the two piles of Figure 4 %}
 
@@ -439,11 +444,6 @@ plt.show()
 ```
 
 {% enddetails %}
-
-<figure id="figure-4">
-  <img src="/assets/img/pairs-trading/null-distribution.png" width="1195" height="901" loading="lazy" alt="Two overlapping histograms of the t-value tau, from 10,000 simulated series each, with no pull in either. The usual t-test gives a symmetric bell curve centred at 0. The boring case, random walks, peaks near minus 0.7 and leans to the left. A solid line at minus 1.95 cuts off 5 percent of the random walks. A dashed line at minus 1.645 cuts off 5 percent of the usual t-values, but about 10 percent of the random walks.">
-  <figcaption><strong>Figure 4.</strong> Simulated, with no pull in either pile. The usual t-test (orange) gives the normal bell curve around 0. The boring case (blue) leans left: even with no pull, the measured slope tends to come out slightly negative. The solid line at −1.95 lets 5% of the random walks through by luck. The dashed line at −1.645, from the normal table, would let through about 10%.</figcaption>
-</figure>
 
 Do we need a new simulation for every coin? Luckily not. A real spread whose kicks have size $$\sigma_\varepsilon$$ is just $$\sigma_\varepsilon$$ times a walk with kicks of size 1. And $$\tau$$ does not care about scale: the same spread in dollars or in cents gives the same $$\tau$$. Somebody runs the simulation once, writes down one table, and it works for every spread on the planet.
 
@@ -504,6 +504,11 @@ With the bell curve we would promise 5% false passes and deliver 10%. Another ex
 
 So far we only worried about false passes, random walks that get through by luck (with probability $$\alpha$$). What about the opposite mistake, a real pull that we miss? The chance to catch a real one is called the **power** of the test. Let's measure it ($$n = 500$$):
 
+<figure id="figure-5">
+  <img src="/assets/img/pairs-trading/sliding-piles.png" width="1187" height="1006" loading="lazy" alt="Four stacked histograms of tau with one fixed vertical line at minus 2.58. For a random walk, 1 percent of the pile is left of the line. For phi equal to 0.99, 0.97 and 0.95 the pile slides to the left, and 8, 67 and 99 percent are left of the line.">
+  <figcaption><strong>Figure 5.</strong> Simulated. Each row is a pile of 10,000 values of τ for one φ₁, with the 1% line. The line never moves. In the first row the truth is a random walk, so the orange 1% are false passes. In the second row the spread does come back, by 1% per step, but DF misses 92% of these cases. In the last row it catches 99%.</figcaption>
+</figure>
+
 {% details Code: the piles of Figure 5 %}
 
 ```python
@@ -515,11 +520,6 @@ for phi in (1, 0.99, 0.97, 0.95):                     # the rows of Figure 5
 ```
 
 {% enddetails %}
-
-<figure id="figure-5">
-  <img src="/assets/img/pairs-trading/sliding-piles.png" width="1187" height="1006" loading="lazy" alt="Four stacked histograms of tau with one fixed vertical line at minus 2.58. For a random walk, 1 percent of the pile is left of the line. For phi equal to 0.99, 0.97 and 0.95 the pile slides to the left, and 8, 67 and 99 percent are left of the line.">
-  <figcaption><strong>Figure 5.</strong> Simulated. Each row is a pile of 10,000 values of τ for one φ₁, with the 1% line. The line never moves. In the first row the truth is a random walk, so the orange 1% are false passes. In the second row the spread does come back, by 1% per step, but DF misses 92% of these cases. In the last row it catches 99%.</figcaption>
-</figure>
 
 Two traps. First, $$p$$ is not the chance that the spread is a random walk, $$P(H_0 \mid \text{data})$$. Second, failing the test does not prove that there is no pull. A slow pull ($$\phi_1$$ close to 1) is hard to see, and on minute data every pull is slow.
 
@@ -601,7 +601,12 @@ The two forms are the same model, and the whole pull is one number, −0.05. The
 
 The rest is the same four steps with the same lines. $$\tau$$ is the t-statistic of the number in front of $$S_{t-1}$$, and the extra terms do not change the table. In practice the software chooses $$p$$ (`adfuller` in statsmodels uses AIC by default, a score that punishes extra terms). What does move the lines is a constant in the regression: $$\tau_{10\%}, \tau_{5\%}, \tau_{1\%} \approx -2.57, -2.86, -3.43$$.
 
-**In code: can a bouncing price fool the test?** Take a pure random walk, and let the traded price bounce around it, the way real trades jump between the buy price and the sell price. There is no pull anywhere. But an up-tick is often followed by a down-tick, and plain DF falls for it.
+**Can a bouncing price fool the test?** Take a pure random walk, and let the traded price bounce around it, the way real trades jump between the buy price and the sell price. There is no pull anywhere. But an up-tick is often followed by a down-tick, and plain DF falls for it:
+
+<figure id="figure-6">
+  <img src="/assets/img/pairs-trading/bounce.png" width="1241" height="745" loading="lazy" alt="Two panels. Left: a true price, which is a random walk, and a traded price that jumps above and below it at every step. Right: the share of 1,500 such walks that pass the test at the 5 percent level, against the number of past moves in the regression. Plain DF passes 32 percent. With 1, 2 and 3 past moves the share falls to 11, 7 and 5 percent, and it stays near the promised 5 percent after that.">
+  <figcaption><strong>Figure 6.</strong> Simulated. (a) The true price is a random walk. The traded price bounces around it. (b) At the 5% level, 5% of random walks should pass. Plain DF passes 32%. With 3 past moves in the regression, the mistake is gone.</figcaption>
+</figure>
 
 {% details Code: a bouncing price, and ADF %}
 
@@ -633,11 +638,6 @@ print(f"correlation of one move with the next: {link:.2f}")
 ```text
 correlation of one move with the next: -0.33
 ```
-
-<figure id="figure-6">
-  <img src="/assets/img/pairs-trading/bounce.png" width="1241" height="745" loading="lazy" alt="Two panels. Left: a true price, which is a random walk, and a traded price that jumps above and below it at every step. Right: the share of 1,500 such walks that pass the test at the 5 percent level, against the number of past moves in the regression. Plain DF passes 32 percent. With 1, 2 and 3 past moves the share falls to 11, 7 and 5 percent, and it stays near the promised 5 percent after that.">
-  <figcaption><strong>Figure 6.</strong> Simulated. (a) The true price is a random walk. The traded price bounces around it. (b) At the 5% level, 5% of random walks should pass. Plain DF passes 32%. With 3 past moves in the regression, the mistake is gone.</figcaption>
-</figure>
 
 **On real prices:** a coin does not live around 0, so the regression gets a constant, and the 5% line is −2.86.
 
@@ -671,11 +671,6 @@ The paper does this every week for every pair of coins, and keeps the pairs that
 
 But there is a catch. The fit makes the spread look tidy even when the two coins have nothing to do with each other. So the test needs a stricter line, −3.34 instead of −1.95 at 95%. (If $$\beta$$ is fixed in advance, such as $$\beta = 1$$, the plain DF lines are fine.)
 
-<figure id="figure-7">
-  <img src="/assets/img/pairs-trading/eg-fit-then-test.png" width="1298" height="1614" loading="lazy" alt="Two panels. Top: one unrelated random walk, shown minus its mean, drifts and crosses zero once, while the spread built from it and a second unrelated walk with a fitted hedge ratio crosses zero 31 times. Bottom: two overlapping histograms of the t-value. The Engle-Granger one, where the hedge ratio is fitted first, sits about 1.5 to the left of the Dickey-Fuller one. The Engle-Granger 5 percent line is at minus 3.34, while the Dickey-Fuller line at minus 1.95 would pass 56 percent of unrelated pairs.">
-  <figcaption><strong>Figure 7.</strong> Simulated. (a) Two unrelated random walks: one of them alone crosses its mean once, but the spread built with the fitted hedge ratio crosses zero 31 times and gets τ = −2.69, enough to pass the DF 99% line (−2.58). (b) Over 10,000 runs, fitting β moves the pile of τ left: the Engle-Granger 5% line is −3.34, while the DF line −1.95 would pass 56% of unrelated pairs.</figcaption>
-</figure>
-
 **Step 1: fit.** Ordinary least squares on (1):
 
 $$
@@ -697,7 +692,12 @@ $$
 
 The two sums that are zero are called the normal equations, and every least-squares fit obeys them. In the sample, they make the spread average to exactly zero and stay uncorrelated with $$P^2$$.
 
-**In code:** let's be nasty and fit two random walks that have no link at all. This is the pair in [Figure 7a](#figure-7).
+Let's be nasty and fit two random walks that have no link at all:
+
+<figure id="figure-7">
+  <img src="/assets/img/pairs-trading/fit-looks-tidy.png" width="1258" height="715" loading="lazy" alt="Two lines over 500 steps. One unrelated random walk, shown minus its average, drifts from 40 down to minus 20 and crosses zero once. The spread built from it and a second unrelated walk, with a fitted hedge ratio, moves around zero and crosses it 31 times.">
+  <figcaption><strong>Figure 7.</strong> Simulated: two unrelated random walks. One of them alone (grey) crosses its average once. The spread built with the fitted hedge ratio (blue) crosses zero 31 times and gets τ = −2.69, enough to pass the DF 1% line (−2.58).</figcaption>
+</figure>
 
 {% details Code: fit two unrelated walks %}
 
@@ -748,9 +748,12 @@ The four steps again, and only step 1 is new: simulate two independent random wa
 - **DF simulation:** we make $$S_t$$ directly, as one random walk. It truly is a random walk, and the test sees it as it is.
 - **Engle-Granger simulation:** we make two prices, $$P^1$$ and $$P^2$$, as random walks with no link. No hedge ratio in the world can make a truly stationary spread from them. The fit only finds the $$\hat\beta$$ that makes this one sample look tidiest. So $$\hat S_t$$ only *looks* stationary, because we fit and test on the same data.
 
-[Table 4](#table-4) compares them. Each row is a **null procedure**, a recipe for simulating the boring case $$H_0$$ (no pull, or no link), repeated $$M = 10^4$$ times on series of $$n = 500$$ steps. The columns describe the pile of $$\tau$$ that comes out: its median and its cut lines.
+The two differ by a single step, the fit. That step moves the whole pile to the left:
 
-**In code:** the two piles differ by a single step, the fit.
+<figure id="figure-8">
+  <img src="/assets/img/pairs-trading/fitting-moves-the-pile.png" width="1213" height="858" loading="lazy" alt="Two overlapping histograms of the t-value. The Engle-Granger one, where the hedge ratio is fitted first, sits about 1.5 to the left of the Dickey-Fuller one. The Engle-Granger 5 percent line is at minus 3.34. The Dickey-Fuller line at minus 1.95 would pass 56 percent of unrelated pairs.">
+  <figcaption><strong>Figure 8.</strong> Simulated: 10,000 runs of each procedure. Fitting β moves the pile of τ to the left. The Engle-Granger 5% line is −3.34, while the DF line, −1.95, would pass 56% of unrelated pairs.</figcaption>
+</figure>
 
 {% details Code: the DF pile and the Engle-Granger pile %}
 
@@ -767,6 +770,8 @@ print([f"{np.mean(pile_EG < line):.0%}" for line in (-1.95, -2.58)])  # (21)
 ```
 
 {% enddetails %}
+
+[Table 4](#table-4) has the numbers. Each row is a **null procedure**, a recipe for simulating the boring case $$H_0$$ (no pull, or no link), repeated $$M = 10^4$$ times on series of $$n = 500$$ steps. The columns describe the pile of $$\tau$$ that comes out: its median and its cut lines.
 
 **Table 4.** Median and critical values of $$\tau$$ under the DF and Engle-Granger null procedures.
 {: .table-caption #table-4}
@@ -824,6 +829,11 @@ One more trap, **in-sample versus out-of-sample**. $$\hat\beta$$ and $$\hat\alph
 
 **On real prices:** fit ETH on BTC from January to March 2024, freeze $$\hat\beta$$ and $$\hat\alpha$$, and watch what the spread does in the next three months.
 
+<figure id="figure-9">
+  <img src="/assets/img/pairs-trading/frozen-hedge.png" width="1281" height="706" loading="lazy" alt="The ETH-BTC spread from January to June 2024, in widths. Until the end of March, where beta and alpha are fitted, it moves between minus 2.3 and plus 2.3 around 0. After that, with beta and alpha frozen, it falls to minus 4.3 in mid May and jumps back up on 20 May, when ETH rose 19 percent in a day and BTC only 8 percent.">
+  <figcaption><strong>Figure 9.</strong> Real prices. Inside the window the average is exactly 0, because the fit forces it. After the window nothing forces it, and the spread moves away. This is why the paper fits again every week, and why only the frozen part is a fair test.</figcaption>
+</figure>
+
 {% details Code: freeze the hedge ratio %}
 
 ```python
@@ -845,11 +855,6 @@ fitted window:  average 0.0 widths from 0,  largest distance 2.3
 next 3 months:  average 1.2 widths from 0,  largest distance 4.3
 ```
 
-<figure id="figure-8">
-  <img src="/assets/img/pairs-trading/frozen-hedge.png" width="1281" height="706" loading="lazy" alt="The ETH-BTC spread from January to June 2024, in widths. Until the end of March, where beta and alpha are fitted, it moves between minus 2.3 and plus 2.3 around 0. After that, with beta and alpha frozen, it falls to minus 4.3 in mid May and jumps back up on 20 May, when ETH rose 19 percent in a day and BTC only 8 percent.">
-  <figcaption><strong>Figure 8.</strong> Real prices. Inside the window the average is exactly 0, because the fit forces it. After the window nothing forces it, and the spread moves away. This is why the paper fits again every week, and why only the frozen part is a fair test.</figcaption>
-</figure>
-
 ### A pull with a dimmer switch: ESTAR and the KSS test
 
 **The idea:** nobody bothers to trade a tiny gap, because the fees eat the profit. A large gap is another story. So the pull may be weak near 0 and strong far away. ESTAR is a model of such a pull, and KSS is the test for it.
@@ -868,9 +873,9 @@ $$
 G(S_{t-1};\theta,c) = 1 - e^{-\theta(S_{t-1}-c)^2} \qquad (23)
 $$
 
-<figure id="figure-9">
+<figure id="figure-10">
   <img src="/assets/img/pairs-trading/estar-pull.png" width="1307" height="1413" loading="lazy" alt="Two panels against the gap S from minus 30 to 30, with the band from minus 10 to 10 shaded. Top: the switch G. Linear (DF) is 1 everywhere. The band switch is 0 inside the band and 1 outside. ESTAR rises smoothly from 0 at the centre to 1 far away. Bottom: the pull, the expected next move. The linear pull is a straight line through 0. The band model is flat at 0 inside the band and follows the line outside. ESTAR is nearly flat near 0, like a cubic, and joins the line far away.">
-  <figcaption><strong>Figure 9.</strong> The three switches, with γ₁ = −0.1, band c = 10 and θ = 0.01. (a) The switch G. (b) The pull γ₁GS, which is panel (a) times the straight blue line. For large gaps all three agree. Near the level they differ: DF pulls a little, the band model does not pull at all, and ESTAR pulls almost nothing.</figcaption>
+  <figcaption><strong>Figure 10.</strong> The three switches, with γ₁ = −0.1, band c = 10 and θ = 0.01. (a) The switch G. (b) The pull γ₁GS, which is panel (a) times the straight blue line. For large gaps all three agree. Near the level they differ: DF pulls a little, the band model does not pull at all, and ESTAR pulls almost nothing.</figcaption>
 </figure>
 
 Put the centre at $$c = 0$$, and the whole model is
@@ -879,7 +884,7 @@ $$
 \Delta S_t = \gamma_1\big(1 - e^{-\theta S_{t-1}^2}\big)\,S_{t-1} + \varepsilon_t \qquad (24)
 $$
 
-Near 0 this pull grows like $$S^3$$, so it is almost nothing. Far away it becomes the linear pull (green line in [Figure 9](#figure-9), panel b):
+Near 0 this pull grows like $$S^3$$, so it is almost nothing. Far away it becomes the linear pull (green line in [Figure 10](#figure-10), panel b):
 
 $$
 \mathbb{E}[\Delta S_t \mid S_{t-1}] = \gamma_1 G(S_{t-1})\,S_{t-1} \approx
@@ -889,7 +894,7 @@ $$
 \end{cases} \qquad (25)
 $$
 
-For the physicists: the pull is a force. The linear pull $$\gamma_1 S$$ of (5) is a spring, so its potential is a parabola, $$V \propto S^2$$. The ESTAR pull near 0 is $$\gamma_1\theta S^3$$, so its potential is $$V \propto S^4$$, a bowl with a much flatter bottom. (Panel (b) of [Figure 9](#figure-9) plots the force, not the potential.)
+For the physicists: the pull is a force. The linear pull $$\gamma_1 S$$ of (5) is a spring, so its potential is a parabola, $$V \propto S^2$$. The ESTAR pull near 0 is $$\gamma_1\theta S^3$$, so its potential is $$V \propto S^4$$, a bowl with a much flatter bottom. (Panel (b) of [Figure 10](#figure-10) plots the force, not the potential.)
 
 **The problem: two unknowns, and one of them hides.** ESTAR has two unknowns: $$\gamma_1$$, how strong the pull is, and $$\theta$$, how fast the switch turns on. The boring case is $$\theta = 0$$: the switch never turns on, and the model is a random walk. A test must work exactly there.
 
@@ -1063,7 +1068,12 @@ So $$\Pi$$ sees the prices only through the spreads, and its rank $$r$$ counts t
 
 "Independent" means that no recipe can be built from the others. Take three coins A, B and C. One tie holds A and B together, another holds B and C. Now A and C stay close too, but there is no third tie: A − C is only the sum of A − B and B − C. It is not counted, and $$r = 2$$.
 
-**In code:** three coins, first with one tie (A with B), then with two (A with B, and B with C).
+Here are three coins, first with one tie (A with B), then with two (A with B, and B with C):
+
+<figure id="figure-11">
+  <img src="/assets/img/pairs-trading/two-ties.png" width="1296" height="869" loading="lazy" alt="Six panels. Top row, one tie: A minus B comes back to 0, while B minus C and A minus C wander down to about minus 40. Bottom row, two ties: A minus B, B minus C and A minus C all come back to 0.">
+  <figcaption><strong>Figure 11.</strong> Simulated. With one tie (top) only A − B comes back. With two ties (bottom) all three come back. But A − C is the sum of the other two, so it is not a new recipe, and r = 2.</figcaption>
+</figure>
 
 {% details Code: three coins, with one tie and with two %}
 
@@ -1082,11 +1092,6 @@ coins = [simulate_coins(-0.05 * w, w, 600, np.random.default_rng(5))
 ```
 
 {% enddetails %}
-
-<figure id="figure-10">
-  <img src="/assets/img/pairs-trading/two-ties.png" width="1296" height="869" loading="lazy" alt="Six panels. Top row, one tie: A minus B comes back to 0, while B minus C and A minus C wander down to about minus 40. Bottom row, two ties: A minus B, B minus C and A minus C all come back to 0.">
-  <figcaption><strong>Figure 10.</strong> Simulated. With one tie (top) only A − B comes back. With two ties (bottom) all three come back. But A − C is the sum of the other two, so it is not a new recipe, and r = 2.</figcaption>
-</figure>
 
 Back to a simple pair, to see it work. Two prices, $$r = 1$$, and the recipe $$\mathbf{w} = (1, -\beta)^\top$$, so $$S_t = \mathbf{w}^\top\mathbf{P}_t = P^1_t - \beta P^2_t$$:
 
@@ -1167,7 +1172,12 @@ $$
 
 The eigenvalues are the scores, $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$. The eigenvectors are the recipes $$\mathbf{w}$$, independent of each other by construction. It is the variational principle from quantum mechanics: the ground state minimizes the energy, the first excited state minimizes it among the states orthogonal to the ground state, and both come from $$H\psi = E\psi$$. Only here we maximize.
 
-**In code:** with two coins we *can* taste every recipe $$(1, -h)$$ and draw its score. The eigenvalue calculation jumps straight to the top.
+With two coins we *can* taste every recipe $$(1, -h)$$ and draw its score. The eigenvalue calculation jumps straight to the top:
+
+<figure id="figure-12">
+  <img src="/assets/img/pairs-trading/score-curve.png" width="1318" height="755" loading="lazy" alt="The score of every recipe against h from minus 4 to 5. The curve is flat and low on the left, rises to one sharp top of 0.047 at h equal to 0.97, close to the true value 1, and falls again. The least-squares value, h equal to 0.85, sits a little to the left of the top. A dotted line marks the lowest score, 0.003.">
+  <figcaption><strong>Figure 12.</strong> Simulated, with true recipe h = 1. The curve has one sharp top, and the eigenvector sits on it. With two coins, ν̂₁ is the highest point of the curve and ν̂₂ the lowest. In this sample least squares gives a hedge ratio that is too small.</figcaption>
+</figure>
 
 {% details Code: the score of every recipe %}
 
@@ -1204,11 +1214,6 @@ statsmodels:       0.0474 0.0032
 hedge ratio h, truth 1:  Johansen 0.97, OLS 0.85
 ```
 
-<figure id="figure-11">
-  <img src="/assets/img/pairs-trading/score-curve.png" width="1318" height="755" loading="lazy" alt="The score of every recipe against h from minus 4 to 5. The curve is flat and low on the left, rises to one sharp top of 0.047 at h equal to 0.97, close to the true value 1, and falls again. The least-squares value, h equal to 0.85, sits a little to the left of the top. A dotted line marks the lowest score, 0.003.">
-  <figcaption><strong>Figure 11.</strong> Simulated, with true recipe h = 1. The curve has one sharp top, and the eigenvector sits on it. With two coins, ν̂₁ is the highest point of the curve and ν̂₂ the lowest. In this sample least squares gives a hedge ratio that is too small.</figcaption>
-</figure>
-
 **The trace test: is anything good left in the fridge?** Rank the scores, best first, and draw a line after the first $$r$$. The spreads above the line are accepted as real. The scores below it are the leftovers, and the test asks whether something real is still hiding in there. It adds up the leftovers and multiplies the sum by $$T$$, the number of steps. (Each score enters as $$-\ln(1-\hat\nu) \approx \hat\nu$$.) A small sum means that only noise is left, so we stop at $$r$$. A large sum means that a real spread is still there, so we move the line down one step and test again.
 
 $$
@@ -1226,7 +1231,7 @@ Let's try it with $$n = 3$$ coins, $$T = 500$$ steps and the scores $$\hat\nu = 
 - Line after $$\hat\nu_1$$ ($$r \le 1$$): the leftovers are 0.01 and 0.002. $$LR = -500\,[\ln 0.99 + \ln 0.998] \approx 6$$. Below 15.5, so only noise is left. Stop.
 - Result: $$r = 1$$. One spread, with the weights of the eigenvector of $$\hat\nu_1$$.
 
-**In code:** the same sums, and then the pair of [Figure 11](#figure-11).
+**In code:** the same sums, and then the pair of [Figure 12](#figure-12).
 
 {% details Code: the trace test %}
 
@@ -1355,7 +1360,12 @@ The shortcut $$\ln 2/\lvert b\rvert$$ is fine when the pull per step is small, a
 | Exact $$-\ln 2/\ln(1+b)$$ | 1.00 | 6.58 | 68.97 | 692.8 |
 | Shortcut $$\ln 2/\lvert b\rvert$$ | 1.39 | 6.93 | 69.31 | 693.1 |
 
-**In code:** put 5,000 spreads at 10, let them go, and follow their average.
+Let's put 5,000 spreads at 10, let them go, and follow their average:
+
+<figure id="figure-13">
+  <img src="/assets/img/pairs-trading/gap-halves.png" width="1298" height="790" loading="lazy" alt="Twelve single simulated spreads that start at 10 and scatter widely between minus 11 and 12, and the average of 5,000 spreads, which decays smoothly. Orange dots mark the average after each half-life of 23 steps: 10, 5, 2.5 and 1.25. The dotted formula 38 lies on the average.">
+  <figcaption><strong>Figure 13.</strong> Simulated, with 1 + b = 0.97. A single spread is noisy. The average follows (38): 10, 5, 2.5, 1.25. Each halving takes the same 23 steps.</figcaption>
+</figure>
 
 {% details Code: watch a gap close %}
 
@@ -1377,11 +1387,6 @@ step 23:  average gap  4.92   formula (38)  4.96
 step 46:  average gap  2.46   formula (38)  2.46
 step 69:  average gap  1.22   formula (38)  1.22
 ```
-
-<figure id="figure-12">
-  <img src="/assets/img/pairs-trading/gap-halves.png" width="1298" height="790" loading="lazy" alt="Twelve single simulated spreads that start at 10 and scatter widely between minus 11 and 12, and the average of 5,000 spreads, which decays smoothly. Orange dots mark the average after each half-life of 23 steps: 10, 5, 2.5 and 1.25. The dotted formula 38 lies on the average.">
-  <figcaption><strong>Figure 12.</strong> Simulated, with 1 + b = 0.97. A single spread is noisy. The average follows (38): 10, 5, 2.5, 1.25. Each halving takes the same 23 steps.</figcaption>
-</figure>
 
 **How many half-lives does the test need?** The DF test can only notice a pull by watching the spread come back, again and again. What counts is how many half-lives fit in the sample. With only a few of them, the spread comes back a handful of times, and a random walk also does that by luck. This is the secret behind [Figure 5](#figure-5).
 
@@ -1479,7 +1484,12 @@ That was for a given spread. A pair that we fit ourselves has to beat the strict
 
 Is the paper's window long enough? It is 3 months, about 2160 h. A 23 h half-life fits in about 94 times and is easy to detect. A one-week half-life fits in about 13 times and is often missed. And no, shorter bars do not help. What counts is the number of half-lives, not the number of bars.
 
-**In code: let's put the formula to the test.** Take samples of 250, 1,000 and 4,000 steps, with pulls chosen so that 4 to 70 half-lives fit in. Test each spread as it is. Then hide it inside a pair, fit $$\beta$$, and test again.
+**Let's put the formula to the test.** Take samples of 250, 1,000 and 4,000 steps, with pulls chosen so that 4 to 70 half-lives fit in. Test each spread as it is. Then hide it inside a pair, fit $$\beta$$, and test again:
+
+<figure id="figure-14">
+  <img src="/assets/img/pairs-trading/half-lives.png" width="1241" height="808" loading="lazy" alt="Two panels against the number of half-lives in the sample, from 4 to 70. Left: the median tau falls from minus 1.4 to minus 5 along formula 45, and the markers for 250, 1,000 and 4,000 steps lie on top of each other. Right: the share of real spreads that pass at the 1 percent level. A given spread reaches 50 percent at 18 half-lives, a fitted pair at 36.">
+  <figcaption><strong>Figure 14.</strong> Simulated. Each marker shape is a different sample length, and the three shapes lie on top of each other. Only the number of half-lives counts. (a) The median τ follows (45). (b) A given spread is caught half the time at 18 half-lives. A fitted pair needs 36, because its line is stricter.</figcaption>
+</figure>
 
 {% details Code: test the formula on many samples %}
 
@@ -1511,11 +1521,6 @@ for case in caught:
 spread given: caught half the time at 18 half-lives
 spread fitted: caught half the time at 36 half-lives
 ```
-
-<figure id="figure-13">
-  <img src="/assets/img/pairs-trading/half-lives.png" width="1241" height="808" loading="lazy" alt="Two panels against the number of half-lives in the sample, from 4 to 70. Left: the median tau falls from minus 1.4 to minus 5 along formula 45, and the markers for 250, 1,000 and 4,000 steps lie on top of each other. Right: the share of real spreads that pass at the 1 percent level. A given spread reaches 50 percent at 18 half-lives, a fitted pair at 36.">
-  <figcaption><strong>Figure 13.</strong> Simulated. Each marker shape is a different sample length, and the three shapes lie on top of each other. Only the number of half-lives counts. (a) The median τ follows (45). (b) A given spread is caught half the time at 18 half-lives. A fitted pair needs 36, because its line is stricter.</figcaption>
-</figure>
 
 In practice: three months are 2,160 hours. If 36 half-lives must fit in, the half-life is at most 60 hours. Slower pairs are missed more often than not, even when their pull is real.
 
@@ -1631,7 +1636,12 @@ $$
 S_T = S_s + \int_s^T \theta(\mu - S_u)\,du + \sigma\int_s^T dW_u \qquad (49)
 $$
 
-**In code:** zoom into a smooth curve, and it becomes a straight line. Zoom into $$W$$, and it stays just as jagged, like a coastline.
+Zoom into a smooth curve, and it becomes a straight line. Zoom into $$W$$, and it stays just as jagged, like a coastline:
+
+<figure id="figure-15">
+  <img src="/assets/img/pairs-trading/zoom.png" width="1227" height="671" loading="lazy" alt="Six panels. Top row: a smooth curve, which becomes a straight line when zoomed in 30 and 1,000 times. Bottom row: a Wiener process, which looks equally jagged at every zoom.">
+  <figcaption><strong>Figure 15.</strong> Simulated. Zoomed in, the smooth curve is a straight line, and that line is its slope. W looks just as jagged at every zoom, so it has no slope anywhere.</figcaption>
+</figure>
 
 {% details Code: zoom into W %}
 
@@ -1656,11 +1666,6 @@ typical slope over a step of 0.1, 0.001 and 0.00001
 smooth curve     3.3     3.0     3.0
 W                3.0    24.7   250.9
 ```
-
-<figure id="figure-14">
-  <img src="/assets/img/pairs-trading/zoom.png" width="1227" height="671" loading="lazy" alt="Six panels. Top row: a smooth curve, which becomes a straight line when zoomed in 30 and 1,000 times. Bottom row: a Wiener process, which looks equally jagged at every zoom.">
-  <figcaption><strong>Figure 14.</strong> Simulated. Zoomed in, the smooth curve is a straight line, and that line is its slope. W looks just as jagged at every zoom, so it has no slope anywhere.</figcaption>
-</figure>
 
 Make the steps 100 times shorter, and the typical slope of $$W$$ gets about 10 times larger. There is our $$\Delta t^{-1/2}$$.
 
@@ -1765,7 +1770,12 @@ $$
 
 In plain words: the first two terms are the old gap on its way home to $$\mu$$. The last term is the sum of all kicks since $$s$$, each one faded by $$e^{-\theta(T-u)}$$. A spread has a short memory, so old kicks are mostly forgotten.
 
-**In code:** the same kicks, used in two ways. Bar by bar with (47), and in one jump with (55).
+Let's use the same kicks in two ways, bar by bar with (47), and in one jump with (55):
+
+<figure id="figure-16">
+  <img src="/assets/img/pairs-trading/two-ways.png" width="1279" height="777" loading="lazy" alt="A simulated spread over 150 hours that starts at 25, far above its level of 10. A blue line is computed bar by bar. Orange dots, computed in one jump every 6 hours, all lie on the line. A dashed curve shows the smooth decay toward 10 without kicks.">
+  <figcaption><strong>Figure 16.</strong> Simulated. The dots land on the line. So the spread is the path without kicks, plus every kick faded by its age. A kick from 23 hours ago counts half. A kick from last week is almost forgotten.</figcaption>
+</figure>
 
 {% details Code: bar by bar, and in one jump %}
 
@@ -1800,11 +1810,6 @@ a kick that is  23 h old counts 0.50
 a kick that is  46 h old counts 0.25
 a kick that is 168 h old counts 0.01
 ```
-
-<figure id="figure-15">
-  <img src="/assets/img/pairs-trading/two-ways.png" width="1279" height="777" loading="lazy" alt="A simulated spread over 150 hours that starts at 25, far above its level of 10. A blue line is computed bar by bar. Orange dots, computed in one jump every 6 hours, all lie on the line. A dashed curve shows the smooth decay toward 10 without kicks.">
-  <figcaption><strong>Figure 15.</strong> Simulated. The dots land on the line. So the spread is the path without kicks, plus every kick faded by its age. A kick from 23 hours ago counts half. A kick from last week is almost forgotten.</figcaption>
-</figure>
 
 **Result one: the half-life.** Each kick has mean 0, and its weight is known before it happens, so the $$dW$$ integral has mean 0. With $$s = 0$$ and $$T = t$$:
 
@@ -1870,7 +1875,12 @@ The variance starts at 0 (at time $$s$$ we know where the spread is), grows, and
 
 A small warning, because they are easy to mix up: the half-life is a *time*, and the width is a *price*.
 
-**In code:** fill the bucket bar by bar with (59), and compare it with (63) and with 20,000 simulated spreads.
+Let's fill the bucket bar by bar with (59), and compare it with (63) and with 20,000 simulated spreads:
+
+<figure id="figure-17">
+  <img src="/assets/img/pairs-trading/leaky-bucket.png" width="1323" height="777" loading="lazy" alt="Two panels over 150 hours. Left: 25 simulated spreads that start at 0, with two blue curves that open up to plus and minus one width, 4.1. Right: the variance. The simulated spreads, the bucket and the exact formula lie on top of each other, rise quickly and level off at 16.7. The variance of a random walk goes straight up and leaves the plot.">
+  <figcaption><strong>Figure 17.</strong> Simulated. (a) 25 spreads that start at the level, with one width on each side. (b) The 20,000 spreads, the bucket and the exact formula agree. A random walk has no leak, so its variance never stops growing.</figcaption>
+</figure>
 
 {% details Code: fill the leaky bucket %}
 
@@ -1898,11 +1908,6 @@ after 0.5 half-lives the variance is at 50%
 after   1 half-lives the variance is at 75%
 after   2 half-lives the variance is at 94%
 ```
-
-<figure id="figure-16">
-  <img src="/assets/img/pairs-trading/leaky-bucket.png" width="1323" height="777" loading="lazy" alt="Two panels over 150 hours. Left: 25 simulated spreads that start at 0, with two blue curves that open up to plus and minus one width, 4.1. Right: the variance. The simulated spreads, the bucket and the exact formula lie on top of each other, rise quickly and level off at 16.7. The variance of a random walk goes straight up and leaves the plot.">
-  <figcaption><strong>Figure 16.</strong> Simulated. (a) 25 spreads that start at the level, with one width on each side. (b) The 20,000 spreads, the bucket and the exact formula agree. A random walk has no leak, so its variance never stops growing.</figcaption>
-</figure>
 
 **Back to bars.** Real data come in bars, so take one bar, $$T - s = \Delta t$$, in the exact solution:
 
@@ -1991,7 +1996,12 @@ $$
 
 How sure are we about these 23 hours? Not very, and the error is lopsided. If $$\hat b = -(5 \pm 2)\times 10^{-4}$$, then $$\lvert b\rvert = 7\times10^{-4}$$ gives 16.5 h (6.6 h shorter), and $$\lvert b\rvert = 3\times10^{-4}$$ gives 38.5 h (15.4 h longer). Because $$t_{1/2} \propto 1/\lvert b\rvert$$, an error in $$b$$ stretches the half-life more on the slow side. A spread may be much slower than it looks.
 
-**In code:** take a spread whose true half-life is 23.1 hours. Measure it 4,000 times on three weeks of hourly bars, and 4,000 times on three months.
+Take a spread whose true half-life is 23.1 hours. Measure it 4,000 times on three weeks of hourly bars, and 4,000 times on three months:
+
+<figure id="figure-18">
+  <img src="/assets/img/pairs-trading/half-life-error.png" width="1212" height="730" loading="lazy" alt="Two overlapping histograms of 4,000 estimated half-lives, with a dashed line at the true value of 23.1 hours. With 3 weeks of data the pile is wide, peaks near 18 hours and has a long tail to the right. With 3 months it is narrower and peaks near 22 hours.">
+  <figcaption><strong>Figure 18.</strong> Simulated. The estimate is rough, and more often too short than too long. With three weeks of data, 7 out of 10 estimates are too short.</figcaption>
+</figure>
 
 {% details Code: measure one half-life 4,000 times %}
 
@@ -2016,11 +2026,6 @@ for name, hours in [("3 weeks", 504), ("3 months", 2160)]:
 3 weeks   middle 19.3 h,  90% between 11.3 and 34.5 h,  too short 70%
 3 months  middle 22.5 h,  90% between 16.9 and 29.9 h,  too short 57%
 ```
-
-<figure id="figure-17">
-  <img src="/assets/img/pairs-trading/half-life-error.png" width="1212" height="730" loading="lazy" alt="Two overlapping histograms of 4,000 estimated half-lives, with a dashed line at the true value of 23.1 hours. With 3 weeks of data the pile is wide, peaks near 18 hours and has a long tail to the right. With 3 months it is narrower and peaks near 22 hours.">
-  <figcaption><strong>Figure 17.</strong> Simulated. The estimate is rough, and more often too short than too long. With three weeks of data, 7 out of 10 estimates are too short.</figcaption>
-</figure>
 
 And then the strategy picks the pair with the **shortest** estimate, which makes it worse, because the luckiest error wins. Expect the chosen spread to be slower than it looked.
 
@@ -2372,7 +2377,12 @@ mean age for N = 66:  32.3 bars
 
 {% enddetails %}
 
-**In code:** one spread, three windows. How much of the true width does each window see?
+One spread, three windows. How much of the true width does each window see?
+
+<figure id="figure-19">
+  <img src="/assets/img/pairs-trading/three-windows.png" width="1297" height="1189" loading="lazy" alt="Three stacked panels of the same simulated spread with a rolling average and a band of 2 rolling widths on each side. With a window of 10 bars the average follows every move and the band is narrow. With 66 bars the average moves slowly and lags behind. With 600 bars the average is almost flat and the band is wide.">
+  <figcaption><strong>Figure 19.</strong> Simulated. The band is 2 rolling widths on each side, and we trade when the spread leaves it. (a) The average chases the spread, so even a big gap looks normal. (b) The paper's choice. (c) The average hardly moves. The true level here is 0 all the time, which favours the long window. On real spreads the level can shift, and then a long window is slow to notice.</figcaption>
+</figure>
 
 {% details Code: one spread, three windows %}
 
@@ -2391,11 +2401,6 @@ N =  10:  rolling width 30% of the true one
 N =  66:  rolling width 63% of the true one
 N = 600:  rolling width 94% of the true one
 ```
-
-<figure id="figure-18">
-  <img src="/assets/img/pairs-trading/three-windows.png" width="1297" height="1189" loading="lazy" alt="Three stacked panels of the same simulated spread with a rolling average and a band of 2 rolling widths on each side. With a window of 10 bars the average follows every move and the band is narrow. With 66 bars the average moves slowly and lags behind. With 600 bars the average is almost flat and the band is wide.">
-  <figcaption><strong>Figure 18.</strong> Simulated. The band is 2 rolling widths on each side, and we trade when the spread leaves it. (a) The average chases the spread, so even a big gap looks normal. (b) The paper's choice. (c) The average hardly moves. The true level here is 0 all the time, which favours the long window. On real spreads the level can shift, and then a long window is slow to notice.</figcaption>
-</figure>
 
 ### Trading rules
 
@@ -2466,6 +2471,11 @@ $$Z$$ falls through −2 at bar 2, and the position starts at bar 3. $$Z$$ rises
 
 **The real week, steps 5 to 7.** Back to SOL on BTC, with $$\hat\beta$$ and $$\hat\alpha$$ frozen. Drum roll, please.
 
+<figure id="figure-20">
+  <img src="/assets/img/pairs-trading/one-week.png" width="1307" height="1110" loading="lazy" alt="Two panels for the week of 25 November 2024. Top: the SOL-BTC spread in USDT falls from 0 to minus 12, below a rolling average that falls from 3 to minus 6. Bottom: the z-score with dashed lines at plus and minus 2 and dotted lines at plus and minus 1. Three shaded periods mark long trades, each opened after Z falls below minus 2. Two close near or above minus 1, and the last is still open at the end of the week.">
+  <figcaption><strong>Figure 20.</strong> Real prices. The order goes in one bar after the signal, so Z at the entry is not exactly −2. The last trade was still open at the end of the week and is closed there. One good week proves nothing.</figcaption>
+</figure>
+
 {% details Helper: the bookkeeping of the trades %}
 
 ```python
@@ -2523,11 +2533,6 @@ window N = 165 h,  both legs 537 USDT,  net 5.93 USDT
 ```
 
 Three trades, two winners, and 5.93 USDT in the pocket after fees. Don't quit your day job yet :)
-
-<figure id="figure-19">
-  <img src="/assets/img/pairs-trading/one-week.png" width="1307" height="1110" loading="lazy" alt="Two panels for the week of 25 November 2024. Top: the SOL-BTC spread in USDT falls from 0 to minus 12, below a rolling average that falls from 3 to minus 6. Bottom: the z-score with dashed lines at plus and minus 2 and dotted lines at plus and minus 1. Three shaded periods mark long trades, each opened after Z falls below minus 2. Two close near or above minus 1, and the last is still open at the end of the week.">
-  <figcaption><strong>Figure 19.</strong> Real prices. The order goes in one bar after the signal, so Z at the entry is not exactly −2. The last trade was still open at the end of the week and is closed there. One good week proves nothing.</figcaption>
-</figure>
 
 ### Profit per trade and costs
 
@@ -2616,7 +2621,12 @@ About three quarters of the profit is gone! Two things ate it:
 
 In the end, a trade earns only about a quarter of the true width (about a third on hourly bars), and the cost condition is much harder to meet. With taker fees, the true width must be at least about 1.2% of the position size, not 0.3%. A longer window earns more per trade but trades less often. $$N$$ is a knob to test on past data, not a law of nature.
 
-**In code:** let's turn that knob. Try many windows on the hourly spread. A round trip costs 0.15 widths here. In the real week above it was 0.81 / 6.2 = 0.13.
+Let's turn that knob and try many windows on the hourly spread. A round trip costs 0.15 widths here. In the real week above it was 0.81 / 6.2 = 0.13.
+
+<figure id="figure-21">
+  <img src="/assets/img/pairs-trading/window-scan.png" width="1287" height="760" loading="lazy" alt="Two panels against the window length in half-lives, from 0.5 to 50 on a log scale. Left: the profit per trade rises from 0.06 to 1.1 true widths, and it is 0.34 at the paper's window of 2.9. Right: the profit per 1,000 bars. Before costs it peaks near 6 half-lives. After costs it is negative for windows of 1 half-life or less, 4.0 at the paper's window, and flat at almost 6 from about 6 to 30 half-lives.">
+  <figcaption><strong>Figure 21.</strong> Simulated. (a) A longer window earns more per trade. (b) It also trades less often. After costs, the best windows here are 6 to 30 half-lives long, not 2.9. But this level never moves, which favours long windows. Real levels shift.</figcaption>
+</figure>
 
 {% details Code: try many windows %}
 
@@ -2639,11 +2649,6 @@ print(f"after costs:  {scan['after'][2.9]:.1f} at 2.9 half-lives,"
 after costs:  4.0 at 2.9 half-lives,  5.9 at 9
 ```
 
-<figure id="figure-20">
-  <img src="/assets/img/pairs-trading/window-scan.png" width="1287" height="760" loading="lazy" alt="Two panels against the window length in half-lives, from 0.5 to 50 on a log scale. Left: the profit per trade rises from 0.06 to 1.1 true widths, and it is 0.34 at the paper's window of 2.9. Right: the profit per 1,000 bars. Before costs it peaks near 6 half-lives. After costs it is negative for windows of 1 half-life or less, 4.0 at the paper's window, and flat at almost 6 from about 6 to 30 half-lives.">
-  <figcaption><strong>Figure 20.</strong> Simulated. (a) A longer window earns more per trade. (b) It also trades less often. After costs, the best windows here are 6 to 30 half-lives long, not 2.9. But this level never moves, which favours long windows. Real levels shift.</figcaption>
-</figure>
-
 ### When Z comes back but the money does not
 
 **The idea:** $$Z$$ is measured against a moving average, and a moving average moves. If it drifts, $$Z$$ can come back to −1 while the spread has fallen further. The trade then closes "on signal", as planned, and at a loss.
@@ -2663,6 +2668,11 @@ A long trade loses when the average falls by more than one width during the trad
 With numbers: we enter at $$S = -10$$, with $$\overline{S} = 0$$, $$\hat\sigma = 5$$ and $$Z = -2$$. We exit at $$S = -25$$, with $$\overline{S} = -20$$, $$\hat\sigma = 5$$ and $$Z = -1$$. Then $$\text{PnL} = -20 + 5 = -15$$. $$Z$$ came back, but the spread did not. It ran away, and the average ran after it.
 
 **On real prices:** this really happens. Take the week of 3 June 2024, BTC on ETH. The trade is a short, so it needs the spread to fall.
+
+<figure id="figure-22">
+  <img src="/assets/img/pairs-trading/losing-week.png" width="1331" height="1097" loading="lazy" alt="Two panels for the week of 3 June 2024. Top: the BTC-ETH spread is sold near 0 on 3 June, rises to almost 1,900 USDT, and is closed at 530 on 7 June for a loss of 520 USDT. The rolling average climbs from minus 1,300 to minus 300 during the trade. Bottom: the z-score rises to 3.7, then sinks through plus 1, which closes the trade.">
+  <figcaption><strong>Figure 22.</strong> Real prices. The signal says success: Z came back from +2.35 to +0.67. The account says loss: −520 USDT. The spread did not come down to its average. The average went up to the spread.</figcaption>
+</figure>
 
 {% details Code: a week when the trade loses %}
 
@@ -2688,11 +2698,6 @@ Z  from +2.35 to +0.67
 S  from +11 to +530 USDT
 profit -520 = +511 from Z, -1031 from the average
 ```
-
-<figure id="figure-21">
-  <img src="/assets/img/pairs-trading/losing-week.png" width="1331" height="1097" loading="lazy" alt="Two panels for the week of 3 June 2024. Top: the BTC-ETH spread is sold near 0 on 3 June, rises to almost 1,900 USDT, and is closed at 530 on 7 June for a loss of 520 USDT. The rolling average climbs from minus 1,300 to minus 300 during the trade. Bottom: the z-score rises to 3.7, then sinks through plus 1, which closes the trade.">
-  <figcaption><strong>Figure 21.</strong> Real prices. The signal says success: Z came back from +2.35 to +0.67. The account says loss: −520 USDT. The spread did not come down to its average. The average went up to the spread.</figcaption>
-</figure>
 
 The paper uses no stop-loss, an emergency exit for days like this. Three simple candidates:
 
@@ -2798,7 +2803,12 @@ $$
 
 Within the sample, the result is about 6 standard errors from zero. That is not luck. The open question is whether it can be repeated, and that depends on where the profit came from.
 
-**In code:** let's hire some traders. Some have no skill, and some have a true Sharpe ratio of 7. We measure each of them over 39 weeks. Then we take the best of 28 traders with no skill, just as Scenario 3 takes the best of 28 pairs.
+Let's hire some traders. Some have no skill, and some have a true Sharpe ratio of 7. We measure each of them over 39 weeks. Then we take the best of 28 traders with no skill, just as Scenario 3 takes the best of 28 pairs.
+
+<figure id="figure-23">
+  <img src="/assets/img/pairs-trading/sharpe-luck.png" width="1204" height="745" loading="lazy" alt="Three histograms of the measured Sharpe ratio. No skill: centred at 0, between about minus 3 and 3. The best of 28 with no skill: centred at 2.3, between about 1 and 4. True Sharpe ratio 7: centred at 7, between about 4 and 10.">
+  <figcaption><strong>Figure 23.</strong> Simulated. The measurement is off by about ±1.2, as (89) says. A Sharpe ratio of 7 is far outside what luck gives. Choosing the best of 28 worthless pairs shows 2 to 3 from nothing.</figcaption>
+</figure>
 
 {% details Code: traders with and without skill %}
 
@@ -2827,11 +2837,6 @@ no skill, but measured above 2: 4%
 best of 28 with no skill: typically 2.3, above 3.4 in 1 case out of 20
 ```
 
-<figure id="figure-22">
-  <img src="/assets/img/pairs-trading/sharpe-luck.png" width="1204" height="745" loading="lazy" alt="Three histograms of the measured Sharpe ratio. No skill: centred at 0, between about minus 3 and 3. The best of 28 with no skill: centred at 2.3, between about 1 and 4. True Sharpe ratio 7: centred at 7, between about 4 and 10.">
-  <figcaption><strong>Figure 22.</strong> Simulated. The measurement is off by about ±1.2, as (89) says. A Sharpe ratio of 7 is far outside what luck gives. Choosing the best of 28 worthless pairs shows 2 to 3 from nothing.</figcaption>
-</figure>
-
 The best of 28 traders with no skill looks like a star, with a Sharpe ratio of 2 or 3, made from nothing. But not with 20.38. Selection alone does not explain the best pair of Scenario 3.
 
 **Check three: what is the profit made of?** For Scenario 2 it splits as
@@ -2844,14 +2849,14 @@ More than half of it is rebates. That deserves a closer look.
 
 ### Where the profit comes from
 
-<figure id="figure-23">
+<figure id="figure-24">
   <img src="/assets/img/pairs-trading/paper-fig5.png" width="667" height="600" loading="lazy" alt="Line chart from the paper, December 2018 to September 2019. Two solid lines show realised profit without commission profits for Scenario 1 with the ADF test (blue, ending near 1.0 XBT) and the KSS test (red, ending near 0.9 XBT). Two dotted lines show the commission profits (rebates), rising almost straight to about 0.55 XBT (ADF) and 0.33 XBT (KSS).">
-  <figcaption><strong>Figure 23.</strong> Reproduced unchanged from Figure 5 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "Pairs trading strategy P&amp;L in the first scenario". Solid lines: profit from the spread trades. Dotted lines: rebates, which rise almost in a straight line.</figcaption>
+  <figcaption><strong>Figure 24.</strong> Reproduced unchanged from Figure 5 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "Pairs trading strategy P&amp;L in the first scenario". Solid lines: profit from the spread trades. Dotted lines: rebates, which rise almost in a straight line.</figcaption>
 </figure>
 
-[Figure 23](#figure-23) is from the paper. It draws Scenario 1's realised PnL without rebates and the rebates as separate lines. Read off at the end of the sample (±0.02 XBT), it gives:
+[Figure 24](#figure-24) is from the paper. It draws Scenario 1's realised PnL without rebates and the rebates as separate lines. Read off at the end of the sample (±0.02 XBT), it gives:
 
-**Table 23.** Scenario 1 profit split into spread PnL and rebates, read from [Figure 23](#figure-23).
+**Table 23.** Scenario 1 profit split into spread PnL and rebates, read from [Figure 24](#figure-24).
 {: .table-caption #table-23}
 
 | Scenario 1 | Spread PnL (XBT) | Rebates (XBT) | Total (XBT) | Total / 9 months | Rebate share |
@@ -2859,12 +2864,12 @@ More than half of it is rebates. That deserves a closer look.
 | ADF | ≈ 1.00 | ≈ 0.55 | ≈ 1.55 | 17.2% (reported 17.3%) | 35% (reported 35%) |
 | KSS | ≈ 0.92 | ≈ 0.33 | ≈ 1.25 | 13.9% (reported 13.9%) | 26% (reported 26%) |
 
-<figure id="figure-24">
+<figure id="figure-25">
   <img src="/assets/img/pairs-trading/paper-fig6.png" width="667" height="591" loading="lazy" alt="Bar chart from the paper of monthly returns from January to September 2019 for Scenario 1 with ADF (blue), Scenario 1 with KSS (yellow) and Scenario 2 with Johansen (magenta). Most months are positive, between about 4% and 24%. April 2019 is negative for all three, and Scenario 2 has one month near 46% in March.">
-  <figcaption><strong>Figure 24.</strong> Reproduced unchanged from Figure 6 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "Monthly return in the first and second scenarios". Each month has three bars: Scenario 1 with ADF, Scenario 1 with KSS, and Scenario 2.</figcaption>
+  <figcaption><strong>Figure 25.</strong> Reproduced unchanged from Figure 6 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "Monthly return in the first and second scenarios". Each month has three bars: Scenario 1 with ADF, Scenario 1 with KSS, and Scenario 2.</figcaption>
 </figure>
 
-The totals match the reported monthly returns, so those returns include the rebates. (Read by eye, the nine monthly bars of [Figure 24](#figure-24) average about 10.5% (ADF) and 9.4% (KSS), closer to the spread PnL alone.) The rebate line is almost straight. It adds return but little volatility, which is candy for a Sharpe ratio. At the same $$\sigma_{\text{ann}}$$, without rebates:
+The totals match the reported monthly returns, so those returns include the rebates. (Read by eye, the nine monthly bars of [Figure 25](#figure-25) average about 10.5% (ADF) and 9.4% (KSS), closer to the spread PnL alone.) The rebate line is almost straight. It adds return but little volatility, which is candy for a Sharpe ratio. At the same $$\sigma_{\text{ann}}$$, without rebates:
 
 $$
 \begin{gathered}
@@ -2895,7 +2900,12 @@ f^* \le \frac{\text{PnL}_{\text{spread}}}{N_{\text{maker}}} \qquad (93)
 \end{gathered}
 $$
 
-**In code:** (92) and (93) for all three versions.
+With (92) and (93) we can draw the profit of all three versions at any fee:
+
+<figure id="figure-26">
+  <img src="/assets/img/pairs-trading/any-fee.png" width="1519" height="852" loading="lazy" alt="Three falling lines: the profit over 39 weeks in XBT against the fee per fill, from the maker rebate of minus 0.025 percent to 0.08 percent. At the maker rebate all three are between 1.2 and 1.6. Scenario 2 crosses zero at 0.019 percent, Scenario 1 with ADF at 0.045 percent and Scenario 1 with KSS at 0.070 percent, all before the taker fee of 0.075 percent.">
+  <figcaption><strong>Figure 26.</strong> The paper's profit at any fee, from (92) and (93). At the maker rebate on the left, all three versions earn. All three lines cross zero before the taker fee on the right. The basket (Scenario 2) has the best Sharpe ratio in the paper and is the most fragile: it breaks even at 0.019% per fill.</figcaption>
+</figure>
 
 {% details Code: the profit with taker fees %}
 
@@ -2922,24 +2932,19 @@ for pnl, rebates in paper.values():                  # rows of Table 24
 
 About 2,200 XBT of maker volume on about 1 XBT of capital is roughly 56 XBT traded per week. The same money goes round and round, so no wonder the fee decides everything. With taker fees, all three versions lose money, even before counting the bid-ask spread that market orders pay. The edge exists only with maker fills and rebates.
 
-<figure id="figure-25">
-  <img src="/assets/img/pairs-trading/any-fee.png" width="1519" height="852" loading="lazy" alt="Three falling lines: the profit over 39 weeks in XBT against the fee per fill, from the maker rebate of minus 0.025 percent to 0.08 percent. At the maker rebate all three are between 1.2 and 1.6. Scenario 2 crosses zero at 0.019 percent, Scenario 1 with ADF at 0.045 percent and Scenario 1 with KSS at 0.070 percent, all before the taker fee of 0.075 percent.">
-  <figcaption><strong>Figure 25.</strong> The paper's profit at any fee, from (92) and (93). At the maker rebate on the left, all three versions earn. All three lines cross zero before the taker fee on the right. The basket (Scenario 2) has the best Sharpe ratio in the paper and is the most fragile: it breaks even at 0.019% per fill.</figcaption>
-</figure>
-
-<figure id="figure-26">
-  <img src="/assets/img/pairs-trading/paper-fig7.png" width="667" height="590" loading="lazy" alt="Line chart from the paper of Scenario 2 profit by contract, December 2018 to September 2019. TRX ends highest near 0.41 XBT, ADA near 0.37 and XRP near 0.29. ETH, ETHp, BCH and LTC end lower, and USD and EOS end slightly below zero.">
-  <figcaption><strong>Figure 26.</strong> Reproduced unchanged from Figure 7 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "P&amp;L of the second scenario separately for each coin". Three contracts, TRX, ADA and XRP, carry most of the basket's profit.</figcaption>
-</figure>
-
-Which coins did the work? Scenario 2's profit by contract, read from the end of [Figure 26](#figure-26) (±0.01 XBT): TRX 0.41, ADA 0.37, XRP 0.29, ETH future 0.19, ETH perpetual 0.11, BCH 0.08, LTC 0.04, XBT perpetual −0.02, EOS −0.04. The sum is 1.43 (reported 1.44). TRX, ADA and XRP give 1.07 XBT, about 74% of the total.
-
 <figure id="figure-27">
-  <img src="/assets/img/pairs-trading/paper-fig4.png" width="657" height="467" loading="lazy" alt="Three panels from the paper, one per trading week 33 to 35 in August 2019, for the pair XRP/XBT and ADA/XBT. Each shows the spread value, the open and close thresholds for long and short trades as drifting lines, and dots for open-long, open-short and close signals.">
-  <figcaption><strong>Figure 27.</strong> Reproduced unchanged from Figure 4 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "Pairs trading strategy backtesting during some trading weeks". The spread (blue) with the entry bands (solid) and exit bands (dashed). The bands move with the rolling mean.</figcaption>
+  <img src="/assets/img/pairs-trading/paper-fig7.png" width="667" height="590" loading="lazy" alt="Line chart from the paper of Scenario 2 profit by contract, December 2018 to September 2019. TRX ends highest near 0.41 XBT, ADA near 0.37 and XRP near 0.29. ETH, ETHp, BCH and LTC end lower, and USD and EOS end slightly below zero.">
+  <figcaption><strong>Figure 27.</strong> Reproduced unchanged from Figure 7 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "P&amp;L of the second scenario separately for each coin". Three contracts, TRX, ADA and XRP, carry most of the basket's profit.</figcaption>
 </figure>
 
-[Figure 27](#figure-27) shows the whole machine at work, in weeks 33–35 for XRP/XBT against ADA/XBT. The spread is of order $$10^{-6}$$ XBT per unit, and the $$\pm 2$$ and $$\pm 1$$ bands drift with the rolling mean. At first sight it is just a bunch of wiggly lines. Now we know what every one of them does.
+Which coins did the work? Scenario 2's profit by contract, read from the end of [Figure 27](#figure-27) (±0.01 XBT): TRX 0.41, ADA 0.37, XRP 0.29, ETH future 0.19, ETH perpetual 0.11, BCH 0.08, LTC 0.04, XBT perpetual −0.02, EOS −0.04. The sum is 1.43 (reported 1.44). TRX, ADA and XRP give 1.07 XBT, about 74% of the total.
+
+<figure id="figure-28">
+  <img src="/assets/img/pairs-trading/paper-fig4.png" width="657" height="467" loading="lazy" alt="Three panels from the paper, one per trading week 33 to 35 in August 2019, for the pair XRP/XBT and ADA/XBT. Each shows the spread value, the open and close thresholds for long and short trades as drifting lines, and dots for open-long, open-short and close signals.">
+  <figcaption><strong>Figure 28.</strong> Reproduced unchanged from Figure 4 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "Pairs trading strategy backtesting during some trading weeks". The spread (blue) with the entry bands (solid) and exit bands (dashed). The bands move with the rolling mean.</figcaption>
+</figure>
+
+[Figure 28](#figure-28) shows the whole machine at work, in weeks 33–35 for XRP/XBT against ADA/XBT. The spread is of order $$10^{-6}$$ XBT per unit, and the $$\pm 2$$ and $$\pm 1$$ bands drift with the rolling mean. At first sight it is just a bunch of wiggly lines. Now we know what every one of them does.
 
 ## So, are we rich now? {#so-are-we-rich-now}
 
