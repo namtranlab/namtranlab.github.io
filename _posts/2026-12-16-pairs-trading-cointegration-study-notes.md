@@ -931,7 +931,7 @@ plt.show()
 
 The fit made a tidy spread out of nothing. That should worry us.
 
-**Step 2: test.** Run the DF/ADF test, (5)–(17), on that single series $$\hat S_t$$, exactly as before (without a constant):
+**Step 2: test.** Run the DF/ADF test, (5)–(17), on that single series $$\hat S_t$$, without the constant $$a$$. The fit has already taken the level out with $$\hat\alpha$$:
 
 - regress $$\Delta\hat S_t$$ on $$\hat S_{t-1}$$ (plus a few past changes, for the ADF)
 - compute $$\tau$$, the measured pull divided by its error
@@ -1021,7 +1021,11 @@ With 3 coins the line is even stricter. The spread is then $$P^1_t - \beta_2 P^2
 
 One more warning from the same simulation: two unrelated walks often *look* related. The $$R^2$$ of $$P^1$$ on $$P^2$$ had a median of 0.17, and $$P(R^2 > 0.5) \approx 16\%$$. This is called a **spurious regression**. A pretty $$R^2$$ between two prices proves nothing.
 
-And the paper? It uses raw prices and runs the ADF on $$\hat S_t$$ without constant or trend, at the 1% level. It does not state which critical values it used. The direction of the regression matters too: $$P^1$$ on $$P^2$$ is not the same as $$P^2$$ on $$P^1$$. (Johansen, further down, avoids this choice.)
+**And the paper?** It uses raw prices and runs the ADF on $$\hat S_t$$ without a constant, at the 1% level. No constant is fine, because the fit has already taken $$\hat\alpha$$ out.
+
+But the line is a problem. The paper seems to take it from the DF table. Its Table IV lists $$\tau$$ and the p-value of the 39 chosen pairs. LTC-ADA in week 5, for example, has $$\tau = -2.58$$ and a p-value of 0.95%. The DF table says 0.96%, the Engle-Granger table 24.5%. All 39 p-values fit the DF table. With the Engle-Granger 1% line, −3.90, only 12 of the 39 pairs would pass.
+
+Engle-Granger itself has a weak spot too: $$P^1$$ on $$P^2$$ does not give the same spread as $$P^2$$ on $$P^1$$. Johansen, further down, avoids this choice.
 
 **On real pairs:** now BTC, ETH and SOL. We judge each spread twice, once with the DF table (wrong here) and once with the EG table.
 
@@ -1267,7 +1271,7 @@ print(f"{np.mean(pile < -2.80):.0%}")                 # the wrong line
 | KSS: one random walk used as $$S_t$$ | −0.99 | −1.92 | −2.21 | −2.80 |
 | KSS: two independent walks, fit (1), test $$\hat S_t$$ | −2.07 | −3.03 | −3.31 | −3.81 |
 
-If we judge a fitted spread by the easy line, the one in the first row of [Table 7](#table-7) at 1% (−2.80), about 17% of unrelated pairs pass, not 1%. The paper does not say which lines it used.
+If we judge a fitted spread by the easy line, the one in the first row of [Table 7](#table-7) at 1% (−2.80), about 17% of unrelated pairs pass, not 1%. The KSS p-values in the paper's Table IV fit an even easier line, −2.58 from the usual t-test. About 24% of unrelated pairs pass that one.
 
 Which test is better, ADF or KSS? Let them compete ($$n = 500$$, $$\alpha = 5\%$$):
 
