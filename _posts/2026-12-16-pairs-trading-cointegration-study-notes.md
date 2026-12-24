@@ -969,7 +969,7 @@ two = np.cumsum(rng.normal(0, 1, (M, 2, n)), axis=2)   # EG: two, no link
 fitted = fit_pair(two[:, 0], two[:, 1])[2]             # (20): first fit,
 pile_DF, pile_EG = df_tau(one)[1], df_tau(fitted)[1]   #       then test
 
-for pile in (pile_DF, pile_EG):                        # rows of Table 6
+for pile in (pile_DF, pile_EG):  # rows of Table 6: median, 10%, 5%, 1%
     print(*np.quantile(pile, [0.50, 0.10, 0.05, 0.01]).round(2))
 print([f"{np.mean(pile_EG < line):.0%}" for line in (-1.95, -2.58)])  # (21)
 
@@ -1267,7 +1267,7 @@ def kss_tau(S):
     """KSS (29): like DF, but x is the cube of where the spread was."""
     return slope_tau(S[..., :-1]**3, np.diff(S))
 
-for series in (one, fitted):                          # rows of Table 7
+for series in (one, fitted):    # rows of Table 7: median, 10%, 5%, 1%
     pile = kss_tau(series)[1]
     print(*np.quantile(pile, [0.50, 0.10, 0.05, 0.01]).round(2))
 print(f"{np.mean(pile < -2.80):.0%}")                 # the wrong line
