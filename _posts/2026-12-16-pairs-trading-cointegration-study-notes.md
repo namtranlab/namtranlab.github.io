@@ -1,7 +1,7 @@
 ---
 layout: distill
 title: "Pairs Trading with Cointegration: Study Notes on a Crypto Paper"
-description: What I learned from taking a crypto paper apart, with some math, some Python, a drunk and her dog.
+description: What I learned from taking a crypto paper apart, with some math and some Python.
 tags: Quantitative Trading
 giscus_comments: true
 date: 2026-12-16
@@ -18,8 +18,8 @@ authors:
 toc:
   - name: "About the code"
   - name: "The general idea of spread trading"
-  - name: "Is there a leash? Unit roots and cointegration"
-  - name: "How fast does it pull? The half-life"
+  - name: "Does it really come back? Unit roots and cointegration"
+  - name: "How fast does it come back? The half-life"
   - name: "When do I bet? The trading strategy"
   - name: "Is there any money in it? The results"
   - name: "So, am I rich now?"
@@ -83,18 +83,6 @@ This is a walkthrough of the paper by [Tadi and Kortchemski (2021)](https://arxi
 
 The idea sounds almost too easy. Find two coins that move together. Wait until they drift apart. Bet that they come back. You don't even need to know where Bitcoin goes tomorrow.
 
-Then I opened the paper, and out fell unit roots, null distributions, eigenvalues and a stochastic differential equation. I am a physicist by training, not a quant, so I took it apart slowly. This post is my notebook: the math, some code to poke at it, and the places where I got lost.
-
-One famous little story fits all of this: [a drunk and her dog](https://doi.org/10.1080/00031305.1994.10476017) (Murray, 1994). A drunk leaves a bar and wanders through the night. Nobody can predict her path, and nobody can predict the dog's path either. But when they get too far apart, they find each other again. So the one thing we *can* predict is the distance between them. I like to picture a leash.
-
-Two coins can be like that. The whole post is really just five simple questions:
-
-1. What are we betting on?
-2. Is there a leash at all, or are these just two strangers walking the same way?
-3. How fast does the leash pull?
-4. When do I bet?
-5. Is there any money left after the fees?
-
 ## About the code {#about-the-code}
 
 The code is not from the paper. I added it, with a lot of help from Claude :) Each block computes the equations just above it, and numbers in the comments, such as (8), point to them. The blocks build on each other, so run them from top to bottom. I left out the commands that draw the figures.
@@ -153,15 +141,15 @@ $$
 | $$\beta$$ | Hedge ratio: units of coin 2 held against one unit of coin 1 |
 | $$\alpha$$ | Constant that centres the spread around 0 |
 
-Read it as: take the price of coin 1, subtract $$\beta$$ times the price of coin 2, and shift the result so that it sits around 0. In the story, $$S_t$$ is the distance between the drunk and her dog.
+Read it as: take the price of coin 1, subtract $$\beta$$ times the price of coin 2, and shift the result so that it sits around 0. What is left, $$S_t$$, is the gap between the two coins.
 
 We find $$\beta$$ and $$\alpha$$ by fitting a straight line (OLS, ordinary least squares) to three months of past prices, the **formation window**. Then we freeze them for the trading week.
 
-A spread is only worth trading if it is **stationary**: it moves around a fixed level and keeps coming back to it. A coin price is not like that. It wanders off and never promises to return. But if two coins are tied together, their spread may be stationary, even though neither price is. The two prices are then called **cointegrated**. That long word just means: there is a leash.
+A spread is only worth trading if it is **stationary**: it moves around a fixed level and keeps coming back to it. A coin price is not like that. It wanders off and never promises to return. But if two coins are tied together, their spread may be stationary, even though neither price is. The two prices are then called **cointegrated**, a long word for "tied together".
 
 The game is simple. Find a pair, or a basket of coins, whose spread is stationary. Buy the spread when it is unusually low. Sell it when it is unusually high. Close the bet when it is back near its average.
 
-**In code:** let's build such a pair ourselves. Coin 2 is a random walk (the drunk). Coin 1 is 2 times coin 2, plus 5, plus a gap that keeps closing (the dog):
+**In code:** let's build such a pair ourselves. Coin 2 is a random walk. Coin 1 is 2 times coin 2, plus 5, plus a gap that keeps closing:
 
 ```python
 rng = np.random.default_rng(95)
@@ -188,11 +176,11 @@ print("crossings:  coin 1", crossings(P1), "  spread", crossings(S))
 crossings:  coin 1 7   spread 31
 ```
 
-Coin 1 crosses its own average only 7 times. The spread does it 31 times. That is the whole difference: a price wanders, and a good spread keeps coming home. [Figure 1](#figure-1) shows both:
+Coin 1 crosses its own average only 7 times. The spread does it 31 times. That is the whole difference: a price wanders, and a good spread keeps coming back. [Figure 1](#figure-1) shows both:
 
 <figure id="figure-1">
   <img src="/assets/img/pairs-trading/trading-the-spread.png" width="1486" height="1270" alt="Simulated example in two panels. Top: the price of coin 1 and twice the price of coin 2 plus 5 wander upward together, and the small vertical gap between the two lines is the spread. Bottom: the spread moves around zero between dashed lines at plus and minus 4 (Z equals plus or minus 2) and dotted lines at plus and minus 2 (Z equals plus or minus 1). It is sold when it rises through plus 4, bought when it falls through minus 4, and each trade is closed when it crosses back through plus or minus 2.">
-  <figcaption><strong>Figure 1.</strong> Simulated example (β = 2, α = 5). Top: each price wanders, but the two move together, like the drunk and her dog. Bottom: the distance between them. Z counts how many typical widths it is away from its average. Sell the spread when it rises through Z = +2, buy it when it falls through Z = −2, and close when it comes back through Z = ±1. </figcaption>
+  <figcaption><strong>Figure 1.</strong> Simulated example (β = 2, α = 5). Top: each price wanders, but the two move together. Bottom: the gap between them. Z counts how many typical widths it is away from its average. Sell the spread when it rises through Z = +2, buy it when it falls through Z = −2, and close when it comes back through Z = ±1. </figcaption>
 </figure>
 
 But how do you buy a distance? You take two positions at once. One unit of the spread is 1 unit of coin 1 against $$\beta$$ units of coin 2, in opposite directions:
@@ -244,17 +232,17 @@ To cook this, we need four ingredients. The paper has a tool for each one:
 
 And what is the little hat on $$\hat\theta$$? I had to ask too. With the hat, it is our estimate from data. Without the hat, it is the true value, which nobody ever tells us.
 
-## Is there a leash? Unit roots and cointegration {#is-there-a-leash-unit-roots-and-cointegration}
+## Does it really come back? Unit roots and cointegration {#does-it-really-come-back-unit-roots-and-cointegration}
 
 (In the paper: §5.1.)
 
-Before I bet on the leash, I want to know that there is one. Two coins can walk side by side for months by pure luck, like two strangers on the same street. If their spread is really a random walk, it has no home to return to, and a losing trade can just keep losing.
+Before I bet that a spread comes back, I want to know that it really does. Two coins can move together for months by pure luck, like two strangers walking down the same street. If their spread is really a random walk, there is no level to return to, and a losing trade can just keep losing.
 
 This section is a set of tests with one question: does the spread come back, or is it a random walk? They all play the same trick. Assume the boring case first, a random walk (statisticians say **unit root**). Measure how strongly the spread is pulled back. Only if the pull is too strong to be luck do we throw the boring case away.
 
 This felt backwards to me at first. I wanted to ask "does it come back?". The test asks "could pure luck look like this?".
 
-We start easy and go up one step at a time: one spread with a simple pull (Dickey-Fuller), a spread that we had to fit first (Engle-Granger), a leash with some slack (KSS), and a whole basket of coins (Johansen).
+We start easy and go up one step at a time: one spread with a simple pull (Dickey-Fuller), a spread that we had to fit first (Engle-Granger), a pull that is weak near the level (KSS), and a whole basket of coins (Johansen).
 
 ### A walk with a pull: AR(1) and Dickey-Fuller
 
@@ -262,7 +250,7 @@ We start easy and go up one step at a time: one spread with a simple pull (Dicke
 
 The kicks are **i.i.d.** (independent and identically distributed): each one is a fresh roll of the dice, with mean 0 and always the same size $$\sigma_\varepsilon$$. As a physicist I stumbled over this $$\varepsilon_t$$. When I fit a line, I write down the function and its parameters, so I took $$\varepsilon_t$$ for one more number to fit. It is not. It is the noise that is always there.
 
-Now everything depends on $$\phi_1$$. With $$\lvert\phi_1\rvert < 1$$, old kicks fade and the series stays near home. Its mean and variance do not change with time, and that is what *stationary* means. With $$\phi_1 = 1$$, nothing is ever forgotten. The kicks pile up, the variance grows like $$t\,\sigma_\varepsilon^2$$, and we have a random walk (a unit root).
+Now everything depends on $$\phi_1$$. With $$\lvert\phi_1\rvert < 1$$, old kicks fade and the series stays near its level. Its mean and variance do not change with time, and that is what *stationary* means. With $$\phi_1 = 1$$, nothing is ever forgotten. The kicks pile up, the variance grows like $$t\,\sigma_\varepsilon^2$$, and we have a random walk (a unit root).
 
 $$
 \begin{gathered}
@@ -332,7 +320,7 @@ $$
 H_0:\ \gamma_1 = 0\ \ (\phi_1 = 1,\ \text{unit root})\qquad\text{vs}\qquad H_1:\ \gamma_1 < 0 \qquad (6)
 $$
 
-On average, the next move is $$\mathbb{E}[\Delta S_t \mid S_{t-1}] = \gamma_1 S_{t-1}$$. A negative $$\gamma_1$$ is our leash: a pull back toward 0, and the farther away, the stronger the pull.
+On average, the next move is $$\mathbb{E}[\Delta S_t \mid S_{t-1}] = \gamma_1 S_{t-1}$$. A negative $$\gamma_1$$ is what we are looking for: a pull back toward 0, and the farther away, the stronger the pull.
 
 ### Measuring the pull $$\gamma_1$$, and how sure we are
 
@@ -484,7 +472,7 @@ $$
 
 With the bell curve we would promise 5% false passes and deliver 10%. Another example: a spread with $$\tau = -2.43$$ has $$p \approx 1.5\%$$. That is good enough at $$\alpha = 5\%$$, but not at $$\alpha = 1\%$$.
 
-So far we only worried about false passes, random walks that get through by luck (with probability $$\alpha$$). What about the opposite mistake, a real leash that we miss? The chance to catch a real one is called the **power** of the test. Let's measure it ($$n = 500$$):
+So far we only worried about false passes, random walks that get through by luck (with probability $$\alpha$$). What about the opposite mistake, a real pull that we miss? The chance to catch a real one is called the **power** of the test. Let's measure it ($$n = 500$$):
 
 ```python
 rng = np.random.default_rng(1)
@@ -511,7 +499,7 @@ for phi in (1, 0.99, 0.97, 0.95):
   <figcaption><strong>Figure 5.</strong> Simulated. The piles of τ behind <a href="#table-5">Table 5</a>, with the 1% line. The line never moves. In the first row the truth is a random walk, so the orange 1% are false passes. In the second row the spread does come back, by 1% per step, but DF misses 92% of these cases. In the last row it catches 99%.</figcaption>
 </figure>
 
-Two traps. First, $$p$$ is not the chance that the spread is a random walk, $$P(H_0 \mid \text{data})$$. Second, failing the test does not prove that there is no leash. A slow pull ($$\phi_1$$ close to 1) is hard to see, and on minute data every pull is slow.
+Two traps. First, $$p$$ is not the chance that the spread is a random walk, $$P(H_0 \mid \text{data})$$. Second, failing the test does not prove that there is no pull. A slow pull ($$\phi_1$$ close to 1) is hard to see, and on minute data every pull is slow.
 
 ### The DF test in four steps
 
@@ -526,7 +514,7 @@ The good news: every test below follows the same four steps. Only two things cha
 
 ### Augmented Dickey-Fuller: the same test for messy data
 
-**The idea:** real prices have little habits. A jump up is often followed by a small fall, and the test could mistake that for a leash. We add the last few moves to the regression. They soak up the habits, and the test sees only the pull. Start from a series that remembers its last $$p$$ values:
+**The idea:** real prices have little habits. A jump up is often followed by a small fall, and the test could mistake that for a real pull. We add the last few moves to the regression. They soak up the habits, and the test sees only the real pull. Start from a series that remembers its last $$p$$ values:
 
 $$
 S_t = \phi_1 S_{t-1} + \phi_2 S_{t-2} + \cdots + \phi_p S_{t-p} + \varepsilon_t \qquad (13)
@@ -591,7 +579,7 @@ The two forms are the same model, and the whole pull is one number, −0.05. The
 
 The rest is the same four steps with the same lines. $$\tau$$ is the t-statistic of the number in front of $$S_{t-1}$$, and the extra terms do not change the table. In practice the software chooses $$p$$ (`adfuller` in statsmodels uses AIC by default, a score that punishes extra terms). What does move the lines is a constant in the regression: $$\tau_{10\%}, \tau_{5\%}, \tau_{1\%} \approx -2.57, -2.86, -3.43$$.
 
-**In code: can a bouncing price fool the test?** Take a pure random walk, and let the traded price bounce around it, the way real trades jump between the buy price and the sell price. There is no leash anywhere. But an up-tick is often followed by a down-tick, and plain DF falls for it.
+**In code: can a bouncing price fool the test?** Take a pure random walk, and let the traded price bounce around it, the way real trades jump between the buy price and the sell price. There is no pull anywhere. But an up-tick is often followed by a down-tick, and plain DF falls for it.
 
 ```python
 def adf_tau(S, lags):
@@ -640,11 +628,11 @@ ETH   tau of the price  -2.18   tau of the hourly moves  -18.66
 SOL   tau of the price  -1.75   tau of the hourly moves  -18.50
 ```
 
-No price passes. All the hourly moves pass easily. The prices wander like our drunk, and only their steps are well behaved. Now the big question: can a mix of two such wanderers come back?
+No price passes. All the hourly moves pass easily. The prices wander, and only their steps are well behaved. Now the big question: can a mix of two such wanderers come back?
 
 ### Engle-Granger: fit, then test
 
-**The idea:** the DF test needs a spread, and for a pair of coins we don't have one yet. It depends on the hedge ratio $$\beta$$ (and on $$\alpha$$). With the wrong $$\beta$$, even two coins on a leash give a wandering spread. Engle-Granger takes two steps:
+**The idea:** the DF test needs a spread, and for a pair of coins we don't have one yet. It depends on the hedge ratio $$\beta$$ (and on $$\alpha$$). With the wrong $$\beta$$, even two coins that are truly tied together give a wandering spread. Engle-Granger takes two steps:
 
 1. Choose $$\beta$$ and $$\alpha$$ by regression. That gives the tidiest spread in the formation window, and also the hedge ratio that we will trade.
 2. Run the DF test on that spread.
@@ -788,7 +776,7 @@ SOL on ETH -1.669        0.090        0.691
 BTC on ETH -0.236        0.601        0.979
 ```
 
-With the wrong table, SOL on BTC looks like a clear winner. With the right one, no pair passes at 5% over 2024. No leash today, sorry. The last row is the first pair fitted the other way round, and it gives a different answer.
+With the wrong table, SOL on BTC looks like a clear winner. With the right one, no pair passes at 5% over 2024. No winner today, sorry. The last row is the first pair fitted the other way round, and it gives a different answer.
 
 One more trap, **in-sample versus out-of-sample**. $$\hat\beta$$ and $$\hat\alpha$$ make $$\sum_t \hat S_t^2$$ small in the formation window only. In the trading week nothing forces $$\hat S_t$$ toward 0. The spread is on its own.
 
@@ -816,9 +804,9 @@ next 3 months:  average 1.2 widths from 0,  largest distance 4.3
   <figcaption><strong>Figure 8.</strong> Real prices. Inside the window the average is exactly 0, because the fit forces it. After the window nothing forces it, and the spread moves away. This is why the paper fits again every week, and why only the frozen part is a fair test.</figcaption>
 </figure>
 
-### A leash with some slack: ESTAR and the KSS test
+### A pull with a dimmer switch: ESTAR and the KSS test
 
-**The idea:** nobody bothers to trade a tiny gap, because the fees eat the profit. A large gap is another story. So the pull may be weak near 0 and strong far away, like a leash with some slack. ESTAR is a model of such a leash, and KSS is the test for it.
+**The idea:** nobody bothers to trade a tiny gap, because the fees eat the profit. A large gap is another story. So the pull may be weak near 0 and strong far away. ESTAR is a model of such a pull, and KSS is the test for it.
 
 Take the linear pull of (5) and put a **switch** $$G$$ in front of it. The switch is a number between 0 (pull off) and 1 (pull fully on), and it depends on the gap:
 
@@ -826,7 +814,7 @@ $$
 \Delta S_t = \gamma_1\,G(S_{t-1})\,S_{t-1} + \varepsilon_t \qquad (22)
 $$
 
-DF is the case $$G = 1$$: the pull is always fully on. The simplest nonlinear switch is a **band**: off inside $$\lvert S\rvert \le c$$, on outside. Inside the band the leash is loose, and the spread is a random walk. Outside, it feels the linear pull. (In the literature this is a threshold model, TAR.)
+DF is the case $$G = 1$$: the pull is always fully on. The simplest nonlinear switch is a **band**: off inside $$\lvert S\rvert \le c$$, on outside. Inside the band nothing pulls, and the spread is a random walk. Outside, it feels the linear pull. (In the literature this is a threshold model, TAR.)
 
 **ESTAR** (exponential smooth transition) is the smooth version. If the band is a light switch, ESTAR is a dimmer. It turns up gradually around a centre $$c$$, and $$\theta > 0$$ sets how fast:
 
@@ -976,9 +964,9 @@ It is a draw. Each test wins its home game: ADF catches the linear pull more oft
 
 The paper sees something similar. It runs Scenario 1 (one pair per week) twice at the 1% level, once with ADF and once with KSS. The Sharpe ratios, which measure return per unit of risk, are close, 6.96 and 6.57, as [Table 8](#table-8) suggests.
 
-### Johansen: all prices (and all dogs) at once
+### Johansen: all prices at once
 
-**The idea:** for a basket of coins, one regression is not enough. Johansen looks at all prices together and tells us two things: how many leashes there are (stationary spreads), and what each one is made of (its weights).
+**The idea:** for a basket of coins, one regression is not enough. Johansen looks at all prices together and tells us two things: how many stationary spreads there are, and what each one is made of (its weights).
 
 Fair warning: this is the part with the matrices, and I got properly lost here the first time, so we go slowly.
 
@@ -1008,7 +996,7 @@ Now split that matrix, $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$. The pull then work
 - First the **recipe** $$\mathbf{w}$$ mixes the prices into one number, the spread $$S_{t-1}$$.
 - Then the **reaction** $$\mathbf{a}$$ turns that number into a push on each coin: coin $$i$$ moves by $$a_i S_{t-1}$$ on average.
 
-So $$\Pi$$ sees the prices only through the spreads, and its rank $$r$$ counts them. In other words, $$r$$ is the number of leashes:
+So $$\Pi$$ sees the prices only through the spreads, and its rank $$r$$ counts them:
 
 **Table 9.** What the rank $$r$$ of $$\Pi$$ says about the prices.
 {: .table-caption #table-9}
@@ -1019,7 +1007,7 @@ So $$\Pi$$ sees the prices only through the spreads, and its rank $$r$$ counts t
 | $$0 < r < n$$ | $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$, with $$\mathbf{a}$$ and $$\mathbf{w}$$ of size $$n\times r$$ | $$r$$ independent recipes (the columns of $$\mathbf{w}$$), each giving a stationary spread |
 | $$n$$ | Full rank | $$\mathbf{P}_t$$ itself stationary |
 
-"Independent" means that no recipe can be built from the others. Take three coins A, B and C, or three dogs if you like. One leash ties A to B, another ties B to C. Now A and C stay close too, but nobody bought a third leash: A − C is only the sum of A − B and B − C. It is not counted, and $$r = 2$$.
+"Independent" means that no recipe can be built from the others. Take three coins A, B and C. One tie holds A and B together, another holds B and C. Now A and C stay close too, but there is no third tie: A − C is only the sum of A − B and B − C. It is not counted, and $$r = 2$$.
 
 **In code:** three coins, first with one tie (A with B), then with two (A with B, and B with C).
 
@@ -1051,7 +1039,7 @@ $$
 \end{gathered}
 $$
 
-The spread comes back if and only if $$a_1 - \beta a_2 < 0$$. With numbers: $$S_{t-1} = 10$$, $$a_1 = -0.05$$, $$a_2 = +0.02$$ and $$\beta = 1$$ give $$\mathbb{E}[\Delta P^1_t] = -0.5$$ and $$\mathbb{E}[\Delta P^2_t] = +0.2$$, so $$\mathbb{E}[\Delta S_t] = -0.7$$. The gap closes from both sides. The dog walks back, and the drunk comes a little closer too.
+The spread comes back if and only if $$a_1 - \beta a_2 < 0$$. With numbers: $$S_{t-1} = 10$$, $$a_1 = -0.05$$, $$a_2 = +0.02$$ and $$\beta = 1$$ give $$\mathbb{E}[\Delta P^1_t] = -0.5$$ and $$\mathbb{E}[\Delta P^2_t] = +0.2$$, so $$\mathbb{E}[\Delta S_t] = -0.7$$. The gap closes from both sides.
 
 This jump confused me. Until now, the pull acted on the spread. Suddenly it acts on the prices. Which one is it? Both. The pull acts on each **price**, but its size is set by the **spread**. Mix the pushes with the recipe $$\mathbf{w}$$, and they add up to the old DF pull on the spread:
 
@@ -1170,7 +1158,7 @@ Let's try it with $$n = 3$$ coins, $$T = 500$$ steps and the scores $$\hat\nu = 
 
 - Line before $$\hat\nu_1$$ ($$r = 0$$): all three scores are leftovers. $$LR = -500\,[\ln 0.80 + \ln 0.99 + \ln 0.998] \approx 118$$. Far above 29.8, so a real spread is hiding. Move the line down.
 - Line after $$\hat\nu_1$$ ($$r \le 1$$): the leftovers are 0.01 and 0.002. $$LR = -500\,[\ln 0.99 + \ln 0.998] \approx 6$$. Below 15.5, so only noise is left. Stop.
-- Result: $$r = 1$$. One leash, with the weights of the eigenvector of $$\hat\nu_1$$.
+- Result: $$r = 1$$. One spread, with the weights of the eigenvector of $$\hat\nu_1$$.
 
 **In code:** the same sums, and then the pair of [Figure 11](#figure-11).
 
@@ -1244,13 +1232,13 @@ LR:         16.8 5.5 0.2
 5% lines:   29.8 15.5 3.8
 ```
 
-The first $$LR$$ is already below its line, so $$r = 0$$: no leash among the three coins in 2024. That is not what a trader hopes for, but at least it agrees with Engle-Granger.
+The first $$LR$$ is already below its line, so $$r = 0$$: no stationary spread among the three coins in 2024. That is not what a trader hopes for, but at least it agrees with Engle-Granger.
 
-## How fast does it pull? The half-life {#how-fast-does-it-pull-the-half-life}
+## How fast does it come back? The half-life {#how-fast-does-it-come-back-the-half-life}
 
 (In the paper: §5.2.)
 
-Say a spread has passed the tests, so there is a leash. How fast does it pull? A spread that needs a year to come home is no use to someone who trades it for one week. The answer is one number, the **half-life**: the time a gap needs to shrink by half. The paper uses it twice, to pick the spread that comes back fastest and to set the window of the z-score.
+Say a spread has passed the tests, so we trust that it comes back. But how fast? A spread that needs a year is no use to someone who trades it for one week. The answer is one number, the **half-life**: the time a gap needs to shrink by half. The paper uses it twice, to pick the spread that comes back fastest and to set the window of the z-score.
 
 ### Half-life from the DF regression
 
@@ -1317,7 +1305,7 @@ step 69:  average gap  1.22   formula (38)  1.22
   <figcaption><strong>Figure 12.</strong> Simulated, with 1 + b = 0.97. A single spread is noisy. The average follows (38): 10, 5, 2.5, 1.25. Each halving takes the same 23 steps.</figcaption>
 </figure>
 
-**How many half-lives does the test need?** The DF test can only notice a leash by watching the spread come back, again and again. What counts is how many half-lives fit in the sample. With only a few of them, the spread comes back a handful of times, and a random walk also does that by luck. This is the secret behind the power table, [Table 5](#table-5).
+**How many half-lives does the test need?** The DF test can only notice a pull by watching the spread come back, again and again. What counts is how many half-lives fit in the sample. With only a few of them, the spread comes back a handful of times, and a random walk also does that by luck. This is the secret behind the power table, [Table 5](#table-5).
 
 The size of the t-value shows it. From the DF section we have
 
@@ -1347,7 +1335,7 @@ $$
 V \approx \frac{\sigma^2}{2\lvert b\rvert} \qquad (43)
 $$
 
-The weaker the leash, the farther the spread wanders. As $$b \to 0$$, $$V \to \infty$$: no leash, and the walk goes wherever it wants.
+The weaker the pull, the farther the spread wanders. As $$b \to 0$$, $$V \to \infty$$: no pull, and the walk goes wherever it wants.
 
 **Third, from the variance to the sum.** The law of large numbers says: average many draws of a random quantity, and you come close to its expected value. Here each $$S_{t-1}^2$$ has expected value $$V$$, so the average $$\frac1n\sum_t S_{t-1}^2$$ comes close to $$V$$, and the sum comes close to $$nV$$. There is one small catch. Neighbouring values of $$S$$ are not independent, because today's spread is mostly yesterday's. The average still settles at $$V$$, just more slowly. It needs many half-lives, not just many steps.
 
@@ -1443,7 +1431,7 @@ spread fitted: caught half the time at 36 half-lives
   <figcaption><strong>Figure 13.</strong> Simulated. Each marker shape is a different sample length, and the three shapes lie on top of each other. Only the number of half-lives counts. (a) The median τ follows (45). (b) A given spread is caught half the time at 18 half-lives. A fitted pair needs 36, because its line is stricter.</figcaption>
 </figure>
 
-In practice: three months are 2,160 hours. If 36 half-lives must fit in, the half-life is at most 60 hours. Slower pairs are missed more often than not, even when their leash is real.
+In practice: three months are 2,160 hours. If 36 half-lives must fit in, the half-life is at most 60 hours. Slower pairs are missed more often than not, even when their pull is real.
 
 ### The continuous-time version (OU)
 
@@ -1505,7 +1493,7 @@ for minutes in (1, 10, 60, 240):
 
 $$b$$ changes with the bars. $$\theta$$ and the half-life in hours hardly do. The step at 240 minutes comes from the shortcut $$\theta \approx -b/\Delta t$$, which gets worse for long bars. The exact link is in (64).
 
-**The kick part: the Wiener process.** Why $$\sqrt{\Delta t}$$ and not $$\Delta t$$? Because independent kicks add their variances, not their sizes. Slice one hour into 60 one-minute kicks of size $$s$$. The hourly variance is $$60\,s^2$$, so the hourly size is $$\sqrt{60}\,s$$. It is our drunk again: after 60 steps she is typically only about 8 steps away from the bar.
+**The kick part: the Wiener process.** Why $$\sqrt{\Delta t}$$ and not $$\Delta t$$? Because independent kicks add their variances, not their sizes. Slice one hour into 60 one-minute kicks of size $$s$$. The hourly variance is $$60\,s^2$$, so the hourly size is $$\sqrt{60}\,s$$. Try it yourself: take 60 random steps, and you typically end up only about 8 steps from where you started.
 
 But is the square root really the only choice? Suppose one kick over a step $$\Delta t$$ has size $$\Delta t^{\,q}$$. Over a time $$T$$ there are $$T/\Delta t$$ independent kicks, and their variances add:
 
@@ -1768,7 +1756,7 @@ $$
 \end{gathered}
 $$
 
-The variance starts at 0 (at time $$s$$ we know where the spread is), grows, and settles at $$\sigma^2/(2\theta)$$. The width is the typical distance of the spread from home, $$\mu$$. A stronger leash (larger $$\theta$$) makes it narrower, and bigger kicks (larger $$\sigma$$) make it wider. In physics, it is a particle diffusing in a harmonic trap. $$Z^{score}_t$$ in (71) measures everything in units of this width.
+The variance starts at 0 (at time $$s$$ we know where the spread is), grows, and settles at $$\sigma^2/(2\theta)$$. The width is the typical distance of the spread from home, $$\mu$$. A stronger pull (larger $$\theta$$) makes it narrower, and bigger kicks (larger $$\sigma$$) make it wider. In physics, it is a particle diffusing in a harmonic trap. $$Z^{score}_t$$ in (71) measures everything in units of this width.
 
 A small warning from someone who mixed them up: the half-life is a *time*, and the width is a *price*.
 
@@ -1849,7 +1837,7 @@ SOL on BTC:  half-life  265 h,  width  14.9 USDT
 SOL on ETH:  half-life 1091 h,  width  29.8 USDT
 ```
 
-**A trap: everything has a half-life.** The fit always returns a number, even when there is no leash at all. To see it, fit 500 pairs of unrelated random walks, each 8,784 hours long:
+**A trap: everything has a half-life.** The fit always returns a number, even when there is no pull at all. To see it, fit 500 pairs of unrelated random walks, each 8,784 hours long:
 
 ```python
 rng = np.random.default_rng(23)
@@ -1916,7 +1904,7 @@ In the paper, $$\hat t_{1/2}$$ has two jobs. It selects the spread (the smallest
 
 (In the paper: §3–4 and §6.)
 
-Now we have our tools: a test that says whether there is a leash, and a half-life that says how fast it pulls. Time to place a bet. Each week, the strategy picks one spread and watches how far it strays from its recent average. When it strays far, we bet on its return. When it comes back, we close the bet. First, let's meet the market.
+Now we have our tools: a test that says whether a spread comes back, and a half-life that says how fast. Time to place a bet. Each week, the strategy picks one spread and watches how far it strays from its recent average. When it strays far, we bet on its return. When it comes back, we close the bet. First, let's meet the market.
 
 ### Market, data and costs
 
@@ -1951,7 +1939,7 @@ The paper plays the game in three ways:
 | 2 | One basket per week, of up to 9 contracts | Johansen, at 10% |
 | 3 | Each of the 28 pairs on its own, all year | None. It assumes the best pair is known in advance (hindsight). |
 
-Scenario 2 is not really *pairs* trading any more, since a basket can hold up to nine contracts. The idea is the same, there are just more dogs.
+Scenario 2 is not really *pairs* trading any more, since a basket can hold up to nine contracts. The idea is the same, there are just more coins.
 
 **Fees.** There are two ways to trade, and the difference will decide the whole story. A *maker* places a limit order that waits in the order book. That adds liquidity, and BitMEX even *paid* makers a small rebate. A *taker* is impatient: the market order fills at once against the book, removes liquidity, and pays a fee. Perpetual contracts also pay or receive *funding* every 8 hours, which keeps their price close to the index:
 
@@ -2139,7 +2127,7 @@ Two small notes. The paper prints $$S_i$$ in the numerator, but $$S_t$$ is meant
 
 ### The window $$N$$ from $$\hat\theta$$
 
-**The idea:** how many bars should the average remember? Too few, and it runs after the spread like a puppy, so a real gap looks small. Too many, and it is old news. The window $$N$$ must match the speed of the spread. The paper gets it from the half-life in three steps: take an exponential average, give it the same half-life as the spread, and find the simple average with the same mean age.
+**The idea:** how many bars should the average remember? Too few, and it runs after the spread, so a real gap looks small. Too many, and it is old news. The window $$N$$ must match the speed of the spread. The paper gets it from the half-life in three steps: take an exponential average, give it the same half-life as the spread, and find the simple average with the same mean age.
 
 **Step 1: the exponential average (EMA).** This is not the usual moving average. Each new bar gets weight $$\lambda$$, and the old average keeps the rest:
 
@@ -2470,7 +2458,7 @@ for half_life, bars in [(1386, 20_000_000), (23.1, 1_000_000)]:
 About three quarters of the profit is gone! Two things ate it:
 
 1. **The rolling width is too small.** In 3 half-lives the spread does not show its full range. When a trade opens, the measured $$\hat\sigma$$ is only about half of the true width. So $$Z = -2$$ looks like two widths away, but it is really only one.
-2. **The average walks toward the spread** while the trade is open. Part of the gap closes because home moved, not because the dog came back. That part earns nothing.
+2. **The average walks toward the spread** while the trade is open. Part of the gap closes because the average moved, not because the spread came back. That part earns nothing.
 
 In the end, a trade earns only about a quarter of the true width (about a third on hourly bars), and the cost condition is much harder to meet. With taker fees, the true width must be at least about 1.2% of the position size, not 0.3%. A longer window earns more per trade but trades less often. $$N$$ is a knob to test on past data, not a law of nature.
 
@@ -2514,7 +2502,7 @@ $$
 
 A long trade loses when the average falls by more than one width during the trade.
 
-With numbers: we enter at $$S = -10$$, with $$\overline{S} = 0$$, $$\hat\sigma = 5$$ and $$Z = -2$$. We exit at $$S = -25$$, with $$\overline{S} = -20$$, $$\hat\sigma = 5$$ and $$Z = -1$$. Then $$\text{PnL} = -20 + 5 = -15$$. $$Z$$ came back, but the spread did not. The leash broke, the dog ran away, and the average ran after it.
+With numbers: we enter at $$S = -10$$, with $$\overline{S} = 0$$, $$\hat\sigma = 5$$ and $$Z = -2$$. We exit at $$S = -25$$, with $$\overline{S} = -20$$, $$\hat\sigma = 5$$ and $$Z = -1$$. Then $$\text{PnL} = -20 + 5 = -15$$. $$Z$$ came back, but the spread did not. It ran away, and the average ran after it.
 
 **On real prices:** this really happens. Take the week of 3 June 2024, BTC on ETH. The trade is a short, so it needs the spread to fall.
 
@@ -2550,7 +2538,7 @@ $$
 \lvert Z_t\rvert > z_{\text{stop}},\qquad t - t_o > k\,t_{1/2},\qquad q\,(S_t - S_{t_o}) < -L \qquad (86)
 $$
 
-The first one closes the trade when $$Z$$ goes too far (for example beyond 4). The second one closes it when it lasts much longer than the half-life (the dog should be home by now). The third one closes it when the loss passes a fixed limit $$L$$.
+The first one closes the trade when $$Z$$ goes too far (for example beyond 4). The second one closes it when it lasts much longer than the half-life (the spread should be back by now). The third one closes it when the loss passes a fixed limit $$L$$.
 
 **In code:** would an emergency exit have saved this trade? Apply all three, hour by hour.
 
@@ -2784,16 +2772,15 @@ Which coins did the work? Scenario 2's profit by contract, read from the end of 
 Not yet :) But this is what I take home:
 
 - **The idea works on paper.** The method finds real mean reversion in crypto spreads.
-- **A leash is not guaranteed.** On hourly BTC, ETH and SOL prices of 2024, the same tests find none.
+- **It does not work everywhere.** On hourly BTC, ETH and SOL prices of 2024, the same tests find none.
 - **The fees decide.** The paper's profit depends on maker rebates and on optimistic limit-order fills.
 - **It is very easy to fool yourself.** Fit first and test with the wrong table. Pick the best of 28. Peek at the next kick. Each of these finds something that is not there.
 
-A fair test needs taker costs, realistic fills and out-of-sample data. That is my next step: a walk-forward backtest. Wish me luck. Or better, wish me no luck at all, just a real leash.
+A fair test needs taker costs, realistic fills and out-of-sample data. That is my next step: a walk-forward backtest. Wish me luck. Or better, wish me a result that does not need any.
 
 ## References {#references}
 
 - M. Tadi and I. Kortchemski (2021). Evaluation of dynamic cointegration-based pairs trading strategy in the cryptocurrency market. *Studies in Economics and Finance*. doi:10.1108/SEF-12-2020-0497. [arXiv:2109.10662](https://arxiv.org/abs/2109.10662)
-- M. P. Murray (1994). A drunk and her dog: an illustration of cointegration and error correction. *The American Statistician*, 48(1), 37–39.
 - D. A. Dickey and W. A. Fuller (1979). Distribution of the estimators for autoregressive time series with a unit root. *Journal of the American Statistical Association*, 74(366), 427–431.
 - R. F. Engle and C. W. J. Granger (1987). Co-integration and error correction: representation, estimation, and testing. *Econometrica*, 55(2), 251–276.
 - S. Johansen (1991). Estimation and hypothesis testing of cointegration vectors in Gaussian vector autoregressive models. *Econometrica*, 59(6), 1551–1580.
