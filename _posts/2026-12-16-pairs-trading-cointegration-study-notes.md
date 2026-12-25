@@ -1331,7 +1331,7 @@ It looks wild, but with two coins and one lag it is just two regressions, one pe
 $$
 \begin{aligned}
 P^1_t &= c_1 + m_{11}\,P^1_{t-1} + m_{12}\,P^2_{t-1} + \varepsilon^1_t \\
-P^2_t &= c_2 + m_{21}\,P^1_{t-1} + m_{22}\,P^2_{t-1} + \varepsilon^2_t
+P^2_t &= c_2 + m_{21}\,P^1_{t-1} + m_{22}\,P^2_{t-1} + \varepsilon^2_t \qquad (30\text{a})
 \end{aligned}
 $$
 
@@ -1365,7 +1365,7 @@ Now split that matrix, $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$. The pull then work
 So $$\Pi$$ sees the prices only through the spreads, and its rank $$r$$, the number of linearly independent rows, counts them. The two coins with the shrinking gap have
 
 $$
-\Pi = \Pi_1 - I = \begin{pmatrix} -0.05 & 0.05 \\ 0.02 & -0.02 \end{pmatrix}
+\Pi = \Pi_1 - I = \begin{pmatrix} -0.05 & 0.05 \\ 0.02 & -0.02 \end{pmatrix} \qquad (32\text{a})
 $$
 
 Both rows are the recipe $$(1, -1)$$, multiplied by $$-0.05$$ in the first row and by $$0.02$$ in the second. One independent row, one recipe, so $$r = 1$$. The two separate walks have $$\Pi_1 = I$$, so $$\Pi = 0$$, with rank 0. In general:
