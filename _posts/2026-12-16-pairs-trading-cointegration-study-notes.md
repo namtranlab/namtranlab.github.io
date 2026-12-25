@@ -1326,13 +1326,29 @@ $$
 \mathbf{P}_t = \Pi_0 + \Pi_1\mathbf{P}_{t-1} + \cdots + \Pi_p\mathbf{P}_{t-p} + \boldsymbol{\varepsilon}_t \qquad (30)
 $$
 
-It looks wild, but we only repeat what we did for ADF. For $$p = 2$$, subtract $$\mathbf{P}_{t-1}$$, then add and subtract $$\Pi_2\mathbf{P}_{t-1}$$:
+It looks wild, but with two coins and one lag it is just two regressions, one per coin:
+
+$$
+\begin{aligned}
+P^1_t &= c_1 + m_{11}\,P^1_{t-1} + m_{12}\,P^2_{t-1} + \varepsilon^1_t \\
+P^2_t &= c_2 + m_{21}\,P^1_{t-1} + m_{22}\,P^2_{t-1} + \varepsilon^2_t
+\end{aligned}
+$$
+
+In the first line, y is the price of coin 1 now, the two x are both prices one step ago, and the residual is $$\varepsilon^1_t$$. So $$\Pi_0 = (c_1, c_2)^\top$$ is a vector, and $$\Pi_1$$ is the 2×2 matrix of the four $$m$$. Every further lag adds one more matrix.
+
+The new part is $$m_{12}$$ and $$m_{21}$$: now each coin can also follow the other one. Take prices 110 and 100, and $$c_1 = c_2 = 0$$:
+
+- $$\Pi_1 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$$: two separate random walks. The next prices are 110 and 100 on average, so the gap stays 10.
+- $$\Pi_1 = \begin{pmatrix} 0.95 & 0.05 \\ 0.02 & 0.98 \end{pmatrix}$$: the next prices are 109.5 and 100.2 on average, so the gap shrinks to 9.3.
+
+Now we repeat what we did for ADF. For $$p = 2$$, subtract $$\mathbf{P}_{t-1}$$, then add and subtract $$\Pi_2\mathbf{P}_{t-1}$$:
 
 $$
 \Delta\mathbf{P}_t = \Pi_0 + (\Pi_1 + \Pi_2 - I)\,\mathbf{P}_{t-1} - \Pi_2\,\Delta\mathbf{P}_{t-1} + \boldsymbol{\varepsilon}_t \qquad (31)
 $$
 
-Here is the general form (its name is VECM, vector error correction model). The matrix $$\Pi$$ does the job of $$\sum_i\phi_i - 1$$ in ADF. It holds the whole pull on the levels:
+Here is the general form (its name is VECM, vector error correction model). The matrix $$\Pi$$, without an index, does the job of $$\sum_i\phi_i - 1$$ in ADF. It holds the whole pull on the levels:
 
 $$
 \begin{gathered}
@@ -1346,7 +1362,13 @@ Now split that matrix, $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$. The pull then work
 - First the **recipe** $$\mathbf{w}$$ mixes the prices into one number, the spread $$S_{t-1}$$.
 - Then the **reaction** $$\mathbf{a}$$ turns that number into a push on each coin: coin $$i$$ moves by $$a_i S_{t-1}$$ on average.
 
-So $$\Pi$$ sees the prices only through the spreads, and its rank $$r$$ counts them:
+So $$\Pi$$ sees the prices only through the spreads, and its rank $$r$$, the number of linearly independent rows, counts them. The two coins with the shrinking gap have
+
+$$
+\Pi = \Pi_1 - I = \begin{pmatrix} -0.05 & 0.05 \\ 0.02 & -0.02 \end{pmatrix}
+$$
+
+Both rows are the recipe $$(1, -1)$$, multiplied by $$-0.05$$ in the first row and by $$0.02$$ in the second. One independent row, one recipe, so $$r = 1$$. The two separate walks have $$\Pi_1 = I$$, so $$\Pi = 0$$, with rank 0. In general:
 
 **Table 9.** What the rank $$r$$ of $$\Pi$$ says about the prices.
 {: .table-caption #table-9}
@@ -1357,16 +1379,22 @@ So $$\Pi$$ sees the prices only through the spreads, and its rank $$r$$ counts t
 | $$0 < r < n$$ | $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$, with $$\mathbf{a}$$ and $$\mathbf{w}$$ of size $$n\times r$$ | $$r$$ independent recipes (the columns of $$\mathbf{w}$$), each giving a stationary spread |
 | $$n$$ | Full rank | $$\mathbf{P}_t$$ itself stationary |
 
-"Independent" means that no recipe can be built from the others. Take three coins A, B and C. One tie holds A and B together, another holds B and C. Now A and C stay close too, but there is no third tie: A − C is only the sum of A − B and B − C. It is not counted, and $$r = 2$$.
+"Independent" means that no recipe can be built from the others. Take three prices, $$P^1 = 110$$, $$P^2 = 100$$ and $$P^3 = 95$$, and three recipes:
 
-Here are three coins, first with one tie (A with B), then with two (A with B, and B with C):
+- $$(1, -1, 0)$$ gives the spread $$P^1 - P^2 = 10$$.
+- $$(0, 1, -1)$$ gives the spread $$P^2 - P^3 = 5$$.
+- $$(1, 0, -1)$$ gives the spread $$P^1 - P^3 = 15$$. But that is just $$10 + 5$$, the sum of the first two.
+
+If the first two spreads come back, the third one has to come back too. It tells us nothing new, so we don't count it, and $$r = 2$$.
+
+Here is how it looks. The random kicks are the same in all three panels, only the number of recipes changes:
 
 <figure id="figure-11">
-  <img src="/assets/img/pairs-trading/two-ties.png" width="1297" height="873" loading="lazy" alt="Six panels. Top row, one tie: A minus B comes back to 0, while B minus C and A minus C wander down to about minus 40. Bottom row, two ties: A minus B, B minus C and A minus C all come back to 0.">
-  <figcaption><strong>Figure 11.</strong> Simulated. With one tie (top) only A − B comes back. With two ties (bottom) all three come back. But A − C is the sum of the other two, so it is not a new recipe, and r = 2.</figcaption>
+  <img src="/assets/img/pairs-trading/three-prices.png" width="1297" height="688" loading="lazy" alt="Three panels, each with the prices of three coins over 600 steps, all starting at 100. With r = 0 the three prices drift far apart, to about 90, 120 and 150. With r = 1 the first two stay close together while the third is far above them. With r = 2 all three stay close together and drift to about 120 as one group.">
+  <figcaption><strong>Figure 11.</strong> Simulated. r = 0: each price wanders alone. r = 1: P¹ and P² stay close, and P³ still wanders alone. r = 2: all three stay close, and the group wanders as one.</figcaption>
 </figure>
 
-{% details Code: three coins, with one tie and with two %}
+{% details Code: three prices, with 0, 1 and 2 recipes %}
 
 ```python
 def simulate_coins(a, w, steps, rng):
@@ -1376,33 +1404,34 @@ def simulate_coins(a, w, steps, rng):
         P[t+1] = P[t] + a @ (w.T @ P[t]) + rng.normal(0, 1, len(a))
     return P
 
-one_tie = np.array([[1], [-1], [0]])               # one recipe:  A - B
-two_ties = np.array([[1, 0], [-1, 1], [0, -1]])    # two: A - B and B - C
-coins = [simulate_coins(-0.05 * w, w, 600, np.random.default_rng(5))
-         for w in (one_tie, two_ties)]
+two_recipes = np.array([[1, 0], [-1, 1], [0, -1]])   # P1 - P2, P2 - P3
+worlds = []
+for r in (0, 1, 2):
+    w = two_recipes[:, :r]                           # only the first r
+    worlds.append(simulate_coins(-0.05 * w, w, 600,
+                                 np.random.default_rng(49)))
 
 # --- plot
-fig, axs = plt.subplots(2, 3, figsize=(7.4, 4.3), sharex=True, sharey=True,
-                        gridspec_kw={"wspace": 0.08, "hspace": 0.14})
-for i, P in enumerate(coins):                      # one row per model
-    A, B, C = P.T
-    for j, gap in enumerate((A - B, B - C, A - C)):
-        ax, back = axs[i, j], i == 1 or j == 0     # what theory says
-        ax.axhline(0, color=LIGHT, lw=0.9)
-        ax.plot(gap, color=BLUE if back else ORANGE, lw=1)
-        write(ax, 0, -42, "comes back" if back else "wanders", dx=0,
-              color=GREY)
-dress(axs[0, 0], "A − B", y="one tie,  r = 1",
-      note="Simulated: three coins, 600 steps")
-dress(axs[0, 1], "B − C")
-dress(axs[0, 2], "A − C")
-dress(axs[1, 0], x="step", y="two ties,  r = 2")
-dress(axs[1, 1], x="step")
-dress(axs[1, 2], x="step")
+titles = "all wander", "$P^1$, $P^2$ stay close", "all stay close"
+groups = ([[0], [1], [2]], [[0, 1], [2]], [[0, 1, 2]])   # for the labels
+fig, axs = plt.subplots(1, 3, figsize=(7.4, 3.1), sharey=True,
+                        gridspec_kw={"wspace": 0.08})
+for r, (ax, P) in enumerate(zip(axs, worlds)):
+    for i, color in enumerate((BLUE, ORANGE, AQUA)):
+        ax.plot(P[:, i], color=color, lw=1.1)
+    for group in groups[r]:
+        write(ax, 600, P[-60:, group].mean(),
+              "\n".join(f"$P^{i+1}$" for i in group), dx=4)
+    ax.set_xlim(0, 700)
+    ax.set_xticks([0, 300, 600])
+    dress(ax, f"$r$ = {r}: {titles[r]}", "step", "" if r else "price",
+          "" if r else "Simulated: the same random kicks in all three")
 plt.show()
 ```
 
 {% enddetails %}
+
+Count the groups that wander in the figure: 3, 2, 1. That is $$n - r$$. These are the directions with no pull, the solutions of $$\Pi\mathbf{x} = 0$$. For $$r = 2$$ there is one, $$\mathbf{x} = (1, 1, 1)$$: all three prices go up by the same amount, no spread changes, and nothing pulls them back.
 
 Back to a simple pair, to see it work. Two prices, $$r = 1$$, and the recipe $$\mathbf{w} = (1, -\beta)^\top$$, so $$S_t = \mathbf{w}^\top\mathbf{P}_t = P^1_t - \beta P^2_t$$:
 
