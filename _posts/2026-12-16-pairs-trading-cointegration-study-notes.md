@@ -1335,12 +1335,7 @@ P^2_t &= c_2 + m_{21}\,P^1_{t-1} + m_{22}\,P^2_{t-1} + \varepsilon^2_t \qquad (3
 \end{aligned}
 $$
 
-In the first line, y is the price of coin 1 now, the two x are both prices one step ago, and the residual is $$\varepsilon^1_t$$. So $$\Pi_0 = (c_1, c_2)^\top$$ is a vector, and $$\Pi_1$$ is the 2×2 matrix of the four $$m$$. Every further lag adds one more matrix.
-
-The new part is $$m_{12}$$ and $$m_{21}$$: now each coin can also follow the other one. Take prices 110 and 100, and $$c_1 = c_2 = 0$$:
-
-- $$\Pi_1 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$$: two separate random walks. The next prices are 110 and 100 on average, so the gap stays 10.
-- $$\Pi_1 = \begin{pmatrix} 0.95 & 0.05 \\ 0.02 & 0.98 \end{pmatrix}$$: the next prices are 109.5 and 100.2 on average, so the gap shrinks to 9.3.
+In the first line, y is the price of coin 1 now, the two x are both prices one step ago, and the residual is $$\varepsilon^1_t$$. So $$\Pi_0 = (c_1, c_2)^\top$$ is a vector, and $$\Pi_1$$ is the 2×2 matrix of the four $$m$$.
 
 Now we repeat what we did for ADF. For $$p = 2$$, subtract $$\mathbf{P}_{t-1}$$, then add and subtract $$\Pi_2\mathbf{P}_{t-1}$$:
 
@@ -1362,13 +1357,7 @@ Now split that matrix, $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$. The pull then work
 - First the **recipe** $$\mathbf{w}$$ mixes the prices into one number, the spread $$S_{t-1}$$.
 - Then the **reaction** $$\mathbf{a}$$ turns that number into a push on each coin: coin $$i$$ moves by $$a_i S_{t-1}$$ on average.
 
-So $$\Pi$$ sees the prices only through the spreads, and its rank $$r$$, the number of linearly independent rows, counts them. The two coins with the shrinking gap have
-
-$$
-\Pi = \Pi_1 - I = \begin{pmatrix} -0.05 & 0.05 \\ 0.02 & -0.02 \end{pmatrix} \qquad (32\text{a})
-$$
-
-Both rows are the recipe $$(1, -1)$$, multiplied by $$-0.05$$ in the first row and by $$0.02$$ in the second. One independent row, one recipe, so $$r = 1$$. The two separate walks have $$\Pi_1 = I$$, so $$\Pi = 0$$, with rank 0. In general:
+So $$\Pi$$ sees the prices only through the spreads, and its rank $$r$$, the number of linearly independent rows, counts them:
 
 **Table 9.** What the rank $$r$$ of $$\Pi$$ says about the prices.
 {: .table-caption #table-9}
@@ -1379,13 +1368,23 @@ Both rows are the recipe $$(1, -1)$$, multiplied by $$-0.05$$ in the first row a
 | $$0 < r < n$$ | $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$, with $$\mathbf{a}$$ and $$\mathbf{w}$$ of size $$n\times r$$ | $$r$$ independent recipes (the columns of $$\mathbf{w}$$), each giving a stationary spread |
 | $$n$$ | Full rank | $$\mathbf{P}_t$$ itself stationary |
 
-"Independent" means that no recipe can be built from the others. Take three prices, $$P^1 = 110$$, $$P^2 = 100$$ and $$P^3 = 95$$, and three recipes:
+"Independent" means that no recipe can be built from the others. Take three prices $$P^1, P^2, P^3$$ and three recipes: $$(-1, 1, 0)$$, $$(0, -1, 1)$$ and $$(1, 0, -1)$$. Let every coin react to one of them, with a reaction of 0.1. Then the recipes are the rows of $$\Pi$$:
 
-- $$(1, -1, 0)$$ gives the spread $$P^1 - P^2 = 10$$.
-- $$(0, 1, -1)$$ gives the spread $$P^2 - P^3 = 5$$.
-- $$(1, 0, -1)$$ gives the spread $$P^1 - P^3 = 15$$. But that is just $$10 + 5$$, the sum of the first two.
+$$
+\Pi = 0.1\begin{pmatrix} -1 & 1 & 0 \\ 0 & -1 & 1 \\ 1 & 0 & -1 \end{pmatrix} \qquad (32\text{a})
+$$
 
-If the first two spreads come back, the third one has to come back too. It tells us nothing new, so we don't count it, and $$r = 2$$.
+The last row is a linear combination of the first two: it is minus their sum. We see the same in the next moves, here without the random kicks:
+
+$$
+\begin{aligned}
+\Delta P^1_t &= 0.1\,(P^2_{t-1} - P^1_{t-1}) \\
+\Delta P^2_t &= 0.1\,(P^3_{t-1} - P^2_{t-1}) \\
+\Delta P^3_t &= 0.1\,(P^1_{t-1} - P^3_{t-1}) \qquad (32\text{b})
+\end{aligned}
+$$
+
+Each coin moves toward the next one, so all gaps close. But $$\Delta P^3_t = -(\Delta P^1_t + \Delta P^2_t)$$: the third line follows from the first two. It tells us nothing new, so we don't count its recipe, and $$r = 2$$.
 
 Here is how it looks. The random kicks are the same in all three panels, only the number of recipes changes:
 
