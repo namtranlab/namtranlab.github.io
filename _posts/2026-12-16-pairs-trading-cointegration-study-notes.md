@@ -1446,51 +1446,13 @@ Blue does not mean that the spread is small right now. An orange spread can also
 
 So $$r$$ is the number of independent spreads that we can trade.
 
-Back to a simple pair, to see it work. Two prices, $$r = 1$$, and the recipe $$\mathbf{w} = (1, -\beta)^\top$$, so $$S_t = \mathbf{w}^\top\mathbf{P}_t = P^1_t - \beta P^2_t$$:
+**Why not $$r = n$$?** Take two coins, and say that two different spreads both come back, $$P^1 - 0.8\,P^2$$ and $$P^1 - 1.1\,P^2$$. Then their difference has to come back too. But the difference is $$0.3\,P^2$$, so $$P^2$$ would come back by itself, and coin prices don't do that. That is why we look for $$0 < r < n$$.
+
+**We trade the spread, so why all this about the prices?** Because the spread is made of prices, and it can only close when a price moves. Take two coins with the recipe $$\mathbf{w} = (1, -1)$$ and the reaction $$\mathbf{a} = (-0.05, 0.02)$$. When the spread is 10, coin 1 falls by 0.5 and coin 2 rises by 0.2 on average, so the spread shrinks by 0.7. That is a pull of −0.07, our old $$\gamma_1$$ from the DF test:
 
 $$
-\begin{gathered}
-\Delta P^1_t = a_1 S_{t-1} + \cdots,\quad \Delta P^2_t = a_2 S_{t-1} + \cdots \\
-\Rightarrow\ \mathbb{E}[\Delta S_t \mid S_{t-1}] = (a_1 - \beta a_2)\,S_{t-1} \qquad (37)
-\end{gathered}
+\Delta S_t = \mathbf{w}^\top\Delta\mathbf{P}_t = (\mathbf{w}^\top\mathbf{a})\,S_{t-1} + \cdots, \quad \gamma_1 = \mathbf{w}^\top\mathbf{a} \qquad (37)
 $$
-
-The spread comes back if $$-2 < a_1 - \beta a_2 < 0$$. (Real pulls are small, so in practice it only has to be negative.) With numbers: $$S_{t-1} = 10$$, $$a_1 = -0.05$$, $$a_2 = +0.02$$ and $$\beta = 1$$ give $$\mathbb{E}[\Delta P^1_t] = -0.5$$ and $$\mathbb{E}[\Delta P^2_t] = +0.2$$, so $$\mathbb{E}[\Delta S_t] = -0.7$$. The gap closes from both sides.
-
-Wait, we trade the spread. So why do we talk about a pull on the prices? Because the spread is made of prices, and it can only close when a price moves. The **spread** sets the size of the push, and each **price** gets its part of it. Mix the pushes with the recipe $$\mathbf{w}$$, and they add up to the old DF pull on the spread:
-
-$$
-\begin{gathered}
-\Delta S_t = \mathbf{w}^\top\Delta\mathbf{P}_t = (\mathbf{w}^\top\mathbf{a})\,S_{t-1} + \cdots, \\
-\gamma_1 = \mathbf{w}^\top\mathbf{a} \qquad (38)
-\end{gathered}
-$$
-
-In our example, $$\gamma_1 = -0.05 - 0.02 = -0.07$$, and $$-0.07 \times 10 = -0.7$$. It fits.
-
-**In code:** the same example, with prices 110 and 100.
-
-{% details Code: the push in one step and in two %}
-
-```python
-w = np.array([1.0, -1.0])                 # recipe: coin 1 minus coin 2
-a = np.array([-0.05, 0.02])               # reaction: push per unit of S
-P = np.array([110.0, 100.0])              # so S = 10
-Pi = np.outer(a, w)
-print("Pi P in one step:       ", Pi @ P)
-print("a (w.P) in two steps:   ", a * (w @ P))
-print("rank of Pi:", np.linalg.matrix_rank(Pi), "  w.a:", (w @ a).round(2))
-```
-
-{% enddetails %}
-
-```text
-Pi P in one step:        [-0.5  0.2]
-a (w.P) in two steps:    [-0.5  0.2]
-rank of Pi: 1   w.a: -0.07
-```
-
-One step or two, the push is the same.
 
 **How do we find $$r$$?** Sadly, we can't just compute the rank of the estimate $$\hat\Pi$$. With noise, no row is an exact combination of the others, so $$\hat\Pi$$ always has full rank. The real question is which recipes are real and which are only noise.
 
@@ -1518,7 +1480,7 @@ And now the beautiful part: one calculation finds all the winners at once, just 
 $$
 \text{score}(\mathbf{w}) = \frac{\mathbf{w}^\top A\,\mathbf{w}}{\mathbf{w}^\top B\,\mathbf{w}}
 \quad\Rightarrow\quad
-A\,\mathbf{w} = \nu\,B\,\mathbf{w} \qquad (39)
+A\,\mathbf{w} = \nu\,B\,\mathbf{w} \qquad (38)
 $$
 
 The eigenvalues are the scores, $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$. The eigenvectors are the recipes $$\mathbf{w}$$, independent of each other by construction. It is the variational principle from quantum mechanics: the ground state minimizes the energy, the first excited state minimizes it among the states orthogonal to the ground state, and both come from $$H\psi = E\psi$$. Only here we maximize.
@@ -1526,15 +1488,15 @@ The eigenvalues are the scores, $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$
 With two coins we *can* taste every recipe $$(1, -h)$$ and draw its score. The eigenvalue calculation jumps straight to the top:
 
 <figure id="figure-12">
-  <img src="/assets/img/pairs-trading/score-curve.png" width="1318" height="758" loading="lazy" alt="The score of every recipe against h from minus 4 to 5. The curve is flat and low on the left, rises to one sharp top of 0.047 at h equal to 0.97, close to the true value 1, and falls again. The least-squares value, h equal to 0.85, sits a little to the left of the top. A dotted line marks the lowest score, 0.003.">
-  <figcaption><strong>Figure 12.</strong> Simulated, with true recipe h = 1. The curve has one sharp top, and the eigenvector sits on it. With two coins, ν̂₁ is the highest point of the curve and ν̂₂ the lowest. In this sample least squares gives a hedge ratio that is too small.</figcaption>
+  <img src="/assets/img/pairs-trading/scores-and-fits.png" width="1330" height="758" loading="lazy" alt="Two panels with the score of every recipe against h. Left, for h from minus 4 to 5: the curve is flat and low on the left, rises to one sharp top of 0.047 near h equal to 1, and falls again. A dotted line marks the lowest score, 0.003. Right, the top from close up, for h from 0.6 to 1.4: Johansen sits on the top at h equal to 0.97. The fit of P1 on P2 lies to the left at 0.85, the fit of P2 on P1 to the right at 1.11. The true value is 1.">
+  <figcaption><strong>Figure 12.</strong> Simulated, with true recipe h = 1. (a) One sharp top. With two coins, ν̂₁ is the highest point of the curve and ν̂₂ the lowest. (b) The top from close up. Least squares gives another h for each choice of y. Johansen has no y and sits on the top.</figcaption>
 </figure>
 
 {% details Code: the score of every recipe %}
 
 ```python
 def johansen_matrices(P):
-    """A and B of (39). A constant and the last move are removed first."""
+    """A and B of (38). A constant and the last move are removed first."""
     dP = np.diff(P, axis=0)
     other = np.column_stack([np.ones(len(dP) - 1), dP[:-1]])
     def clean(Y):
@@ -1547,49 +1509,59 @@ def johansen_matrices(P):
 a, w = np.array([[-0.05], [0.02]]), np.array([[1], [-1]])
 pair = simulate_coins(a @ w.T, 1000, np.random.default_rng(11))
 A, B = johansen_matrices(pair)
-nu, recipes = eigh(A, B)                             # (39), lowest first
+nu, recipes = eigh(A, B)                             # (38), lowest first
 software = coint_johansen(pair, det_order=0, k_ar_diff=1)
 assert np.allclose(nu[::-1], software.eig)           # stops if they differ
 
 def score(h):
-    """The score (39) of the recipe (1, -h)."""
+    """The score (38) of the recipe (1, -h)."""
     w = np.array([1, -h])
     return (w @ A @ w) / (w @ B @ w)
 
 h_best = -recipes[1, -1] / recipes[0, -1]            # recipe as (1, -h)
-h_ols = fit_pair(pair[:, 0], pair[:, 1])[1]          # least squares
+h_y1 = fit_pair(pair[:, 0], pair[:, 1])[1]           # least squares, y = P1
+h_y2 = 1 / fit_pair(pair[:, 1], pair[:, 0])[1]       # least squares, y = P2
 
 # --- plot
-h = np.linspace(-4, 5, 1801)
-fig, ax = plt.subplots()
-ax.axvline(1, color=GREY, lw=1.2, ls="--")
-ax.axhline(nu[0], color=GREY, lw=1.1, ls=":")
-ax.plot(h, [score(x) for x in h], color=BLUE, lw=2)
-ax.plot(h_best, nu[-1], "o", color=ORANGE, ms=8, **RING)
-ax.plot(h_ols, score(h_ols), "s", color=INK, ms=7, **RING)
-write(ax, h_best, nu[-1], f"best recipe, h = {h_best:.2f}\n"
-      rf"score $\hat\nu_1$ = {nu[-1]:.3f}", dx=14, dy=-6)
-write(ax, h_ols, score(h_ols), f"least squares,\nh = {h_ols:.2f}", dx=-12,
+grids = np.linspace(-4, 5, 1801), np.linspace(0.6, 1.4, 401)
+fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.5), width_ratios=[1, 1.1],
+                        gridspec_kw={"wspace": 0.24})
+for ax, h in zip(axs, grids):
+    ax.axvline(1, color=GREY, lw=1.2, ls="--")
+    ax.plot(h, [score(x) for x in h], color=BLUE, lw=2)
+    ax.plot(h_best, nu[-1], "o", color=ORANGE, ms=8, **RING)
+    ax.set_xlim(h[0], h[-1])
+left, right = axs
+left.axhline(nu[0], color=GREY, lw=1.1, ls=":")
+left.set_ylim(0, 0.055)
+write(left, h_best, nu[-1], rf"$\hat\nu_1$ = {nu[-1]:.3f}", dx=9)
+write(left, 5, nu[0], rf"$\hat\nu_2$ = {nu[0]:.3f}", dx=-2, dy=8,
       ha="right")
-write(ax, 1, 0.0535, "the truth", dx=3, color=GREY)
-write(ax, 5, nu[0], rf"lowest score, $\hat\nu_2$ = {nu[0]:.3f}",
-      dx=-3, dy=8, ha="right", color=GREY)
-ax.set_xlim(-4, 5)
-ax.set_ylim(0, 0.055)
-dress(ax, r"The score of every recipe $(1, -h)$",
-      r"$h$, so the spread is $P^1 - h P^2$", r"score $\hat\nu$",
-      r"Simulated: 1,000 steps, true recipe $h$ = 1")
+fits = (h_y1, "$P^1$ on $P^2$", -1), (h_y2, "$P^2$ on $P^1$", 1)
+for x, name, side in fits:
+    right.plot(x, score(x), "s", color=INK, ms=7, **RING)
+    write(right, x, score(x), f"{name}\n$h$ = {x:.2f}", dx=9 * side,
+          ha="left" if side > 0 else "right")
+write(right, h_best, nu[-1], f"Johansen, $h$ = {h_best:.2f}", dx=-6, dy=10,
+      ha="right")
+write(right, 1, 0.0305, "the truth", dx=4, color=GREY)
+right.set_ylim(0.03, 0.05)
+dress(left, "(a) every recipe", "$h$, for the spread $P^1 - h P^2$",
+      r"score $\hat\nu$", "Simulated: 1,000 steps, true recipe $h$ = 1")
+dress(right, "(b) the top from close up", "$h$")
 plt.show()
 ```
 
 {% enddetails %}
+
+**No y and no x.** Least squares needs a y. Here $$P^1$$ on $$P^2$$ gives $$h = 0.85$$ and $$P^2$$ on $$P^1$$ gives $$h = 1.11$$, so we get two different spreads. Johansen fits the weights of all coins at the same time, and it finds $$(0.304, -0.294)$$. Only the ratio counts, so this is the recipe $$(1, -0.97)$$.
 
 **The trace test: is anything good left in the fridge?** Rank the scores, best first, and put a divider after the first $$r$$. The spreads above the divider are accepted as real. The scores below it are the leftovers, and the test asks whether something real is still hiding in there. It adds up the leftovers and multiplies the sum by $$T$$, the number of steps. (Each score enters as $$-\ln(1-\hat\nu) \approx \hat\nu$$.) A small sum means that only noise is left, so we stop at $$r$$. A large sum means that a real spread is still there, so we move the divider down one step and test again.
 
 $$
 \begin{gathered}
 LR_{\text{trace}}(r) = -T\sum_{i=r+1}^{n}\ln\big(1 - \hat\nu_i\big), \\
-H_0:\ \operatorname{rank}(\Pi) \le r,\quad r = 0, 1, \dots \qquad (40)
+H_0:\ \operatorname{rank}(\Pi) \le r,\quad r = 0, 1, \dots \qquad (39)
 \end{gathered}
 $$
 
@@ -1607,7 +1579,7 @@ Let's try it with $$n = 3$$ coins, $$T = 500$$ steps and the scores $$\hat\nu = 
 
 ```python
 def trace_LR(scores, T, r):
-    """(40): the scores after the first r, added up and scaled by T."""
+    """(39): the scores after the first r, added up and scaled by T."""
     return -T * np.log(1 - np.asarray(scores)[r:]).sum()
 
 example, T = [0.20, 0.01, 0.002], 500
@@ -1696,13 +1668,13 @@ Say a spread has passed the tests, so we trust that it comes back. But how fast?
 Run the DF regression again, this time with a constant:
 
 $$
-\Delta S_t = a + b\,S_{t-1} + \varepsilon_t \qquad (41)
+\Delta S_t = a + b\,S_{t-1} + \varepsilon_t \qquad (40)
 $$
 
-The slope $$b$$ is our old pull $$\gamma_1$$ of (5), and it is negative for a spread that comes back. The constant $$a$$ allows the spread's level to be somewhere other than 0. That level is $$\mu = -a/b$$, where $$\Delta S_t = 0$$ on average. Think of it as home, and of the gap $$S_t - \mu$$ as the distance from home. Then (41) reads $$\mathbb{E}[S_t - \mu] = (1 + b)(S_{t-1} - \mu)$$: each step keeps a fraction $$1 + b$$ of the gap. After $$k$$ steps:
+The slope $$b$$ is our old pull $$\gamma_1$$ of (5), and it is negative for a spread that comes back. The constant $$a$$ allows the spread's level to be somewhere other than 0. That level is $$\mu = -a/b$$, where $$\Delta S_t = 0$$ on average. Think of it as home, and of the gap $$S_t - \mu$$ as the distance from home. Then (40) reads $$\mathbb{E}[S_t - \mu] = (1 + b)(S_{t-1} - \mu)$$: each step keeps a fraction $$1 + b$$ of the gap. After $$k$$ steps:
 
 $$
-\mathbb{E}[S_{t+k} - \mu] = (1 + b)^k\,(S_t - \mu) \qquad (42)
+\mathbb{E}[S_{t+k} - \mu] = (1 + b)^k\,(S_t - \mu) \qquad (41)
 $$
 
 Let's try $$1 + b = 0.97$$ and a gap of 10:
@@ -1717,12 +1689,12 @@ Let's try $$1 + b = 0.97$$ and a gap of 10:
 The gap halves after about 23 steps, and halves again after 23 more. To get this number for any $$b$$, set $$(1 + b)^k = 1/2$$ and solve for $$k$$. That is the half-life in steps:
 
 $$
-k_{1/2} = \frac{-\ln 2}{\ln(1 + b)} \approx \frac{\ln 2}{\lvert b\rvert} \qquad (43)
+k_{1/2} = \frac{-\ln 2}{\ln(1 + b)} \approx \frac{\ln 2}{\lvert b\rvert} \qquad (42)
 $$
 
 The shortcut $$\ln 2/\lvert b\rvert$$ is fine when the pull per step is small, and on minute data it always is:
 
-**Table 12.** Half-life in steps: the exact formula and the shortcut in (43).
+**Table 12.** Half-life in steps: the exact formula and the shortcut in (42).
 {: .table-caption #table-12}
 
 | $$1 + b$$ | 0.5 | 0.9 | 0.99 | 0.999 |
@@ -1733,8 +1705,8 @@ The shortcut $$\ln 2/\lvert b\rvert$$ is fine when the pull per step is small, a
 Let's put 5,000 spreads at 10, let them go, and follow their average:
 
 <figure id="figure-13">
-  <img src="/assets/img/pairs-trading/gap-halves.png" width="1298" height="796" loading="lazy" alt="Twelve single simulated spreads that start at 10 and scatter widely between minus 11 and 12, and the average of 5,000 spreads, which decays smoothly. Orange dots mark the average after each half-life of 23 steps: 10, 5, 2.5 and 1.25. The dotted formula 42 lies on the average.">
-  <figcaption><strong>Figure 13.</strong> Simulated, with 1 + b = 0.97. A single spread is noisy. The average follows (42): 10, 5, 2.5, 1.25. Each halving takes the same 23 steps.</figcaption>
+  <img src="/assets/img/pairs-trading/gap-halves.png" width="1298" height="796" loading="lazy" alt="Twelve single simulated spreads that start at 10 and scatter widely between minus 11 and 12, and the average of 5,000 spreads, which decays smoothly. Orange dots mark the average after each half-life of 23 steps: 10, 5, 2.5 and 1.25. The dotted formula 41 lies on the average.">
+  <figcaption><strong>Figure 13.</strong> Simulated, with 1 + b = 0.97. A single spread is noisy. The average follows (41): 10, 5, 2.5, 1.25. Each halving takes the same 23 steps.</figcaption>
 </figure>
 
 {% details Code: watch a gap close %}
@@ -1753,7 +1725,7 @@ ax.axhline(0, color=LIGHT, lw=0.9)
 ax.plot(paths[:12].T, color="#cfcfcf", lw=0.7)
 ax.plot([], [], color="#cfcfcf", label="12 single spreads")
 ax.plot(k, average, color=BLUE, lw=3, label="average of 5,000")
-ax.plot(k, 10 * (1 + b)**k, color=INK, lw=1.3, ls=":", label="formula (42)")
+ax.plot(k, 10 * (1 + b)**k, color=INK, lw=1.3, ls=":", label="formula (41)")
 ax.plot(marks, average[marks], "o", color=ORANGE, ms=8,
         label="each half-life", **RING)
 for x, text in zip(marks, ("10", "5", "2.5", "1.25")):
@@ -1775,7 +1747,7 @@ plt.show()
 The size of the t-value shows it. From the DF section we have
 
 $$
-\tau = \frac{\hat b}{SE},\qquad SE = \frac{\sigma}{\sqrt{\sum_t S_{t-1}^2}} \qquad (44)
+\tau = \frac{\hat b}{SE},\qquad SE = \frac{\sigma}{\sqrt{\sum_t S_{t-1}^2}} \qquad (43)
 $$
 
 $$\tau$$ is large when the spread spends a lot of time away from 0. We need the size of $$\sum_t S_{t-1}^2$$, and that takes three small steps.
@@ -1783,7 +1755,7 @@ $$\tau$$ is large when the spread spends a lot of time away from 0. We need the 
 **First, the variance of a stationary spread.** Measure the spread from its level, so its mean is 0, and take the variance of both sides of $$S_t = \phi_1 S_{t-1} + \varepsilon_t$$. The kick $$\varepsilon_t$$ is brand new, so it knows nothing about $$S_{t-1}$$, and independent variances simply add:
 
 $$
-\operatorname{Var}(S_t) = \phi_1^2\,\operatorname{Var}(S_{t-1}) + \sigma^2 \qquad (45)
+\operatorname{Var}(S_t) = \phi_1^2\,\operatorname{Var}(S_{t-1}) + \sigma^2 \qquad (44)
 $$
 
 Picture a leaky bucket. The leak is the pull: only a fraction $$\phi_1^2$$ of the old variance survives each step. The tap is the kick: it adds $$+\sigma^2$$ at each step. After a while the leak and the tap cancel, and the water level stays put. That is a stationary spread, and its variance $$V$$ is the same at $$t$$ and $$t - 1$$:
@@ -1791,13 +1763,13 @@ Picture a leaky bucket. The leak is the pull: only a fraction $$\phi_1^2$$ of th
 $$
 V = \phi_1^2\,V + \sigma^2
 \quad\Rightarrow\quad
-V = \frac{\sigma^2}{1 - \phi_1^2} \qquad (46)
+V = \frac{\sigma^2}{1 - \phi_1^2} \qquad (45)
 $$
 
 **Second, make it simple for a weak pull.** Factor $$1 - \phi_1^2 = (1 - \phi_1)(1 + \phi_1)$$. Here $$1 - \phi_1 = \lvert b\rvert$$, and $$1 + \phi_1 \approx 2$$ when $$\phi_1$$ is close to 1:
 
 $$
-V \approx \frac{\sigma^2}{2\lvert b\rvert} \qquad (47)
+V \approx \frac{\sigma^2}{2\lvert b\rvert} \qquad (46)
 $$
 
 The weaker the pull, the farther the spread wanders. As $$b \to 0$$, $$V \to \infty$$: no pull, and the walk goes wherever it wants.
@@ -1805,7 +1777,7 @@ The weaker the pull, the farther the spread wanders. As $$b \to 0$$, $$V \to \in
 **Third, from the variance to the sum.** The law of large numbers says: average many draws of a random quantity, and you come close to its expected value. Here each $$S_{t-1}^2$$ has expected value $$V$$, so the average $$\frac1n\sum_t S_{t-1}^2$$ comes close to $$V$$, and the sum comes close to $$nV$$. There is one small catch. Neighbouring values of $$S$$ are not independent, because today's spread is mostly yesterday's. The average still settles at $$V$$, just more slowly. It needs many half-lives, not just many steps.
 
 $$
-\sum_t S_{t-1}^2 \approx n\,V \approx \frac{n\,\sigma^2}{2\lvert b\rvert} \qquad (48)
+\sum_t S_{t-1}^2 \approx n\,V \approx \frac{n\,\sigma^2}{2\lvert b\rvert} \qquad (47)
 $$
 
 **Put it together,** and the kick size $$\sigma$$ politely cancels:
@@ -1814,7 +1786,7 @@ $$
 \begin{gathered}
 \tau \approx b\,\sqrt{\frac{n}{2\lvert b\rvert}} = -\sqrt{\frac{n\,\lvert b\rvert}{2}} \\
 \approx -\sqrt{\frac{\ln 2}{2}\cdot\frac{n}{k_{1/2}}}
-\approx -0.59\,\sqrt{\text{half-lives in the sample}} \qquad (49)
+\approx -0.59\,\sqrt{\text{half-lives in the sample}} \qquad (48)
 \end{gathered}
 $$
 
@@ -1824,12 +1796,12 @@ $$
 
 ```python
 phi, n = 0.97, 500
-V = 1 / (1 - phi**2)                                 # (46), kicks of size 1
+V = 1 / (1 - phi**2)                                 # (45), kicks of size 1
 S = ar1(phi, np.random.default_rng(13).normal(0, 1, 300_000))
 print(f"V = {V:.1f}, average of S^2 over the first")
 for steps in (100, 1000, 10_000, 300_000):
     print(f"{steps:7,} steps:  {np.mean(S[:steps]**2):.1f}")
-SE = 1 / np.sqrt(n * V)                              # (44) with (48)
+SE = 1 / np.sqrt(n * V)                              # (43) with (47)
 print(f"tau = b / SE = {(phi - 1) / SE:.2f}")
 ```
 
@@ -1850,7 +1822,7 @@ Slowly indeed. In this run the average is still 30% too low after 1,000 steps, w
 
 Here is the formula against the simulation of [Figure 5](#figure-5) ($$n = 500$$):
 
-**Table 13.** Formula (49) against the simulation: half-lives in the sample, typical $$\tau$$ and catch rate.
+**Table 13.** Formula (48) against the simulation: half-lives in the sample, typical $$\tau$$ and catch rate.
 {: .table-caption #table-13}
 
 | $$\phi_1$$ | Half-life $$k_{1/2}$$ | Half-lives in 500 steps | $$\tau$$ by formula | Median $$\tau$$, simulated | DF says stationary (1% level) |
@@ -1869,8 +1841,8 @@ Is the paper's window long enough? It is 3 months, about 2160 h. A 23 h half-lif
 **Let's put the formula to the test.** Take samples of 250, 1,000 and 4,000 steps, with pulls chosen so that 4 to 70 half-lives fit in. Test each spread as it is. Then hide it inside a pair, fit $$\beta$$, and test again:
 
 <figure id="figure-14">
-  <img src="/assets/img/pairs-trading/half-lives.png" width="1241" height="811" loading="lazy" alt="Two panels against the number of half-lives in the sample, from 4 to 70. Left: the median tau falls from minus 1.4 to minus 5 along formula 49, and the markers for 250, 1,000 and 4,000 steps lie on top of each other. Right: the share of real spreads that pass at the 1 percent level. A given spread reaches 50 percent at 18 half-lives, a fitted pair at 36.">
-  <figcaption><strong>Figure 14.</strong> Simulated. Each marker shape is a different sample length, and the three shapes lie on top of each other. Only the number of half-lives counts. (a) The median τ follows (49). (b) A given spread is caught half the time at 18 half-lives. A fitted pair needs 36, because its line is stricter.</figcaption>
+  <img src="/assets/img/pairs-trading/half-lives.png" width="1241" height="811" loading="lazy" alt="Two panels against the number of half-lives in the sample, from 4 to 70. Left: the median tau falls from minus 1.4 to minus 5 along formula 48, and the markers for 250, 1,000 and 4,000 steps lie on top of each other. Right: the share of real spreads that pass at the 1 percent level. A given spread reaches 50 percent at 18 half-lives, a fitted pair at 36.">
+  <figcaption><strong>Figure 14.</strong> Simulated. Each marker shape is a different sample length, and the three shapes lie on top of each other. Only the number of half-lives counts. (a) The median τ follows (48). (b) A given spread is caught half the time at 18 half-lives. A fitted pair needs 36, because its line is stricter.</figcaption>
 </figure>
 
 {% details Code: test the formula on many samples %}
@@ -1903,7 +1875,7 @@ for n, marker, ms in [(250, "o", 9.5), (1000, "s", 6.2), (4000, "^", 3.8)]:
     right.plot(r["fitted"], color=ORANGE, **hollow)
 
 x = np.linspace(2, 73, 300)
-left.plot(x, -0.59 * np.sqrt(x), color=INK, lw=1.3, label="formula (49)")
+left.plot(x, -0.59 * np.sqrt(x), color=INK, lw=1.3, label="formula (48)")
 right.axhline(0.5, color=GREY, lw=1.2, ls="--")
 for case, color, text, dx, dy in [("given", BLUE, "spread given", -20, 8),
                                   ("fitted", ORANGE, "pair fitted", 7, -8)]:
@@ -1928,13 +1900,13 @@ In practice: three months are 2,160 hours. If 36 half-lives must fit in, the hal
 
 ### The continuous-time version (OU)
 
-**Wait, don't we have the half-life already?** Yes, from the DF slope $$b$$ and (43). Then why does the paper bring in one more model, with a fancy name (Ornstein-Uhlenbeck, OU for short) and a stochastic differential equation? Because OU gives us three things the strategy uses:
+**Wait, don't we have the half-life already?** Yes, from the DF slope $$b$$ and (42). Then why does the paper bring in one more model, with a fancy name (Ornstein-Uhlenbeck, OU for short) and a stochastic differential equation? Because OU gives us three things the strategy uses:
 
 1. **A speed that does not depend on the bar size.** The slope $$b$$ is a pull per bar, so the same spread gives a different $$b$$ on 1-minute bars than on 1-hour bars. The OU speed $$\theta$$ is a pull per unit of time, so half-lives can be compared in hours, whatever the bars. (It is not the $$\theta$$ of the ESTAR switch (24). Greek letters must be expensive, because everybody reuses them.)
 2. **The width of the spread**, $$\sigma/\sqrt{2\theta}$$: how far the spread typically strays from its level. The z-score in the trading strategy measures the spread in units of this width.
-3. **The paper's language.** The paper states the model as an OU process and sets the z-score window from $$\theta$$, (80)–(81).
+3. **The paper's language.** The paper states the model as an OU process and sets the z-score window from $$\theta$$, (79)–(80).
 
-There is also a selfish reason: it is a nice way to learn some stochastic calculus. So we do the full derivation, step by step. If you only want to remember two results, take the half-life (61) and the width (65).
+There is also a selfish reason: it is a nice way to learn some stochastic calculus. So we do the full derivation, step by step. If you only want to remember two results, take the half-life (60) and the width (64).
 
 The first point first. Take a spread whose gap closes 3% per hour:
 
@@ -1949,7 +1921,7 @@ The first point first. Take a spread whose gap closes 3% per hour:
 Per bar, the two rows look very different. Per unit of time, the pull is the same, $$\theta = -b/\Delta t = 0.03\ \text{h}^{-1}$$. The paper writes the model with this $$\theta$$, as an OU process:
 
 $$
-dS_t = \theta(\mu - S_t)\,dt + \sigma\,dW_t,\qquad \theta > 0 \qquad (50)
+dS_t = \theta(\mu - S_t)\,dt + \sigma\,dW_t,\qquad \theta > 0 \qquad (49)
 $$
 
 Don't panic. Read it as a rule for one short bar $$\Delta t$$:
@@ -1957,11 +1929,11 @@ Don't panic. Read it as a rule for one short bar $$\Delta t$$:
 $$
 \begin{gathered}
 \Delta S = \underbrace{\theta\,(\mu - S)\,\Delta t}_{\text{pull toward }\mu} \\
-+ \underbrace{\text{kick of size } \sigma\sqrt{\Delta t}}_{\text{noise}} \qquad (51)
++ \underbrace{\text{kick of size } \sigma\sqrt{\Delta t}}_{\text{noise}} \qquad (50)
 \end{gathered}
 $$
 
-**The pull part** is our regression (41) in a nicer suit: $$\theta\mu\,\Delta t - \theta\Delta t\,S = a + b\,S$$ gives $$b = -\theta\,\Delta t$$ and $$a = \theta\mu\,\Delta t$$. The two models are the same. OU only writes the per-bar numbers as a rate times $$\Delta t$$.
+**The pull part** is our regression (40) in a nicer suit: $$\theta\mu\,\Delta t - \theta\Delta t\,S = a + b\,S$$ gives $$b = -\theta\,\Delta t$$ and $$a = \theta\mu\,\Delta t$$. The two models are the same. OU only writes the per-bar numbers as a rate times $$\Delta t$$.
 
 **In code:** one spread, simulated minute by minute for a year with $$\theta = 0.03$$ per hour, then fitted on four bar sizes.
 
@@ -1970,11 +1942,11 @@ $$
 ```python
 theta, dt = 0.03, 1 / 60                             # per hour, one minute
 kicks = np.sqrt(dt) * np.random.default_rng(3).normal(0, 1, 365 * 24 * 60)
-S = ar1(1 - theta * dt, kicks)                       # (51) for one year
+S = ar1(1 - theta * dt, kicks)                       # (50) for one year
 
 for minutes in (1, 10, 60, 240):
     bars, hours = S[::minutes], minutes / 60
-    b = np.polyfit(bars[:-1], np.diff(bars), 1)[0]   # the slope of (41)
+    b = np.polyfit(bars[:-1], np.diff(bars), 1)[0]   # the slope of (40)
     print(f"{minutes:3} min bars:  b = {b:8.5f}   theta = {-b / hours:.3f}"
           f"   half-life {np.log(2) / -b * hours:.1f} h")
 ```
@@ -1988,7 +1960,7 @@ for minutes in (1, 10, 60, 240):
 240 min bars:  b = -0.11207   theta = 0.028   half-life 24.7 h
 ```
 
-$$b$$ changes with the bars. $$\theta$$ and the half-life in hours hardly do. The step at 240 minutes comes from the shortcut $$\theta \approx -b/\Delta t$$, which gets worse for long bars. The exact link is in (68).
+$$b$$ changes with the bars. $$\theta$$ and the half-life in hours hardly do. The step at 240 minutes comes from the shortcut $$\theta \approx -b/\Delta t$$, which gets worse for long bars. The exact link is in (67).
 
 **The kick part: the Wiener process.** Why $$\sqrt{\Delta t}$$ and not $$\Delta t$$? Because independent kicks add their variances, not their sizes. Slice one hour into 60 one-minute kicks of size $$s$$. The hourly variance is $$60\,s^2$$, so the hourly size is $$\sqrt{60}\,s$$. Try it yourself: take 60 random steps, and you typically end up only about 8 steps from where you started.
 
@@ -2001,7 +1973,7 @@ $$
 0, & q > \tfrac12 \\
 T, & q = \tfrac12 \\
 \infty, & q < \tfrac12
-\end{cases} \qquad (52)
+\end{cases} \qquad (51)
 $$
 
 Only $$q = 1/2$$ keeps a finite, non-zero randomness as the bars shrink. The running sum of such kicks is the **Wiener process** $$W_t$$. Physicists know it as Brownian motion, with the diffusion law $$\langle x^2\rangle \propto t$$. It starts at $$W_0 = 0$$, its increments over separate intervals are independent, and $$W_t - W_s \sim \mathcal N(0,\ t - s)$$. And $$\sigma$$ is the kick size per $$\sqrt{\text{unit time}}$$.
@@ -2017,7 +1989,7 @@ for q in (1, 0.5, 0.25):
     var = []
     for bars in (10, 100, 1000):
         kicks = (1 / bars)**q * rng.normal(0, 1, (4000, bars))
-        var.append(kicks.sum(axis=1).var())          # (52) with T = 1
+        var.append(kicks.sum(axis=1).var())          # (51) with T = 1
     print(f"q = {q:<4}", *[f"{v:7.3f}" for v in var])
 ```
 
@@ -2032,10 +2004,10 @@ q = 0.25   3.161   9.685  32.052
 
 With $$q = 1$$ the randomness dies out. With $$q = 1/4$$ it explodes. With $$q = 1/2$$ it stays at 1. Goldilocks would take the last one.
 
-**Why does (50) say $$dW_t$$, and not $$dW_t/dt$$?** Because $$W$$ has no slope. Over a small step its slope is $$\Delta W/\Delta t \sim \Delta t^{-1/2}$$, which blows up as $$\Delta t \to 0$$. So $$W_t$$ has no derivative, and (50) is shorthand for an integral equation:
+**Why does (49) say $$dW_t$$, and not $$dW_t/dt$$?** Because $$W$$ has no slope. Over a small step its slope is $$\Delta W/\Delta t \sim \Delta t^{-1/2}$$, which blows up as $$\Delta t \to 0$$. So $$W_t$$ has no derivative, and (49) is shorthand for an integral equation:
 
 $$
-S_T = S_s + \int_s^T \theta(\mu - S_u)\,du + \sigma\int_s^T dW_u \qquad (53)
+S_T = S_s + \int_s^T \theta(\mu - S_u)\,du + \sigma\int_s^T dW_u \qquad (52)
 $$
 
 Zoom into a smooth curve, and it becomes a straight line. Zoom into $$W$$, and it stays just as jagged, like a coastline:
@@ -2119,27 +2091,27 @@ sum of (dW)^2:      +1.00 (+- 0.05)
 
 The two answers differ by $$\sum(\Delta W)^2 = 1$$, the length of the hour. Now read it as trading: $$f$$ is our position and $$\Delta W$$ is the price move. If we choose the position before the move, we earn 0 on average. If we choose it after the move, we earn money from pure noise. What a strategy! Sadly it has a name, **look-ahead bias**, and it is a classic way to fool yourself in a backtest.
 
-**First a warm-up, without noise.** This is only a worked example, to remind us how the method (the integrating factor) goes on an easier equation. Drop the kick from (50). What remains is an ordinary differential equation, like an RC circuit discharging toward a voltage $$\mu$$:
+**First a warm-up, without noise.** This is only a worked example, to remind us how the method (the integrating factor) goes on an easier equation. Drop the kick from (49). What remains is an ordinary differential equation, like an RC circuit discharging toward a voltage $$\mu$$:
 
 $$
-\frac{dS}{dt} = \theta(\mu - S) \qquad (54)
+\frac{dS}{dt} = \theta(\mu - S) \qquad (53)
 $$
 
 Multiply by $$e^{\theta t}$$. The left side then folds into one derivative, and the $$S$$ terms cancel:
 
 $$
-\frac{d}{dt}\big(e^{\theta t}S\big) = e^{\theta t}\frac{dS}{dt} + \theta e^{\theta t}S = \theta\mu\,e^{\theta t} \qquad (55)
+\frac{d}{dt}\big(e^{\theta t}S\big) = e^{\theta t}\frac{dS}{dt} + \theta e^{\theta t}S = \theta\mu\,e^{\theta t} \qquad (54)
 $$
 
 Integrate, and we are done:
 
 $$
-S_t = \mu + (S_0 - \mu)\,e^{-\theta t} \qquad (56)
+S_t = \mu + (S_0 - \mu)\,e^{-\theta t} \qquad (55)
 $$
 
 The gap decays exponentially. Nice and quiet. Now the same method on the real equation, with the kicks switched back on.
 
-**Now for real: solving (50).** Multiply by $$e^{\theta t}$$ again. But careful, with noise we must first check the product rule. In discrete steps, the change of a product is exact: $$\Delta(XY) = X\,\Delta Y + Y\,\Delta X + \Delta X\,\Delta Y$$. In school we throw away the last term, because it is a product of two tiny things. With noise, that can go wrong. $$(dW)^2 = dt$$, so a product of two kicks is as large as a $$dt$$ term, while $$dt\,dW$$ and $$(dt)^2$$ are negligible. Itô's product rule keeps it: $$d(XY) = X\,dY + Y\,dX + dX\,dY$$, and $$dX\,dY$$ survives only when both factors carry a $$dW$$.
+**Now for real: solving (49).** Multiply by $$e^{\theta t}$$ again. But careful, with noise we must first check the product rule. In discrete steps, the change of a product is exact: $$\Delta(XY) = X\,\Delta Y + Y\,\Delta X + \Delta X\,\Delta Y$$. In school we throw away the last term, because it is a product of two tiny things. With noise, that can go wrong. $$(dW)^2 = dt$$, so a product of two kicks is as large as a $$dt$$ term, while $$dt\,dW$$ and $$(dt)^2$$ are negligible. Itô's product rule keeps it: $$d(XY) = X\,dY + Y\,dX + dX\,dY$$, and $$dX\,dY$$ survives only when both factors carry a $$dW$$.
 
 **In code:** add up both kinds of products over one hour. Here $$X = e^{\theta t}$$ is smooth.
 
@@ -2167,7 +2139,7 @@ With a smooth factor the extra term vanishes. With two random factors it stays n
 In our case, $$X = e^{\theta t}$$ and $$Y = S_t$$, with
 
 $$
-dX = \theta e^{\theta t}\,dt,\qquad dY = \theta(\mu - S_t)\,dt + \sigma\,dW_t \qquad (57)
+dX = \theta e^{\theta t}\,dt,\qquad dY = \theta(\mu - S_t)\,dt + \sigma\,dW_t \qquad (56)
 $$
 
 $$X$$ has no $$dW$$, so $$dX\,dY$$ contains only $$dt\,dt$$ and $$dt\,dW$$, and it is 0 after all. The other two terms give
@@ -2175,7 +2147,7 @@ $$X$$ has no $$dW$$, so $$dX\,dY$$ contains only $$dt\,dt$$ and $$dt\,dW$$, and 
 $$
 \begin{gathered}
 d\big(e^{\theta t}S_t\big) = e^{\theta t}\,dS_t + \theta e^{\theta t}S_t\,dt \\
-= \theta\mu\,e^{\theta t}\,dt + \sigma e^{\theta t}\,dW_t \qquad (58)
+= \theta\mu\,e^{\theta t}\,dt + \sigma e^{\theta t}\,dW_t \qquad (57)
 \end{gathered}
 $$
 
@@ -2184,13 +2156,13 @@ It is the warm-up plus one kick term. The $$S_t$$ terms cancel, which is the who
 $$
 \begin{gathered}
 S_T = e^{-\theta(T-s)}S_s + \mu\big(1 - e^{-\theta(T-s)}\big) \\
-+ \sigma\int_s^T e^{-\theta(T-u)}\,dW_u \qquad (59)
++ \sigma\int_s^T e^{-\theta(T-u)}\,dW_u \qquad (58)
 \end{gathered}
 $$
 
 In plain words: the first two terms are the old gap on its way home to $$\mu$$. The last term is the sum of all kicks since $$s$$, each one faded by $$e^{-\theta(T-u)}$$. A spread has a short memory, so old kicks are mostly forgotten.
 
-Let's use the same kicks in two ways, bar by bar with (51), and in one jump with (59):
+Let's use the same kicks in two ways, bar by bar with (50), and in one jump with (58):
 
 <figure id="figure-16">
   <img src="/assets/img/pairs-trading/two-ways.png" width="1279" height="781" loading="lazy" alt="A simulated spread over 150 hours that starts at 25, far above its level of 10. A blue line is computed bar by bar. Orange dots, computed in one jump every 6 hours, all lie on the line. A dashed curve shows the smooth decay toward 10 without kicks.">
@@ -2207,13 +2179,13 @@ kicks = np.sqrt(dt) * np.random.default_rng(19).normal(0, 1, len(t) - 1)
 S = np.empty(len(t))                                 # way 1: bar by bar
 S[0] = S0
 for i in range(len(kicks)):
-    S[i+1] = S[i] + theta * (mu - S[i]) * dt + kicks[i]            # (51)
+    S[i+1] = S[i] + theta * (mu - S[i]) * dt + kicks[i]            # (50)
 
 def jump_to(T):                                      # way 2: one jump
     past = t[1:] <= T + 1e-9
     fade = np.exp(-theta * (T - t[1:][past]))        # old kicks count less
     old = np.exp(-theta * T)
-    return old * S0 + mu * (1 - old) + np.sum(fade * kicks[past])  # (59)
+    return old * S0 + mu * (1 - old) + np.sum(fade * kicks[past])  # (58)
 
 hours = np.arange(0, 151, 6)
 jumps = [jump_to(T) for T in hours]
@@ -2221,10 +2193,10 @@ jumps = [jump_to(T) for T in hours]
 # --- plot
 fig, ax = plt.subplots(figsize=(7.4, 3.7))
 ax.axhline(mu, color=LIGHT, lw=1.1)
-ax.plot(t, S, color=BLUE, lw=1.1, label="bar by bar, (51)")
+ax.plot(t, S, color=BLUE, lw=1.1, label="bar by bar, (50)")
 ax.plot(t, mu + (S0 - mu) * np.exp(-theta * t), color=INK, lw=1.4, ls="--",
-        label="without kicks, (56)")
-ax.plot(hours, jumps, "o", color=ORANGE, ms=6.5, label="one jump, (59)",
+        label="without kicks, (55)")
+ax.plot(hours, jumps, "o", color=ORANGE, ms=6.5, label="one jump, (58)",
         **RING)
 ax.legend(loc="upper right")
 write(ax, 150, mu, r"level $\mu$", dx=0, dy=8, ha="right", color=GREY)
@@ -2240,27 +2212,27 @@ plt.show()
 **Result one: the half-life.** Each kick has mean 0, and its weight is known before it happens, so the $$dW$$ integral has mean 0. With $$s = 0$$ and $$T = t$$:
 
 $$
-\mathbb{E}[S_t - \mu] = (S_0 - \mu)\,e^{-\theta t} \qquad (60)
+\mathbb{E}[S_t - \mu] = (S_0 - \mu)\,e^{-\theta t} \qquad (59)
 $$
 
-The bars of (42) say the same thing. The gap keeps a fraction $$1 + b = 1 - \theta\Delta t$$ per bar, there are $$t/\Delta t$$ bars in a time $$t$$, and $$(1 - \theta\Delta t)^{t/\Delta t} \to e^{-\theta t}$$ as $$\Delta t \to 0$$. (It is the limit of compound interest, only that here we lose.) Now set $$e^{-\theta t} = \tfrac12$$:
+The bars of (41) say the same thing. The gap keeps a fraction $$1 + b = 1 - \theta\Delta t$$ per bar, there are $$t/\Delta t$$ bars in a time $$t$$, and $$(1 - \theta\Delta t)^{t/\Delta t} \to e^{-\theta t}$$ as $$\Delta t \to 0$$. (It is the limit of compound interest, only that here we lose.) Now set $$e^{-\theta t} = \tfrac12$$:
 
 $$
-t_{1/2} = \frac{\ln 2}{\theta} \qquad (61)
+t_{1/2} = \frac{\ln 2}{\theta} \qquad (60)
 $$
 
-This is the half-life of (43), in time instead of bars: $$t_{1/2} = k_{1/2}\,\Delta t$$.
+This is the half-life of (42), in time instead of bars: $$t_{1/2} = k_{1/2}\,\Delta t$$.
 
-**Result two: the width.** The kicks push the spread apart, and the pull squeezes it back. They balance at a steady width. To find it, follow the variance through one bar. Measure the spread from its level ($$\mu = 0$$). By (51), the pull shrinks the old gap, and a new kick is added:
+**Result two: the width.** The kicks push the spread apart, and the pull squeezes it back. They balance at a steady width. To find it, follow the variance through one bar. Measure the spread from its level ($$\mu = 0$$). By (50), the pull shrinks the old gap, and a new kick is added:
 
 $$
-S_{\text{new}} = (1 - \theta\Delta t)\,S_{\text{old}} + \text{kick},\qquad \operatorname{Var}(\text{kick}) = \sigma^2\Delta t \qquad (62)
+S_{\text{new}} = (1 - \theta\Delta t)\,S_{\text{old}} + \text{kick},\qquad \operatorname{Var}(\text{kick}) = \sigma^2\Delta t \qquad (61)
 $$
 
 The kick is new, so it knows nothing about $$S_{\text{old}}$$, and the variances add. And a number times a random variable scales its variance by that number squared:
 
 $$
-\operatorname{Var}(S_{\text{new}}) = (1 - \theta\Delta t)^2\,\operatorname{Var}(S_{\text{old}}) + \sigma^2\Delta t \qquad (63)
+\operatorname{Var}(S_{\text{new}}) = (1 - \theta\Delta t)^2\,\operatorname{Var}(S_{\text{old}}) + \sigma^2\Delta t \qquad (62)
 $$
 
 Expand $$(1 - \theta\Delta t)^2 = 1 - 2\theta\Delta t + \theta^2\Delta t^2$$ and drop the last term, which is tiny for a short bar:
@@ -2268,7 +2240,7 @@ Expand $$(1 - \theta\Delta t)^2 = 1 - 2\theta\Delta t + \theta^2\Delta t^2$$ and
 $$
 \begin{gathered}
 \operatorname{Var}(S_{\text{new}}) \approx \operatorname{Var}(S_{\text{old}}) \\
-\underbrace{-\;2\theta\Delta t\,\operatorname{Var}(S_{\text{old}})}_{\text{pull removes}} \;\underbrace{+\;\sigma^2\Delta t}_{\text{kick adds}} \qquad (64)
+\underbrace{-\;2\theta\Delta t\,\operatorname{Var}(S_{\text{old}})}_{\text{pull removes}} \;\underbrace{+\;\sigma^2\Delta t}_{\text{kick adds}} \qquad (63)
 \end{gathered}
 $$
 
@@ -2278,14 +2250,14 @@ $$
 \begin{gathered}
 \sigma^2\,\Delta t = 2\theta\,\Delta t\,\operatorname{Var} \\
 \Rightarrow\ \operatorname{Var} = \frac{\sigma^2}{2\theta}, \\
-\text{width} = \frac{\sigma}{\sqrt{2\theta}} \qquad (65)
+\text{width} = \frac{\sigma}{\sqrt{2\theta}} \qquad (64)
 \end{gathered}
 $$
 
 The exact solution gives the same width, and it also shows how the width builds up. The kicks are independent, so their variances add. A kick over $$du$$ has variance $$du$$ and enters with weight $$f(u)$$ (this is called the Itô isometry):
 
 $$
-\operatorname{Var}\Big(\int_s^T f(u)\,dW_u\Big) = \int_s^T f(u)^2\,du \qquad (66)
+\operatorname{Var}\Big(\int_s^T f(u)\,dW_u\Big) = \int_s^T f(u)^2\,du \qquad (65)
 $$
 
 Put in $$f(u) = \sigma e^{-\theta(T-u)}$$:
@@ -2293,15 +2265,15 @@ Put in $$f(u) = \sigma e^{-\theta(T-u)}$$:
 $$
 \begin{gathered}
 \operatorname{Var}(S_T \mid S_s) = \sigma^2\int_s^T e^{-2\theta(T-u)}\,du \\
-= \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta(T-s)}\big)\;\xrightarrow{\ T\to\infty\ }\;\frac{\sigma^2}{2\theta} \qquad (67)
+= \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta(T-s)}\big)\;\xrightarrow{\ T\to\infty\ }\;\frac{\sigma^2}{2\theta} \qquad (66)
 \end{gathered}
 $$
 
-The variance starts at 0 (at time $$s$$ we know where the spread is), grows, and settles at $$\sigma^2/(2\theta)$$. The width is the typical distance of the spread from home, $$\mu$$. A stronger pull (larger $$\theta$$) makes it narrower, and bigger kicks (larger $$\sigma$$) make it wider. In physics, it is a particle diffusing in a harmonic trap. $$Z^{score}_t$$ in (75) measures everything in units of this width.
+The variance starts at 0 (at time $$s$$ we know where the spread is), grows, and settles at $$\sigma^2/(2\theta)$$. The width is the typical distance of the spread from home, $$\mu$$. A stronger pull (larger $$\theta$$) makes it narrower, and bigger kicks (larger $$\sigma$$) make it wider. In physics, it is a particle diffusing in a harmonic trap. $$Z^{score}_t$$ in (74) measures everything in units of this width.
 
 A small warning, because they are easy to mix up: the half-life is a *time*, and the width is a *price*.
 
-Let's fill the bucket bar by bar with (63), and compare it with (67) and with 20,000 simulated spreads:
+Let's fill the bucket bar by bar with (62), and compare it with (66) and with 20,000 simulated spreads:
 
 <figure id="figure-17">
   <img src="/assets/img/pairs-trading/leaky-bucket.png" width="1323" height="781" loading="lazy" alt="Two panels over 150 hours. Left: 25 simulated spreads that start at 0, with two blue curves that open up to plus and minus one width, 4.1. Right: the variance. The simulated spreads, the bucket and the exact formula lie on top of each other, rise quickly and level off at 16.7. The variance of a random walk goes straight up and leaves the plot.">
@@ -2314,10 +2286,10 @@ Let's fill the bucket bar by bar with (63), and compare it with (67) and with 20
 theta, dt = 0.03, 0.25                               # quarter-hour bars
 t = np.arange(601) * dt
 bucket = np.zeros(601)
-for i in range(600):                                 # (63): leak, then pour
+for i in range(600):                                 # (62): leak, then pour
     bucket[i+1] = (1 - theta * dt)**2 * bucket[i] + dt
-exact = (1 - np.exp(-2 * theta * t)) / (2 * theta)   # (67)
-width = 1 / np.sqrt(2 * theta)                       # (65)
+exact = (1 - np.exp(-2 * theta * t)) / (2 * theta)   # (66)
+width = 1 / np.sqrt(2 * theta)                       # (64)
 
 rng = np.random.default_rng(20)
 paths = ar1(1 - theta * dt, np.sqrt(dt) * rng.normal(0, 1, (20_000, 600)))
@@ -2337,8 +2309,8 @@ left.set_ylim(-14, 14)
 right.plot(t, t, color=ORANGE, lw=1.8)               # no leak: t * sigma^2
 right.plot(t, paths.var(axis=0), color=BLUE, lw=4, alpha=0.45,
            label="20,000 spreads")
-right.plot(t, bucket, color=INK, lw=1.4, ls="--", label="bucket, (63)")
-right.plot(t, exact, color=INK, lw=1.4, ls=":", label="exact, (67)")
+right.plot(t, bucket, color=INK, lw=1.4, ls="--", label="bucket, (62)")
+right.plot(t, exact, color=INK, lw=1.4, ls=":", label="exact, (66)")
 write(right, 28, 24.6, "random walk,\nno leak", dx=0)
 right.legend(loc="lower right")
 right.set_xlim(0, 150)
@@ -2357,18 +2329,18 @@ plt.show()
 $$
 \begin{gathered}
 S_t = e^{-\theta\Delta t}S_{t-1} + \mu\big(1 - e^{-\theta\Delta t}\big) + \eta_t, \\
-\eta_t \sim \mathcal N\Big(0,\ \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta\Delta t}\big)\Big) \qquad (68)
+\eta_t \sim \mathcal N\Big(0,\ \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta\Delta t}\big)\Big) \qquad (67)
 \end{gathered}
 $$
 
-Look who is here: this is exactly the regression (41), with $$1 + b = e^{-\theta\Delta t}$$ and $$a = -\mu b$$. So $$\theta = -\ln(1 + b)/\Delta t$$ exactly, and $$-b/\Delta t$$ is its first-order approximation. Then $$\ln 2/\theta = \Delta t \cdot \big(-\ln 2/\ln(1+b)\big)$$. In other words, the exact half-life in (43) is the exact OU half-life, counted in bars.
+Look who is here: this is exactly the regression (40), with $$1 + b = e^{-\theta\Delta t}$$ and $$a = -\mu b$$. So $$\theta = -\ln(1 + b)/\Delta t$$ exactly, and $$-b/\Delta t$$ is its first-order approximation. Then $$\ln 2/\theta = \Delta t \cdot \big(-\ln 2/\ln(1+b)\big)$$. In other words, the exact half-life in (42) is the exact OU half-life, counted in bars.
 
-**What we really compute.** After all this math, everything comes from one fit of (41), with the first-order forms. The kick in one bar has size $$\sigma\sqrt{\Delta t}$$, and the regression measures it as the residual size $$\hat\sigma_\varepsilon$$:
+**What we really compute.** After all this math, everything comes from one fit of (40), with the first-order forms. The kick in one bar has size $$\sigma\sqrt{\Delta t}$$, and the regression measures it as the residual size $$\hat\sigma_\varepsilon$$:
 
 $$
 \begin{gathered}
 \hat\theta = -\frac{\hat b}{\Delta t},\quad \hat\mu = -\frac{\hat a}{\hat b}, \\
-\hat\sigma = \frac{\hat\sigma_\varepsilon}{\sqrt{\Delta t}},\quad \hat t_{1/2} = \frac{\ln 2}{\hat\theta} \qquad (69)
+\hat\sigma = \frac{\hat\sigma_\varepsilon}{\sqrt{\Delta t}},\quad \hat t_{1/2} = \frac{\ln 2}{\hat\theta} \qquad (68)
 \end{gathered}
 $$
 
@@ -2378,7 +2350,7 @@ $$
 
 ```python
 def ou_fit(S, dt=1.0):
-    """One fit of (41). Return theta, half-life and width, as in (69)."""
+    """One fit of (40). Return theta, half-life and width, as in (68)."""
     S = np.asarray(S)
     x, y = S[:-1], np.diff(S)
     b, a = np.polyfit(x, y, 1)
@@ -2433,7 +2405,7 @@ Take one-minute bars, $$\Delta t = 1$$ min, and a fitted slope $$\hat b = -5\tim
 $$
 \begin{gathered}
 \hat\theta = 5\times10^{-4}\ \text{min}^{-1} = 0.03\ \text{h}^{-1}, \\
-\hat t_{1/2} = \frac{0.693}{5\times10^{-4}} = 1386\ \text{min} \approx 23.1\ \text{h} \qquad (70)
+\hat t_{1/2} = \frac{0.693}{5\times10^{-4}} = 1386\ \text{min} \approx 23.1\ \text{h} \qquad (69)
 \end{gathered}
 $$
 
@@ -2455,7 +2427,7 @@ estimates = {}
 for name, hours in [("3 weeks", 504), ("3 months", 2160)]:
     start = rng.normal(0, 1, 4000) / np.sqrt(1 - phi**2)
     S = ar1(phi, rng.normal(0, 1, (4000, hours)), S0=start)
-    b = fit_pair(np.diff(S), S[:, :-1])[1]           # the slope of (41)
+    b = fit_pair(np.diff(S), S[:, :-1])[1]           # the slope of (40)
     estimates[name] = np.log(2) / -b
 
 # --- plot
@@ -2481,7 +2453,7 @@ plt.show()
 
 And then the strategy picks the pair with the **shortest** estimate, which makes it worse, because the luckiest error wins. Expect the chosen spread to be slower than it looked.
 
-In the paper, $$\hat t_{1/2}$$ has two jobs. It selects the spread (the smallest $$t_{1/2}$$ wins), and it sets the z-score window, (80)–(81). The paper does not state the unit of $$\Delta t$$.
+In the paper, $$\hat t_{1/2}$$ has two jobs. It selects the spread (the smallest $$t_{1/2}$$ wins), and it sets the z-score window, (79)–(80). The paper does not state the unit of $$\Delta t$$.
 
 ## When to bet? The trading strategy {#when-to-bet-the-trading-strategy}
 
@@ -2529,7 +2501,7 @@ Scenario 2 is not really *pairs* trading any more, since a basket can hold up to
 $$
 \begin{gathered}
 f_{\text{maker}} = -0.025\%,\quad f_{\text{taker}} = +0.075\%, \\
-\text{funding} = \pm 0.01\%\ \text{per 8 h (perpetuals)} \qquad (71)
+\text{funding} = \pm 0.01\%\ \text{per 8 h (perpetuals)} \qquad (70)
 \end{gathered}
 $$
 
@@ -2538,7 +2510,7 @@ $$
 $$
 \begin{gathered}
 C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big) \\
-\Rightarrow\ \frac{C_{\text{rt}}}{V} \approx \begin{cases} -0.10\%, & \text{all maker (no spread crossed)} \\ +0.30\% + 2s, & \text{all taker} \end{cases} \qquad (72)
+\Rightarrow\ \frac{C_{\text{rt}}}{V} \approx \begin{cases} -0.10\%, & \text{all maker (no spread crossed)} \\ +0.30\% + 2s, & \text{all taker} \end{cases} \qquad (71)
 \end{gathered}
 $$
 
@@ -2550,10 +2522,10 @@ The very same trade *earns* 0.10% of $$V$$ as a maker and *pays* at least 0.30% 
 
 ```python
 def round_trip_cost(V, f, s=0.0):
-    """(72): four fills. Only a taker pays the bid-ask spread s."""
+    """(71): four fills. Only a taker pays the bid-ask spread s."""
     return 4 * V * (f + s / 2)
 
-MAKER, TAKER = -0.00025, 0.00075                     # (71)
+MAKER, TAKER = -0.00025, 0.00075                     # (70)
 print("cost with 1,000 in each leg")
 for name, f, s in [("maker", MAKER, 0), ("taker, s = 0", TAKER, 0),
                    ("taker, s = 0.05%", TAKER, 0.0005),
@@ -2590,11 +2562,11 @@ for each week w = 1, …, 39:
   formation window: previous 3 months of 1-minute bars
     1. weights      (1)   S_t = P¹_t − β P²_t − α          → β̂, α̂ by OLS
     2. stationary?  (5)–(17) ADF or (28) KSS at 1%   |  basket: (34) Johansen at 10%
-    3. speed        (69)  ΔS_t = a + b S_{t−1} + ε_t    → θ̂ = −b̂/Δt,  t½ = ln2/θ̂
+    3. speed        (68)  ΔS_t = a + b S_{t−1} + ε_t    → θ̂ = −b̂/Δt,  t½ = ln2/θ̂
     4. select       the passing spread with the smallest t½
   trading window: next week, β̂ and α̂ frozen
-    5. window       (80)–(81)  λ = θ̂,  N = 2/λ − 1
-    6. signal       (75)  Z_t = (S_t − S̄_t) / σ̂(S_t)
+    5. window       (79)–(80)  λ = θ̂,  N = 2/λ − 1
+    6. signal       (74)  Z_t = (S_t − S̄_t) / σ̂(S_t)
     7. trade        open at |Z| = 2, close at |Z| = 1
 ```
 
@@ -2681,7 +2653,7 @@ $$
 $$\hat\beta$$ and $$\hat\alpha$$ stay frozen for the whole trading week. The spread that we really trade uses integer weights:
 
 $$
-S^{modified}_t = w_1P^1_t + w_2P^2_t + c,\qquad w_i \in \mathbb{Z} \qquad (73)
+S^{modified}_t = w_1P^1_t + w_2P^2_t + c,\qquad w_i \in \mathbb{Z} \qquad (72)
 $$
 
 When $$\lvert\hat\beta\rvert < 1$$, rounding $$\hat\beta$$ itself would give 0 or 1, and the hedge is gone. So the paper first divides (1) by $$\lvert\hat\beta\rvert$$, then rounds. One way to read it: $$w_1 = \operatorname{round}(1/\lvert\hat\beta\rvert)$$, $$w_2 = -\operatorname{sign}(\hat\beta)$$, $$c = -\hat\alpha/\lvert\hat\beta\rvert$$.
@@ -2691,7 +2663,7 @@ With numbers: $$\hat\beta = 0.48$$ and $$\hat\alpha = 3$$ give $$S/0.48 = 2.08\,
 And for a basket of up to 9 contracts (Scenario 2):
 
 $$
-S_t = w_1P^1_t + w_2P^2_t + \cdots + w_9P^9_t,\qquad w_i \in \mathbb{Z},\quad \min_i\lvert w_i\rvert = 1 \qquad (74)
+S_t = w_1P^1_t + w_2P^2_t + \cdots + w_9P^9_t,\qquad w_i \in \mathbb{Z},\quad \min_i\lvert w_i\rvert = 1 \qquad (73)
 $$
 
 The weights come from the Johansen eigenvector, scaled so that the smallest $$\lvert w_i\rvert$$ is 1, then rounded. A basket stays in the game if $$p < 10\%$$ and its unit value is below about 3 XBT. The one with the smallest $$t_{1/2}$$ is traded. This was the winner of week 1:
@@ -2712,7 +2684,7 @@ The weights come from the Johansen eigenvector, scaled so that the smallest $$\l
 $$
 \begin{gathered}
 Z^{score}_t = \frac{S_t - \overline{S_t}}{\hat\sigma(S_t)},\quad \overline{S_t} = \frac1N\sum_{i=t-N+1}^{t}S_i, \\
-\hat\sigma(S_t) = \sqrt{\frac{1}{N-1}\sum_{i=t-N+1}^{t}\big(S_i - \overline{S_t}\big)^2} \qquad (75)
+\hat\sigma(S_t) = \sqrt{\frac{1}{N-1}\sum_{i=t-N+1}^{t}\big(S_i - \overline{S_t}\big)^2} \qquad (74)
 \end{gathered}
 $$
 
@@ -2729,7 +2701,7 @@ Two small notes. The paper prints $$S_i$$ in the numerator, but $$S_t$$ is meant
 $$
 \begin{gathered}
 \text{EMA}_t = \lambda S_t + (1 - \lambda)\,\text{EMA}_{t-1},\quad \text{EMA}_1 = S_1, \\
-0 < \lambda < 1 \qquad (76)
+0 < \lambda < 1 \qquad (75)
 \end{gathered}
 $$
 
@@ -2738,14 +2710,14 @@ Unroll it, and a bar $$k$$ steps old has weight $$\lambda(1-\lambda)^k$$. The we
 $$
 \begin{gathered}
 \text{EMA}_t = \lambda\sum_{k\ge0}(1-\lambda)^k S_{t-k}, \\
-\sum_{k\ge0}\lambda(1-\lambda)^k = \frac{\lambda}{1-(1-\lambda)} = 1 \qquad (77)
+\sum_{k\ge0}\lambda(1-\lambda)^k = \frac{\lambda}{1-(1-\lambda)} = 1 \qquad (76)
 \end{gathered}
 $$
 
 The average forgets exponentially, just as the gap of a spread closes. The total weight on bars that are at least $$k$$ steps old is
 
 $$
-\sum_{j\ge k}\lambda(1-\lambda)^j = (1-\lambda)^k \qquad (78)
+\sum_{j\ge k}\lambda(1-\lambda)^j = (1-\lambda)^k \qquad (77)
 $$
 
 so the memory of the average has a half-life too:
@@ -2753,19 +2725,19 @@ so the memory of the average has a half-life too:
 $$
 \begin{gathered}
 (1-\lambda)^{t_{1/2}} = \frac12 \\
-\Rightarrow\ t_{1/2} = \frac{\ln 0.5}{\ln(1-\lambda)}\ \ (79) \\
-\approx\ \frac{\ln 2}{\lambda}\ \ (80)
+\Rightarrow\ t_{1/2} = \frac{\ln 0.5}{\ln(1-\lambda)}\ \ (78) \\
+\approx\ \frac{\ln 2}{\lambda}\ \ (79)
 \end{gathered}
 $$
 
-**Step 2: match the half-lives.** Give the average the same half-life as the spread, (61): $$\ln 2/\lambda = \ln 2/\hat\theta$$. So $$\lambda = \hat\theta$$, with $$\hat\theta$$ per bar. It can't get simpler than that. The average now forgets at the same speed as the spread returns.
+**Step 2: match the half-lives.** Give the average the same half-life as the spread, (60): $$\ln 2/\lambda = \ln 2/\hat\theta$$. So $$\lambda = \hat\theta$$, with $$\hat\theta$$ per bar. It can't get simpler than that. The average now forgets at the same speed as the spread returns.
 
-**Step 3: a simple average with the same mean age.** The z-score (75) uses a simple average over $$N$$ bars, not an EMA. The paper picks the $$N$$ for which the weights of both averages have the same mean age (for physicists, the same centre of mass in time):
+**Step 3: a simple average with the same mean age.** The z-score (74) uses a simple average over $$N$$ bars, not an EMA. The paper picks the $$N$$ for which the weights of both averages have the same mean age (for physicists, the same centre of mass in time):
 
 $$
 \begin{gathered}
 \lambda_{EMA} = \frac{2}{N_{SMA} + 1} \\
-\Leftrightarrow\ N_{SMA} = \frac{2}{\lambda_{EMA}} - 1 \qquad (81)
+\Leftrightarrow\ N_{SMA} = \frac{2}{\lambda_{EMA}} - 1 \qquad (80)
 \end{gathered}
 $$
 
@@ -2774,7 +2746,7 @@ Where does that come from? The derivation below is not in the paper. For the EMA
 $$
 \begin{gathered}
 \sum_{k\ge0}k\,r^k = r\,\frac{d}{dr}\frac{1}{1-r} = \frac{r}{(1-r)^2} \\
-\Rightarrow\ \text{EMA mean age} = \lambda\,\frac{r}{(1-r)^2} = \frac{1-\lambda}{\lambda} \qquad (82)
+\Rightarrow\ \text{EMA mean age} = \lambda\,\frac{r}{(1-r)^2} = \frac{1-\lambda}{\lambda} \qquad (81)
 \end{gathered}
 $$
 
@@ -2784,14 +2756,14 @@ $$
 \begin{gathered}
 \text{SMA mean age} = \frac1N\sum_{k=0}^{N-1}k = \frac{N-1}{2} \\
 \Rightarrow\ \frac{N-1}{2} = \frac{1-\lambda}{\lambda} \\
-\Leftrightarrow\ N = \frac{2}{\lambda} - 1 \qquad (83)
+\Leftrightarrow\ N = \frac{2}{\lambda} - 1 \qquad (82)
 \end{gathered}
 $$
 
 **The result.** With $$\lambda = \hat\theta$$, the window is about three half-lives. That is the one thing to remember here:
 
 $$
-N = \frac{2}{\hat\theta} - 1 = \frac{2}{\ln 2}\,t_{1/2} - 1 \approx 2.9\,t_{1/2} \qquad (84)
+N = \frac{2}{\hat\theta} - 1 = \frac{2}{\ln 2}\,t_{1/2} - 1 \approx 2.9\,t_{1/2} \qquad (83)
 $$
 
 **Table 19.** Smoothing factor $$\lambda$$, mean age and equivalent window $$N$$.
@@ -2807,18 +2779,18 @@ The last row of [Table 19](#table-19) is our 1-minute example from the last sect
 
 It is an elegant rule, but it is only a rule of thumb. It does not prove that this window earns the most. "Profit per trade and costs" below shows its price.
 
-{% details Code: check (77) to (83) with numbers %}
+{% details Code: check (76) to (82) with numbers %}
 
 ```python
 lam = 0.03                                           # theta per bar
-N = 2 / lam - 1                                      # (81)
+N = 2 / lam - 1                                      # (80)
 age = np.arange(20_000)
-weight = lam * (1 - lam)**age                        # (77)
+weight = lam * (1 - lam)**age                        # (76)
 half_age = np.sum(np.cumsum(weight) < 0.5) + 1
 print(f"half of the weight is on the last {half_age} bars,"
-      f" ln2/lambda = {np.log(2) / lam:.1f}")        # (80)
-print(f"mean age of the EMA:  {np.sum(age * weight):.1f} bars")    # (82)
-print(f"mean age for N = {N:.0f}:  {(N - 1) / 2:.1f} bars")        # (83)
+      f" ln2/lambda = {np.log(2) / lam:.1f}")        # (79)
+print(f"mean age of the EMA:  {np.sum(age * weight):.1f} bars")    # (81)
+print(f"mean age for N = {N:.0f}:  {(N - 1) / 2:.1f} bars")        # (82)
 ```
 
 ```text
@@ -2900,7 +2872,7 @@ q_t =
 -1, & q_{t-1} = 0\ \text{and enter short} \\
 0, & (q_{t-1} = +1\ \text{and exit long})\ \text{or}\ (q_{t-1} = -1\ \text{and exit short}) \\
 q_{t-1}, & \text{otherwise}
-\end{cases} \qquad (85)
+\end{cases} \qquad (84)
 $$
 
 **In code:** the swapped rule, and a short example that you can follow with your finger.
@@ -2909,7 +2881,7 @@ $$
 
 ```python
 def positions(Z, enter=2, leave=1):
-    """(85): +1 long, -1 short, 0 flat. Uses only Z[t-2] and Z[t-1]."""
+    """(84): +1 long, -1 short, 0 flat. Uses only Z[t-2] and Z[t-1]."""
     Z, q = np.asarray(Z).tolist(), [0, 0]
     for before, now in zip(Z[:-2], Z[1:-1]):
         new = q[-1]
@@ -2951,7 +2923,7 @@ $$Z$$ falls through −2 at bar 2, and the position starts at bar 3. $$Z$$ rises
 
 ```python
 def trade_table(q, S, mean, std):
-    """One row per trade, with the two parts of the profit in (89)."""
+    """One row per trade, with the two parts of the profit in (88)."""
     q, S, mean, std = (np.asarray(v) for v in (q, S, mean, std))
     opens = np.flatnonzero((q[1:] != 0) & (q[:-1] == 0)) + 1
     closes = np.flatnonzero((q[1:] == 0) & (q[:-1] != 0)) + 1
@@ -3008,11 +2980,11 @@ def trade_week(y, x, alpha, beta, half_life, week):
     """Steps 5 to 7 for one week, with alpha and beta frozen."""
     span = prices.loc[week - 91 * DAY : week + 7 * DAY - HOUR]
     S = span[y] - beta * span[x] - alpha
-    N = round(2 / (np.log(2) / half_life) - 1)       # step 5: (84)
+    N = round(2 / (np.log(2) / half_life) - 1)       # step 5: (83)
     mean, std = S.rolling(N).mean(), S.rolling(N).std()
     S, mean, std = S[week:], mean[week:], std[week:]
-    Z = (S - mean) / std                             # step 6: (75)
-    return N, S, mean, std, Z, positions(Z)          # step 7: (85)
+    Z = (S - mean) / std                             # step 6: (74)
+    return N, S, mean, std, Z, positions(Z)          # step 7: (84)
 
 N, S, mean, std, Z, q = trade_week(y, x, alpha, beta, half_life, week)
 trades = trade_table(q, S, mean, std)
@@ -3052,7 +3024,7 @@ The z-score says $$S_t = \overline{S_t} + Z_t\,\hat\sigma(S_t)$$. If $$\overline
 $$
 \begin{gathered}
 \text{PnL}_{\text{long}} = S_{t_c} - S_{t_o} = \hat\sigma\,(Z_{t_c} - Z_{t_o}) \\
-= \hat\sigma\,\big(-1 - (-2)\big) = \hat\sigma\qquad\text{(exit at 0 instead: } 2\hat\sigma) \qquad (86)
+= \hat\sigma\,\big(-1 - (-2)\big) = \hat\sigma\qquad\text{(exit at 0 instead: } 2\hat\sigma) \qquad (85)
 \end{gathered}
 $$
 
@@ -3070,7 +3042,7 @@ Let's do one by hand. Take a pair with $$\beta = 2$$ and $$\alpha = 5$$, so $$S_
 | **Total** | | | **+4** |
 
 $$
-q\,(S_{t_c} - S_{t_o}) = -1\times(0 - 4) = +4 = 2\hat\sigma \qquad (87)
+q\,(S_{t_c} - S_{t_o}) = -1\times(0 - 4) = +4 = 2\hat\sigma \qquad (86)
 $$
 
 Both coins went up between $$t = 4$$ and $$t = 5$$, and we made money by *selling* the spread, because coin 1 rose by less than twice coin 2. That is the charm of this game. We bet on the gap between the coins, not on their direction. In the mirror case, $$S = -4$$ ($$Z = -2$$), we buy 1 of coin 1, sell 2 of coin 2, and earn as $$S$$ rises back to 0.
@@ -3080,13 +3052,13 @@ Both coins went up between $$t = 4$$ and $$t = 5$$, and we made money by *sellin
 $$
 \begin{gathered}
 \hat\sigma(S) > C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big) \\
-\Rightarrow\ \frac{\hat\sigma(S)}{V} > 0.30\%\ \ \text{(taker, } s \to 0) \qquad (88)
+\Rightarrow\ \frac{\hat\sigma(S)}{V} > 0.30\%\ \ \text{(taker, } s \to 0) \qquad (87)
 \end{gathered}
 $$
 
 With taker fees, the width of the spread must be at least 0.3% of the position size, or the exchange eats the whole profit. With maker rebates, every trade earns 0.1% on top, whatever the spread does.
 
-**What the rolling average takes away.** Equation (86) was a bit too nice. It assumes that the average and the width stand still during the trade. With the paper's window of about 3 half-lives they do not. A simulation (added here) shows how much that costs. Take a long spread that truly comes back, with a half-life of 23.1 hours. Trade it with the rules above, once on 1-minute bars (1386 bars per half-life) and once on hourly bars. The profit per trade comes out in true widths $$\sigma/\sqrt{2\theta}$$:
+**What the rolling average takes away.** Equation (85) was a bit too nice. It assumes that the average and the width stand still during the trade. With the paper's window of about 3 half-lives they do not. A simulation (added here) shows how much that costs. Take a long spread that truly comes back, with a half-life of 23.1 hours. Trade it with the rules above, once on 1-minute bars (1386 bars per half-life) and once on hourly bars. The profit per trade comes out in true widths $$\sigma/\sqrt{2\theta}$$:
 
 {% details Code: trade a long simulated spread %}
 
@@ -3105,7 +3077,7 @@ def run(half_life, bars, N=None):
 
 for half_life, bars in [(1386, 20_000_000), (23.1, 1_000_000)]:
     fixed = run(half_life, bars)
-    rolling = run(half_life, bars, N=round(2.885 * half_life - 1))  # (84)
+    rolling = run(half_life, bars, N=round(2.885 * half_life - 1))  # (83)
     for trades in (fixed, rolling):                  # columns of Table 22
         print(*trades[["from Z", "from average", "profit", "width"]]
               .mean().round(2))
@@ -3164,7 +3136,7 @@ for ax in (left, right):
     ax.minorticks_off()
     ax.set_xlim(0.42, 60)
 left.set_ylim(0, 1.25)
-write(left, 0.42, 1.06, "one width, (86)", color=GREY)
+write(left, 0.42, 1.06, "one width, (85)", color=GREY)
 write(left, 2.9, 0.12, "the paper's\nwindow")
 right.set_ylim(-5, 9)
 write(right, 7, 8.3, "before costs", dx=0)
@@ -3188,7 +3160,7 @@ $$
 \begin{gathered}
 \text{PnL}_{\text{long}} = \big(\overline{S_{t_c}} - \overline{S_{t_o}}\big) + \big(Z_{t_c}\hat\sigma_{t_c} - Z_{t_o}\hat\sigma_{t_o}\big) \\
 \overset{\hat\sigma\ \text{const}}{=}\; \Delta\overline{S} + \hat\sigma \\
-\Rightarrow\ \text{PnL}_{\text{long}} < 0 \iff \Delta\overline{S} < -\hat\sigma \qquad (89)
+\Rightarrow\ \text{PnL}_{\text{long}} < 0 \iff \Delta\overline{S} < -\hat\sigma \qquad (88)
 \end{gathered}
 $$
 
@@ -3236,7 +3208,7 @@ profit -520 = +511 from Z, -1031 from the average
 The paper uses no stop-loss, an emergency exit for days like this. Three simple candidates:
 
 $$
-\lvert Z_t\rvert > z_{\text{stop}},\qquad t - t_o > k\,t_{1/2},\qquad q\,(S_t - S_{t_o}) < -L \qquad (90)
+\lvert Z_t\rvert > z_{\text{stop}},\qquad t - t_o > k\,t_{1/2},\qquad q\,(S_t - S_{t_o}) < -L \qquad (89)
 $$
 
 The first one closes the trade when $$Z$$ goes too far (for example beyond 4). The second one closes it when it lasts much longer than the half-life (the spread should be back by now). The third one closes it when the loss passes a fixed limit $$L$$.
@@ -3250,7 +3222,7 @@ o, c = int(trade["open"]), int(trade["close"])
 profit = S.iloc[o] - S.values[o : c + 1]             # hour by hour, short
 stops = {"Z beyond 4": abs(Z.values[o : c + 1]) > 4,
          "longer than 1 half-life": np.arange(len(profit)) > half_life,
-         "loss beyond 1 width": profit < -trade["width"]}            # (90)
+         "loss beyond 1 width": profit < -trade["width"]}            # (89)
 print(f"no stop:  {profit[-1]:.0f} USDT after {len(profit) - 1} h")
 for name, hit in stops.items():
     hour = np.argmax(hit)
@@ -3280,7 +3252,7 @@ The short answer: yes, it made money within the sample, and the result is well a
 **The Sharpe ratio** is how traders compare strategies. It measures return per unit of risk: the yearly return divided by the yearly swing of the returns (the risk-free rate is taken as 0):
 
 $$
-SR = \frac{R_{\text{ann}}}{\sigma_{\text{ann}}} \qquad (91)
+SR = \frac{R_{\text{ann}}}{\sigma_{\text{ann}}} \qquad (90)
 $$
 
 $$SR = 7$$ means that the yearly return is 7 times its yearly swing. Real strategies rarely sustain more than about 2. The 7 to 8 in [Table 23](#table-23) is extraordinary, and when something looks that good, it is worth checking twice.
@@ -3321,7 +3293,7 @@ $$
 \begin{gathered}
 \frac{12\times 17.3\%}{30.0\%} = 6.92\ (6.96), \\
 \frac{12\times 13.9\%}{25.8\%} = 6.47\ (6.57), \\
-\frac{10.17}{34.72} = 0.29,\quad \frac{362.18}{17.77} = 20.38 \qquad (92)
+\frac{10.17}{34.72} = 0.29,\quad \frac{362.18}{17.77} = 20.38 \qquad (91)
 \end{gathered}
 $$
 
@@ -3331,7 +3303,7 @@ $$
 \begin{gathered}
 SE(SR) \approx \sqrt{\frac{1 + SR_p^2/2}{T}} \approx \frac{1}{\sqrt T} \\
 = \frac{1}{\sqrt{0.75}} \approx 1.2 \\
-\Rightarrow\ SR \approx 7.0 \pm 1.2 \qquad (93)
+\Rightarrow\ SR \approx 7.0 \pm 1.2 \qquad (92)
 \end{gathered}
 $$
 
@@ -3341,7 +3313,7 @@ Let's hire some traders. Some have no skill, and some have a true Sharpe ratio o
 
 <figure id="figure-23">
   <img src="/assets/img/pairs-trading/sharpe-luck.png" width="1204" height="750" loading="lazy" alt="Three histograms of the measured Sharpe ratio. No skill: centred at 0, between about minus 3 and 3. The best of 28 with no skill: centred at 2.3, between about 1 and 4. True Sharpe ratio 7: centred at 7, between about 4 and 10.">
-  <figcaption><strong>Figure 23.</strong> Simulated. The measurement is off by about ±1.2, as (93) says. A Sharpe ratio of 7 is far outside what luck gives. Choosing the best of 28 worthless pairs shows 2 to 3 from nothing.</figcaption>
+  <figcaption><strong>Figure 23.</strong> Simulated. The measurement is off by about ±1.2, as (92) says. A Sharpe ratio of 7 is far outside what luck gives. Choosing the best of 28 worthless pairs shows 2 to 3 from nothing.</figcaption>
 </figure>
 
 {% details Code: traders with and without skill %}
@@ -3350,7 +3322,7 @@ Let's hire some traders. Some have no skill, and some have a true Sharpe ratio o
 rng = np.random.default_rng(41)
 
 def measured_sharpe(true, shape):
-    """Sharpe ratios (91), measured on 39 weeks of daily returns."""
+    """Sharpe ratios (90), measured on 39 weeks of daily returns."""
     daily = rng.normal(true / np.sqrt(365), 1, (*shape, 39 * 7))
     return daily.mean(-1) / daily.std(-1, ddof=1) * np.sqrt(365)
 
@@ -3382,7 +3354,7 @@ The best of 28 traders with no skill looks like a star, with a Sharpe ratio of 2
 **Check three: what is the profit made of?** For Scenario 2 it splits as
 
 $$
-1.44\ \text{XBT} = 0.81\ \text{(rebates)} + 0.63\ \text{(spread trades)} \qquad (94)
+1.44\ \text{XBT} = 0.81\ \text{(rebates)} + 0.63\ \text{(spread trades)} \qquad (93)
 $$
 
 More than half of it is rebates. That deserves a closer look.
@@ -3414,7 +3386,7 @@ The totals match the reported monthly returns, so those returns include the reba
 $$
 \begin{gathered}
 SR_{\text{ADF}} \approx \frac{12\times(1.00/9)}{30.0\%} \approx 4.4, \\
-SR_{\text{KSS}} \approx \frac{12\times(0.92/9)}{25.8\%} \approx 4.8 \qquad (95)
+SR_{\text{KSS}} \approx \frac{12\times(0.92/9)}{25.8\%} \approx 4.8 \qquad (94)
 \end{gathered}
 $$
 
@@ -3428,7 +3400,7 @@ Still good, but this pretends that trading is free. **What if the trades had pai
 Now the same in formulas. It is "at least" because the few market orders paid fees, which reduce the net rebate:
 
 $$
-N_{\text{maker}} \ge \frac{\text{rebates}}{0.025\%} \qquad (96)
+N_{\text{maker}} \ge \frac{\text{rebates}}{0.025\%} \qquad (95)
 $$
 
 Pay the taker fee on that volume instead, with $$f^*$$ the break-even fee per fill:
@@ -3436,15 +3408,15 @@ Pay the taker fee on that volume instead, with $$f^*$$ the break-even fee per fi
 $$
 \begin{gathered}
 \text{PnL}_{\text{taker}} \le \text{PnL}_{\text{spread}} - 0.075\%\,N_{\text{maker}}, \\
-f^* \le \frac{\text{PnL}_{\text{spread}}}{N_{\text{maker}}} \qquad (97)
+f^* \le \frac{\text{PnL}_{\text{spread}}}{N_{\text{maker}}} \qquad (96)
 \end{gathered}
 $$
 
-With (96) and (97) we can draw the profit of all three versions at any fee:
+With (95) and (96) we can draw the profit of all three versions at any fee:
 
 <figure id="figure-26">
   <img src="/assets/img/pairs-trading/any-fee.png" width="1516" height="812" loading="lazy" alt="Three falling lines: the profit over 39 weeks in XBT against the fee per fill, from the maker rebate of minus 0.025 percent to 0.08 percent. At the maker rebate all three are between 1.2 and 1.6. Scenario 2 crosses zero at 0.019 percent, Scenario 1 with ADF at 0.045 percent and Scenario 1 with KSS at 0.070 percent, all before the taker fee of 0.075 percent.">
-  <figcaption><strong>Figure 26.</strong> The paper's profit at any fee, from (96) and (97). At the maker rebate on the left, all three versions earn. All three lines cross zero before the taker fee on the right. The basket (Scenario 2) has the best Sharpe ratio in the paper and is the most fragile: it breaks even at 0.019% per fill.</figcaption>
+  <figcaption><strong>Figure 26.</strong> The paper's profit at any fee, from (95) and (96). At the maker rebate on the left, all three versions earn. All three lines cross zero before the taker fee on the right. The basket (Scenario 2) has the best Sharpe ratio in the paper and is the most fragile: it breaks even at 0.019% per fill.</figcaption>
 </figure>
 
 {% details Code: the profit at any fee %}
@@ -3453,10 +3425,10 @@ With (96) and (97) we can draw the profit of all three versions at any fee:
 paper = {"Scenario 1, ADF": (1.00, 0.55),            # spread PnL, rebates
          "Scenario 1, KSS": (0.92, 0.33), "Scenario 2": (0.63, 0.81)}
 for pnl, rebates in paper.values():                  # rows of Table 26
-    volume = rebates / 0.00025                       # (96)
+    volume = rebates / 0.00025                       # (95)
     fees = TAKER * volume
     print(round(volume), round(fees, 2), round(pnl - fees, 2),
-          f"{pnl / volume:.3%}")                     # (97)
+          f"{pnl / volume:.3%}")                     # (96)
 
 # --- plot
 fee = np.array([-0.00025, 0.0008])                   # from rebate to taker
@@ -3465,7 +3437,7 @@ ax.axhline(0, color=GREY, lw=1)
 for name, color in zip(paper, (BLUE, AQUA, ORANGE)):
     pnl, rebates = paper[name]
     volume = rebates / 0.00025
-    profit = pnl - fee * volume                      # (97) at any fee
+    profit = pnl - fee * volume                      # (96) at any fee
     ax.plot(fee, profit, color=color, lw=2)
     ax.plot(pnl / volume, 0, "o", color=color, ms=8, **RING)
     write(ax, fee[1], profit[1], name)
