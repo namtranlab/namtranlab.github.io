@@ -1386,51 +1386,65 @@ $$
 
 Each coin moves toward the next one, so all gaps close. But $$\Delta P^3_t = -(\Delta P^1_t + \Delta P^2_t)$$: the third line follows from the first two. It tells us nothing new, so we don't count its recipe, and $$r = 2$$.
 
-Here is how it looks. The random kicks are the same in all three panels, only the number of recipes changes:
+What does $$r$$ look like? We simulate three prices with 0, 1 and 2 recipes in $$\Pi$$, always with the same random kicks. In each column, $$r$$ is the number of spreads that keep coming back to their level, here 0 (blue):
 
 <figure id="figure-11">
-  <img src="/assets/img/pairs-trading/three-prices.png" width="1297" height="688" loading="lazy" alt="Three panels, each with the prices of three coins over 600 steps, all starting at 100. With r = 0 the three prices drift far apart, to about 90, 120 and 150. With r = 1 the first two stay close together while the third is far above them. With r = 2 all three stay close together and drift to about 120 as one group.">
-  <figcaption><strong>Figure 11.</strong> Simulated. r = 0: each price wanders alone. r = 1: P¹ and P² stay close, and P³ still wanders alone. r = 2: all three stay close, and the group wanders as one.</figcaption>
+  <img src="/assets/img/pairs-trading/prices-and-spreads.png" width="1303" height="1073" loading="lazy" alt="Nine panels in three columns, for r = 0, 1 and 2. The top row shows three prices over 600 steps, all starting at 100. The two rows below show the spreads P1 minus P2 and P2 minus P3. With r = 0 the three prices separate and both spreads wander far away from 0. With r = 1 the first two prices stay together, their spread stays around 0, and the other spread wanders down to about minus 45. With r = 2 all three prices stay together and both spreads stay around 0, while the three prices fall together from 100 to about 75.">
+  <figcaption><strong>Figure 11.</strong> Simulated. Top: the three prices. Below: two of their spreads. Blue: a recipe in Π pulls the spread back to 0. Orange: no pull, so the spread wanders. Count the blue ones in a column, and you have r.</figcaption>
 </figure>
 
-{% details Code: three prices, with 0, 1 and 2 recipes %}
+{% details Code: three prices and their spreads, for r = 0, 1 and 2 %}
 
 ```python
-def simulate_coins(a, w, steps, rng):
-    """(32) with one lag: each move = a (w.P) + kicks."""
-    P = np.full((steps + 1, len(a)), 100.0)
+def simulate_coins(Pi, steps, rng):
+    """(32) with one lag: each move = Pi P + kicks."""
+    P = np.full((steps + 1, len(Pi)), 100.0)
     for t in range(steps):
-        P[t+1] = P[t] + a @ (w.T @ P[t]) + rng.normal(0, 1, len(a))
+        P[t+1] = P[t] + Pi @ P[t] + rng.normal(0, 1, len(Pi))
     return P
 
-two_recipes = np.array([[1, 0], [-1, 1], [0, -1]])   # P1 - P2, P2 - P3
-worlds = []
-for r in (0, 1, 2):
-    w = two_recipes[:, :r]                           # only the first r
-    worlds.append(simulate_coins(-0.05 * w, w, 600,
-                                 np.random.default_rng(49)))
+matrices = [0.1 * np.array(rows) for rows in (
+    [[0, 0, 0], [0, 0, 0], [0, 0, 0]],              # no recipe
+    [[-1, 1, 0], [1, -1, 0], [0, 0, 0]],            # one: P1 - P2
+    [[-1, 1, 0], [0, -1, 1], [1, 0, -1]])]          # two: (32a)
+ranks = [np.linalg.matrix_rank(Pi) for Pi in matrices]
+worlds = [simulate_coins(Pi, 600, np.random.default_rng(1435))
+          for Pi in matrices]
 
 # --- plot
-titles = "all wander", "$P^1$, $P^2$ stay close", "all stay close"
+titles = "no recipe", "one recipe", "two recipes"
 groups = ([[0], [1], [2]], [[0, 1], [2]], [[0, 1, 2]])   # for the labels
-fig, axs = plt.subplots(1, 3, figsize=(7.4, 3.1), sharey=True,
-                        gridspec_kw={"wspace": 0.08})
-for r, (ax, P) in enumerate(zip(axs, worlds)):
-    for i, color in enumerate((BLUE, ORANGE, AQUA)):
-        ax.plot(P[:, i], color=color, lw=1.1)
+fig, axs = plt.subplots(3, 3, figsize=(7.4, 5.6), sharex=True,
+                        sharey="row", gridspec_kw={"wspace": 0.08,
+                        "hspace": 0.14, "height_ratios": [1.5, 1, 1]})
+for r, P, (top, *below) in zip(ranks, worlds, axs.T):
+    for i, color in enumerate((INK, "#7d7d7d", "#b5b5b5")):
+        top.plot(P[:, i], color=color, lw=1.2)
     for group in groups[r]:
-        write(ax, 600, P[-60:, group].mean(),
+        write(top, 600, P[-60:, group].mean(),
               "\n".join(f"$P^{i+1}$" for i in group), dx=4)
-    ax.set_xlim(0, 700)
-    ax.set_xticks([0, 300, 600])
-    dress(ax, f"$r$ = {r}: {titles[r]}", "step", "" if r else "price",
-          "" if r else "Simulated: the same random kicks in all three")
+    dress(top, f"$r$ = {r}: {titles[r]}", "", "" if r else "price",
+          "" if r else "Simulated: the same random kicks in all columns")
+    for j, ax in enumerate(below):                  # P1 - P2, P2 - P3
+        spread, pulled = P[:, j] - P[:, j+1], j < r
+        ax.axhline(0, color=GREY, lw=1)
+        ax.plot(spread, color=BLUE if pulled else ORANGE, lw=1.2)
+        write(ax, 15, 52, "comes back to 0" if pulled else "wanders", dx=0)
+        dress(ax, "", "step" if j else "",
+              "" if r else f"$P^{j+1} - P^{j+2}$")
+axs[0, 0].set_xlim(0, 700)
+axs[0, 0].set_xticks([0, 300, 600])
+axs[1, 0].set_ylim(-70, 70)
+axs[2, 0].set_ylim(-70, 70)
+fig.align_ylabels(axs[:, 0])
 plt.show()
 ```
 
 {% enddetails %}
 
-Count the groups that wander in the figure: 3, 2, 1. That is $$n - r$$. These are the directions with no pull, the solutions of $$\Pi\mathbf{x} = 0$$. For $$r = 2$$ there is one, $$\mathbf{x} = (1, 1, 1)$$: all three prices go up by the same amount, no spread changes, and nothing pulls them back.
+Blue does not mean that the spread is small right now. An orange spread can also touch 0, but only by luck, because nothing pulls it back.
+
+Now count the groups of prices in the top row: 3, 2, 1. These $$n - r$$ groups are the directions with no pull, the solutions of $$\Pi\mathbf{x} = 0$$. For $$r = 2$$ there is one, $$\mathbf{x} = (1, 1, 1)$$: all three prices go up by the same amount, no spread changes, and nothing pulls them back.
 
 Back to a simple pair, to see it work. Two prices, $$r = 1$$, and the recipe $$\mathbf{w} = (1, -\beta)^\top$$, so $$S_t = \mathbf{w}^\top\mathbf{P}_t = P^1_t - \beta P^2_t$$:
 
@@ -1533,7 +1547,7 @@ def johansen_matrices(P):
     return A, B
 
 a, w = np.array([[-0.05], [0.02]]), np.array([[1], [-1]])
-pair = simulate_coins(a, w, 1000, np.random.default_rng(11))
+pair = simulate_coins(a @ w.T, 1000, np.random.default_rng(11))
 A, B = johansen_matrices(pair)
 nu, recipes = eigh(A, B)                             # (35), lowest first
 software = coint_johansen(pair, det_order=0, k_ar_diff=1)
