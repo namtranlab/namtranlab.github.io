@@ -1471,33 +1471,7 @@ How to read the score:
 - $$\nu = 0.2$$: 20% of the next moves (in variance) comes from the spread. The other 80% are random kicks.
 - $$\nu = 1$$: everything comes from the spread, no kicks. That never happens with real data, so $$\nu < 1$$. (If it ever happens to you, tell nobody :))
 
-And now the beautiful part: one calculation finds the recipes with the highest scores, just as least squares finds the best slope without trying every slope. With matrices, the score is a ratio, $$\mathbf{w}^\top A\,\mathbf{w}$$ over $$\mathbf{w}^\top B\,\mathbf{w}$$. Both matrices are made of the covariances of the prices $$\mathbf{P}_{t-1}$$ and the next moves $$\Delta\mathbf{P}_t$$: $$B = \Sigma_{PP}$$ and $$A = \Sigma_{P\Delta}\,\Sigma_{\Delta\Delta}^{-1}\,\Sigma_{\Delta P}$$. Maximize the ratio over $$\mathbf{w}$$, and out comes an old friend of every physicist, an eigenvalue problem:
-
-$$
-\nu(\mathbf{w}) = \frac{\mathbf{w}^\top A\,\mathbf{w}}{\mathbf{w}^\top B\,\mathbf{w}}
-\quad\Rightarrow\quad
-A\,\mathbf{w} = \nu\,B\,\mathbf{w} \qquad (38)
-$$
-
-{% details Math: from the three steps to (38) %}
-
-These are the three steps again, now with matrices. Prices and moves are measured from their averages. If the model has past moves, they are taken out first.
-
-1. **The spread.** Its variance is $$\operatorname{var}(S) = \mathbf{w}^\top\Sigma_{PP}\,\mathbf{w} = \mathbf{w}^\top B\,\mathbf{w}$$.
-2. **The slopes.** Each slope is a covariance over a variance. For all coins at once, $$\mathbf{a} = \Sigma_{\Delta P}\,\mathbf{w}\,/\operatorname{var}(S)$$.
-3. **The kicks.** They are what is left of the moves: $$\operatorname{cov}(\boldsymbol{\varepsilon}) = \Sigma_{\Delta\Delta} - \mathbf{a}\,\mathbf{a}^\top\operatorname{var}(S)$$.
-
-For its determinant there is a rule: $$\det(M - \mathbf{u}\,\mathbf{u}^\top) = \det M\,(1 - \mathbf{u}^\top M^{-1}\mathbf{u})$$. Take $$M = \Sigma_{\Delta\Delta}$$ and $$\mathbf{u} = \mathbf{a}\sqrt{\operatorname{var}(S)}$$. Then the score of step 3 is $$\nu(\mathbf{w}) = \mathbf{u}^\top M^{-1}\mathbf{u} = \mathbf{w}^\top A\,\mathbf{w}\,/\,\mathbf{w}^\top B\,\mathbf{w}$$.
-
-At the highest score, the derivative with respect to $$\mathbf{w}$$ is zero: $$A\,\mathbf{w}\,(\mathbf{w}^\top B\,\mathbf{w}) = (\mathbf{w}^\top A\,\mathbf{w})\,B\,\mathbf{w}$$. Divide by $$\mathbf{w}^\top B\,\mathbf{w}$$, and you have $$A\,\mathbf{w} = \nu\,B\,\mathbf{w}$$. So the eigenvalue is the score itself.
-
-{% enddetails %}
-
-The eigenvalues are these highest scores, $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$. The eigenvectors are the recipes $$\mathbf{w}_1, \dots, \mathbf{w}_n$$, independent of each other by construction. It is the variational principle from quantum mechanics: the ground state minimizes the energy, the first excited state minimizes it among the states orthogonal to the ground state, and both come from $$H\psi = E\psi$$. Only here we maximize.
-
-Books use other names for the same things: the recipe $$\mathbf{w}$$ is the cointegration vector $$\beta$$, the reaction $$\mathbf{a}$$ is the adjustment $$\alpha$$, and the score is a squared canonical correlation.
-
-With two coins we *can* try every recipe $$(1, -h)$$ and draw its score $$\nu(h)$$, here for the prices in the middle column of [Figure 11](#figure-11). The true recipe is $$(1, -1)$$. The eigenvalue calculation jumps straight to the top:
+With two coins we *can* try every recipe $$(1, -h)$$ and draw its score $$\nu(h)$$, here for the prices in the middle column of [Figure 11](#figure-11). The true recipe is $$(1, -1)$$:
 
 <figure id="figure-12">
   <img src="/assets/img/pairs-trading/scores-and-fits.png" width="1305" height="757" loading="lazy" alt="Two panels with the score of every recipe against h. Left, for h from minus 4 to 5: the curve is flat and low on the left, rises to one sharp top of 0.037 near h equal to 1, and falls again. A dotted line marks the lowest score, 0.003. Right, the top from close up, for h from 0.4 to 1.6: Johansen sits on the top at h equal to 0.93. The fit of P1 on P2 lies to the left at 0.77, the fit of P2 on P1 to the right at 1.15. The true value is 1.">
@@ -1517,46 +1491,36 @@ def score(recipe, P):
     det = np.linalg.det
     return 1 - det(np.cov(kicks.T)) / det(np.cov(moves.T))      # step 3
 
-def johansen_matrices(P):
-    """A and B of (38), from covariances of prices (P) and moves (D)."""
-    n = P.shape[1]
-    cov = np.cov(P[:-1].T, np.diff(P, axis=0).T)     # both together
-    PP, PD, DD = cov[:n, :n], cov[:n, n:], cov[n:, n:]
-    return PD @ np.linalg.solve(DD, PD.T), PP
-
 pair = worlds[1]                                     # Figure 11, r = 1
-A, B = johansen_matrices(pair)
-nu, recipes = eigh(A, B)                             # (38), lowest first
-assert np.isclose(nu[-1], score(recipes[:, -1], pair))   # the same R²
-
-h_best = -recipes[1, -1] / recipes[0, -1]            # recipe as (1, -h)
+h = np.linspace(-4, 5, 1801)                         # 1,801 recipes
+curve = np.array([score((1, -x), pair) for x in h])
+h_top, top, low = h[curve.argmax()], curve.max(), curve.min()
 h_y1 = fit_pair(pair[:, 0], pair[:, 1])[1]           # least squares, y = P1
 h_y2 = 1 / fit_pair(pair[:, 1], pair[:, 0])[1]       # least squares, y = P2
 
 # --- plot
-grids = np.linspace(-4, 5, 1801), np.linspace(0.4, 1.6, 401)
 fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.5), width_ratios=[1, 1.1],
                         gridspec_kw={"wspace": 0.24})
-for ax, h in zip(axs, grids):
+for ax in axs:
     ax.axvline(1, color=GREY, lw=1.2, ls="--")
-    ax.plot(h, [score((1, -x), pair) for x in h], color=BLUE, lw=2)
-    ax.plot(h_best, nu[-1], "o", color=ORANGE, ms=8, **RING)
-    ax.set_xlim(h[0], h[-1])
+    ax.plot(h, curve, color=BLUE, lw=2)
+    ax.plot(h_top, top, "o", color=ORANGE, ms=8, **RING)
 left, right = axs
-left.axhline(nu[0], color=GREY, lw=1.1, ls=":")
+left.axhline(low, color=GREY, lw=1.1, ls=":")
+left.set_xlim(-4, 5)
 left.set_ylim(0, 0.042)
-write(left, h_best, nu[-1], rf"$\hat\nu_1$ = {nu[-1]:.3f}", dx=9)
-write(left, 5, nu[0], rf"$\hat\nu_2$ = {nu[0]:.3f}", dx=-2, dy=8,
-      ha="right")
+write(left, h_top, top, rf"$\hat\nu_1$ = {top:.3f}", dx=9)
+write(left, 5, low, rf"$\hat\nu_2$ = {low:.3f}", dx=-2, dy=8, ha="right")
 fits = (h_y1, "$P^1$ on $P^2$", -1), (h_y2, "$P^2$ on $P^1$", 1)
 for x, name, side in fits:
     y = score((1, -x), pair)
     right.plot(x, y, "s", color=INK, ms=7, **RING)
     write(right, x, y, f"{name}\n$h$ = {x:.2f}", dx=9 * side,
           ha="left" if side > 0 else "right")
-write(right, h_best, nu[-1], f"Johansen\n$h$ = {h_best:.2f}", dx=-6, dy=17,
+write(right, h_top, top, f"Johansen\n$h$ = {h_top:.2f}", dx=-6, dy=17,
       ha="right")
 write(right, 1, 0.0157, "the truth", dx=4, color=GREY)
+right.set_xlim(0.4, 1.6)
 right.set_ylim(0.015, 0.042)
 dress(left, "(a) every recipe", "$h$, for the spread $P^1 - h P^2$",
       r"score $\nu(h)$", "Prices of Figure 11, middle column")
@@ -1566,7 +1530,86 @@ plt.show()
 
 {% enddetails %}
 
-**No coin is special.** In Engle-Granger, one coin has to be the y. Here $$P^1$$ on $$P^2$$ gives $$h = 0.77$$ and $$P^2$$ on $$P^1$$ gives $$h = 1.15$$, so we get two different spreads. Johansen fits the weights of both coins at the same time and finds one recipe, $$(1, -0.93)$$ or any multiple of it.
+And now the beautiful part: one calculation jumps straight to the top, just as least squares finds the best slope without trying every slope. It also works for many coins, where we can't draw a curve. With matrices, the score is a ratio, $$\mathbf{w}^\top A\,\mathbf{w}$$ over $$\mathbf{w}^\top B\,\mathbf{w}$$. The denominator is the variance of the spread, with $$B = \operatorname{cov}(\mathbf{P}_{t-1})$$, the covariance matrix of the prices. The numerator is the part of this variance that is linked to the next moves, with $$A = C\,\operatorname{cov}(\Delta\mathbf{P}_t)^{-1}\,C^\top$$ and $$C = \operatorname{cov}(\mathbf{P}_{t-1}, \Delta\mathbf{P}_t)$$. Maximize the ratio over $$\mathbf{w}$$, and out comes an old friend of every physicist, an eigenvalue problem:
+
+$$
+\nu(\mathbf{w}) = \frac{\mathbf{w}^\top A\,\mathbf{w}}{\mathbf{w}^\top B\,\mathbf{w}}
+\quad\Rightarrow\quad
+A\,\mathbf{w} = \nu\,B\,\mathbf{w} \qquad (38)
+$$
+
+{% details Math: where (38) comes from, step by step %}
+
+We take two coins, with the numbers of the middle column of [Figure 11](#figure-11). Prices and moves are measured from their averages. (If the model has past moves, they are taken out first.) Three matrices hold everything we need:
+
+- **Prices with prices:**<br>
+  $$\displaystyle B = \begin{pmatrix} \operatorname{var}(P^1) & \operatorname{cov}(P^1,P^2) \\ \operatorname{cov}(P^1,P^2) & \operatorname{var}(P^2) \end{pmatrix} = \begin{pmatrix} 46.35 & 40.14 \\ 40.14 & 52.30 \end{pmatrix}$$
+- **Prices with the next moves:**<br>
+  $$\displaystyle C = \begin{pmatrix} \operatorname{cov}(P^1,\Delta P^1) & \operatorname{cov}(P^1,\Delta P^2) \\ \operatorname{cov}(P^2,\Delta P^1) & \operatorname{cov}(P^2,\Delta P^2) \end{pmatrix} = \begin{pmatrix} -0.499 & -0.256 \\ 0.296 & -0.496 \end{pmatrix}$$
+- **Next moves with next moves:**<br>
+  $$\displaystyle M = \begin{pmatrix} \operatorname{var}(\Delta P^1) & \operatorname{cov}(\Delta P^1,\Delta P^2) \\ \operatorname{cov}(\Delta P^1,\Delta P^2) & \operatorname{var}(\Delta P^2) \end{pmatrix} = \begin{pmatrix} 1.006 & -0.037 \\ -0.037 & 0.991 \end{pmatrix}$$
+
+**Part 1: the score is a ratio.** We follow the recipe $$\mathbf{w} = (1, -1)$$ through the three steps.
+
+1. **The variance of the spread.** The spread is $$S = w_1P^1 + w_2P^2$$. Multiply out the square:<br>
+   $$\operatorname{var}(S) = w_1^2\operatorname{var}(P^1) + 2w_1w_2\operatorname{cov}(P^1,P^2) + w_2^2\operatorname{var}(P^2)$$<br>
+   With matrices, this is $$\operatorname{var}(S) = \mathbf{w}^\top B\,\mathbf{w}$$.<br>
+   *Numbers:* $$46.35 - 2\cdot 40.14 + 52.30 = 18.37$$
+2. **The slopes.** We predict the move of coin 1 from the spread. The slope is a covariance over a variance:<br>
+   $$a_1 = \operatorname{cov}(S,\Delta P^1)/\operatorname{var}(S)$$<br>
+   The spread is a mix of the prices, so its covariance is the same mix:<br>
+   $$\operatorname{cov}(S,\Delta P^1) = w_1\operatorname{cov}(P^1,\Delta P^1) + w_2\operatorname{cov}(P^2,\Delta P^1)$$<br>
+   For both coins at once, this is $$\mathbf{a} = C^\top\mathbf{w}\,/\operatorname{var}(S)$$.<br>
+   *Numbers:* $$a_1 = (-0.499 - 0.296)/18.37 = -0.043$$ and $$a_2 = (-0.256 + 0.496)/18.37 = 0.013$$
+3. **One coin at a time.** The pull on coin 1 is $$a_1S$$, and its variance is $$a_1^2\operatorname{var}(S)$$. Divide it by the variance of the whole move, and you have the usual $$R^2$$ of coin 1:<br>
+   $$R_1^2 = a_1^2\operatorname{var}(S)/\operatorname{var}(\Delta P^1)$$<br>
+   Coin 2 works the same way.<br>
+   *Numbers:* $$R_1^2 = 0.034$$ and $$R_2^2 = 0.003$$
+4. **Both coins together.** If the moves of the two coins are independent (covariance 0), the score is just the sum:<br>
+   $$\displaystyle \nu = R_1^2 + R_2^2 = \operatorname{var}(S)\left(\frac{a_1^2}{\operatorname{var}(\Delta P^1)} + \frac{a_2^2}{\operatorname{var}(\Delta P^2)}\right)$$<br>
+   If they move together, the inverse of $$M$$ takes that into account:<br>
+   $$\nu = \operatorname{var}(S)\;\mathbf{a}^\top M^{-1}\,\mathbf{a}$$<br>
+   This is exactly the score with the determinants, because of the rule $$\det(M - \mathbf{u}\,\mathbf{u}^\top) = \det M\,(1 - \mathbf{u}^\top M^{-1}\mathbf{u})$$ with $$\mathbf{u} = \mathbf{a}\sqrt{\operatorname{var}(S)}$$.<br>
+   *Numbers:* both formulas give 0.037, because our two coins move almost independently.
+5. **The ratio.** Put the slopes $$\mathbf{a} = C^\top\mathbf{w}\,/\operatorname{var}(S)$$ into step 4. One $$\operatorname{var}(S)$$ stays in the denominator:<br>
+   $$\displaystyle \nu(\mathbf{w}) = \frac{\mathbf{w}^\top C\,M^{-1}C^\top\mathbf{w}}{\operatorname{var}(S)} = \frac{\mathbf{w}^\top A\,\mathbf{w}}{\mathbf{w}^\top B\,\mathbf{w}}, \quad A = C\,M^{-1}C^\top$$<br>
+   So $$\mathbf{w}^\top B\,\mathbf{w}$$ is the whole variance of the spread, and $$\mathbf{w}^\top A\,\mathbf{w}$$ is the part of it that the next moves explain, in a regression with $$S$$ as the y.<br>
+   *Numbers:* $$0.674/18.37 = 0.037$$
+
+**Part 2: the highest score is an eigenvalue.**
+
+6. **At the top, the curve is flat.** A small change of $$\mathbf{w}$$ does not change the score, so the derivative is zero. The derivative of $$\mathbf{w}^\top A\,\mathbf{w}$$ is $$2A\,\mathbf{w}$$, and the derivative of $$\mathbf{w}^\top B\,\mathbf{w}$$ is $$2B\,\mathbf{w}$$. The quotient rule gives:<br>
+   $$A\,\mathbf{w}\,(\mathbf{w}^\top B\,\mathbf{w}) - (\mathbf{w}^\top A\,\mathbf{w})\,B\,\mathbf{w} = 0$$
+7. **The eigenvalue is the score.** Divide by $$\mathbf{w}^\top B\,\mathbf{w}$$:<br>
+   $$\displaystyle A\,\mathbf{w} = \frac{\mathbf{w}^\top A\,\mathbf{w}}{\mathbf{w}^\top B\,\mathbf{w}}\,B\,\mathbf{w} = \nu\,B\,\mathbf{w}$$<br>
+   So at the top, $$A\,\mathbf{w}$$ and $$B\,\mathbf{w}$$ point in the same direction, and their ratio is the score.<br>
+   *Numbers for the best recipe,* $$(1, -0.93)$$: $$A\,\mathbf{w} = (0.335, -0.315)$$ and $$B\,\mathbf{w} = (9.02, -8.50)$$. The ratio is 0.037 for both coins.<br>
+   *Numbers for* $$(1, -1)$$: the ratios are 0.054 and 0.028. They differ, so this recipe is not at the top.
+{: start="6"}
+
+The curve is also flat at its lowest point. That is the second eigenvalue, 0.003 in [Figure 12](#figure-12) (a).
+
+{% enddetails %}
+
+{% details Code: the eigenvalue problem (38) %}
+
+```python
+def johansen_matrices(P):
+    """A and B of (38), from the prices and their next moves."""
+    n = P.shape[1]
+    cov = np.cov(P[:-1].T, np.diff(P, axis=0).T)     # both together
+    B, C, M = cov[:n, :n], cov[:n, n:], cov[n:, n:]  # M: of the moves
+    return C @ np.linalg.solve(M, C.T), B
+
+nu, recipes = eigh(*johansen_matrices(pair))         # lowest score first
+h_best = -recipes[1, -1] / recipes[0, -1]            # recipe as (1, -h)
+assert abs(h_best - h_top) < 0.005                   # same as Figure 12
+assert np.allclose(nu, [low, top], atol=1e-6)
+```
+
+{% enddetails %}
+
+The eigenvectors are recipes, $$\mathbf{w}_1, \dots, \mathbf{w}_n$$, independent of each other by construction. The eigenvalues are their scores, $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$, and $$\hat\nu_1$$ is the highest of all, the top of the curve. It is the variational principle from quantum mechanics: the ground state minimizes the energy, the first excited state minimizes it among the states orthogonal to the ground state, and both come from $$H\psi = E\psi$$. Only here we maximize.
 
 **Where is the ADF test?** In Engle-Granger we fit the recipe and then test its spread with ADF. Here the score takes the place of $$\tau$$. Both ask how well $$S_{t-1}$$ predicts the next move, and in one regression $$T R^2 \approx \tau^2$$ ($$T$$ is the number of steps). So the top score, 0.037, is not the verdict yet. The trace test turns the scores into one number, the likelihood ratio $$LR$$, and compares it with a 5% line, as ADF does with $$\tau$$.
 
