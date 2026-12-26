@@ -1471,12 +1471,12 @@ Why is the spread the y, when we want to predict the moves? Because there are tw
 - $$\hat\nu = 0.2$$: knowing $$S$$ explains 20% of the variance of the mix. The other 80% are kicks.
 - $$\hat\nu = 1$$: knowing $$S$$ gives the mix exactly. That never happens with real data, so $$\hat\nu < 1$$. (If it ever happens to you, tell nobody :))
 
-Let's do it for a few recipes. We simulate 1,000 steps of the pair of (35), so the true recipe is $$(1, -1)$$:
+Here are the scores of five recipes for the prices in the middle column of [Figure 11](#figure-11). The true recipe is $$(1, -1)$$:
 
 {% details Code: the score of a recipe, step by step %}
 
 ```python
-pair = simulate_coins(a @ w.T, 1000, np.random.default_rng(11))  # (35)
+pair = worlds[1]                                     # Figure 11, r = 1
 
 def score(recipe, P):
     """The score of one recipe: R² of the spread on the next moves."""
@@ -1487,23 +1487,23 @@ def score(recipe, P):
     e = S - x @ b                                    # the residual
     return 1 - e.var() / S.var()                     # step 3: R²
 
-for recipe in (1, -1), (2, -2), (1, -0.9), (1, 0), (1, 1):
+for recipe in (1, -1), (1, -0.5), (1, -2), (1, 0), (1, 1):
     print(f"recipe {str(recipe):9s}  score {score(recipe, pair):.3f}")
 ```
 
 {% enddetails %}
 
 ```text
-recipe (1, -1)    score 0.049
-recipe (2, -2)    score 0.049
-recipe (1, -0.9)  score 0.048
+recipe (1, -1)    score 0.037
+recipe (1, -0.5)  score 0.022
+recipe (1, -2)    score 0.018
 recipe (1, 0)     score 0.007
 recipe (1, 1)     score 0.003
 ```
 
-The true recipe scores best here. But 0.049 is not much, because every single move is mostly a random kick. $$\hat\nu_1$$ is the highest score among all recipes, and the winner, $$\mathbf{w}_1$$, gives the best spread. Then $$\hat\nu_2$$ is the highest score among the recipes whose spread moves independently of the first one, and so on.
+The true recipe scores best here. But 0.037 is not much, because every single move is mostly a random kick. $$\hat\nu_1$$ is the highest score among all recipes, and the winner, $$\mathbf{w}_1$$, gives the best spread. Then $$\hat\nu_2$$ is the highest score among the recipes whose spread moves independently of the first one, and so on.
 
-**Where is the ADF test?** In Engle-Granger we fit the recipe and then test its spread with ADF. Here the score takes the place of $$\tau$$. Both ask how well $$S_{t-1}$$ predicts the next move, and in one regression $$T R^2 \approx \tau^2$$ ($$T$$ is the number of steps). So 0.049 is not the verdict yet. The trace test below turns the scores into one number, the likelihood ratio $$LR$$, and compares it with a 5% line, as ADF does with $$\tau$$.
+**Where is the ADF test?** In Engle-Granger we fit the recipe and then test its spread with ADF. Here the score takes the place of $$\tau$$. Both ask how well $$S_{t-1}$$ predicts the next move, and in one regression $$T R^2 \approx \tau^2$$ ($$T$$ is the number of steps). So 0.037 is not the verdict yet. The trace test below turns the scores into one number, the likelihood ratio $$LR$$, and compares it with a 5% line, as ADF does with $$\tau$$.
 
 And now the beautiful part: one calculation finds all the winners at once, just as least squares finds the best slope without trying every slope. An $$R^2$$ is a ratio: the variance of the fit, here $$\mathbf{w}^\top A\,\mathbf{w}$$, over the variance of the y, here $$\mathbf{w}^\top B\,\mathbf{w}$$. $$B$$ is the covariance matrix of the prices $$\mathbf{P}_{t-1}$$, and $$A$$ is the same for the prices as fitted from the next moves. Maximize the ratio over $$\mathbf{w}$$, and out comes an old friend of every physicist, an eigenvalue problem:
 
@@ -1518,8 +1518,8 @@ The eigenvalues are the scores, $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$
 With two coins we *can* try every recipe $$(1, -h)$$ and draw its score. The eigenvalue calculation jumps straight to the top:
 
 <figure id="figure-12">
-  <img src="/assets/img/pairs-trading/scores-and-fits.png" width="1330" height="758" loading="lazy" alt="Two panels with the score of every recipe against h. Left, for h from minus 4 to 5: the curve is flat and low on the left, rises to one sharp top of 0.049 near h equal to 1, and falls again. A dotted line marks the lowest score, 0.003. Right, the top from close up, for h from 0.6 to 1.4: Johansen sits on the top at h equal to 0.96. The fit of P1 on P2 lies to the left at 0.85, the fit of P2 on P1 to the right at 1.11. The true value is 1.">
-  <figcaption><strong>Figure 12.</strong> Simulated, with true recipe h = 1. (a) One sharp top. With two coins, ν̂₁ is the highest point of the curve and ν̂₂ the lowest. (b) The top from close up. Least squares gives another h for each choice of y. Johansen needs no such choice and sits on the top.</figcaption>
+  <img src="/assets/img/pairs-trading/scores-and-fits.png" width="1309" height="757" loading="lazy" alt="Two panels with the score of every recipe against h. Left, for h from minus 4 to 5: the curve is flat and low on the left, rises to one sharp top of 0.037 near h equal to 1, and falls again. A dotted line marks the lowest score, 0.003. Right, the top from close up, for h from 0.4 to 1.6: Johansen sits on the top at h equal to 0.93. The fit of P1 on P2 lies to the left at 0.77, the fit of P2 on P1 to the right at 1.15. The true value is 1.">
+  <figcaption><strong>Figure 12.</strong> Scores for the prices in the middle column of Figure 11, with true recipe h = 1. (a) One sharp top. With two coins, ν̂₁ is the highest point of the curve and ν̂₂ the lowest. (b) The top from close up. Least squares gives another h for each choice of y. Johansen needs no such choice and sits on the top.</figcaption>
 </figure>
 
 {% details Code: the score of every recipe %}
@@ -1529,7 +1529,8 @@ def johansen_matrices(P):
     """A and B of (38): covariance of the fitted prices, of the prices."""
     x = np.column_stack([np.ones(len(P) - 1), np.diff(P, axis=0)])
     fits = x @ np.linalg.lstsq(x, P[:-1], rcond=None)[0]
-    return np.cov(fits.T), np.cov(P[:-1].T)
+    A, B = np.cov(fits.T), np.cov(P[:-1].T)
+    return np.atleast_2d(A), np.atleast_2d(B)        # also for one coin
 
 A, B = johansen_matrices(pair)
 nu, recipes = eigh(A, B)                             # (38), lowest first
@@ -1540,7 +1541,7 @@ h_y1 = fit_pair(pair[:, 0], pair[:, 1])[1]           # least squares, y = P1
 h_y2 = 1 / fit_pair(pair[:, 1], pair[:, 0])[1]       # least squares, y = P2
 
 # --- plot
-grids = np.linspace(-4, 5, 1801), np.linspace(0.6, 1.4, 401)
+grids = np.linspace(-4, 5, 1801), np.linspace(0.4, 1.6, 401)
 fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.5), width_ratios=[1, 1.1],
                         gridspec_kw={"wspace": 0.24})
 for ax, h in zip(axs, grids):
@@ -1550,7 +1551,7 @@ for ax, h in zip(axs, grids):
     ax.set_xlim(h[0], h[-1])
 left, right = axs
 left.axhline(nu[0], color=GREY, lw=1.1, ls=":")
-left.set_ylim(0, 0.055)
+left.set_ylim(0, 0.042)
 write(left, h_best, nu[-1], rf"$\hat\nu_1$ = {nu[-1]:.3f}", dx=9)
 write(left, 5, nu[0], rf"$\hat\nu_2$ = {nu[0]:.3f}", dx=-2, dy=8,
       ha="right")
@@ -1562,17 +1563,17 @@ for x, name, side in fits:
           ha="left" if side > 0 else "right")
 write(right, h_best, nu[-1], f"Johansen\n$h$ = {h_best:.2f}", dx=-6, dy=17,
       ha="right")
-write(right, 1, 0.0305, "the truth", dx=4, color=GREY)
-right.set_ylim(0.03, 0.055)
+write(right, 1, 0.0157, "the truth", dx=4, color=GREY)
+right.set_ylim(0.015, 0.042)
 dress(left, "(a) every recipe", "$h$, for the spread $P^1 - h P^2$",
-      r"score $\hat\nu$", "Simulated: 1,000 steps, true recipe $h$ = 1")
+      r"score $\hat\nu$", "Prices of Figure 11, middle column")
 dress(right, "(b) the top from close up", "$h$")
 plt.show()
 ```
 
 {% enddetails %}
 
-**No coin has to be the y.** Least squares needs one coin as the y. Here $$P^1$$ on $$P^2$$ gives $$h = 0.85$$ and $$P^2$$ on $$P^1$$ gives $$h = 1.11$$, so we get two different spreads. Johansen fits the weights of both coins at the same time and finds one recipe, $$(1, -0.96)$$ or any multiple of it.
+**No coin has to be the y.** Least squares needs one coin as the y. Here $$P^1$$ on $$P^2$$ gives $$h = 0.77$$ and $$P^2$$ on $$P^1$$ gives $$h = 1.15$$, so we get two different spreads. Johansen fits the weights of both coins at the same time and finds one recipe, $$(1, -0.93)$$ or any multiple of it.
 
 **The trace test: how many scores are real?** Rank the scores, best first, and put a divider after the first $$r$$. The spreads above the divider are accepted as real. The test asks whether a real one is still hiding below it. It adds up the scores below the divider and multiplies the sum by $$T$$, the number of steps. (Each score enters as $$-\ln(1-\hat\nu) \approx \hat\nu$$.) A small sum means that only noise is left, so we stop at $$r$$. A large sum means that a real spread is still there, so we move the divider down one step and test again.
 
@@ -1587,30 +1588,39 @@ $$
 
 Why multiply by $$T$$? Because it separates the two cases. A noise score shrinks like $$1/T$$, so $$T\hat\nu$$ stays at a few units. A real score does not shrink, so $$T\hat\nu$$ grows with the data.
 
-Let's try it with our pair: $$n = 2$$ coins, $$T = 1000$$ steps and the scores of [Figure 12](#figure-12), $$\hat\nu = (0.0491,\ 0.0034)$$. The 5% lines (for a model with the constants $$\Pi_0$$) are 15.5 for $$r = 0$$ and 3.8 for $$r \le 1$$:
+Let's try it with the same prices: $$n = 2$$ coins, $$T = 600$$ steps and the scores of [Figure 12](#figure-12), $$\hat\nu = (0.0371,\ 0.0035)$$. The 5% lines (for a model with the constants $$\Pi_0$$) are 15.5 for $$r = 0$$ and 3.8 for $$r \le 1$$:
 
-- Divider before $$\hat\nu_1$$ ($$r = 0$$): we add up both scores. $$LR = -1000\,[\ln 0.9509 + \ln 0.9966] \approx 54$$. Far above 15.5, so a real spread is hiding. Move the divider down.
-- Divider after $$\hat\nu_1$$ ($$r \le 1$$): only the second score is left. $$LR = -1000\,\ln 0.9966 \approx 3.4$$. Below 3.8, so only noise is left. Stop.
-- Result: $$r = 1$$, which is the truth. One spread, with the weights of the eigenvector of $$\hat\nu_1$$. That is the spread we would trade. One point for Johansen.
+- Divider before $$\hat\nu_1$$ ($$r = 0$$): we add up both scores. $$LR = -600\,[\ln 0.9629 + \ln 0.9965] \approx 24.8$$. Above 15.5, so a real spread is hiding. Move the divider down.
+- Divider after $$\hat\nu_1$$ ($$r \le 1$$): only the second score is left. $$LR = -600\,\ln 0.9965 \approx 2.1$$. Below 3.8, so only noise is left. Stop.
+- Result: $$r = 1$$. One spread, with the weights of the eigenvector of $$\hat\nu_1$$. That is the spread we would trade.
 
-{% details Code: the trace test %}
+And the other two columns of [Figure 11](#figure-11)? The test finds the right $$r$$ in all three. Three points for Johansen:
+
+{% details Code: the trace test for the three columns of Figure 11 %}
 
 ```python
 def trace_LR(scores, T, r):
     """(39): the scores after the first r, added up and scaled by T."""
     return -T * np.log(1 - np.asarray(scores)[r:]).sum()
 
-published = coint_johansen(pair, det_order=0, k_ar_diff=1).cvt
-for r in (0, 1):
-    LR = trace_LR(nu[::-1], len(pair) - 1, r)
-    print(f"r = {r}:  LR = {LR:4.1f}   5% line {published[r, 1]:.1f}")
+line = coint_johansen(pair, det_order=0, k_ar_diff=1).cvt[:, 1]     # 5%
+print("Figure 11        LR(0)   LR(1)   found")
+for column, P in zip(("left", "middle", "right"), worlds):
+    scores = eigh(*johansen_matrices(P))[0][::-1]    # highest first
+    LR = [trace_LR(scores, len(P) - 1, r) for r in (0, 1)]
+    found = next((r for r in (0, 1) if LR[r] < line[r]), 2)
+    print(f"{column + ' column':13s}{LR[0]:9.1f}{LR[1]:8.1f}   r = {found}")
+print(f"{'5% line':13s}{line[0]:9.1f}{line[1]:8.1f}")
 ```
 
 {% enddetails %}
 
 ```text
-r = 0:  LR = 53.7   5% line 15.5
-r = 1:  LR =  3.4   5% line 3.8
+Figure 11        LR(0)   LR(1)   found
+left column        8.2     1.1   r = 0
+middle column     24.8     2.1   r = 1
+right column      34.9    11.4   r = 2
+5% line           15.5     3.8
 ```
 
 And where did the boring case go? It is still there. For the first test it is $$r = 0$$: $$n$$ random walks without a recipe, as in the left column of [Figure 11](#figure-11). As in the DF test, we simulate them many times, run the whole recipe search each time and write down $$LR$$. The 95% quantile of this pile is the 5% line. Only the side is different:
@@ -1618,28 +1628,30 @@ And where did the boring case go? It is still there. For the first test it is $$
 - **ADF** uses the pile of the t-value $$\tau$$. A real pull pushes $$\tau$$ far to the left, so we reject the boring case *below* the line.
 - **Johansen** uses the pile of $$LR$$. A real spread pushes $$LR$$ far to the right, so we reject the boring case *above* the line.
 
-Some small print (added here, it is not in the paper): the published lines, 29.8 for three coins and 15.5 for two, are for walks **with a drift**, like prices in a rising market. For walks without a drift, a simulation gives about 32 and 18. Judged by the published lines, about 9% and 11% of those walks pass, not 5%.
+Some small print (added here, it is not in the paper): the published lines, 3.8, 15.5 and 29.8 for one, two and three scores below the divider, are for walks **with a drift**, like prices in a rising market. For walks without a drift, a simulation gives about 8.2, 18 and 32. Judged by the published lines, about 30%, 11% and 8% of those walks pass, not 5%. So 3.8 is much too easy: with new random kicks, the middle column of [Figure 11](#figure-11) would get $$r = 2$$ in about 30% of the runs too. Without a clear drift, take 8.2. It is the square of −2.86, the DF line with the constant $$a$$.
 
 {% details Code: our own lines, with and without a drift %}
 
 ```python
 rng = np.random.default_rng(7)
-for coins_n, line in [(3, 29.8), (2, 15.5)]:
+for coins_n, line in [(1, 3.8), (2, 15.5), (3, 29.8)]:
     for drift in (1, 0):
         LR = np.empty(5000)
         for i in range(5000):                         # the four steps again
             P = np.cumsum(rng.normal(drift, 1, (500, coins_n)), axis=0)
-            LR[i] = coint_johansen(P, det_order=0, k_ar_diff=1).lr1[0]
-        print(f"{coins_n} walks, drift {drift}:"
-              f"  our 5% line {np.quantile(LR, 0.95):.1f},"
+            LR[i] = trace_LR(eigh(*johansen_matrices(P))[0], 499, 0)
+        print(f"walks {coins_n}, drift {drift}:"
+              f"  our 5% line {np.quantile(LR, 0.95):4.1f},"
               f"  above {line}: {np.mean(LR > line):.0%}")
 ```
 
 ```text
-3 walks, drift 1:  our 5% line 30.1,  above 29.8: 5%
-3 walks, drift 0:  our 5% line 32.2,  above 29.8: 9%
-2 walks, drift 1:  our 5% line 15.6,  above 15.5: 5%
-2 walks, drift 0:  our 5% line 18.0,  above 15.5: 11%
+walks 1, drift 1:  our 5% line  4.0,  above 3.8: 6%
+walks 1, drift 0:  our 5% line  8.2,  above 3.8: 30%
+walks 2, drift 1:  our 5% line 15.5,  above 15.5: 5%
+walks 2, drift 0:  our 5% line 17.9,  above 15.5: 11%
+walks 3, drift 1:  our 5% line 29.4,  above 29.8: 4%
+walks 3, drift 0:  our 5% line 31.6,  above 29.8: 8%
 ```
 
 {% enddetails %}
