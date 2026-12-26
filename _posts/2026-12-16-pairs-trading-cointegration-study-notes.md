@@ -1459,17 +1459,17 @@ $$
 
 **How do we find $$r$$?** Sadly, we can't just compute the rank of the estimate $$\hat\Pi$$. With noise, no row is an exact combination of the others, so $$\hat\Pi$$ always has full rank. The real question is which recipes are real and which are only noise.
 
-Johansen gives every recipe $$\mathbf{w}$$ a score $$\hat\nu$$, and then tests which scores are too high to be noise. The score asks how well the spread of a recipe predicts the next price moves. It is exactly an $$R^2$$. For two coins we get it in three steps:
+Johansen gives every recipe $$\mathbf{w}$$ a score $$\hat\nu$$, and then tests which scores are too high to be noise. In ADF we asked: does the spread $$S_{t-1}$$ tell us anything about its own next move, $$\Delta S_t$$? Here the question changes: does it tell us anything about the next moves of the prices, $$\Delta\mathbf{P}_t$$? The two belong together, because the move of the spread is made of these moves, see (37). The score measures how much of them comes from the spread. It is exactly an $$R^2$$, for all coins at once. For two coins we get it in three steps:
 
 1. **Build the spread.** Compute $$S_{t-1} = \mathbf{w}^\top\mathbf{P}_{t-1}$$ at every step. That gives one number per step, as in DF.
-2. **Regress it on the next moves of both coins.** The y is the spread, the two x are the moves, and the residual is $$e_t$$: $$S_{t-1} = b_0 + b_1\,\Delta P^1_t + b_2\,\Delta P^2_t + e_t$$.
-3. **Take the $$R^2$$ of this regression.** That is the score: $$\hat\nu = R^2 = 1 - \operatorname{var}(e_t)/\operatorname{var}(S_{t-1})$$.
+2. **Predict the next moves with it.** One regression per coin: the y is the next move, the x is the spread, the slope is the reaction, and the residual is the random kick. So $$\Delta P^1_t = c_1 + a_1 S_{t-1} + \varepsilon^1_t$$ and $$\Delta P^2_t = c_2 + a_2 S_{t-1} + \varepsilon^2_t$$. This is (34) with a single recipe and no past moves.
+3. **Compare the kicks with the moves.** For one coin, that is the usual $$R^2 = 1 - \operatorname{var}(\varepsilon_t)/\operatorname{var}(\Delta P_t)$$. For two coins, the determinant of the 2×2 covariance matrix takes the place of the variance: $$\hat\nu = R^2 = 1 - \det\operatorname{cov}(\boldsymbol{\varepsilon}_t)/\det\operatorname{cov}(\Delta\mathbf{P}_t)$$.
 
-Why is the spread the y, when we want to predict the moves? Because there are two moves but only one spread, and a regression has only one y. The $$R^2$$ is the same in both directions: it is the squared correlation between the spread and the fitted mix of the moves, $$b_1\,\Delta P^1_t + b_2\,\Delta P^2_t$$. So the score also tells how much of this mix the spread predicts:
+How to read the score:
 
-- $$\hat\nu = 0$$: knowing $$S$$ tells nothing about the next moves. They are all random kicks.
-- $$\hat\nu = 0.2$$: knowing $$S$$ explains 20% of the variance of the mix. The other 80% are kicks.
-- $$\hat\nu = 1$$: knowing $$S$$ gives the mix exactly. That never happens with real data, so $$\hat\nu < 1$$. (If it ever happens to you, tell nobody :))
+- $$\hat\nu = 0$$: nothing comes from the spread, so nothing pulls it home. The next moves are all random kicks.
+- $$\hat\nu = 0.2$$: 20% of the next moves (in variance) comes from the spread. The other 80% are random kicks.
+- $$\hat\nu = 1$$: everything comes from the spread, no kicks. That never happens with real data, so $$\hat\nu < 1$$. (If it ever happens to you, tell nobody :))
 
 Here are the scores of five recipes for the prices in the middle column of [Figure 11](#figure-11). The true recipe is $$(1, -1)$$:
 
@@ -1479,13 +1479,14 @@ Here are the scores of five recipes for the prices in the middle column of [Figu
 pair = worlds[1]                                     # Figure 11, r = 1
 
 def score(recipe, P):
-    """The score of one recipe: R² of the spread on the next moves."""
+    """How much of the next moves comes from the spread of a recipe?"""
     S = P[:-1] @ recipe                              # step 1: the spread
     moves = np.diff(P, axis=0)                       # one column per coin
-    x = np.column_stack([np.ones(len(S)), moves])
-    b = np.linalg.lstsq(x, S, rcond=None)[0]         # step 2: b0, b1, b2
-    e = S - x @ b                                    # the residual
-    return 1 - e.var() / S.var()                     # step 3: R²
+    x = np.column_stack([np.ones(len(S)), S])
+    fit = np.linalg.lstsq(x, moves, rcond=None)[0]   # step 2: c and a
+    kicks = moves - x @ fit                          # the residuals
+    det = np.linalg.det
+    return 1 - det(np.cov(kicks.T)) / det(np.cov(moves.T))      # step 3
 
 for recipe in (1, -1), (1, -0.5), (1, -2), (1, 0), (1, 1):
     print(f"recipe {str(recipe):9s}  score {score(recipe, pair):.3f}")
@@ -1505,7 +1506,7 @@ The true recipe scores best here. But 0.037 is not much, because every single mo
 
 **Where is the ADF test?** In Engle-Granger we fit the recipe and then test its spread with ADF. Here the score takes the place of $$\tau$$. Both ask how well $$S_{t-1}$$ predicts the next move, and in one regression $$T R^2 \approx \tau^2$$ ($$T$$ is the number of steps). So 0.037 is not the verdict yet. The trace test below turns the scores into one number, the likelihood ratio $$LR$$, and compares it with a 5% line, as ADF does with $$\tau$$.
 
-And now the beautiful part: one calculation finds all the winners at once, just as least squares finds the best slope without trying every slope. An $$R^2$$ is a ratio: the variance of the fit, here $$\mathbf{w}^\top A\,\mathbf{w}$$, over the variance of the y, here $$\mathbf{w}^\top B\,\mathbf{w}$$. $$B$$ is the covariance matrix of the prices $$\mathbf{P}_{t-1}$$, and $$A$$ is the same for the prices as fitted from the next moves. Maximize the ratio over $$\mathbf{w}$$, and out comes an old friend of every physicist, an eigenvalue problem:
+And now the beautiful part: one calculation finds all the winners at once, just as least squares finds the best slope without trying every slope. With matrices, the score is a ratio, $$\mathbf{w}^\top A\,\mathbf{w}$$ over $$\mathbf{w}^\top B\,\mathbf{w}$$. Both matrices are made of the covariances of the prices $$\mathbf{P}_{t-1}$$ and the next moves $$\Delta\mathbf{P}_t$$: $$B = \Sigma_{PP}$$ and $$A = \Sigma_{P\Delta}\,\Sigma_{\Delta\Delta}^{-1}\,\Sigma_{\Delta P}$$. Maximize the ratio over $$\mathbf{w}$$, and out comes an old friend of every physicist, an eigenvalue problem:
 
 $$
 \text{score}(\mathbf{w}) = \frac{\mathbf{w}^\top A\,\mathbf{w}}{\mathbf{w}^\top B\,\mathbf{w}}
@@ -1526,11 +1527,11 @@ With two coins we *can* try every recipe $$(1, -h)$$ and draw its score. The eig
 
 ```python
 def johansen_matrices(P):
-    """A and B of (38): covariance of the fitted prices, of the prices."""
-    x = np.column_stack([np.ones(len(P) - 1), np.diff(P, axis=0)])
-    fits = x @ np.linalg.lstsq(x, P[:-1], rcond=None)[0]
-    A, B = np.cov(fits.T), np.cov(P[:-1].T)
-    return np.atleast_2d(A), np.atleast_2d(B)        # also for one coin
+    """A and B of (38), from covariances of prices (P) and moves (D)."""
+    n = P.shape[1]
+    cov = np.cov(P[:-1].T, np.diff(P, axis=0).T)     # both together
+    PP, PD, DD = cov[:n, :n], cov[:n, n:], cov[n:, n:]
+    return PD @ np.linalg.solve(DD, PD.T), PP
 
 A, B = johansen_matrices(pair)
 nu, recipes = eigh(A, B)                             # (38), lowest first
@@ -1573,7 +1574,7 @@ plt.show()
 
 {% enddetails %}
 
-**No coin has to be the y.** Least squares needs one coin as the y. Here $$P^1$$ on $$P^2$$ gives $$h = 0.77$$ and $$P^2$$ on $$P^1$$ gives $$h = 1.15$$, so we get two different spreads. Johansen fits the weights of both coins at the same time and finds one recipe, $$(1, -0.93)$$ or any multiple of it.
+**No coin is special.** In Engle-Granger, one coin has to be the y. Here $$P^1$$ on $$P^2$$ gives $$h = 0.77$$ and $$P^2$$ on $$P^1$$ gives $$h = 1.15$$, so we get two different spreads. Johansen fits the weights of both coins at the same time and finds one recipe, $$(1, -0.93)$$ or any multiple of it.
 
 **The trace test: how many scores are real?** Rank the scores, best first, and put a divider after the first $$r$$. The spreads above the divider are accepted as real. The test asks whether a real one is still hiding below it. It adds up the scores below the divider and multiplies the sum by $$T$$, the number of steps. (Each score enters as $$-\ln(1-\hat\nu) \approx \hat\nu$$.) A small sum means that only noise is left, so we stop at $$r$$. A large sum means that a real spread is still there, so we move the divider down one step and test again.
 
@@ -1593,6 +1594,8 @@ Let's try it with the same prices: $$n = 2$$ coins, $$T = 600$$ steps and the sc
 - Divider before $$\hat\nu_1$$ ($$r = 0$$): we add up both scores. $$LR = -600\,[\ln 0.9629 + \ln 0.9965] \approx 24.8$$. Above 15.5, so a real spread is hiding. Move the divider down.
 - Divider after $$\hat\nu_1$$ ($$r \le 1$$): only the second score is left. $$LR = -600\,\ln 0.9965 \approx 2.1$$. Below 3.8, so only noise is left. Stop.
 - Result: $$r = 1$$. One spread, with the weights of the eigenvector of $$\hat\nu_1$$. That is the spread we would trade.
+
+**One check before trading.** The score has no sign, so a spread that runs away from home scores high too. So make sure that the pull $$\gamma_1 = \mathbf{w}^\top\mathbf{a}$$ from (37) is negative. Here it is −0.06, so the spread comes home.
 
 And the other two columns of [Figure 11](#figure-11)? The test finds the right $$r$$ in all three. Three points for Johansen:
 
