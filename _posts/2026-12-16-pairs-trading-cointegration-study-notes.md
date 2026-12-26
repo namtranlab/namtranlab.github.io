@@ -1668,6 +1668,8 @@ And where did the boring case go? It is still there. For the first test it is $$
 - **ADF** uses the pile of the t-value $$\tau$$. A real pull pushes $$\tau$$ far to the left, so we reject the boring case *below* the line.
 - **Johansen** uses the pile of $$LR$$. A real spread pushes $$LR$$ far to the right, so we reject the boring case *above* the line.
 
+**The trick in short.** Random walks only get small scores ($$R^2$$), so the sum of their scores is small too. If the sum for our prices is much larger (above the 5% line), at least one recipe has a score that is too high for luck. The scores are ranked, so we move the divider down one step and test again. That way we not only reject the random walk, we also learn the number of independent recipes.
+
 Some small print (added here, it is not in the paper): the published lines, 3.8, 15.5 and 29.8 for one, two and three scores below the divider, are for walks **with a drift**, like prices in a rising market. For walks without a drift, a simulation gives about 8.2, 18 and 32. Judged by the published lines, about 30%, 11% and 8% of those walks pass, not 5%. So 3.8 is much too easy: with new random kicks, the middle column of [Figure 11](#figure-11) would get $$r = 2$$ in about 30% of the runs too. Without a clear drift, take 8.2. It is the square of −2.86, the DF line with the constant $$a$$.
 
 {% details Code: our own lines, with and without a drift %}
