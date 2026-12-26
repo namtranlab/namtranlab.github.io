@@ -1632,8 +1632,6 @@ Let's try it with the same prices: $$n = 2$$ coins, $$T = 600$$ steps and the sc
 - Divider after $$\hat\nu_1$$ ($$r \le 1$$): only the second score is left. $$LR = -600\,\ln 0.9965 \approx 2.1$$. Below 3.8, so only noise is left. Stop.
 - Result: $$r = 1$$. One spread, with the weights of the eigenvector of $$\hat\nu_1$$. That is the spread we would trade.
 
-**One check before trading.** The score has no sign, so a spread that runs away from home scores high too. So make sure that the pull $$\gamma_1 = \mathbf{w}^\top\mathbf{a}$$ from (37) is negative. Here it is −0.06, so the spread comes home.
-
 And the other two columns of [Figure 11](#figure-11)? The test finds the right $$r$$ in all three. Three points for Johansen:
 
 {% details Code: the trace test for the three columns of Figure 11 %}
@@ -1663,14 +1661,9 @@ right column      34.9    11.4   r = 2
 5% line           15.5     3.8
 ```
 
-And where did the boring case go? It is still there. For the first test it is $$r = 0$$: $$n$$ random walks without a recipe, as in the left column of [Figure 11](#figure-11). As in the DF test, we simulate them many times, run the whole recipe search each time and write down $$LR$$. The 95% quantile of this pile is the 5% line. Only the side is different:
+**The trick in short.** Random walks only get small scores ($$R^2$$), so the sum of their scores is small too. If the sum for our prices is much larger (above the 5% line), at least one recipe has a score that is too high for luck. The scores are ranked, so we move the divider down one step and test again. That way we not only reject the random walk, we also learn the number of independent recipes. Johansen uses the pile of $$LR$$. A real spread pushes $$LR$$ far to the right, so we reject the boring case *above* the line.
 
-- **ADF** uses the pile of the t-value $$\tau$$. A real pull pushes $$\tau$$ far to the left, so we reject the boring case *below* the line.
-- **Johansen** uses the pile of $$LR$$. A real spread pushes $$LR$$ far to the right, so we reject the boring case *above* the line.
-
-**The trick in short.** Random walks only get small scores ($$R^2$$), so the sum of their scores is small too. If the sum for our prices is much larger (above the 5% line), at least one recipe has a score that is too high for luck. The scores are ranked, so we move the divider down one step and test again. That way we not only reject the random walk, we also learn the number of independent recipes.
-
-Some small print (added here, it is not in the paper): the published lines, 3.8, 15.5 and 29.8 for one, two and three scores below the divider, are for walks **with a drift**, like prices in a rising market. For walks without a drift, a simulation gives about 8.2, 18 and 32. Judged by the published lines, about 30%, 11% and 8% of those walks pass, not 5%. So 3.8 is much too easy: with new random kicks, the middle column of [Figure 11](#figure-11) would get $$r = 2$$ in about 30% of the runs too. Without a clear drift, take 8.2. It is the square of −2.86, the DF line with the constant $$a$$.
+**Which 5% line?** The 5% lines come from simulated random walks. For the published lines, 15.5 and 3.8, these walks have a drift (a steady trend, as in a rising market). Without a drift, the lines are higher, about 18 and 8.2. This matters most for the last test, with one walk: 30% of the walks without a drift get above 3.8, but only 5% get above 8.2. So if your prices have no clear trend, use 18 and 8.2. (Added here, it is not in the paper.)
 
 {% details Code: our own lines, with and without a drift %}
 
