@@ -1501,6 +1501,8 @@ recipe (1, 1)     score 0.003
 
 The true recipe scores best here. But 0.049 is not much, because every single move is mostly a random kick.
 
+**Where is the ADF test?** In Engle-Granger we fit the recipe and then test its spread with ADF. Here the score takes the place of $$\tau$$. Both ask how well $$S_{t-1}$$ predicts the next move, and in one regression $$T R^2 \approx \tau^2$$ ($$T$$ is the number of steps). So 0.049 is not the verdict yet. The trace test below turns the scores into $$LR$$ and compares it with a 5% line, as ADF does with $$\tau$$.
+
 Do we have to try every recipe, one by one? Luckily not, but this is how the ranking works. $$\hat\nu_1$$ is the highest score among all recipes, and the winner, $$\mathbf{w}_1$$, gives the best spread. Then $$\hat\nu_2$$ is the highest score among the recipes whose spread moves independently of the first one, and so on. Copies don't count: $$(2, -2)$$ is the same recipe as $$(1, -1)$$, and a near-copy such as $$(1, -0.9)$$ only finds the first spread again.
 
 And now the beautiful part: one calculation finds all the winners at once, just as least squares finds the best slope without trying every slope. An $$R^2$$ is a ratio: the variance of the fit, here $$\mathbf{w}^\top A\,\mathbf{w}$$, over the variance of the y, here $$\mathbf{w}^\top B\,\mathbf{w}$$. $$B$$ is the covariance matrix of the prices $$\mathbf{P}_{t-1}$$, and $$A$$ is the same for the prices as fitted from the next moves. Maximize the ratio over $$\mathbf{w}$$, and out comes an old friend of every physicist, an eigenvalue problem:
