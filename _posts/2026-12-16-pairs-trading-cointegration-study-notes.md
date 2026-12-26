@@ -1456,26 +1456,54 @@ $$
 
 **How do we find $$r$$?** Sadly, we can't just compute the rank of the estimate $$\hat\Pi$$. With noise, no row is an exact combination of the others, so $$\hat\Pi$$ always has full rank. The real question is which recipes are real and which are only noise.
 
-Johansen's answer is a kind of cooking show. Every recipe $$\mathbf{w}$$ gets a score $$\hat\nu$$. The score is the $$R^2$$ of a prediction: what share of the next price moves can you guess from this recipe's spread?
+Johansen gives every recipe $$\mathbf{w}$$ a score $$\hat\nu$$, and then tests which scores are too high to be noise. The score asks how well the spread of a recipe predicts the next price moves. It is exactly an $$R^2$$. For two coins we get it in three steps:
 
-1. **Pick a recipe, build its spread.** Compute $$S_{t-1} = \mathbf{w}^\top\mathbf{P}_{t-1}$$ at every step. That gives one number per step, as in DF.
-2. **Ask whether this spread tells us the next moves.** Regress the next moves $$\Delta\mathbf{P}_t$$ (the y) on the spread $$S_{t-1}$$ (the x). The share of the moves it explains is the score. (There is one move per coin. The score uses the mix of these moves that the spread predicts best.)
-   - $$\hat\nu = 0$$: knowing $$S$$ tells nothing about the next move. It is all random kicks.
-   - $$\hat\nu = 0.2$$: knowing $$S$$ explains 20% of the next moves. The other 80% are kicks.
-   - $$\hat\nu = 1$$: knowing $$S$$ gives the next move exactly. That never happens with real data, so $$\hat\nu < 1$$. (If it ever happens to you, tell nobody :))
-3. **Compare two recipes.** Take the simulated pair of [Figure 12](#figure-12) below. Its true spread is $$P^1 - P^2$$:
+1. **Build the spread.** Compute $$S_{t-1} = \mathbf{w}^\top\mathbf{P}_{t-1}$$ at every step. That gives one number per step, as in DF.
+2. **Regress it on the next moves of both coins.** The y is the spread, the two x are the moves, and the residual is $$e_t$$: $$S_{t-1} = b_0 + b_1\,\Delta P^1_t + b_2\,\Delta P^2_t + e_t$$.
+3. **Take the $$R^2$$ of this regression.** That is the score: $$\hat\nu = R^2 = 1 - \operatorname{var}(e_t)/\operatorname{var}(S_{t-1})$$.
 
-**Table 10.** Two recipes for the same two coins, and their scores.
-{: .table-caption #table-10}
+Why is the spread the y, when we want to predict the moves? Because there are two moves but only one spread, and a regression has only one y. The $$R^2$$ is the same in both directions: it is the squared correlation between the spread and the fitted mix of the moves, $$b_1\,\Delta P^1_t + b_2\,\Delta P^2_t$$. So the score also tells how much of this mix the spread predicts:
 
-| Recipe | Its spread | Does it predict the next move? | Score $$\hat\nu$$ |
-|---|---|---|---|
-| $$(1, -1)$$ | $$P^1 - P^2$$ | Yes. A wide spread closes: coin 1 tends to fall, coin 2 to rise | 0.047 |
-| $$(1, 1)$$ | $$P^1 + P^2$$, the overall level (both coins up or down together) | No. The level is a random walk, so a high level says nothing about the next move | 0.003 (noise) |
+- $$\hat\nu = 0$$: knowing $$S$$ tells nothing about the next moves. They are all random kicks.
+- $$\hat\nu = 0.2$$: knowing $$S$$ explains 20% of the variance of the mix. The other 80% are kicks.
+- $$\hat\nu = 1$$: knowing $$S$$ gives the mix exactly. That never happens with real data, so $$\hat\nu < 1$$. (If it ever happens to you, tell nobody :))
 
-Do we have to taste every recipe, one by one? Luckily not, but this is how the ranking works. $$\hat\nu_1$$ is the highest score among all recipes, and the winner, $$\mathbf{w}_1$$, gives the best spread. Then $$\hat\nu_2$$ is the highest score among the recipes whose spread moves independently of the first one, and so on. Copies don't count: $$(2, -2)$$ is the same recipe as $$(1, -1)$$, and a near-copy such as $$(1, -0.9)$$ only finds the first spread again.
+Let's do it for a few recipes. We simulate 1,000 steps of the pair from (37), so the true recipe is $$(1, -1)$$:
 
-And now the beautiful part: one calculation finds all the winners at once, just as least squares finds the best slope without trying every slope. The score is a ratio: the part of the spread's variance that is tied to the next moves, $$\mathbf{w}^\top A\,\mathbf{w}$$, over its whole variance, $$\mathbf{w}^\top B\,\mathbf{w}$$. Maximize it over $$\mathbf{w}$$, and out comes an old friend of every physicist, an eigenvalue problem:
+{% details Code: the score of a recipe, step by step %}
+
+```python
+a, w = np.array([[-0.05], [0.02]]), np.array([[1], [-1]])
+pair = simulate_coins(a @ w.T, 1000, np.random.default_rng(11))
+
+def score(recipe, P):
+    """The score of one recipe: R² of the spread on the next moves."""
+    S = P[:-1] @ recipe                              # step 1: the spread
+    moves = np.diff(P, axis=0)                       # one column per coin
+    x = np.column_stack([np.ones(len(S)), moves])
+    b = np.linalg.lstsq(x, S, rcond=None)[0]         # step 2: b0, b1, b2
+    e = S - x @ b                                    # the residual
+    return 1 - e.var() / S.var()                     # step 3: R²
+
+for recipe in (1, -1), (2, -2), (1, -0.9), (1, 0), (1, 1):
+    print(f"recipe {str(recipe):9s}  score {score(recipe, pair):.3f}")
+```
+
+{% enddetails %}
+
+```text
+recipe (1, -1)    score 0.049
+recipe (2, -2)    score 0.049
+recipe (1, -0.9)  score 0.048
+recipe (1, 0)     score 0.007
+recipe (1, 1)     score 0.003
+```
+
+The true recipe scores best here. But 0.049 is not much, because every single move is mostly a random kick.
+
+Do we have to try every recipe, one by one? Luckily not, but this is how the ranking works. $$\hat\nu_1$$ is the highest score among all recipes, and the winner, $$\mathbf{w}_1$$, gives the best spread. Then $$\hat\nu_2$$ is the highest score among the recipes whose spread moves independently of the first one, and so on. Copies don't count: $$(2, -2)$$ is the same recipe as $$(1, -1)$$, and a near-copy such as $$(1, -0.9)$$ only finds the first spread again.
+
+And now the beautiful part: one calculation finds all the winners at once, just as least squares finds the best slope without trying every slope. An $$R^2$$ is a ratio: the variance of the fit, here $$\mathbf{w}^\top A\,\mathbf{w}$$, over the variance of the y, here $$\mathbf{w}^\top B\,\mathbf{w}$$. $$B$$ is the covariance matrix of the prices $$\mathbf{P}_{t-1}$$, and $$A$$ is the same for the prices as fitted from the next moves. Maximize the ratio over $$\mathbf{w}$$, and out comes an old friend of every physicist, an eigenvalue problem:
 
 $$
 \text{score}(\mathbf{w}) = \frac{\mathbf{w}^\top A\,\mathbf{w}}{\mathbf{w}^\top B\,\mathbf{w}}
@@ -1485,38 +1513,25 @@ $$
 
 The eigenvalues are the scores, $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$. The eigenvectors are the recipes $$\mathbf{w}$$, independent of each other by construction. It is the variational principle from quantum mechanics: the ground state minimizes the energy, the first excited state minimizes it among the states orthogonal to the ground state, and both come from $$H\psi = E\psi$$. Only here we maximize.
 
-With two coins we *can* taste every recipe $$(1, -h)$$ and draw its score. The eigenvalue calculation jumps straight to the top:
+With two coins we *can* try every recipe $$(1, -h)$$ and draw its score. The eigenvalue calculation jumps straight to the top:
 
 <figure id="figure-12">
-  <img src="/assets/img/pairs-trading/scores-and-fits.png" width="1330" height="758" loading="lazy" alt="Two panels with the score of every recipe against h. Left, for h from minus 4 to 5: the curve is flat and low on the left, rises to one sharp top of 0.047 near h equal to 1, and falls again. A dotted line marks the lowest score, 0.003. Right, the top from close up, for h from 0.6 to 1.4: Johansen sits on the top at h equal to 0.97. The fit of P1 on P2 lies to the left at 0.85, the fit of P2 on P1 to the right at 1.11. The true value is 1.">
-  <figcaption><strong>Figure 12.</strong> Simulated, with true recipe h = 1. (a) One sharp top. With two coins, ν̂₁ is the highest point of the curve and ν̂₂ the lowest. (b) The top from close up. Least squares gives another h for each choice of y. Johansen has no y and sits on the top.</figcaption>
+  <img src="/assets/img/pairs-trading/scores-and-fits.png" width="1330" height="758" loading="lazy" alt="Two panels with the score of every recipe against h. Left, for h from minus 4 to 5: the curve is flat and low on the left, rises to one sharp top of 0.049 near h equal to 1, and falls again. A dotted line marks the lowest score, 0.003. Right, the top from close up, for h from 0.6 to 1.4: Johansen sits on the top at h equal to 0.96. The fit of P1 on P2 lies to the left at 0.85, the fit of P2 on P1 to the right at 1.11. The true value is 1.">
+  <figcaption><strong>Figure 12.</strong> Simulated, with true recipe h = 1. (a) One sharp top. With two coins, ν̂₁ is the highest point of the curve and ν̂₂ the lowest. (b) The top from close up. Least squares gives another h for each choice of y. Johansen needs no such choice and sits on the top.</figcaption>
 </figure>
 
 {% details Code: the score of every recipe %}
 
 ```python
 def johansen_matrices(P):
-    """A and B of (38). A constant and the last move are removed first."""
-    dP = np.diff(P, axis=0)
-    other = np.column_stack([np.ones(len(dP) - 1), dP[:-1]])
-    def clean(Y):
-        return Y - other @ np.linalg.lstsq(other, Y, rcond=None)[0]
-    Y, X = clean(dP[1:]), clean(P[1:-1])             # next moves, prices
-    B = X.T @ X                                      # the whole variance
-    A = X.T @ Y @ np.linalg.solve(Y.T @ Y, Y.T @ X)  # the part tied to Y
-    return A, B
+    """A and B of (38): covariance of the fitted prices, of the prices."""
+    x = np.column_stack([np.ones(len(P) - 1), np.diff(P, axis=0)])
+    fits = x @ np.linalg.lstsq(x, P[:-1], rcond=None)[0]
+    return np.cov(fits.T), np.cov(P[:-1].T)
 
-a, w = np.array([[-0.05], [0.02]]), np.array([[1], [-1]])
-pair = simulate_coins(a @ w.T, 1000, np.random.default_rng(11))
 A, B = johansen_matrices(pair)
 nu, recipes = eigh(A, B)                             # (38), lowest first
-software = coint_johansen(pair, det_order=0, k_ar_diff=1)
-assert np.allclose(nu[::-1], software.eig)           # stops if they differ
-
-def score(h):
-    """The score (38) of the recipe (1, -h)."""
-    w = np.array([1, -h])
-    return (w @ A @ w) / (w @ B @ w)
+assert np.isclose(nu[-1], score(recipes[:, -1], pair))   # the same R²
 
 h_best = -recipes[1, -1] / recipes[0, -1]            # recipe as (1, -h)
 h_y1 = fit_pair(pair[:, 0], pair[:, 1])[1]           # least squares, y = P1
@@ -1528,7 +1543,7 @@ fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.5), width_ratios=[1, 1.1],
                         gridspec_kw={"wspace": 0.24})
 for ax, h in zip(axs, grids):
     ax.axvline(1, color=GREY, lw=1.2, ls="--")
-    ax.plot(h, [score(x) for x in h], color=BLUE, lw=2)
+    ax.plot(h, [score((1, -x), pair) for x in h], color=BLUE, lw=2)
     ax.plot(h_best, nu[-1], "o", color=ORANGE, ms=8, **RING)
     ax.set_xlim(h[0], h[-1])
 left, right = axs
@@ -1539,13 +1554,14 @@ write(left, 5, nu[0], rf"$\hat\nu_2$ = {nu[0]:.3f}", dx=-2, dy=8,
       ha="right")
 fits = (h_y1, "$P^1$ on $P^2$", -1), (h_y2, "$P^2$ on $P^1$", 1)
 for x, name, side in fits:
-    right.plot(x, score(x), "s", color=INK, ms=7, **RING)
-    write(right, x, score(x), f"{name}\n$h$ = {x:.2f}", dx=9 * side,
+    y = score((1, -x), pair)
+    right.plot(x, y, "s", color=INK, ms=7, **RING)
+    write(right, x, y, f"{name}\n$h$ = {x:.2f}", dx=9 * side,
           ha="left" if side > 0 else "right")
-write(right, h_best, nu[-1], f"Johansen, $h$ = {h_best:.2f}", dx=-6, dy=10,
+write(right, h_best, nu[-1], f"Johansen\n$h$ = {h_best:.2f}", dx=-6, dy=17,
       ha="right")
 write(right, 1, 0.0305, "the truth", dx=4, color=GREY)
-right.set_ylim(0.03, 0.05)
+right.set_ylim(0.03, 0.055)
 dress(left, "(a) every recipe", "$h$, for the spread $P^1 - h P^2$",
       r"score $\hat\nu$", "Simulated: 1,000 steps, true recipe $h$ = 1")
 dress(right, "(b) the top from close up", "$h$")
@@ -1554,9 +1570,9 @@ plt.show()
 
 {% enddetails %}
 
-**No y and no x.** Least squares needs a y. Here $$P^1$$ on $$P^2$$ gives $$h = 0.85$$ and $$P^2$$ on $$P^1$$ gives $$h = 1.11$$, so we get two different spreads. Johansen fits the weights of all coins at the same time, and it finds $$(0.304, -0.294)$$. Only the ratio counts, so this is the recipe $$(1, -0.97)$$.
+**No coin has to be the y.** Least squares needs one coin as the y. Here $$P^1$$ on $$P^2$$ gives $$h = 0.85$$ and $$P^2$$ on $$P^1$$ gives $$h = 1.11$$, so we get two different spreads. Johansen fits the weights of both coins at the same time and finds one recipe, $$(1, -0.96)$$ or any multiple of it.
 
-**The trace test: is anything good left in the fridge?** Rank the scores, best first, and put a divider after the first $$r$$. The spreads above the divider are accepted as real. The scores below it are the leftovers, and the test asks whether something real is still hiding in there. It adds up the leftovers and multiplies the sum by $$T$$, the number of steps. (Each score enters as $$-\ln(1-\hat\nu) \approx \hat\nu$$.) A small sum means that only noise is left, so we stop at $$r$$. A large sum means that a real spread is still there, so we move the divider down one step and test again.
+**The trace test: how many scores are real?** Rank the scores, best first, and put a divider after the first $$r$$. The spreads above the divider are accepted as real. The test asks whether a real one is still hiding below it. It adds up the scores below the divider and multiplies the sum by $$T$$, the number of steps. (Each score enters as $$-\ln(1-\hat\nu) \approx \hat\nu$$.) A small sum means that only noise is left, so we stop at $$r$$. A large sum means that a real spread is still there, so we move the divider down one step and test again.
 
 $$
 \begin{gathered}
@@ -1569,8 +1585,8 @@ Why multiply by $$T$$? Because it separates the two cases. A noise score shrinks
 
 Let's try it with $$n = 3$$ coins, $$T = 500$$ steps and the scores $$\hat\nu = (0.20,\ 0.01,\ 0.002)$$. The 5% lines (for a model with the constants $$\Pi_0$$) are about 29.8 for $$r = 0$$ and 15.5 for $$r \le 1$$:
 
-- Divider before $$\hat\nu_1$$ ($$r = 0$$): all three scores are leftovers. $$LR = -500\,[\ln 0.80 + \ln 0.99 + \ln 0.998] \approx 118$$. Far above 29.8, so a real spread is hiding. Move the divider down.
-- Divider after $$\hat\nu_1$$ ($$r \le 1$$): the leftovers are 0.01 and 0.002. $$LR = -500\,[\ln 0.99 + \ln 0.998] \approx 6$$. Below 15.5, so only noise is left. Stop.
+- Divider before $$\hat\nu_1$$ ($$r = 0$$): we add up all three scores. $$LR = -500\,[\ln 0.80 + \ln 0.99 + \ln 0.998] \approx 118$$. Far above 29.8, so a real spread is hiding. Move the divider down.
+- Divider after $$\hat\nu_1$$ ($$r \le 1$$): we add up 0.01 and 0.002. $$LR = -500\,[\ln 0.99 + \ln 0.998] \approx 6$$. Below 15.5, so only noise is left. Stop.
 - Result: $$r = 1$$. One spread, with the weights of the eigenvector of $$\hat\nu_1$$. That is the spread we would trade.
 
 **In code:** the same sums, and then the pair of [Figure 12](#figure-12).
@@ -1585,17 +1601,18 @@ def trace_LR(scores, T, r):
 example, T = [0.20, 0.01, 0.002], 500
 print(f"example:         LR(0) = {trace_LR(example, T, 0):.1f}"
       f"   LR(1) = {trace_LR(example, T, 1):.1f}")
-T = len(pair) - 2                                    # the pair above
+T = len(pair) - 1                                    # the pair above
 print(f"simulated pair:  LR(0) = {trace_LR(nu[::-1], T, 0):.1f}"
       f"   LR(1) = {trace_LR(nu[::-1], T, 1):.1f}")
-print("5% lines for 2 coins:", *software.cvt[:, 1].round(1))
+published = coint_johansen(pair, det_order=0, k_ar_diff=1).cvt
+print("5% lines for 2 coins:", *published[:, 1].round(1))
 ```
 
 {% enddetails %}
 
 ```text
 example:         LR(0) = 117.6   LR(1) = 6.0
-simulated pair:  LR(0) = 51.7   LR(1) = 3.2
+simulated pair:  LR(0) = 53.7   LR(1) = 3.4
 5% lines for 2 coins: 15.5 3.8
 ```
 
@@ -1632,9 +1649,9 @@ for coins_n, line in [(3, 29.8), (2, 15.5)]:
 
 {% enddetails %}
 
-**A word of caution.** The more weights we fit, the easier it is for pure luck to cook up a spread that looks stationary. It is the Engle-Granger lesson again: with 3 coins instead of 2, the EG 5% line moves from −3.34 to −3.74. Johansen's lines already allow for fitting $$\mathbf{w}$$. But they do not allow for the search on top: the paper tries many baskets every week and keeps the best one.
+**A word of caution.** The more weights we fit, the easier it is for pure luck to make a spread look stationary. It is the Engle-Granger lesson again: with 3 coins instead of 2, the EG 5% line moves from −3.34 to −3.74. Johansen's lines already allow for fitting $$\mathbf{w}$$. But they do not allow for the search on top: the paper tries many baskets every week and keeps the best one.
 
-**On the real coins:** BTC, ETH and SOL together, all 8,784 hours of 2024.
+**On the real coins:** BTC, ETH and SOL together, all 8,784 hours of 2024. We allow for one past move, as in ADF. The software first takes it out of the spread and of the next moves, and then the score is the same $$R^2$$.
 
 {% details Code: Johansen on the real coins %}
 
@@ -1679,8 +1696,8 @@ $$
 
 Let's try $$1 + b = 0.97$$ and a gap of 10:
 
-**Table 11.** How a gap of 10 closes when $$1 + b = 0.97$$.
-{: .table-caption #table-11}
+**Table 10.** How a gap of 10 closes when $$1 + b = 0.97$$.
+{: .table-caption #table-10}
 
 | Steps $$k$$ | 0 | 1 | 10 | 23 | 46 |
 |---|---|---|---|---|---|
@@ -1694,8 +1711,8 @@ $$
 
 The shortcut $$\ln 2/\lvert b\rvert$$ is fine when the pull per step is small, and on minute data it always is:
 
-**Table 12.** Half-life in steps: the exact formula and the shortcut in (42).
-{: .table-caption #table-12}
+**Table 11.** Half-life in steps: the exact formula and the shortcut in (42).
+{: .table-caption #table-11}
 
 | $$1 + b$$ | 0.5 | 0.9 | 0.99 | 0.999 |
 |---|---|---|---|---|
@@ -1816,14 +1833,14 @@ V = 16.9, average of S^2 over the first
 tau = b / SE = -2.76
 ```
 
-Slowly indeed. In this run the average is still 30% too low after 1,000 steps, which is 44 half-lives. But the formula does its job: with $$nV$$ in place of the sum, $$\tau = -2.76$$, and the simulated median in [Table 13](#table-13) is −2.8.
+Slowly indeed. In this run the average is still 30% too low after 1,000 steps, which is 44 half-lives. But the formula does its job: with $$nV$$ in place of the sum, $$\tau = -2.76$$, and the simulated median in [Table 12](#table-12) is −2.8.
 
-**How to read [Table 13](#table-13).** This one may need a second look. The catch rate comes from comparing the typical $$\tau$$ with the DF 1% line, $$-2.58$$ (99% confidence, from [Table 3](#table-3)). Each sample's $$\tau$$ scatters around the typical value, because the kicks are random. When the typical $$\tau$$ sits right on the line, about half the samples cross it. The further past the line, the closer the catch rate is to 100%. The further short of it, the closer to 0%.
+**How to read [Table 12](#table-12).** This one may need a second look. The catch rate comes from comparing the typical $$\tau$$ with the DF 1% line, $$-2.58$$ (99% confidence, from [Table 3](#table-3)). Each sample's $$\tau$$ scatters around the typical value, because the kicks are random. When the typical $$\tau$$ sits right on the line, about half the samples cross it. The further past the line, the closer the catch rate is to 100%. The further short of it, the closer to 0%.
 
 Here is the formula against the simulation of [Figure 5](#figure-5) ($$n = 500$$):
 
-**Table 13.** Formula (48) against the simulation: half-lives in the sample, typical $$\tau$$ and catch rate.
-{: .table-caption #table-13}
+**Table 12.** Formula (48) against the simulation: half-lives in the sample, typical $$\tau$$ and catch rate.
+{: .table-caption #table-12}
 
 | $$\phi_1$$ | Half-life $$k_{1/2}$$ | Half-lives in 500 steps | $$\tau$$ by formula | Median $$\tau$$, simulated | DF says stationary (1% level) |
 |---|---|---|---|---|---|
@@ -1910,8 +1927,8 @@ There is also a selfish reason: it is a nice way to learn some stochastic calcul
 
 The first point first. Take a spread whose gap closes 3% per hour:
 
-**Table 14.** The same spread on hourly and on 1-minute bars.
-{: .table-caption #table-14}
+**Table 13.** The same spread on hourly and on 1-minute bars.
+{: .table-caption #table-13}
 
 | Bar size | Pull per bar $$b$$ | Half-life in bars | Half-life in time |
 |---|---|---|---|
@@ -2463,8 +2480,8 @@ Now we have our tools: a test that says whether a spread comes back, and a half-
 
 ### Market, data and costs
 
-**Table 15.** Market, sample and schedule of the paper.
-{: .table-caption #table-15}
+**Table 14.** Market, sample and schedule of the paper.
+{: .table-caption #table-14}
 
 | Item | Value |
 |---|---|
@@ -2474,8 +2491,8 @@ Now we have our tools: a test that says whether a spread comes back, and a half-
 | Unit of account | XBT (bitcoin). About 1 XBT of capital per week. |
 | Software | Python (statsmodels, arch). R for the nonlinear tests. |
 
-**Table 16.** Contracts traded in the paper.
-{: .table-caption #table-16}
+**Table 15.** Contracts traded in the paper.
+{: .table-caption #table-15}
 
 | Contract | Type | Quoted in | Label in results |
 |---|---|---|---|
@@ -2485,8 +2502,8 @@ Now we have our tools: a test that says whether a spread comes back, and a half-
 
 The paper plays the game in three ways:
 
-**Table 17.** The three scenarios of the paper.
-{: .table-caption #table-17}
+**Table 16.** The three scenarios of the paper.
+{: .table-caption #table-16}
 
 | Scenario | What is traded | Test |
 |---|---|---|
@@ -2668,8 +2685,8 @@ $$
 
 The weights come from the Johansen eigenvector, scaled so that the smallest $$\lvert w_i\rvert$$ is 1, then rounded. A basket stays in the game if $$p < 10\%$$ and its unit value is below about 3 XBT. The one with the smallest $$t_{1/2}$$ is traded. This was the winner of week 1:
 
-**Table 18.** Basket weights of Scenario 2 in week 1, in number of contracts.
-{: .table-caption #table-18}
+**Table 17.** Basket weights of Scenario 2 in week 1, in number of contracts.
+{: .table-caption #table-17}
 
 | | USD | ETHp | ETH | EOS | LTC | XRP | BCH | TRX | ADA |
 |---|---|---|---|---|---|---|---|---|---|
@@ -2766,8 +2783,8 @@ $$
 N = \frac{2}{\hat\theta} - 1 = \frac{2}{\ln 2}\,t_{1/2} - 1 \approx 2.9\,t_{1/2} \qquad (83)
 $$
 
-**Table 19.** Smoothing factor $$\lambda$$, mean age and equivalent window $$N$$.
-{: .table-caption #table-19}
+**Table 18.** Smoothing factor $$\lambda$$, mean age and equivalent window $$N$$.
+{: .table-caption #table-18}
 
 | $$\lambda$$ | Mean age $$(1-\lambda)/\lambda$$ | $$N = 2/\lambda - 1$$ |
 |---|---|---|
@@ -2775,7 +2792,7 @@ $$
 | 0.2 | 4 | 9 |
 | $$5\times10^{-4}$$ | 1999 | 3999 (about 2.8 days of minutes) |
 
-The last row of [Table 19](#table-19) is our 1-minute example from the last section: a half-life of 23 h gives a window of about 4000 minutes, close to 3 days.
+The last row of [Table 18](#table-18) is our 1-minute example from the last section: a half-life of 23 h gives a window of about 4000 minutes, close to 3 days.
 
 It is an elegant rule, but it is only a rule of thumb. It does not prove that this window earns the most. "Profit per trade and costs" below shows its price.
 
@@ -2851,8 +2868,8 @@ N = 600:  rolling width 94% of the true one
 
 The signal uses $$Z_{t-1}$$ and $$Z_{t-2}$$ (with $$Z = Z^{score}$$), and the order is placed at $$t$$. Again, no peeking.
 
-**Table 20.** Trading rules: as printed in the paper, and with the two time indices swapped.
-{: .table-caption #table-20}
+**Table 19.** Trading rules: as printed in the paper, and with the two time indices swapped.
+{: .table-caption #table-19}
 
 | Signal | As printed in the paper | With $$t-1 \leftrightarrow t-2$$ swapped | Meaning of the swapped rule |
 |---|---|---|---|
@@ -2861,7 +2878,7 @@ The signal uses $$Z_{t-1}$$ and $$Z_{t-2}$$ (with $$Z = Z^{score}$$), and the or
 | Enter short | $$Z_{t-1} < +2,\ Z_{t-2} > +2$$ | $$Z_{t-2} < +2,\ Z_{t-1} > +2$$ | $$Z$$ rises through +2 |
 | Exit short | $$Z_{t-1} > +1,\ Z_{t-2} < +1$$ | $$Z_{t-2} > +1,\ Z_{t-1} < +1$$ | $$Z$$ falls through +1 |
 
-Here we have to play detective. The text of the paper says that a position opens when $$Z$$ moves beyond 2 widths and closes when it comes back within 1. The printed rules say something else. Swap the two time indices, and all four rows of [Table 20](#table-20) match the text, so they were most likely interchanged in print. Read literally, the printed rules fire when $$Z$$ crosses back inside $$\pm 2$$, after the turn. That is a different strategy, and a variant worth testing.
+Here we have to play detective. The text of the paper says that a position opens when $$Z$$ moves beyond 2 widths and closes when it comes back within 1. The printed rules say something else. Swap the two time indices, and all four rows of [Table 19](#table-19) match the text, so they were most likely interchanged in print. Read literally, the printed rules fire when $$Z$$ crosses back inside $$\pm 2$$, after the turn. That is a different strategy, and a variant worth testing.
 
 The position $$q_t \in \{-1, 0, +1\}$$ (short, flat, long) just follows the signals:
 
@@ -3032,8 +3049,8 @@ So each completed trade earns about one width, $$\hat\sigma$$. Sounds good! But 
 
 Let's do one by hand. Take a pair with $$\beta = 2$$ and $$\alpha = 5$$, so $$S_t = P^1_t - 2P^2_t - 5$$, with $$\overline{S} = 0$$ and $$\hat\sigma(S) = 2$$. At $$t = 4$$, $$P^1 = 117$$ and $$P^2 = 54$$, so $$S = +4$$ and $$Z = +2$$. That is too high, so we sell the spread. At $$t = 5$$, $$P^1 = 119$$ and $$P^2 = 57$$, so $$S = 0$$, and we close.
 
-**Table 21.** Worked example: profit of a short spread trade, leg by leg.
-{: .table-caption #table-21}
+**Table 20.** Worked example: profit of a short spread trade, leg by leg.
+{: .table-caption #table-20}
 
 | Leg | Open at $$t = 4$$ | Close at $$t = 5$$ | Profit |
 |---|---|---|---|
@@ -3078,15 +3095,15 @@ def run(half_life, bars, N=None):
 for half_life, bars in [(1386, 20_000_000), (23.1, 1_000_000)]:
     fixed = run(half_life, bars)
     rolling = run(half_life, bars, N=round(2.885 * half_life - 1))  # (83)
-    for trades in (fixed, rolling):                  # columns of Table 22
+    for trades in (fixed, rolling):                  # columns of Table 21
         print(*trades[["from Z", "from average", "profit", "width"]]
               .mean().round(2))
 ```
 
 {% enddetails %}
 
-**Table 22.** Profit per trade in true widths, with a fixed and with a rolling average (simulated).
-{: .table-caption #table-22}
+**Table 21.** Profit per trade in true widths, with a fixed and with a rolling average (simulated).
+{: .table-caption #table-21}
 
 | | Fixed, 1-minute | Rolling, 1-minute | Fixed, hourly | Rolling, hourly |
 |---|---|---|---|---|
@@ -3255,10 +3272,10 @@ $$
 SR = \frac{R_{\text{ann}}}{\sigma_{\text{ann}}} \qquad (90)
 $$
 
-$$SR = 7$$ means that the yearly return is 7 times its yearly swing. Real strategies rarely sustain more than about 2. The 7 to 8 in [Table 23](#table-23) is extraordinary, and when something looks that good, it is worth checking twice.
+$$SR = 7$$ means that the yearly return is 7 times its yearly swing. Real strategies rarely sustain more than about 2. The 7 to 8 in [Table 22](#table-22) is extraordinary, and when something looks that good, it is worth checking twice.
 
-**Table 23.** Reported results of Scenarios 1 and 2.
-{: .table-caption #table-23}
+**Table 22.** Reported results of Scenarios 1 and 2.
+{: .table-caption #table-22}
 
 | | Scenario 1 (ADF) | Scenario 1 (KSS) | Scenario 2 (Johansen) |
 |---|---|---|---|
@@ -3272,8 +3289,8 @@ The worst fall from a peak in Scenario 1 (the maximum drawdown) was about 0.15 X
 
 And here is Scenario 3, for five of the 28 pairs:
 
-**Table 24.** Reported results of Scenario 3, for five of the 28 pairs.
-{: .table-caption #table-24}
+**Table 23.** Reported results of Scenario 3, for five of the 28 pairs.
+{: .table-caption #table-23}
 
 | Pair | Profitable days | Trades | PnL (XBT) | Max drawdown | $$R_{\text{ann}}$$ | $$\sigma_{\text{ann}}$$ | $$SR$$ |
 |---|---|---|---|---|---|---|---|
@@ -3368,8 +3385,8 @@ More than half of it is rebates. That deserves a closer look.
 
 [Figure 24](#figure-24) is from the paper. It draws Scenario 1's realised PnL without rebates and the rebates as separate lines. Read off at the end of the sample (±0.02 XBT), it gives:
 
-**Table 25.** Scenario 1 profit split into spread PnL and rebates, read from [Figure 24](#figure-24).
-{: .table-caption #table-25}
+**Table 24.** Scenario 1 profit split into spread PnL and rebates, read from [Figure 24](#figure-24).
+{: .table-caption #table-24}
 
 | Scenario 1 | Spread PnL (XBT) | Rebates (XBT) | Total (XBT) | Total / 9 months | Rebate share |
 |---|---|---|---|---|---|
@@ -3424,7 +3441,7 @@ With (95) and (96) we can draw the profit of all three versions at any fee:
 ```python
 paper = {"Scenario 1, ADF": (1.00, 0.55),            # spread PnL, rebates
          "Scenario 1, KSS": (0.92, 0.33), "Scenario 2": (0.63, 0.81)}
-for pnl, rebates in paper.values():                  # rows of Table 26
+for pnl, rebates in paper.values():                  # rows of Table 25
     volume = rebates / 0.00025                       # (95)
     fees = TAKER * volume
     print(round(volume), round(fees, 2), round(pnl - fees, 2),
@@ -3456,8 +3473,8 @@ plt.show()
 
 {% enddetails %}
 
-**Table 26.** Upper bounds on the profit if every trade paid taker fees.
-{: .table-caption #table-26}
+**Table 25.** Upper bounds on the profit if every trade paid taker fees.
+{: .table-caption #table-25}
 
 | (XBT) | $$\text{PnL}_{\text{spread}}$$ | Rebates | $$N_{\text{maker}}$$ | Taker fees | $$\text{PnL}_{\text{taker}}$$ | $$f^*$$ |
 |---|---|---|---|---|---|---|
