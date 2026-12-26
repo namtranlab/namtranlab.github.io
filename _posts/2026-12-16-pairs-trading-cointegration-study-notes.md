@@ -1368,87 +1368,90 @@ So $$\Pi$$ sees the prices only through the spreads, and its rank $$r$$, the num
 | $$0 < r < n$$ | $$\Pi = \mathbf{a}\,\mathbf{w}^\top$$, with $$\mathbf{a}$$ and $$\mathbf{w}$$ of size $$n\times r$$ | $$r$$ independent recipes (the columns of $$\mathbf{w}$$), each giving a stationary spread |
 | $$n$$ | Full rank | Every price comes back by itself, so we need no spread |
 
-"Independent" means that no recipe can be built from the others. Take three prices $$P^1, P^2, P^3$$ and three recipes: $$(-1, 1, 0)$$, $$(0, -1, 1)$$ and $$(1, 0, -1)$$. Let every coin react to one of them, with a reaction of 0.1. Then the recipes are the rows of $$\Pi$$:
+Here is an example with two coins, the recipe $$\mathbf{w} = (1, -1)$$ and the reaction $$\mathbf{a} = (-0.05, 0.02)$$:
 
 $$
-\Pi = 0.1\begin{pmatrix} -1 & 1 & 0 \\ 0 & -1 & 1 \\ 1 & 0 & -1 \end{pmatrix} \qquad (35)
+\Pi = \mathbf{a}\,\mathbf{w}^\top = \begin{pmatrix} -0.05 & 0.05 \\ 0.02 & -0.02 \end{pmatrix} \qquad (35)
 $$
 
-The last row is a linear combination of the first two: it is minus their sum. We see the same in the next moves, here without the random kicks:
+The second row is −0.4 times the first, so only one row is independent. We see the same in the next moves, here without the random kicks:
 
 $$
 \begin{aligned}
-\Delta P^1_t &= 0.1\,(P^2_{t-1} - P^1_{t-1}) \\
-\Delta P^2_t &= 0.1\,(P^3_{t-1} - P^2_{t-1}) \\
-\Delta P^3_t &= 0.1\,(P^1_{t-1} - P^3_{t-1}) \qquad (36)
+\Delta P^1_t &= -0.05\,(P^1_{t-1} - P^2_{t-1}) \\
+\Delta P^2_t &= 0.02\,(P^1_{t-1} - P^2_{t-1}) \qquad (36)
 \end{aligned}
 $$
 
-Each coin moves toward the next one, so all gaps close. But $$\Delta P^3_t = -(\Delta P^1_t + \Delta P^2_t)$$: the third line follows from the first two. It tells us nothing new, so we don't count its recipe, and $$r = 2$$.
+Both lines use the same spread, $$P^1 - P^2$$. The second line tells us nothing new, so $$r = 1$$.
 
-What does $$r$$ look like? We simulate three prices with 0, 1 and 2 recipes in $$\Pi$$, always with the same random kicks. In each column, $$r$$ is the number of spreads that keep coming back to their level, here 0 (blue):
+What does $$r$$ look like? We simulate two prices with three different $$\Pi$$, always with the same random kicks:
+
+- $$r = 0$$: $$\Pi = 0$$, so nothing pulls.
+- $$r = 1$$: $$\Pi$$ from (35). Both rows are the same recipe.
+- $$r = 2$$: the rows are $$(-0.05, 0)$$ and $$(0, -0.05)$$, so they are independent. Each coin has its own pull, back to its own level.
 
 <figure id="figure-11">
-  <img src="/assets/img/pairs-trading/prices-and-spreads.png" width="1303" height="1073" loading="lazy" alt="Nine panels in three columns, for r = 0, 1 and 2. The top row shows three prices over 600 steps, all starting at 100. The two rows below show the spreads P1 minus P2 and P2 minus P3. With r = 0 the three prices separate and both spreads wander far away from 0. With r = 1 the first two prices stay together, their spread stays around 0, and the other spread wanders down to about minus 45. With r = 2 all three prices stay together and both spreads stay around 0, while the three prices fall together from 100 to about 75.">
-  <figcaption><strong>Figure 11.</strong> Simulated. Top: the three prices. Below: two of their spreads. Blue: a recipe in Π pulls the spread back to 0. Orange: no pull, so the spread wanders. Count the blue ones in a column, and you have r.</figcaption>
+  <img src="/assets/img/pairs-trading/rank-two-coins.png" width="1303" height="858" loading="lazy" alt="Six panels in three columns, for r = 0, 1 and 2. The top row shows two prices over 600 steps, both starting at 100. The bottom row shows their spread P1 minus P2. With r = 0 the prices wander apart, to about 113 and 70, and the spread wanders to about 43. With r = 1 the prices wander together down to about 82, and the spread stays around 0. With r = 2 both prices stay around 100, and the spread stays around 0.">
+  <figcaption><strong>Figure 11.</strong> Simulated, two coins. Top: the two prices. Bottom: their spread P¹ − P². Blue: a pull brings the spread back to 0. Orange: no pull, so it wanders. We want the middle column: the prices wander, but their spread comes back.</figcaption>
 </figure>
 
-{% details Code: three prices and their spreads, for r = 0, 1 and 2 %}
+{% details Code: two prices and their spread, for r = 0, 1 and 2 %}
 
 ```python
 def simulate_coins(Pi, steps, rng):
-    """(34) with one lag: each move = Pi P + kicks."""
+    """(34) with one lag. The constants keep both levels at 100."""
     P = np.full((steps + 1, len(Pi)), 100.0)
     for t in range(steps):
-        P[t+1] = P[t] + Pi @ P[t] + rng.normal(0, 1, len(Pi))
+        P[t+1] = P[t] + Pi @ (P[t] - 100) + rng.normal(0, 1, len(Pi))
     return P
 
-matrices = [0.1 * np.array(rows) for rows in (
-    [[0, 0, 0], [0, 0, 0], [0, 0, 0]],              # no recipe
-    [[-1, 1, 0], [1, -1, 0], [0, 0, 0]],            # one: P1 - P2
-    [[-1, 1, 0], [0, -1, 1], [1, 0, -1]])]          # two: (35)
+a, w = np.array([[-0.05], [0.02]]), np.array([[1], [-1]])
+matrices = (np.zeros((2, 2)),                        # r = 0
+            a @ w.T,                                 # r = 1, as in (35)
+            -0.05 * np.eye(2))                       # r = 2: own pulls
 ranks = [np.linalg.matrix_rank(Pi) for Pi in matrices]
-worlds = [simulate_coins(Pi, 600, np.random.default_rng(1435))
+worlds = [simulate_coins(Pi, 600, np.random.default_rng(39713))
           for Pi in matrices]
 
 # --- plot
-titles = "no recipe", "one recipe", "two recipes"
-groups = ([[0], [1], [2]], [[0, 1], [2]], [[0, 1, 2]])   # for the labels
-fig, axs = plt.subplots(3, 3, figsize=(7.4, 5.6), sharex=True,
+titles = "no pull", "what we want", "full rank"
+prices_do = "wander apart", "wander together", "come back to 100"
+fig, axs = plt.subplots(2, 3, figsize=(7.4, 4.2), sharex=True,
                         sharey="row", gridspec_kw={"wspace": 0.08,
-                        "hspace": 0.14, "height_ratios": [1.5, 1, 1]})
-for r, P, (top, *below) in zip(ranks, worlds, axs.T):
-    for i, color in enumerate((INK, "#7d7d7d", "#b5b5b5")):
+                        "hspace": 0.12, "height_ratios": [1.4, 1]})
+for r, P, (top, below) in zip(ranks, worlds, axs.T):
+    top.axhline(100, color=GREY, lw=1)
+    for i, color in enumerate((INK, "#9a9a9a")):
         top.plot(P[:, i], color=color, lw=1.2)
-    for group in groups[r]:
-        write(top, 600, P[-60:, group].mean(),
-              "\n".join(f"$P^{i+1}$" for i in group), dx=4)
+        if r == 0:
+            write(top, 600, P[-1, i], f"$P^{i+1}$", dx=4)
+    if r > 0:
+        write(top, 600, P[-40:].mean(), "$P^1$\n$P^2$", dx=4)
+    write(top, 15, 135, prices_do[r], dx=0)
     dress(top, f"$r$ = {r}: {titles[r]}", "", "" if r else "price",
           "" if r else "Simulated: the same random kicks in all columns")
-    for j, ax in enumerate(below):                  # P1 - P2, P2 - P3
-        spread, pulled = P[:, j] - P[:, j+1], j < r
-        ax.axhline(0, color=GREY, lw=1)
-        ax.plot(spread, color=BLUE if pulled else ORANGE, lw=1.2)
-        write(ax, 15, 52, "comes back to 0" if pulled else "wanders", dx=0)
-        dress(ax, "", "step" if j else "",
-              "" if r else f"$P^{j+1} - P^{j+2}$")
+    below.axhline(0, color=GREY, lw=1)
+    below.plot(P[:, 0] - P[:, 1], color=BLUE if r else ORANGE, lw=1.2)
+    write(below, 15, 45, "comes back to 0" if r else "wanders", dx=0)
+    dress(below, "", "step", "" if r else "$P^1 - P^2$")
 axs[0, 0].set_xlim(0, 700)
 axs[0, 0].set_xticks([0, 300, 600])
-axs[1, 0].set_ylim(-70, 70)
-axs[2, 0].set_ylim(-70, 70)
+axs[0, 0].set_ylim(60, 145)
+axs[1, 0].set_ylim(-30, 56)
 fig.align_ylabels(axs[:, 0])
 plt.show()
 ```
 
 {% enddetails %}
 
-Blue does not mean that the spread is small right now. An orange spread can also touch 0, but only by luck, because nothing pulls it back.
+Blue does not mean that the spread is small right now. An orange spread can also cross 0, as in the left column, but only by luck, because nothing pulls it back.
 
-So $$r$$ is the number of independent spreads that we can trade.
+With three coins, two spreads can come back, for example $$P^1 - P^2$$ and $$P^2 - P^3$$. Then $$r = 2$$. The third one, $$P^1 - P^3$$, comes back too, but it is just the sum of the two, so it does not count. So $$r$$ is the number of independent spreads that we can trade.
 
-**Why not $$r = n$$?** Take two coins, and say that two different spreads both come back, $$P^1 - 0.8\,P^2$$ and $$P^1 - 1.1\,P^2$$. Then their difference has to come back too. But the difference is $$0.3\,P^2$$, so $$P^2$$ would come back by itself, and coin prices don't do that. That is why we look for $$0 < r < n$$.
+**Why not $$r = n$$?** Take two coins, and say that two different spreads both come back, $$P^1 - 0.8\,P^2$$ and $$P^1 - 1.1\,P^2$$. Then their difference has to come back too. But the difference is $$0.3\,P^2$$, so $$P^2$$ would come back by itself, as in the right column, and coin prices don't do that. That is why we look for $$0 < r < n$$.
 
-**We trade the spread, so why all this about the prices?** Because the spread is made of prices, and it can only close when a price moves. Take two coins with the recipe $$\mathbf{w} = (1, -1)$$ and the reaction $$\mathbf{a} = (-0.05, 0.02)$$. When the spread is 10, coin 1 falls by 0.5 and coin 2 rises by 0.2 on average, so the spread shrinks by 0.7. That is a pull of −0.07, our old $$\gamma_1$$ from the DF test:
+**We trade the spread, so why all this about the prices?** Because the spread is made of prices, and it can only close when a price moves. Take the pair of (35). When the spread is 10, coin 1 falls by 0.5 and coin 2 rises by 0.2 on average, so the spread shrinks by 0.7. That is a pull of −0.07, our old $$\gamma_1$$ from the DF test:
 
 $$
 \Delta S_t = \mathbf{w}^\top\Delta\mathbf{P}_t = (\mathbf{w}^\top\mathbf{a})\,S_{t-1} + \cdots, \quad \gamma_1 = \mathbf{w}^\top\mathbf{a} \qquad (37)
@@ -1468,13 +1471,12 @@ Why is the spread the y, when we want to predict the moves? Because there are tw
 - $$\hat\nu = 0.2$$: knowing $$S$$ explains 20% of the variance of the mix. The other 80% are kicks.
 - $$\hat\nu = 1$$: knowing $$S$$ gives the mix exactly. That never happens with real data, so $$\hat\nu < 1$$. (If it ever happens to you, tell nobody :))
 
-Let's do it for a few recipes. We simulate 1,000 steps of the pair from (37), so the true recipe is $$(1, -1)$$:
+Let's do it for a few recipes. We simulate 1,000 steps of the pair of (35), so the true recipe is $$(1, -1)$$:
 
 {% details Code: the score of a recipe, step by step %}
 
 ```python
-a, w = np.array([[-0.05], [0.02]]), np.array([[1], [-1]])
-pair = simulate_coins(a @ w.T, 1000, np.random.default_rng(11))
+pair = simulate_coins(a @ w.T, 1000, np.random.default_rng(11))  # (35)
 
 def score(recipe, P):
     """The score of one recipe: R² of the spread on the next moves."""
@@ -1501,7 +1503,7 @@ recipe (1, 1)     score 0.003
 
 The true recipe scores best here. But 0.049 is not much, because every single move is mostly a random kick. $$\hat\nu_1$$ is the highest score among all recipes, and the winner, $$\mathbf{w}_1$$, gives the best spread. Then $$\hat\nu_2$$ is the highest score among the recipes whose spread moves independently of the first one, and so on.
 
-**Where is the ADF test?** In Engle-Granger we fit the recipe and then test its spread with ADF. Here the score takes the place of $$\tau$$. Both ask how well $$S_{t-1}$$ predicts the next move, and in one regression $$T R^2 \approx \tau^2$$ ($$T$$ is the number of steps). So 0.049 is not the verdict yet. The trace test below turns the scores into $$LR$$ and compares it with a 5% line, as ADF does with $$\tau$$.
+**Where is the ADF test?** In Engle-Granger we fit the recipe and then test its spread with ADF. Here the score takes the place of $$\tau$$. Both ask how well $$S_{t-1}$$ predicts the next move, and in one regression $$T R^2 \approx \tau^2$$ ($$T$$ is the number of steps). So 0.049 is not the verdict yet. The trace test below turns the scores into one number, the likelihood ratio $$LR$$, and compares it with a 5% line, as ADF does with $$\tau$$.
 
 And now the beautiful part: one calculation finds all the winners at once, just as least squares finds the best slope without trying every slope. An $$R^2$$ is a ratio: the variance of the fit, here $$\mathbf{w}^\top A\,\mathbf{w}$$, over the variance of the y, here $$\mathbf{w}^\top B\,\mathbf{w}$$. $$B$$ is the covariance matrix of the prices $$\mathbf{P}_{t-1}$$, and $$A$$ is the same for the prices as fitted from the next moves. Maximize the ratio over $$\mathbf{w}$$, and out comes an old friend of every physicist, an eigenvalue problem:
 
@@ -1581,15 +1583,15 @@ H_0:\ \operatorname{rank}(\Pi) \le r,\quad r = 0, 1, \dots \qquad (39)
 \end{gathered}
 $$
 
+**What does $$LR$$ mean?** It is short for likelihood ratio. The likelihood of a model is how probable it makes the price moves that we saw. We compare the model with only $$r$$ spreads (likelihood $$L_r$$) with the full model (likelihood $$L_n$$). For normal kicks, $$LR = -2\ln(L_r/L_n)$$ is exactly (39). A large $$LR$$ means that $$r$$ spreads are not enough.
+
 Why multiply by $$T$$? Because it separates the two cases. A noise score shrinks like $$1/T$$, so $$T\hat\nu$$ stays at a few units. A real score does not shrink, so $$T\hat\nu$$ grows with the data.
 
-Let's try it with $$n = 3$$ coins, $$T = 500$$ steps and the scores $$\hat\nu = (0.20,\ 0.01,\ 0.002)$$. The 5% lines (for a model with the constants $$\Pi_0$$) are about 29.8 for $$r = 0$$ and 15.5 for $$r \le 1$$:
+Let's try it with our pair: $$n = 2$$ coins, $$T = 1000$$ steps and the scores of [Figure 12](#figure-12), $$\hat\nu = (0.0491,\ 0.0034)$$. The 5% lines (for a model with the constants $$\Pi_0$$) are 15.5 for $$r = 0$$ and 3.8 for $$r \le 1$$:
 
-- Divider before $$\hat\nu_1$$ ($$r = 0$$): we add up all three scores. $$LR = -500\,[\ln 0.80 + \ln 0.99 + \ln 0.998] \approx 118$$. Far above 29.8, so a real spread is hiding. Move the divider down.
-- Divider after $$\hat\nu_1$$ ($$r \le 1$$): we add up 0.01 and 0.002. $$LR = -500\,[\ln 0.99 + \ln 0.998] \approx 6$$. Below 15.5, so only noise is left. Stop.
-- Result: $$r = 1$$. One spread, with the weights of the eigenvector of $$\hat\nu_1$$. That is the spread we would trade.
-
-**In code:** the same sums, and then the pair of [Figure 12](#figure-12).
+- Divider before $$\hat\nu_1$$ ($$r = 0$$): we add up both scores. $$LR = -1000\,[\ln 0.9509 + \ln 0.9966] \approx 54$$. Far above 15.5, so a real spread is hiding. Move the divider down.
+- Divider after $$\hat\nu_1$$ ($$r \le 1$$): only the second score is left. $$LR = -1000\,\ln 0.9966 \approx 3.4$$. Below 3.8, so only noise is left. Stop.
+- Result: $$r = 1$$, which is the truth. One spread, with the weights of the eigenvector of $$\hat\nu_1$$. That is the spread we would trade. One point for Johansen.
 
 {% details Code: the trace test %}
 
@@ -1598,32 +1600,25 @@ def trace_LR(scores, T, r):
     """(39): the scores after the first r, added up and scaled by T."""
     return -T * np.log(1 - np.asarray(scores)[r:]).sum()
 
-example, T = [0.20, 0.01, 0.002], 500
-print(f"example:         LR(0) = {trace_LR(example, T, 0):.1f}"
-      f"   LR(1) = {trace_LR(example, T, 1):.1f}")
-T = len(pair) - 1                                    # the pair above
-print(f"simulated pair:  LR(0) = {trace_LR(nu[::-1], T, 0):.1f}"
-      f"   LR(1) = {trace_LR(nu[::-1], T, 1):.1f}")
 published = coint_johansen(pair, det_order=0, k_ar_diff=1).cvt
-print("5% lines for 2 coins:", *published[:, 1].round(1))
+for r in (0, 1):
+    LR = trace_LR(nu[::-1], len(pair) - 1, r)
+    print(f"r = {r}:  LR = {LR:4.1f}   5% line {published[r, 1]:.1f}")
 ```
 
 {% enddetails %}
 
 ```text
-example:         LR(0) = 117.6   LR(1) = 6.0
-simulated pair:  LR(0) = 53.7   LR(1) = 3.4
-5% lines for 2 coins: 15.5 3.8
+r = 0:  LR = 53.7   5% line 15.5
+r = 1:  LR =  3.4   5% line 3.8
 ```
-
-For the pair, the first $$LR$$ is far above 15.5 and the second is below 3.8. So $$r = 1$$, which is the truth. One point for Johansen.
 
 And where did the boring case go? It is still there. For the first test it is $$r = 0$$: $$n$$ random walks without a recipe, as in the left column of [Figure 11](#figure-11). As in the DF test, we simulate them many times, run the whole recipe search each time and write down $$LR$$. The 95% quantile of this pile is the 5% line. Only the side is different:
 
 - **ADF** uses the pile of the t-value $$\tau$$. A real pull pushes $$\tau$$ far to the left, so we reject the boring case *below* the line.
 - **Johansen** uses the pile of $$LR$$. A real spread pushes $$LR$$ far to the right, so we reject the boring case *above* the line.
 
-Some small print (added here, it is not in the paper): the published lines 29.8 and 15.5 are for walks **with a drift**, like prices in a rising market. For walks without a drift, a simulation gives about 32 and 18. Judged by the published lines, about 9% and 11% of those walks pass, not 5%.
+Some small print (added here, it is not in the paper): the published lines, 29.8 for three coins and 15.5 for two, are for walks **with a drift**, like prices in a rising market. For walks without a drift, a simulation gives about 32 and 18. Judged by the published lines, about 9% and 11% of those walks pass, not 5%.
 
 {% details Code: our own lines, with and without a drift %}
 
