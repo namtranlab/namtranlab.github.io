@@ -1479,6 +1479,20 @@ $$
 A\,\mathbf{w} = \nu\,B\,\mathbf{w} \qquad (38)
 $$
 
+{% details Math: from the three steps to (38) %}
+
+These are the three steps again, now with matrices. Prices and moves are measured from their averages. If the model has past moves, they are taken out first.
+
+1. **The spread.** Its variance is $$\operatorname{var}(S) = \mathbf{w}^\top\Sigma_{PP}\,\mathbf{w} = \mathbf{w}^\top B\,\mathbf{w}$$.
+2. **The slopes.** Each slope is a covariance over a variance. For all coins at once, $$\mathbf{a} = \Sigma_{\Delta P}\,\mathbf{w}\,/\operatorname{var}(S)$$.
+3. **The kicks.** They are what is left of the moves: $$\operatorname{cov}(\boldsymbol{\varepsilon}) = \Sigma_{\Delta\Delta} - \mathbf{a}\,\mathbf{a}^\top\operatorname{var}(S)$$.
+
+For its determinant there is a rule: $$\det(M - \mathbf{u}\,\mathbf{u}^\top) = \det M\,(1 - \mathbf{u}^\top M^{-1}\mathbf{u})$$. Take $$M = \Sigma_{\Delta\Delta}$$ and $$\mathbf{u} = \mathbf{a}\sqrt{\operatorname{var}(S)}$$. Then the score of step 3 is $$\nu(\mathbf{w}) = \mathbf{u}^\top M^{-1}\mathbf{u} = \mathbf{w}^\top A\,\mathbf{w}\,/\,\mathbf{w}^\top B\,\mathbf{w}$$.
+
+At the highest score, the derivative with respect to $$\mathbf{w}$$ is zero: $$A\,\mathbf{w}\,(\mathbf{w}^\top B\,\mathbf{w}) = (\mathbf{w}^\top A\,\mathbf{w})\,B\,\mathbf{w}$$. Divide by $$\mathbf{w}^\top B\,\mathbf{w}$$, and you have $$A\,\mathbf{w} = \nu\,B\,\mathbf{w}$$. So the eigenvalue is the score itself.
+
+{% enddetails %}
+
 The eigenvalues are these highest scores, $$1 > \hat\nu_1 \ge \cdots \ge \hat\nu_n \ge 0$$. The eigenvectors are the recipes $$\mathbf{w}_1, \dots, \mathbf{w}_n$$, independent of each other by construction. It is the variational principle from quantum mechanics: the ground state minimizes the energy, the first excited state minimizes it among the states orthogonal to the ground state, and both come from $$H\psi = E\psi$$. Only here we maximize.
 
 Books use other names for the same things: the recipe $$\mathbf{w}$$ is the cointegration vector $$\beta$$, the reaction $$\mathbf{a}$$ is the adjustment $$\alpha$$, and the score is a squared canonical correlation.
