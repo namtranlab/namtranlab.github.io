@@ -2000,35 +2000,7 @@ $$
 S_T = S_s + \int_s^T \theta(\mu - S_u)\,du + \sigma\int_s^T dW_u \qquad (52)
 $$
 
-What is an integral against $$dW$$, then? It is called an **Itô integral**, the limit of sums $$\sum_k f(t_k)\,(W_{t_{k+1}} - W_{t_k})$$. There is one strict rule: the function $$f$$ is taken at the *start* of each step. It may use the past, but it may never peek at the kick that comes next.
-
-**In code:** and what if we do peek? Take $$f = W$$ itself, once just before each kick and once just after it.
-
-{% details Code: choose before the kick, or after it %}
-
-```python
-rng = np.random.default_rng(27)
-dW = rng.normal(0, 1, (20_000, 1000)) / np.sqrt(1000)  # one hour each row
-W_after = np.cumsum(dW, axis=1)                        # W after each kick
-W_before = W_after - dW                                # W before each kick
-squares = np.sum(dW**2, axis=1)
-
-print("average over 20,000 hours")
-print(f"f before the kick:  {np.sum(W_before * dW, axis=1).mean():+.2f}")
-print(f"f after the kick:   {np.sum(W_after * dW, axis=1).mean():+.2f}")
-print(f"sum of (dW)^2:      {squares.mean():+.2f} (+- {squares.std():.2f})")
-```
-
-{% enddetails %}
-
-```text
-average over 20,000 hours
-f before the kick:  -0.01
-f after the kick:   +0.99
-sum of (dW)^2:      +1.00 (+- 0.05)
-```
-
-The two answers differ by $$\sum(\Delta W)^2 = 1$$, the length of the hour. Now read it as trading: $$f$$ is our position and $$\Delta W$$ is the price move. If we choose the position before the move, we earn 0 on average. If we choose it after the move, we earn money from pure noise. What a strategy! Sadly it has a name, **look-ahead bias**, and it is a classic way to fool yourself in a backtest.
+What is an integral against $$dW$$, then? It is called an **Itô integral**, the limit of sums $$\sum_k f(t_k)\,(W_{t_{k+1}} - W_{t_k})$$. There is one strict rule: the function $$f$$ is taken at the *start* of each step. In trading, $$f$$ is our position. If we choose it after the move, we earn money from pure noise. What a strategy! Sadly it has a name, **look-ahead bias**, and it is a classic way to fool yourself in a backtest.
 
 **First a warm-up, without noise.** This is only a worked example, to remind us how the method (the integrating factor) goes on an easier equation. Drop the kick from (49). What remains is an ordinary differential equation, like an RC circuit discharging toward a voltage $$\mu$$:
 
