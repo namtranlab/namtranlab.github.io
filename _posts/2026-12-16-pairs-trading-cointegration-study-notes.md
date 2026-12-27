@@ -1847,36 +1847,6 @@ $$
 \end{gathered}
 $$
 
-**In code:** how fast does the average of $$S^2$$ settle at $$V$$, and what $$\tau$$ does $$nV$$ give?
-
-{% details Code: how fast the average settles %}
-
-```python
-phi, n = 0.97, 500
-V = 1 / (1 - phi**2)                                 # (45), kicks of size 1
-S = ar1(phi, np.random.default_rng(13).normal(0, 1, 300_000))
-print(f"V = {V:.1f}, average of S^2 over the first")
-for steps in (100, 1000, 10_000, 300_000):
-    print(f"{steps:7,} steps:  {np.mean(S[:steps]**2):.1f}")
-SE = 1 / np.sqrt(n * V)                              # (43) with (47)
-print(f"tau = b / SE = {(phi - 1) / SE:.2f}")
-```
-
-{% enddetails %}
-
-```text
-V = 16.9, average of S^2 over the first
-    100 steps:  19.0
-  1,000 steps:  11.8
- 10,000 steps:  16.8
-300,000 steps:  17.0
-tau = b / SE = -2.76
-```
-
-Slowly indeed. In this run the average is still 30% too low after 1,000 steps, which is 44 half-lives. But the formula does its job: with $$nV$$ in place of the sum, $$\tau = -2.76$$, and the simulated median in [Table 12](#table-12) is −2.8.
-
-**How to read [Table 12](#table-12).** This one may need a second look. The catch rate comes from comparing the typical $$\tau$$ with the DF 1% line, $$-2.58$$ (99% confidence, from [Table 3](#table-3)). Each sample's $$\tau$$ scatters around the typical value, because the kicks are random. When the typical $$\tau$$ sits right on the line, about half the samples cross it. The further past the line, the closer the catch rate is to 100%. The further short of it, the closer to 0%.
-
 Here is the formula against the simulation of [Figure 5](#figure-5) ($$n = 500$$):
 
 **Table 12.** Formula (48) against the simulation: half-lives in the sample, typical $$\tau$$ and catch rate.
@@ -1888,6 +1858,8 @@ Here is the formula against the simulation of [Figure 5](#figure-5) ($$n = 500$$
 | 0.99 | 69 | 7 | −1.6 | −1.7 | 8% |
 | 0.97 | 23 | 22 | −2.7 | −2.8 | 67% |
 | 0.95 | 13.5 | 37 | −3.6 | −3.6 | 99% |
+
+**How to read [Table 12](#table-12).** This one may need a second look. The catch rate comes from comparing the typical $$\tau$$ with the DF 1% line, $$-2.58$$ (99% confidence, from [Table 3](#table-3)). Each sample's $$\tau$$ scatters around the typical value, because the kicks are random. When the typical $$\tau$$ sits right on the line, about half the samples cross it. The further past the line, the closer the catch rate is to 100%. The further short of it, the closer to 0%.
 
 Why bother with a formula when we can simulate? Because it also works for cases that nobody simulated: other pairs, windows and bar sizes. Count the half-lives, get the typical $$\tau$$, and compare it with the line.
 
