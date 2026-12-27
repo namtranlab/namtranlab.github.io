@@ -2159,7 +2159,7 @@ $$
 \end{gathered}
 $$
 
-The variance starts at 0 (at time $$s$$ we know where the spread is), grows, and settles at $$\sigma^2/(2\theta)$$. The width is the typical distance of the spread from home, $$\mu$$. A stronger pull (larger $$\theta$$) makes it narrower, and bigger kicks (larger $$\sigma$$) make it wider. In physics, it is a particle diffusing in a harmonic trap. $$Z^{score}_t$$ in (74) measures everything in units of this width.
+The variance starts at 0 (at time $$s$$ we know where the spread is), grows, and settles at $$\sigma^2/(2\theta)$$. The width is the typical distance of the spread from home, $$\mu$$. A stronger pull (larger $$\theta$$) makes it narrower, and bigger kicks (larger $$\sigma$$) make it wider. In physics, it is a particle diffusing in a harmonic trap. $$Z^{score}_t$$ in (73) measures everything in units of this width.
 
 A small warning, because they are easy to mix up: the half-life is a *time*, and the width is a *price*.
 
@@ -2214,79 +2214,14 @@ plt.show()
 
 {% enddetails %}
 
-**Back to bars.** Real data come in bars, so take one bar, $$T - s = \Delta t$$, in the exact solution:
-
-$$
-\begin{gathered}
-S_t = e^{-\theta\Delta t}S_{t-1} + \mu\big(1 - e^{-\theta\Delta t}\big) + \eta_t, \\
-\eta_t \sim \mathcal N\Big(0,\ \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta\Delta t}\big)\Big) \qquad (67)
-\end{gathered}
-$$
-
-Look who is here: this is exactly the regression (40), with $$1 + b = e^{-\theta\Delta t}$$ and $$a = -\mu b$$. So $$\theta = -\ln(1 + b)/\Delta t$$ exactly, and $$-b/\Delta t$$ is its first-order approximation. Then $$\ln 2/\theta = \Delta t \cdot \big(-\ln 2/\ln(1+b)\big)$$. In other words, the exact half-life in (42) is the exact OU half-life, counted in bars.
-
-**What we really compute.** After all this math, everything comes from one fit of (40), with the first-order forms. The kick in one bar has size $$\sigma\sqrt{\Delta t}$$, and the regression measures it as the residual size $$\hat\sigma_\varepsilon$$:
+**What we really compute.** After all this math, everything comes from one fit of (40). Its slope is $$b = -\theta\,\Delta t$$ and its constant is $$a = \theta\mu\,\Delta t$$. The kick in one bar has size $$\sigma\sqrt{\Delta t}$$, and the regression measures it as the residual size $$\hat\sigma_\varepsilon$$:
 
 $$
 \begin{gathered}
 \hat\theta = -\frac{\hat b}{\Delta t},\quad \hat\mu = -\frac{\hat a}{\hat b}, \\
-\hat\sigma = \frac{\hat\sigma_\varepsilon}{\sqrt{\Delta t}},\quad \hat t_{1/2} = \frac{\ln 2}{\hat\theta} \qquad (68)
+\hat\sigma = \frac{\hat\sigma_\varepsilon}{\sqrt{\Delta t}},\quad \hat t_{1/2} = \frac{\ln 2}{\hat\theta} \qquad (67)
 \end{gathered}
 $$
-
-**On real pairs:** one fit gives the half-life, which is a time, and the width, which is a price.
-
-{% details Code: half-life and width of the real pairs %}
-
-```python
-def ou_fit(S, dt=1.0):
-    """One fit of (40). Return theta, half-life and width, as in (68)."""
-    S = np.asarray(S)
-    x, y = S[:-1], np.diff(S)
-    b, a = np.polyfit(x, y, 1)
-    if b >= 0:                                       # no pull at all
-        return 0.0, np.inf, np.inf
-    theta = -b / dt
-    sigma = np.std(y - a - b * x, ddof=2) / np.sqrt(dt)
-    return theta, np.log(2) / theta, sigma / np.sqrt(2 * theta)
-
-for y, x in pairs:
-    S = fit_pair(prices[y], prices[x])[2]
-    theta, half_life, width = ou_fit(S)
-    print(f"{y} on {x}:  half-life {half_life:4.0f} h,"
-          f"  width {width:5.1f} USDT")
-```
-
-{% enddetails %}
-
-```text
-ETH on BTC:  half-life  931 h,  width 397.0 USDT
-SOL on BTC:  half-life  265 h,  width  14.9 USDT
-SOL on ETH:  half-life 1091 h,  width  29.8 USDT
-```
-
-**A trap: everything has a half-life.** The fit always returns a number, even when there is no pull at all. To see it, fit 500 pairs of unrelated random walks, each 8,784 hours long:
-
-{% details Code: half-lives of unrelated walks %}
-
-```python
-rng = np.random.default_rng(23)
-walk1 = np.cumsum(rng.normal(0, 1, (500, len(prices))), axis=1)
-walk2 = np.cumsum(rng.normal(0, 1, (500, len(prices))), axis=1)
-fakes = fit_pair(walk1, walk2)[2]                    # 500 unrelated pairs
-half_life = [ou_fit(S)[1] for S in fakes]
-low, middle, high = np.quantile(half_life, [0.05, 0.50, 0.95])
-print(f"fake half-lives: middle {middle:.0f} h, 90% between"
-      f" {low:.0f} and {high:.0f} h")
-```
-
-{% enddetails %}
-
-```text
-fake half-lives: middle 809 h, 90% between 311 and 3922 h
-```
-
-Two of our real half-lives, 931 and 1,091 hours, sit right in the middle of the fakes. Only SOL on BTC is faster than nearly all of them, and it is the pair that came closest to passing the test. So a half-life means something only after the spread has passed. Test first, then measure.
 
 ### An example with numbers
 
@@ -2295,7 +2230,7 @@ Take one-minute bars, $$\Delta t = 1$$ min, and a fitted slope $$\hat b = -5\tim
 $$
 \begin{gathered}
 \hat\theta = 5\times10^{-4}\ \text{min}^{-1} = 0.03\ \text{h}^{-1}, \\
-\hat t_{1/2} = \frac{0.693}{5\times10^{-4}} = 1386\ \text{min} \approx 23.1\ \text{h} \qquad (69)
+\hat t_{1/2} = \frac{0.693}{5\times10^{-4}} = 1386\ \text{min} \approx 23.1\ \text{h} \qquad (68)
 \end{gathered}
 $$
 
@@ -2343,7 +2278,7 @@ plt.show()
 
 And then the strategy picks the pair with the **shortest** estimate, which makes it worse, because the luckiest error wins. Expect the chosen spread to be slower than it looked.
 
-In the paper, $$\hat t_{1/2}$$ has two jobs. It selects the spread (the smallest $$t_{1/2}$$ wins), and it sets the z-score window, (79)–(80). The paper does not state the unit of $$\Delta t$$.
+In the paper, $$\hat t_{1/2}$$ has two jobs. It selects the spread (the smallest $$t_{1/2}$$ wins), and it sets the z-score window, (78)–(79). The paper does not state the unit of $$\Delta t$$.
 
 ## When to bet? The trading strategy {#when-to-bet-the-trading-strategy}
 
@@ -2391,7 +2326,7 @@ Scenario 2 is not really *pairs* trading any more, since a basket can hold up to
 $$
 \begin{gathered}
 f_{\text{maker}} = -0.025\%,\quad f_{\text{taker}} = +0.075\%, \\
-\text{funding} = \pm 0.01\%\ \text{per 8 h (perpetuals)} \qquad (70)
+\text{funding} = \pm 0.01\%\ \text{per 8 h (perpetuals)} \qquad (69)
 \end{gathered}
 $$
 
@@ -2400,7 +2335,7 @@ $$
 $$
 \begin{gathered}
 C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big) \\
-\Rightarrow\ \frac{C_{\text{rt}}}{V} \approx \begin{cases} -0.10\%, & \text{all maker (no spread crossed)} \\ +0.30\% + 2s, & \text{all taker} \end{cases} \qquad (71)
+\Rightarrow\ \frac{C_{\text{rt}}}{V} \approx \begin{cases} -0.10\%, & \text{all maker (no spread crossed)} \\ +0.30\% + 2s, & \text{all taker} \end{cases} \qquad (70)
 \end{gathered}
 $$
 
@@ -2412,10 +2347,10 @@ The very same trade *earns* 0.10% of $$V$$ as a maker and *pays* at least 0.30% 
 
 ```python
 def round_trip_cost(V, f, s=0.0):
-    """(71): four fills. Only a taker pays the bid-ask spread s."""
+    """(70): four fills. Only a taker pays the bid-ask spread s."""
     return 4 * V * (f + s / 2)
 
-MAKER, TAKER = -0.00025, 0.00075                     # (70)
+MAKER, TAKER = -0.00025, 0.00075                     # (69)
 print("cost with 1,000 in each leg")
 for name, f, s in [("maker", MAKER, 0), ("taker, s = 0", TAKER, 0),
                    ("taker, s = 0.05%", TAKER, 0.0005),
@@ -2452,11 +2387,11 @@ for each week w = 1, …, 39:
   formation window: previous 3 months of 1-minute bars
     1. weights      (1)   S_t = P¹_t − β P²_t − α          → β̂, α̂ by OLS
     2. stationary?  (5)–(17) ADF or (28) KSS at 1%   |  basket: (34) Johansen at 10%
-    3. speed        (68)  ΔS_t = a + b S_{t−1} + ε_t    → θ̂ = −b̂/Δt,  t½ = ln2/θ̂
+    3. speed        (67)  ΔS_t = a + b S_{t−1} + ε_t    → θ̂ = −b̂/Δt,  t½ = ln2/θ̂
     4. select       the passing spread with the smallest t½
   trading window: next week, β̂ and α̂ frozen
-    5. window       (79)–(80)  λ = θ̂,  N = 2/λ − 1
-    6. signal       (74)  Z_t = (S_t − S̄_t) / σ̂(S_t)
+    5. window       (78)–(79)  λ = θ̂,  N = 2/λ − 1
+    6. signal       (73)  Z_t = (S_t − S̄_t) / σ̂(S_t)
     7. trade        open at |Z| = 2, close at |Z| = 1
 ```
 
@@ -2467,6 +2402,17 @@ We did steps 1–4 in the last two sections. Steps 5–7 follow, after a short n
 {% details Code: steps 1 to 4 for a real week %}
 
 ```python
+def ou_fit(S, dt=1.0):
+    """One fit of (40). Return theta, half-life and width, as in (67)."""
+    S = np.asarray(S)
+    x, y = S[:-1], np.diff(S)
+    b, a = np.polyfit(x, y, 1)
+    if b >= 0:                                       # no pull at all
+        return 0.0, np.inf, np.inf
+    theta = -b / dt
+    sigma = np.std(y - a - b * x, ddof=2) / np.sqrt(dt)
+    return theta, np.log(2) / theta, sigma / np.sqrt(2 * theta)
+
 DAY, HOUR = pd.Timedelta(days=1), pd.Timedelta(hours=1)
 week = pd.Timestamp("2024-11-25", tz="UTC")
 past = prices.loc[week - 91 * DAY : week - HOUR]     # formation window
@@ -2543,7 +2489,7 @@ $$
 $$\hat\beta$$ and $$\hat\alpha$$ stay frozen for the whole trading week. The spread that we really trade uses integer weights:
 
 $$
-S^{modified}_t = w_1P^1_t + w_2P^2_t + c,\qquad w_i \in \mathbb{Z} \qquad (72)
+S^{modified}_t = w_1P^1_t + w_2P^2_t + c,\qquad w_i \in \mathbb{Z} \qquad (71)
 $$
 
 When $$\lvert\hat\beta\rvert < 1$$, rounding $$\hat\beta$$ itself would give 0 or 1, and the hedge is gone. So the paper first divides (1) by $$\lvert\hat\beta\rvert$$, then rounds. One way to read it: $$w_1 = \operatorname{round}(1/\lvert\hat\beta\rvert)$$, $$w_2 = -\operatorname{sign}(\hat\beta)$$, $$c = -\hat\alpha/\lvert\hat\beta\rvert$$.
@@ -2553,7 +2499,7 @@ With numbers: $$\hat\beta = 0.48$$ and $$\hat\alpha = 3$$ give $$S/0.48 = 2.08\,
 And for a basket of up to 9 contracts (Scenario 2):
 
 $$
-S_t = w_1P^1_t + w_2P^2_t + \cdots + w_9P^9_t,\qquad w_i \in \mathbb{Z},\quad \min_i\lvert w_i\rvert = 1 \qquad (73)
+S_t = w_1P^1_t + w_2P^2_t + \cdots + w_9P^9_t,\qquad w_i \in \mathbb{Z},\quad \min_i\lvert w_i\rvert = 1 \qquad (72)
 $$
 
 The weights come from the Johansen eigenvector, scaled so that the smallest $$\lvert w_i\rvert$$ is 1, then rounded. A basket stays in the game if $$p < 10\%$$ and its unit value is below about 3 XBT. The one with the smallest $$t_{1/2}$$ is traded. This was the winner of week 1:
@@ -2574,7 +2520,7 @@ The weights come from the Johansen eigenvector, scaled so that the smallest $$\l
 $$
 \begin{gathered}
 Z^{score}_t = \frac{S_t - \overline{S_t}}{\hat\sigma(S_t)},\quad \overline{S_t} = \frac1N\sum_{i=t-N+1}^{t}S_i, \\
-\hat\sigma(S_t) = \sqrt{\frac{1}{N-1}\sum_{i=t-N+1}^{t}\big(S_i - \overline{S_t}\big)^2} \qquad (74)
+\hat\sigma(S_t) = \sqrt{\frac{1}{N-1}\sum_{i=t-N+1}^{t}\big(S_i - \overline{S_t}\big)^2} \qquad (73)
 \end{gathered}
 $$
 
@@ -2591,7 +2537,7 @@ Two small notes. The paper prints $$S_i$$ in the numerator, but $$S_t$$ is meant
 $$
 \begin{gathered}
 \text{EMA}_t = \lambda S_t + (1 - \lambda)\,\text{EMA}_{t-1},\quad \text{EMA}_1 = S_1, \\
-0 < \lambda < 1 \qquad (75)
+0 < \lambda < 1 \qquad (74)
 \end{gathered}
 $$
 
@@ -2600,14 +2546,14 @@ Unroll it, and a bar $$k$$ steps old has weight $$\lambda(1-\lambda)^k$$. The we
 $$
 \begin{gathered}
 \text{EMA}_t = \lambda\sum_{k\ge0}(1-\lambda)^k S_{t-k}, \\
-\sum_{k\ge0}\lambda(1-\lambda)^k = \frac{\lambda}{1-(1-\lambda)} = 1 \qquad (76)
+\sum_{k\ge0}\lambda(1-\lambda)^k = \frac{\lambda}{1-(1-\lambda)} = 1 \qquad (75)
 \end{gathered}
 $$
 
 The average forgets exponentially, just as the gap of a spread closes. The total weight on bars that are at least $$k$$ steps old is
 
 $$
-\sum_{j\ge k}\lambda(1-\lambda)^j = (1-\lambda)^k \qquad (77)
+\sum_{j\ge k}\lambda(1-\lambda)^j = (1-\lambda)^k \qquad (76)
 $$
 
 so the memory of the average has a half-life too:
@@ -2615,19 +2561,19 @@ so the memory of the average has a half-life too:
 $$
 \begin{gathered}
 (1-\lambda)^{t_{1/2}} = \frac12 \\
-\Rightarrow\ t_{1/2} = \frac{\ln 0.5}{\ln(1-\lambda)}\ \ (78) \\
-\approx\ \frac{\ln 2}{\lambda}\ \ (79)
+\Rightarrow\ t_{1/2} = \frac{\ln 0.5}{\ln(1-\lambda)}\ \ (77) \\
+\approx\ \frac{\ln 2}{\lambda}\ \ (78)
 \end{gathered}
 $$
 
 **Step 2: match the half-lives.** Give the average the same half-life as the spread, (60): $$\ln 2/\lambda = \ln 2/\hat\theta$$. So $$\lambda = \hat\theta$$, with $$\hat\theta$$ per bar. It can't get simpler than that. The average now forgets at the same speed as the spread returns.
 
-**Step 3: a simple average with the same mean age.** The z-score (74) uses a simple average over $$N$$ bars, not an EMA. The paper picks the $$N$$ for which the weights of both averages have the same mean age (for physicists, the same centre of mass in time):
+**Step 3: a simple average with the same mean age.** The z-score (73) uses a simple average over $$N$$ bars, not an EMA. The paper picks the $$N$$ for which the weights of both averages have the same mean age (for physicists, the same centre of mass in time):
 
 $$
 \begin{gathered}
 \lambda_{EMA} = \frac{2}{N_{SMA} + 1} \\
-\Leftrightarrow\ N_{SMA} = \frac{2}{\lambda_{EMA}} - 1 \qquad (80)
+\Leftrightarrow\ N_{SMA} = \frac{2}{\lambda_{EMA}} - 1 \qquad (79)
 \end{gathered}
 $$
 
@@ -2636,7 +2582,7 @@ Where does that come from? The derivation below is not in the paper. For the EMA
 $$
 \begin{gathered}
 \sum_{k\ge0}k\,r^k = r\,\frac{d}{dr}\frac{1}{1-r} = \frac{r}{(1-r)^2} \\
-\Rightarrow\ \text{EMA mean age} = \lambda\,\frac{r}{(1-r)^2} = \frac{1-\lambda}{\lambda} \qquad (81)
+\Rightarrow\ \text{EMA mean age} = \lambda\,\frac{r}{(1-r)^2} = \frac{1-\lambda}{\lambda} \qquad (80)
 \end{gathered}
 $$
 
@@ -2646,14 +2592,14 @@ $$
 \begin{gathered}
 \text{SMA mean age} = \frac1N\sum_{k=0}^{N-1}k = \frac{N-1}{2} \\
 \Rightarrow\ \frac{N-1}{2} = \frac{1-\lambda}{\lambda} \\
-\Leftrightarrow\ N = \frac{2}{\lambda} - 1 \qquad (82)
+\Leftrightarrow\ N = \frac{2}{\lambda} - 1 \qquad (81)
 \end{gathered}
 $$
 
 **The result.** With $$\lambda = \hat\theta$$, the window is about three half-lives. That is the one thing to remember here:
 
 $$
-N = \frac{2}{\hat\theta} - 1 = \frac{2}{\ln 2}\,t_{1/2} - 1 \approx 2.9\,t_{1/2} \qquad (83)
+N = \frac{2}{\hat\theta} - 1 = \frac{2}{\ln 2}\,t_{1/2} - 1 \approx 2.9\,t_{1/2} \qquad (82)
 $$
 
 **Table 18.** Smoothing factor $$\lambda$$, mean age and equivalent window $$N$$.
@@ -2669,18 +2615,18 @@ The last row of [Table 18](#table-18) is our 1-minute example from the last sect
 
 It is an elegant rule, but it is only a rule of thumb. It does not prove that this window earns the most. "Profit per trade and costs" below shows its price.
 
-{% details Code: check (76) to (82) with numbers %}
+{% details Code: check (75) to (81) with numbers %}
 
 ```python
 lam = 0.03                                           # theta per bar
-N = 2 / lam - 1                                      # (80)
+N = 2 / lam - 1                                      # (79)
 age = np.arange(20_000)
-weight = lam * (1 - lam)**age                        # (76)
+weight = lam * (1 - lam)**age                        # (75)
 half_age = np.sum(np.cumsum(weight) < 0.5) + 1
 print(f"half of the weight is on the last {half_age} bars,"
-      f" ln2/lambda = {np.log(2) / lam:.1f}")        # (79)
-print(f"mean age of the EMA:  {np.sum(age * weight):.1f} bars")    # (81)
-print(f"mean age for N = {N:.0f}:  {(N - 1) / 2:.1f} bars")        # (82)
+      f" ln2/lambda = {np.log(2) / lam:.1f}")        # (78)
+print(f"mean age of the EMA:  {np.sum(age * weight):.1f} bars")    # (80)
+print(f"mean age for N = {N:.0f}:  {(N - 1) / 2:.1f} bars")        # (81)
 ```
 
 ```text
@@ -2762,7 +2708,7 @@ q_t =
 -1, & q_{t-1} = 0\ \text{and enter short} \\
 0, & (q_{t-1} = +1\ \text{and exit long})\ \text{or}\ (q_{t-1} = -1\ \text{and exit short}) \\
 q_{t-1}, & \text{otherwise}
-\end{cases} \qquad (84)
+\end{cases} \qquad (83)
 $$
 
 **In code:** the swapped rule, and a short example that you can follow with your finger.
@@ -2771,7 +2717,7 @@ $$
 
 ```python
 def positions(Z, enter=2, leave=1):
-    """(84): +1 long, -1 short, 0 flat. Uses only Z[t-2] and Z[t-1]."""
+    """(83): +1 long, -1 short, 0 flat. Uses only Z[t-2] and Z[t-1]."""
     Z, q = np.asarray(Z).tolist(), [0, 0]
     for before, now in zip(Z[:-2], Z[1:-1]):
         new = q[-1]
@@ -2813,7 +2759,7 @@ $$Z$$ falls through −2 at bar 2, and the position starts at bar 3. $$Z$$ rises
 
 ```python
 def trade_table(q, S, mean, std):
-    """One row per trade, with the two parts of the profit in (88)."""
+    """One row per trade, with the two parts of the profit in (87)."""
     q, S, mean, std = (np.asarray(v) for v in (q, S, mean, std))
     opens = np.flatnonzero((q[1:] != 0) & (q[:-1] == 0)) + 1
     closes = np.flatnonzero((q[1:] == 0) & (q[:-1] != 0)) + 1
@@ -2870,11 +2816,11 @@ def trade_week(y, x, alpha, beta, half_life, week):
     """Steps 5 to 7 for one week, with alpha and beta frozen."""
     span = prices.loc[week - 91 * DAY : week + 7 * DAY - HOUR]
     S = span[y] - beta * span[x] - alpha
-    N = round(2 / (np.log(2) / half_life) - 1)       # step 5: (83)
+    N = round(2 / (np.log(2) / half_life) - 1)       # step 5: (82)
     mean, std = S.rolling(N).mean(), S.rolling(N).std()
     S, mean, std = S[week:], mean[week:], std[week:]
-    Z = (S - mean) / std                             # step 6: (74)
-    return N, S, mean, std, Z, positions(Z)          # step 7: (84)
+    Z = (S - mean) / std                             # step 6: (73)
+    return N, S, mean, std, Z, positions(Z)          # step 7: (83)
 
 N, S, mean, std, Z, q = trade_week(y, x, alpha, beta, half_life, week)
 trades = trade_table(q, S, mean, std)
@@ -2914,7 +2860,7 @@ The z-score says $$S_t = \overline{S_t} + Z_t\,\hat\sigma(S_t)$$. If $$\overline
 $$
 \begin{gathered}
 \text{PnL}_{\text{long}} = S_{t_c} - S_{t_o} = \hat\sigma\,(Z_{t_c} - Z_{t_o}) \\
-= \hat\sigma\,\big(-1 - (-2)\big) = \hat\sigma\qquad\text{(exit at 0 instead: } 2\hat\sigma) \qquad (85)
+= \hat\sigma\,\big(-1 - (-2)\big) = \hat\sigma\qquad\text{(exit at 0 instead: } 2\hat\sigma) \qquad (84)
 \end{gathered}
 $$
 
@@ -2932,7 +2878,7 @@ Let's do one by hand. Take a pair with $$\beta = 2$$ and $$\alpha = 5$$, so $$S_
 | **Total** | | | **+4** |
 
 $$
-q\,(S_{t_c} - S_{t_o}) = -1\times(0 - 4) = +4 = 2\hat\sigma \qquad (86)
+q\,(S_{t_c} - S_{t_o}) = -1\times(0 - 4) = +4 = 2\hat\sigma \qquad (85)
 $$
 
 Both coins went up between $$t = 4$$ and $$t = 5$$, and we made money by *selling* the spread, because coin 1 rose by less than twice coin 2. That is the charm of this game. We bet on the gap between the coins, not on their direction. In the mirror case, $$S = -4$$ ($$Z = -2$$), we buy 1 of coin 1, sell 2 of coin 2, and earn as $$S$$ rises back to 0.
@@ -2942,13 +2888,13 @@ Both coins went up between $$t = 4$$ and $$t = 5$$, and we made money by *sellin
 $$
 \begin{gathered}
 \hat\sigma(S) > C_{\text{rt}} \approx 4V\Big(f + \frac{s}{2}\Big) \\
-\Rightarrow\ \frac{\hat\sigma(S)}{V} > 0.30\%\ \ \text{(taker, } s \to 0) \qquad (87)
+\Rightarrow\ \frac{\hat\sigma(S)}{V} > 0.30\%\ \ \text{(taker, } s \to 0) \qquad (86)
 \end{gathered}
 $$
 
 With taker fees, the width of the spread must be at least 0.3% of the position size, or the exchange eats the whole profit. With maker rebates, every trade earns 0.1% on top, whatever the spread does.
 
-**What the rolling average takes away.** Equation (85) was a bit too nice. It assumes that the average and the width stand still during the trade. With the paper's window of about 3 half-lives they do not. A simulation (added here) shows how much that costs. Take a long spread that truly comes back, with a half-life of 23.1 hours. Trade it with the rules above, once on 1-minute bars (1386 bars per half-life) and once on hourly bars. The profit per trade comes out in true widths $$\sigma/\sqrt{2\theta}$$:
+**What the rolling average takes away.** Equation (84) was a bit too nice. It assumes that the average and the width stand still during the trade. With the paper's window of about 3 half-lives they do not. A simulation (added here) shows how much that costs. Take a long spread that truly comes back, with a half-life of 23.1 hours. Trade it with the rules above, once on 1-minute bars (1386 bars per half-life) and once on hourly bars. The profit per trade comes out in true widths $$\sigma/\sqrt{2\theta}$$:
 
 {% details Code: trade a long simulated spread %}
 
@@ -2967,7 +2913,7 @@ def run(half_life, bars, N=None):
 
 for half_life, bars in [(1386, 20_000_000), (23.1, 1_000_000)]:
     fixed = run(half_life, bars)
-    rolling = run(half_life, bars, N=round(2.885 * half_life - 1))  # (83)
+    rolling = run(half_life, bars, N=round(2.885 * half_life - 1))  # (82)
     for trades in (fixed, rolling):                  # columns of Table 21
         print(*trades[["from Z", "from average", "profit", "width"]]
               .mean().round(2))
@@ -3026,7 +2972,7 @@ for ax in (left, right):
     ax.minorticks_off()
     ax.set_xlim(0.42, 60)
 left.set_ylim(0, 1.25)
-write(left, 0.42, 1.06, "one width, (85)", color=GREY)
+write(left, 0.42, 1.06, "one width, (84)", color=GREY)
 write(left, 2.9, 0.12, "the paper's\nwindow")
 right.set_ylim(-5, 9)
 write(right, 7, 8.3, "before costs", dx=0)
@@ -3050,7 +2996,7 @@ $$
 \begin{gathered}
 \text{PnL}_{\text{long}} = \big(\overline{S_{t_c}} - \overline{S_{t_o}}\big) + \big(Z_{t_c}\hat\sigma_{t_c} - Z_{t_o}\hat\sigma_{t_o}\big) \\
 \overset{\hat\sigma\ \text{const}}{=}\; \Delta\overline{S} + \hat\sigma \\
-\Rightarrow\ \text{PnL}_{\text{long}} < 0 \iff \Delta\overline{S} < -\hat\sigma \qquad (88)
+\Rightarrow\ \text{PnL}_{\text{long}} < 0 \iff \Delta\overline{S} < -\hat\sigma \qquad (87)
 \end{gathered}
 $$
 
@@ -3098,7 +3044,7 @@ profit -520 = +511 from Z, -1031 from the average
 The paper uses no stop-loss, an emergency exit for days like this. Three simple candidates:
 
 $$
-\lvert Z_t\rvert > z_{\text{stop}},\qquad t - t_o > k\,t_{1/2},\qquad q\,(S_t - S_{t_o}) < -L \qquad (89)
+\lvert Z_t\rvert > z_{\text{stop}},\qquad t - t_o > k\,t_{1/2},\qquad q\,(S_t - S_{t_o}) < -L \qquad (88)
 $$
 
 The first one closes the trade when $$Z$$ goes too far (for example beyond 4). The second one closes it when it lasts much longer than the half-life (the spread should be back by now). The third one closes it when the loss passes a fixed limit $$L$$.
@@ -3112,7 +3058,7 @@ o, c = int(trade["open"]), int(trade["close"])
 profit = S.iloc[o] - S.values[o : c + 1]             # hour by hour, short
 stops = {"Z beyond 4": abs(Z.values[o : c + 1]) > 4,
          "longer than 1 half-life": np.arange(len(profit)) > half_life,
-         "loss beyond 1 width": profit < -trade["width"]}            # (89)
+         "loss beyond 1 width": profit < -trade["width"]}            # (88)
 print(f"no stop:  {profit[-1]:.0f} USDT after {len(profit) - 1} h")
 for name, hit in stops.items():
     hour = np.argmax(hit)
@@ -3142,7 +3088,7 @@ The short answer: yes, it made money within the sample, and the result is well a
 **The Sharpe ratio** is how traders compare strategies. It measures return per unit of risk: the yearly return divided by the yearly swing of the returns (the risk-free rate is taken as 0):
 
 $$
-SR = \frac{R_{\text{ann}}}{\sigma_{\text{ann}}} \qquad (90)
+SR = \frac{R_{\text{ann}}}{\sigma_{\text{ann}}} \qquad (89)
 $$
 
 $$SR = 7$$ means that the yearly return is 7 times its yearly swing. Real strategies rarely sustain more than about 2. The 7 to 8 in [Table 22](#table-22) is extraordinary, and when something looks that good, it is worth checking twice.
@@ -3183,7 +3129,7 @@ $$
 \begin{gathered}
 \frac{12\times 17.3\%}{30.0\%} = 6.92\ (6.96), \\
 \frac{12\times 13.9\%}{25.8\%} = 6.47\ (6.57), \\
-\frac{10.17}{34.72} = 0.29,\quad \frac{362.18}{17.77} = 20.38 \qquad (91)
+\frac{10.17}{34.72} = 0.29,\quad \frac{362.18}{17.77} = 20.38 \qquad (90)
 \end{gathered}
 $$
 
@@ -3193,7 +3139,7 @@ $$
 \begin{gathered}
 SE(SR) \approx \sqrt{\frac{1 + SR_p^2/2}{T}} \approx \frac{1}{\sqrt T} \\
 = \frac{1}{\sqrt{0.75}} \approx 1.2 \\
-\Rightarrow\ SR \approx 7.0 \pm 1.2 \qquad (92)
+\Rightarrow\ SR \approx 7.0 \pm 1.2 \qquad (91)
 \end{gathered}
 $$
 
@@ -3203,7 +3149,7 @@ Let's hire some traders. Some have no skill, and some have a true Sharpe ratio o
 
 <figure id="figure-22">
   <img src="/assets/img/pairs-trading/sharpe-luck.png" width="1204" height="750" loading="lazy" alt="Three histograms of the measured Sharpe ratio. No skill: centred at 0, between about minus 3 and 3. The best of 28 with no skill: centred at 2.3, between about 1 and 4. True Sharpe ratio 7: centred at 7, between about 4 and 10.">
-  <figcaption><strong>Figure 22.</strong> Simulated. The measurement is off by about ±1.2, as (92) says. A Sharpe ratio of 7 is far outside what luck gives. Choosing the best of 28 worthless pairs shows 2 to 3 from nothing.</figcaption>
+  <figcaption><strong>Figure 22.</strong> Simulated. The measurement is off by about ±1.2, as (91) says. A Sharpe ratio of 7 is far outside what luck gives. Choosing the best of 28 worthless pairs shows 2 to 3 from nothing.</figcaption>
 </figure>
 
 {% details Code: traders with and without skill %}
@@ -3212,7 +3158,7 @@ Let's hire some traders. Some have no skill, and some have a true Sharpe ratio o
 rng = np.random.default_rng(41)
 
 def measured_sharpe(true, shape):
-    """Sharpe ratios (90), measured on 39 weeks of daily returns."""
+    """Sharpe ratios (89), measured on 39 weeks of daily returns."""
     daily = rng.normal(true / np.sqrt(365), 1, (*shape, 39 * 7))
     return daily.mean(-1) / daily.std(-1, ddof=1) * np.sqrt(365)
 
@@ -3244,7 +3190,7 @@ The best of 28 traders with no skill looks like a star, with a Sharpe ratio of 2
 **Check three: what is the profit made of?** For Scenario 2 it splits as
 
 $$
-1.44\ \text{XBT} = 0.81\ \text{(rebates)} + 0.63\ \text{(spread trades)} \qquad (93)
+1.44\ \text{XBT} = 0.81\ \text{(rebates)} + 0.63\ \text{(spread trades)} \qquad (92)
 $$
 
 More than half of it is rebates. That deserves a closer look.
@@ -3276,7 +3222,7 @@ The totals match the reported monthly returns, so those returns include the reba
 $$
 \begin{gathered}
 SR_{\text{ADF}} \approx \frac{12\times(1.00/9)}{30.0\%} \approx 4.4, \\
-SR_{\text{KSS}} \approx \frac{12\times(0.92/9)}{25.8\%} \approx 4.8 \qquad (94)
+SR_{\text{KSS}} \approx \frac{12\times(0.92/9)}{25.8\%} \approx 4.8 \qquad (93)
 \end{gathered}
 $$
 
@@ -3290,7 +3236,7 @@ Still good, but this pretends that trading is free. **What if the trades had pai
 Now the same in formulas. It is "at least" because the few market orders paid fees, which reduce the net rebate:
 
 $$
-N_{\text{maker}} \ge \frac{\text{rebates}}{0.025\%} \qquad (95)
+N_{\text{maker}} \ge \frac{\text{rebates}}{0.025\%} \qquad (94)
 $$
 
 Pay the taker fee on that volume instead, with $$f^*$$ the break-even fee per fill:
@@ -3298,15 +3244,15 @@ Pay the taker fee on that volume instead, with $$f^*$$ the break-even fee per fi
 $$
 \begin{gathered}
 \text{PnL}_{\text{taker}} \le \text{PnL}_{\text{spread}} - 0.075\%\,N_{\text{maker}}, \\
-f^* \le \frac{\text{PnL}_{\text{spread}}}{N_{\text{maker}}} \qquad (96)
+f^* \le \frac{\text{PnL}_{\text{spread}}}{N_{\text{maker}}} \qquad (95)
 \end{gathered}
 $$
 
-With (95) and (96) we can draw the profit of all three versions at any fee:
+With (94) and (95) we can draw the profit of all three versions at any fee:
 
 <figure id="figure-25">
   <img src="/assets/img/pairs-trading/any-fee.png" width="1516" height="812" loading="lazy" alt="Three falling lines: the profit over 39 weeks in XBT against the fee per fill, from the maker rebate of minus 0.025 percent to 0.08 percent. At the maker rebate all three are between 1.2 and 1.6. Scenario 2 crosses zero at 0.019 percent, Scenario 1 with ADF at 0.045 percent and Scenario 1 with KSS at 0.070 percent, all before the taker fee of 0.075 percent.">
-  <figcaption><strong>Figure 25.</strong> The paper's profit at any fee, from (95) and (96). At the maker rebate on the left, all three versions earn. All three lines cross zero before the taker fee on the right. The basket (Scenario 2) has the best Sharpe ratio in the paper and is the most fragile: it breaks even at 0.019% per fill.</figcaption>
+  <figcaption><strong>Figure 25.</strong> The paper's profit at any fee, from (94) and (95). At the maker rebate on the left, all three versions earn. All three lines cross zero before the taker fee on the right. The basket (Scenario 2) has the best Sharpe ratio in the paper and is the most fragile: it breaks even at 0.019% per fill.</figcaption>
 </figure>
 
 {% details Code: the profit at any fee %}
@@ -3315,10 +3261,10 @@ With (95) and (96) we can draw the profit of all three versions at any fee:
 paper = {"Scenario 1, ADF": (1.00, 0.55),            # spread PnL, rebates
          "Scenario 1, KSS": (0.92, 0.33), "Scenario 2": (0.63, 0.81)}
 for pnl, rebates in paper.values():                  # rows of Table 25
-    volume = rebates / 0.00025                       # (95)
+    volume = rebates / 0.00025                       # (94)
     fees = TAKER * volume
     print(round(volume), round(fees, 2), round(pnl - fees, 2),
-          f"{pnl / volume:.3%}")                     # (96)
+          f"{pnl / volume:.3%}")                     # (95)
 
 # --- plot
 fee = np.array([-0.00025, 0.0008])                   # from rebate to taker
@@ -3327,7 +3273,7 @@ ax.axhline(0, color=GREY, lw=1)
 for name, color in zip(paper, (BLUE, AQUA, ORANGE)):
     pnl, rebates = paper[name]
     volume = rebates / 0.00025
-    profit = pnl - fee * volume                      # (96) at any fee
+    profit = pnl - fee * volume                      # (95) at any fee
     ax.plot(fee, profit, color=color, lw=2)
     ax.plot(pnl / volume, 0, "o", color=color, ms=8, **RING)
     write(ax, fee[1], profit[1], name)
