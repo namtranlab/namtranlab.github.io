@@ -1940,7 +1940,7 @@ In practice: three months are 2,160 hours. If 36 half-lives must fit in, the hal
 
 ### The continuous-time version (OU)
 
-**Wait, don't we have the half-life already?** Yes, from the DF slope $$b$$ and (42). Then why does the paper bring in one more model, with a fancy name (Ornstein-Uhlenbeck, OU for short) and a stochastic differential equation? Because OU gives us three things the strategy uses:
+**Why do we need OU (short for Ornstein-Uhlenbeck)?** It gives us three things the strategy uses:
 
 1. **A speed that does not depend on the bar size.** The slope $$b$$ is a pull per bar, so the same spread gives a different $$b$$ on 1-minute bars than on 1-hour bars. The OU speed $$\theta$$ is a pull per unit of time, so half-lives can be compared in hours, whatever the bars. (It is not the $$\theta$$ of the ESTAR switch (24). Greek letters must be expensive, because everybody reuses them.)
 2. **The width of the spread**, $$\sigma/\sqrt{2\theta}$$: how far the spread typically strays from its level. The z-score in the trading strategy measures the spread in units of this width.
