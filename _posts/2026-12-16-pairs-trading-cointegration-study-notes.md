@@ -1849,21 +1849,17 @@ $$
 
 Here is the formula against the simulation of [Figure 5](#figure-5) ($$n = 500$$):
 
-**Table 12.** Formula (48) against the simulation: half-lives in the sample, typical $$\tau$$ and catch rate.
+**Table 12.** Formula (48) against the simulation: half-lives in the sample, typical $$\tau$$ and the share below the 1% line.
 {: .table-caption #table-12}
 
-| $$\phi_1$$ | Half-life $$k_{1/2}$$ | Half-lives in 500 steps | $$\tau$$ by formula | Median $$\tau$$, simulated | DF says stationary (1% level) |
+| $$\phi_1$$ | Half-life $$k_{1/2}$$ | Half-lives in 500 steps | $$\tau$$ by formula | Median $$\tau$$, simulated | Share with $$\tau < -2.58$$ |
 |---|---|---|---|---|---|
 | 1 (random walk) | ∞ | 0 | 0 | −0.5 | 1% |
 | 0.99 | 69 | 7 | −1.6 | −1.7 | 8% |
-| 0.97 | 23 | 22 | −2.7 | −2.8 | 67% |
+| 0.97 | 23 | 22 | −2.8 | −2.8 | 67% |
 | 0.95 | 13.5 | 37 | −3.6 | −3.6 | 99% |
 
-**How to read [Table 12](#table-12).** This one may need a second look. The catch rate comes from comparing the typical $$\tau$$ with the DF 1% line, $$-2.58$$ (99% confidence, from [Table 3](#table-3)). Each sample's $$\tau$$ scatters around the typical value, because the kicks are random. When the typical $$\tau$$ sits right on the line, about half the samples cross it. The further past the line, the closer the catch rate is to 100%. The further short of it, the closer to 0%.
-
-Why bother with a formula when we can simulate? Because it also works for cases that nobody simulated: other pairs, windows and bar sizes. Count the half-lives, get the typical $$\tau$$, and compare it with the line.
-
-**Now turn it around.** The typical $$\tau$$ should reach the 1% line, −2.58. So $$0.59\sqrt{\text{half-lives}} = 2.58$$, which gives $$(2.58/0.59)^2 \approx 19$$ half-lives. There we catch about half of the real spreads. So a pair needs **about 20 half-lives** in the formation window to have a fair chance, and more to be caught almost always.
+**Now turn it around.** The typical $$\tau$$ should reach the 1% line, −2.58. So $$0.59\sqrt{\text{half-lives}} = 2.58$$, which gives $$(2.58/0.59)^2 \approx 19$$ half-lives. There we catch about half of the real spreads, because the typical $$\tau$$ is the median. So a pair needs **about 20 half-lives** in the formation window to have a fair chance, and more to be caught almost always.
 
 That was for a given spread. A pair that we fit ourselves has to beat the stricter Engle-Granger line, −3.90 at 1%, and $$0.59\sqrt{\text{half-lives}} = 3.90$$ gives about 44 half-lives. Fitting also makes a real spread look a little tidier, which helps, so the true number is somewhat lower. Roughly, a fitted pair needs about twice as many half-lives, around 40.
 
