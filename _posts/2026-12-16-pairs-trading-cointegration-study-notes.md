@@ -1801,6 +1801,12 @@ plt.show()
 
 **How many half-lives does the test need?** The DF test can only notice a pull by watching the spread come back, again and again. What counts is how many half-lives fit in the sample, $$n/k_{1/2}$$ for $$n$$ steps. With only a few of them, the spread comes back a handful of times, and a random walk also does that by luck. This is the secret behind [Figure 5](#figure-5).
 
+**Why count half-lives, if we have $$\tau$$?** After the fit, $$\tau$$ already tells us if the pull is real. The count helps in three cases:
+
+- **Before the fit:** there is no $$\tau$$ yet, and we have to choose how long the formation window should be.
+- **After a failed test:** $$\tau = -2.1$$ can mean "no pull", or a real pull that is too slow for this window.
+- **Before the trade:** is the trading week long enough? With a half-life of 23 h, about 7 half-lives fit in, so the gap has time to come back. With a half-life of one week, only 1 fits in.
+
 The plan: calculate the typical $$\tau$$ for a given number of half-lives, then turn it around. We know the $$\tau$$ that we need, the 1% line of −2.58, so we can solve for the number of half-lives. From the DF section we have
 
 $$
@@ -1861,9 +1867,9 @@ Here is the formula against the simulation of [Figure 5](#figure-5) ($$n = 500$$
 
 **Now turn it around.** The typical $$\tau$$ should reach the 1% line, −2.58. So $$0.59\sqrt{\text{half-lives}} = 2.58$$, which gives $$(2.58/0.59)^2 \approx 19$$ half-lives. There we catch about half of the real spreads, because the typical $$\tau$$ is the median. So a pair needs **about 20 half-lives** in the formation window to have a fair chance, and more to be caught almost always.
 
-That was for a given spread. A pair that we fit ourselves has to beat the stricter Engle-Granger line, −3.90 at 1%, and $$0.59\sqrt{\text{half-lives}} = 3.90$$ gives about 44 half-lives. Fitting also makes a real spread look a little tidier, which helps, so the true number is somewhat lower. Roughly, a fitted pair needs about twice as many half-lives, around 40.
+That was for a given spread. A pair that we fit ourselves has to beat the stricter Engle-Granger line, −3.90 at 1%, and $$0.59\sqrt{\text{half-lives}} = 3.90$$ gives about 44 half-lives.
 
-Is the paper's window long enough? It is 3 months, about 2160 h. A 23 h half-life fits in about 94 times and is easy to detect. A one-week half-life fits in about 13 times and is often missed. And no, shorter bars do not help. What counts is the number of half-lives, not the number of bars.
+Is the paper's window long enough? It is 3 months, about 2160 h. A 23 h half-life fits in about 94 times and is easy to detect. A one-week half-life fits in about 13 times and is often missed.
 
 **Let's put the formula to the test.** Take samples of 250, 1,000 and 4,000 steps, with pulls chosen so that 4 to 70 half-lives fit in. Test each spread as it is. Then hide it inside a pair, fit $$\beta$$, and test again:
 
