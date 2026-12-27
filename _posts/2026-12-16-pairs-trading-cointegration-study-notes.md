@@ -2223,9 +2223,9 @@ $$
 \end{gathered}
 $$
 
-### An example with numbers
+### How much can we trust the half-life?
 
-Take one-minute bars, $$\Delta t = 1$$ min, and a fitted slope $$\hat b = -5\times 10^{-4}$$:
+Take one-minute bars, $$\Delta t = 1$$ min (the paper does not state the unit), and a fitted slope $$\hat b = -5\times 10^{-4}$$:
 
 $$
 \begin{gathered}
@@ -2236,14 +2236,14 @@ $$
 
 How sure are we about these 23 hours? Not very, and the error is lopsided. If $$\hat b = -(5 \pm 2)\times 10^{-4}$$, then $$\lvert b\rvert = 7\times10^{-4}$$ gives 16.5 h (6.6 h shorter), and $$\lvert b\rvert = 3\times10^{-4}$$ gives 38.5 h (15.4 h longer). Because $$t_{1/2} \propto 1/\lvert b\rvert$$, an error in $$b$$ stretches the half-life more on the slow side. A spread may be much slower than it looks.
 
-Take a spread whose true half-life is 23.1 hours. Measure it 4,000 times on three weeks of hourly bars, and 4,000 times on three months:
+How wrong can one fit be? Simulate 4,000 spreads. All have the same true half-life, 23.1 hours, and only the kicks differ. Fit (40) to three weeks of hourly bars of each one. Every fit gives one slope $$\hat b$$, and from it one half-life, $$\ln 2/\lvert\hat b\rvert$$. That is one **estimate**. The first five are 24.1, 17.9, 12.6, 13.7 and 19.7 hours. Then do the same with three months:
 
 <figure id="figure-17">
   <img src="/assets/img/pairs-trading/half-life-error.png" width="1212" height="734" loading="lazy" alt="Two overlapping histograms of 4,000 estimated half-lives, with a dashed line at the true value of 23.1 hours. With 3 weeks of data the pile is wide, peaks near 18 hours and has a long tail to the right. With 3 months it is narrower and peaks near 22 hours. 70 percent of the 3-week estimates and 57 percent of the 3-month estimates are too short.">
-  <figcaption><strong>Figure 17.</strong> Simulated. The estimate is rough, and more often too short than too long. With three weeks of data, 7 out of 10 estimates are too short.</figcaption>
+  <figcaption><strong>Figure 17.</strong> Simulated. Each pile holds 4,000 estimates, and the true half-life is always 23.1 hours. With three weeks of data, 7 out of 10 estimates are below it.</figcaption>
 </figure>
 
-{% details Code: measure one half-life 4,000 times %}
+{% details Code: 4,000 estimates of the same half-life %}
 
 ```python
 phi = 0.5 ** (1 / 23.1)                              # the true half-life
@@ -2276,9 +2276,16 @@ plt.show()
 
 {% enddetails %}
 
-And then the strategy picks the pair with the **shortest** estimate, which makes it worse, because the luckiest error wins. Expect the chosen spread to be slower than it looked.
+In the paper, $$\hat t_{1/2}$$ has two jobs, and a wrong estimate hurts both:
 
-In the paper, $$\hat t_{1/2}$$ has two jobs. It selects the spread (the smallest $$t_{1/2}$$ wins), and it sets the z-score window, (78)–(79). The paper does not state the unit of $$\Delta t$$.
+- **It picks the pair.** The shortest estimate wins. Look at the first three estimates above: 24.1, 17.9 and 12.6 hours. If these were three pairs, the strategy would pick the third one. But it is not faster than the others, because all three have the same true half-life, 23.1 hours. Its estimate is only the most wrong. So expect the chosen pair to be slower than it looks.
+- **It sets the window** $$N$$ of the z-score, (78)–(79). An estimate that is too short gives a window that is too short.
+
+**So what should we do?**
+
+1. **Use a long formation window.** Three months give a smaller error than three weeks.
+2. **Treat close estimates as equal.** A pair is not better because its estimate is a few hours shorter.
+3. **Make $$N$$ longer than the estimate says.** In [Figure 20](#figure-20), a window that is too long costs little, but one that is too short costs a lot.
 
 ## When to bet? The trading strategy {#when-to-bet-the-trading-strategy}
 
