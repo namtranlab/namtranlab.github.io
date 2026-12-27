@@ -2142,6 +2142,8 @@ $$
 \end{gathered}
 $$
 
+The width is the square root of this variance, so it is the **standard deviation** of the spread around its level. It is not $$\sigma$$, which is the size of the kicks.
+
 The exact solution gives the same width, and it also shows how the width builds up. The kicks are independent, so their variances add. A kick over $$du$$ has variance $$du$$ and enters with weight $$f(u)$$ (this is called the Itô isometry):
 
 $$
