@@ -1940,11 +1940,10 @@ In practice: three months are 2,160 hours. If 36 half-lives must fit in, the hal
 
 ### The continuous-time version (OU)
 
-**Why do we need OU (short for Ornstein-Uhlenbeck)?** It gives us three things the strategy uses:
+**Why do we need OU (short for Ornstein-Uhlenbeck)?** It gives us two things the strategy uses:
 
 1. **A speed that does not depend on the bar size.** The slope $$b$$ is a pull per bar, so the same spread gives a different $$b$$ on 1-minute bars than on 1-hour bars. The OU speed $$\theta$$ is a pull per unit of time, so half-lives can be compared in hours, whatever the bars. (It is not the $$\theta$$ of the ESTAR switch (24). Greek letters must be expensive, because everybody reuses them.)
 2. **The width of the spread**, $$\sigma/\sqrt{2\theta}$$: how far the spread typically strays from its level. The z-score in the trading strategy measures the spread in units of this width.
-3. **The paper's language.** The paper states the model as an OU process and sets the z-score window from $$\theta$$, (79)–(80).
 
 There is also a selfish reason: it is a nice way to learn some stochastic calculus. So we do the full derivation, step by step. If you only want to remember two results, take the half-life (60) and the width (64).
 
@@ -1964,7 +1963,7 @@ $$
 dS_t = \theta(\mu - S_t)\,dt + \sigma\,dW_t,\qquad \theta > 0 \qquad (49)
 $$
 
-Don't panic. Read it as a rule for one short bar $$\Delta t$$:
+Read it as a rule for one short bar $$\Delta t$$:
 
 $$
 \begin{gathered}
@@ -1974,33 +1973,6 @@ $$
 $$
 
 **The pull part** is our regression (40) in a nicer suit: $$\theta\mu\,\Delta t - \theta\Delta t\,S = a + b\,S$$ gives $$b = -\theta\,\Delta t$$ and $$a = \theta\mu\,\Delta t$$. The two models are the same. OU only writes the per-bar numbers as a rate times $$\Delta t$$.
-
-**In code:** one spread, simulated minute by minute for a year with $$\theta = 0.03$$ per hour, then fitted on four bar sizes.
-
-{% details Code: one spread on four bar sizes %}
-
-```python
-theta, dt = 0.03, 1 / 60                             # per hour, one minute
-kicks = np.sqrt(dt) * np.random.default_rng(3).normal(0, 1, 365 * 24 * 60)
-S = ar1(1 - theta * dt, kicks)                       # (50) for one year
-
-for minutes in (1, 10, 60, 240):
-    bars, hours = S[::minutes], minutes / 60
-    b = np.polyfit(bars[:-1], np.diff(bars), 1)[0]   # the slope of (40)
-    print(f"{minutes:3} min bars:  b = {b:8.5f}   theta = {-b / hours:.3f}"
-          f"   half-life {np.log(2) / -b * hours:.1f} h")
-```
-
-{% enddetails %}
-
-```text
-  1 min bars:  b = -0.00052   theta = 0.031   half-life 22.1 h
- 10 min bars:  b = -0.00518   theta = 0.031   half-life 22.3 h
- 60 min bars:  b = -0.03064   theta = 0.031   half-life 22.6 h
-240 min bars:  b = -0.11207   theta = 0.028   half-life 24.7 h
-```
-
-$$b$$ changes with the bars. $$\theta$$ and the half-life in hours hardly do. The step at 240 minutes comes from the shortcut $$\theta \approx -b/\Delta t$$, which gets worse for long bars. The exact link is in (67).
 
 **The kick part: the Wiener process.** Why $$\sqrt{\Delta t}$$ and not $$\Delta t$$? Because independent kicks add their variances, not their sizes. Slice one hour into 60 one-minute kicks of size $$s$$. The hourly variance is $$60\,s^2$$, so the hourly size is $$\sqrt{60}\,s$$. Try it yourself: take 60 random steps, and you typically end up only about 8 steps from where you started.
 
