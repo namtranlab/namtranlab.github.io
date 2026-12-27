@@ -1871,11 +1871,11 @@ That was for a given spread. A pair that we fit ourselves has to beat the strict
 
 Is the paper's window long enough? It is 3 months, about 2160 h. A 23 h half-life fits in about 94 times and is easy to detect. A one-week half-life fits in about 13 times and is often missed.
 
-**Let's put the formula to the test.** Take samples of 250, 1,000 and 4,000 steps, with pulls chosen so that 4 to 70 half-lives fit in. Test each spread as it is. Then hide it inside a pair, fit $$\beta$$, and test again:
+**Let's put the formula to the test.** Take samples of 250, 1,000 and 4,000 steps, with pulls chosen so that 4 to 70 half-lives fit in. Test each spread as it is (blue). Then hide it inside a pair, fit $$\beta$$, and test again (orange):
 
 <figure id="figure-14">
-  <img src="/assets/img/pairs-trading/half-lives.png" width="1241" height="811" loading="lazy" alt="Two panels against the number of half-lives in the sample, from 4 to 70. Left: the median tau falls from minus 1.4 to minus 5 along formula 48, and the markers for 250, 1,000 and 4,000 steps lie on top of each other. Right: the share of real spreads that pass at the 1 percent level. A given spread reaches 50 percent at 18 half-lives, a fitted pair at 36.">
-  <figcaption><strong>Figure 14.</strong> Simulated. Each marker shape is a different sample length, and the three shapes lie on top of each other. Only the number of half-lives counts. (a) The median τ follows (48). (b) A given spread is caught half the time at 18 half-lives. A fitted pair needs 36, because its line is stricter.</figcaption>
+  <img src="/assets/img/pairs-trading/half-lives.png" width="1241" height="811" loading="lazy" alt="Two panels against the number of half-lives in the sample, from 4 to 70. Left: the median tau falls from minus 1.4 to minus 5 along formula 48, and the markers for 250, 1,000 and 4,000 steps lie on top of each other. It crosses the dashed 1 percent line, minus 2.58, at 18 half-lives. Right: the share of spreads that pass the test, with tau below minus 2.58 for a given spread and below minus 3.90 for a fitted pair. A given spread reaches 50 percent at 18 half-lives, a fitted pair at 36.">
+  <figcaption><strong>Figure 14.</strong> Simulated. (a) Each marker is the median τ of 1,500 spreads that really come back. At 18 half-lives it is on the 1% line, so half of the spreads are below the line and half are above. (b) The share of spreads below the line. They pass the test. At 18 half-lives it is 50%. A fitted pair needs 36, because its line is stricter. The three sample lengths lie on top of each other, so only the number of half-lives counts.</figcaption>
 </figure>
 
 {% details Code: test the formula on many samples %}
@@ -1909,21 +1909,28 @@ for n, marker, ms in [(250, "o", 9.5), (1000, "s", 6.2), (4000, "^", 3.8)]:
 
 x = np.linspace(2, 73, 300)
 left.plot(x, -0.59 * np.sqrt(x), color=INK, lw=1.3, label="formula (48)")
+left.axhline(-2.58, color=GREY, lw=1.2, ls="--")
+write(left, 73, -2.58, "1% line, −2.58", dx=0, dy=8, ha="right", color=GREY)
+typical = power.groupby("halves")["tau"].mean()
+half = np.interp(2.58, -typical, typical.index)      # tau on the line
+left.plot(half, -2.58, "o", color=INK, ms=7, **RING)
+write(left, half, -2.58, f"{half:.0f}", 6, 10, fontsize=11)
 right.axhline(0.5, color=GREY, lw=1.2, ls="--")
-for case, color, text, dx, dy in [("given", BLUE, "spread given", -20, 8),
-                                  ("fitted", ORANGE, "pair fitted", 7, -8)]:
-    right.plot(caught[case], color=color, lw=1.6, label=text)
+for case, color, dx, dy in [("given", BLUE, -20, 8),
+                            ("fitted", ORANGE, 7, -8)]:
+    right.plot(caught[case], color=color, lw=1.6)
     half = np.interp(0.5, caught[case], caught.index)
     right.plot(half, 0.5, "o", color=INK, ms=7, **RING)
     write(right, half, 0.5, f"{half:.0f}", dx, dy, fontsize=11)
+write(right, 3, 0.92, "given spread,\n" r"$\tau < -2.58$", dx=0)
+write(right, 48, 0.66, "fitted pair,\n" r"$\tau < -3.90$", dx=0)
 
 left.legend(loc="upper right")
-right.legend(loc="lower right")
 right.set_yticks([0, 0.25, 0.5, 0.75, 1])
 right.yaxis.set_major_formatter("{x:.0%}")
-dress(left, r"(a) Median $\tau$", "half-lives in the sample",
+dress(left, r"(a) Typical $\tau$ (median)", "half-lives in the sample",
       note="Simulated: 1,500 spreads for each marker")
-dress(right, "(b) Real spreads that pass at 1%", "half-lives in the sample")
+dress(right, "(b) Share of spreads that pass", "half-lives in the sample")
 plt.show()
 ```
 
