@@ -1994,88 +1994,11 @@ $$
 
 Only $$q = 1/2$$ keeps a finite, non-zero randomness as the bars shrink. Physicists know the Wiener process as Brownian motion, with the diffusion law $$\langle x^2\rangle \propto t$$. It starts at $$W_0 = 0$$, its increments over separate intervals are independent, and $$W_t - W_s \sim \mathcal N(0,\ t - s)$$. And $$\sigma$$ is the kick size per $$\sqrt{\text{unit time}}$$.
 
-**In code:** cut one hour into 10, 100 and 1,000 bars, add up the kicks, and measure the variance of the sum.
-
-{% details Code: three ways to scale the kicks %}
-
-```python
-rng = np.random.default_rng(16)
-print("bars    ", *[f"{bars:7}" for bars in (10, 100, 1000)])
-for q in (1, 0.5, 0.25):
-    var = []
-    for bars in (10, 100, 1000):
-        kicks = (1 / bars)**q * rng.normal(0, 1, (4000, bars))
-        var.append(kicks.sum(axis=1).var())          # (51) with T = 1
-    print(f"q = {q:<4}", *[f"{v:7.3f}" for v in var])
-```
-
-{% enddetails %}
-
-```text
-bars          10     100    1000
-q = 1      0.095   0.010   0.001
-q = 0.5    0.972   0.987   1.013
-q = 0.25   3.161   9.685  32.052
-```
-
-With $$q = 1$$ the randomness dies out. With $$q = 1/4$$ it explodes. With $$q = 1/2$$ it stays at 1. Goldilocks would take the last one.
-
 **Why does (49) say $$dW_t$$, and not $$dW_t/dt$$?** Because $$W$$ has no slope. Over a small step its slope is $$\Delta W/\Delta t \sim \Delta t^{-1/2}$$, which blows up as $$\Delta t \to 0$$. So $$W_t$$ has no derivative, and (49) is shorthand for an integral equation:
 
 $$
 S_T = S_s + \int_s^T \theta(\mu - S_u)\,du + \sigma\int_s^T dW_u \qquad (52)
 $$
-
-Zoom into a smooth curve, and it becomes a straight line. Zoom into $$W$$, and it stays just as jagged, like a coastline:
-
-<figure id="figure-15">
-  <img src="/assets/img/pairs-trading/zoom.png" width="1228" height="678" loading="lazy" alt="Six panels. Top row: a smooth curve, which becomes a straight line when zoomed in 30 and 1,000 times. Bottom row: a Wiener process, which looks equally jagged at every zoom.">
-  <figcaption><strong>Figure 15.</strong> Simulated. Zoomed in, the smooth curve is a straight line, and that line is its slope. W looks just as jagged at every zoom, so it has no slope anywhere.</figcaption>
-</figure>
-
-{% details Code: zoom into W %}
-
-```python
-steps = 1_000_000
-time = np.linspace(0, 1, steps)
-smooth = np.sin(5 * time)
-kicks = np.random.default_rng(17).normal(0, 1, steps) / np.sqrt(steps)
-W = np.cumsum(kicks)
-
-print("typical slope over a step of 0.1, 0.001 and 0.00001")
-for name, x in [("smooth curve", smooth), ("W", W)]:
-    slopes = [np.mean(abs(np.diff(x[::h]))) * steps / h
-              for h in (100_000, 1000, 10)]
-    print(f"{name:12}", *[f"{s:7.1f}" for s in slopes])
-
-# --- plot
-fig, axs = plt.subplots(2, 3, figsize=(7.4, 3.6),
-                        gridspec_kw={"wspace": 0.08, "hspace": 0.12})
-for i, zoom in enumerate((1, 30, 1000)):
-    size = steps // zoom
-    part = slice(0, size, size // 1000)              # about 1,000 points
-    axs[0, i].plot(time[part], smooth[part], color=ORANGE, lw=1.8)
-    axs[1, i].plot(time[part], W[part], color=BLUE, lw=0.9)
-for ax in axs.flat:
-    ax.set_xticks([])
-    ax.set_yticks([])
-dress(axs[0, 0], "the whole interval", y="smooth curve",
-      note="Simulated: 1,000,000 kicks in one unit of time")
-dress(axs[0, 1], "zoomed in 30 times")
-dress(axs[0, 2], "zoomed in 1,000 times")
-dress(axs[1, 0], y=r"Wiener process $W$")
-plt.show()
-```
-
-{% enddetails %}
-
-```text
-typical slope over a step of 0.1, 0.001 and 0.00001
-smooth curve     3.3     3.0     3.0
-W                3.0    24.7   250.9
-```
-
-Make the steps 100 times shorter, and the typical slope of $$W$$ gets about 10 times larger. There is our $$\Delta t^{-1/2}$$.
 
 What is an integral against $$dW$$, then? It is called an **Itô integral**, the limit of sums $$\sum_k f(t_k)\,(W_{t_{k+1}} - W_{t_k})$$. There is one strict rule: the function $$f$$ is taken at the *start* of each step. It may use the past, but it may never peek at the kick that comes next.
 
@@ -2180,9 +2103,9 @@ In plain words: the first two terms are the old gap on its way home to $$\mu$$. 
 
 Let's use the same kicks in two ways, bar by bar with (50), and in one jump with (58):
 
-<figure id="figure-16">
+<figure id="figure-15">
   <img src="/assets/img/pairs-trading/two-ways.png" width="1279" height="781" loading="lazy" alt="A simulated spread over 150 hours that starts at 25, far above its level of 10. A blue line is computed bar by bar. Orange dots, computed in one jump every 6 hours, all lie on the line. A dashed curve shows the smooth decay toward 10 without kicks.">
-  <figcaption><strong>Figure 16.</strong> Simulated. The dots land on the line. So the spread is the path without kicks, plus every kick faded by its age. A kick from 23 hours ago counts half. A kick from last week is almost forgotten.</figcaption>
+  <figcaption><strong>Figure 15.</strong> Simulated. The dots land on the line. So the spread is the path without kicks, plus every kick faded by its age. A kick from 23 hours ago counts half. A kick from last week is almost forgotten.</figcaption>
 </figure>
 
 {% details Code: bar by bar, and in one jump %}
@@ -2291,9 +2214,9 @@ A small warning, because they are easy to mix up: the half-life is a *time*, and
 
 Let's fill the bucket bar by bar with (62), and compare it with (66) and with 20,000 simulated spreads:
 
-<figure id="figure-17">
+<figure id="figure-16">
   <img src="/assets/img/pairs-trading/leaky-bucket.png" width="1323" height="781" loading="lazy" alt="Two panels over 150 hours. Left: 25 simulated spreads that start at 0, with two blue curves that open up to plus and minus one width, 4.1. Right: the variance. The simulated spreads, the bucket and the exact formula lie on top of each other, rise quickly and level off at 16.7. The variance of a random walk goes straight up and leaves the plot.">
-  <figcaption><strong>Figure 17.</strong> Simulated. (a) 25 spreads that start at the level, with one width on each side. (b) The 20,000 spreads, the bucket and the exact formula agree. A random walk has no leak, so its variance never stops growing.</figcaption>
+  <figcaption><strong>Figure 16.</strong> Simulated. (a) 25 spreads that start at the level, with one width on each side. (b) The 20,000 spreads, the bucket and the exact formula agree. A random walk has no leak, so its variance never stops growing.</figcaption>
 </figure>
 
 {% details Code: fill the leaky bucket %}
@@ -2429,9 +2352,9 @@ How sure are we about these 23 hours? Not very, and the error is lopsided. If $$
 
 Take a spread whose true half-life is 23.1 hours. Measure it 4,000 times on three weeks of hourly bars, and 4,000 times on three months:
 
-<figure id="figure-18">
+<figure id="figure-17">
   <img src="/assets/img/pairs-trading/half-life-error.png" width="1212" height="734" loading="lazy" alt="Two overlapping histograms of 4,000 estimated half-lives, with a dashed line at the true value of 23.1 hours. With 3 weeks of data the pile is wide, peaks near 18 hours and has a long tail to the right. With 3 months it is narrower and peaks near 22 hours. 70 percent of the 3-week estimates and 57 percent of the 3-month estimates are too short.">
-  <figcaption><strong>Figure 18.</strong> Simulated. The estimate is rough, and more often too short than too long. With three weeks of data, 7 out of 10 estimates are too short.</figcaption>
+  <figcaption><strong>Figure 17.</strong> Simulated. The estimate is rough, and more often too short than too long. With three weeks of data, 7 out of 10 estimates are too short.</figcaption>
 </figure>
 
 {% details Code: measure one half-life 4,000 times %}
@@ -2819,9 +2742,9 @@ mean age for N = 66:  32.3 bars
 
 One spread, three windows. How much of the true width does each window see?
 
-<figure id="figure-19">
+<figure id="figure-18">
   <img src="/assets/img/pairs-trading/three-windows.png" width="1297" height="1195" loading="lazy" alt="Three stacked panels of the same simulated spread with a rolling average and a band of 2 rolling widths on each side. With a window of 10 bars the average follows every move and the band is narrow. With 66 bars the average moves slowly and lags behind. With 600 bars the average is almost flat and the band is wide.">
-  <figcaption><strong>Figure 19.</strong> Simulated. The band is 2 rolling widths on each side, and we trade when the spread leaves it. (a) The average chases the spread, so even a big gap looks normal. (b) The paper's choice. (c) The average hardly moves. The true level here is 0 all the time, which favours the long window. On real spreads the level can shift, and then a long window is slow to notice.</figcaption>
+  <figcaption><strong>Figure 18.</strong> Simulated. The band is 2 rolling widths on each side, and we trade when the spread leaves it. (a) The average chases the spread, so even a big gap looks normal. (b) The paper's choice. (c) The average hardly moves. The true level here is 0 all the time, which favours the long window. On real spreads the level can shift, and then a long window is slow to notice.</figcaption>
 </figure>
 
 {% details Code: one spread, three windows %}
@@ -2930,9 +2853,9 @@ $$Z$$ falls through −2 at bar 2, and the position starts at bar 3. $$Z$$ rises
 
 **The real week, steps 5 to 7.** Back to SOL on BTC, with $$\hat\beta$$ and $$\hat\alpha$$ frozen. Drum roll, please.
 
-<figure id="figure-20">
+<figure id="figure-19">
   <img src="/assets/img/pairs-trading/one-week.png" width="1307" height="1104" loading="lazy" alt="Two panels for the week of 25 November 2024. Top: the SOL-BTC spread in USDT falls from 0 to minus 12, below a rolling average that falls from 3 to minus 6. Bottom: the z-score with dashed lines at plus and minus 2 and dotted lines at plus and minus 1. Three shaded periods mark long trades, each opened after Z falls below minus 2. Two close near or above minus 1, and the last is still open at the end of the week.">
-  <figcaption><strong>Figure 20.</strong> Real prices. The order goes in one bar after the signal, so Z at the entry is not exactly −2. The last trade was still open at the end of the week and is closed there. One good week proves nothing.</figcaption>
+  <figcaption><strong>Figure 19.</strong> Real prices. The order goes in one bar after the signal, so Z at the entry is not exactly −2. The last trade was still open at the end of the week and is closed there. One good week proves nothing.</figcaption>
 </figure>
 
 {% details Helpers: the bookkeeping and the picture of a week %}
@@ -3120,9 +3043,9 @@ In the end, a trade earns only about a quarter of the true width (about a third 
 
 Let's turn that knob and try many windows on the hourly spread. A round trip costs 0.15 widths here. In the real week above it was 0.81 / 6.2 = 0.13.
 
-<figure id="figure-21">
+<figure id="figure-20">
   <img src="/assets/img/pairs-trading/window-scan.png" width="1287" height="764" loading="lazy" alt="Two panels against the window length in half-lives, from 0.5 to 50 on a log scale. Left: the profit per trade rises from 0.06 to 1.1 true widths, and it is 0.34 at the paper's window of 2.9. Right: the profit per 1,000 bars. Before costs it peaks near 6 half-lives. After costs it is negative for windows of 1 half-life or less, 4.0 at the paper's window, and flat at almost 6 from about 6 to 30 half-lives.">
-  <figcaption><strong>Figure 21.</strong> Simulated. (a) A longer window earns more per trade. (b) It also trades less often. After costs, the best windows here are 6 to 30 half-lives long, not 2.9. But this level never moves, which favours long windows. Real levels shift.</figcaption>
+  <figcaption><strong>Figure 20.</strong> Simulated. (a) A longer window earns more per trade. (b) It also trades less often. After costs, the best windows here are 6 to 30 half-lives long, not 2.9. But this level never moves, which favours long windows. Real levels shift.</figcaption>
 </figure>
 
 {% details Code: try many windows %}
@@ -3186,9 +3109,9 @@ With numbers: we enter at $$S = -10$$, with $$\overline{S} = 0$$, $$\hat\sigma =
 
 **On real prices:** this really happens. Take the week of 3 June 2024, BTC on ETH. The trade is a short, so it needs the spread to fall.
 
-<figure id="figure-22">
+<figure id="figure-21">
   <img src="/assets/img/pairs-trading/losing-week.png" width="1331" height="1104" loading="lazy" alt="Two panels for the week of 3 June 2024. Top: the BTC-ETH spread is sold near 0 on 3 June, rises to almost 1,900 USDT, and is closed at 530 on 7 June for a loss of 520 USDT. The rolling average climbs from minus 1,300 to minus 300 during the trade. Bottom: the z-score rises to 3.7, then sinks through plus 1, which closes the trade.">
-  <figcaption><strong>Figure 22.</strong> Real prices. The signal says success: Z came back from +2.35 to +0.67. The account says loss: −520 USDT. The spread did not come down to its average. The average went up to the spread.</figcaption>
+  <figcaption><strong>Figure 21.</strong> Real prices. The signal says success: Z came back from +2.35 to +0.67. The account says loss: −520 USDT. The spread did not come down to its average. The average went up to the spread.</figcaption>
 </figure>
 
 {% details Code: a week when the trade loses %}
@@ -3327,9 +3250,9 @@ Within the sample, the result is about 6 standard errors from zero. That is not 
 
 Let's hire some traders. Some have no skill, and some have a true Sharpe ratio of 7. We measure each of them over 39 weeks. Then we take the best of 28 traders with no skill, just as Scenario 3 takes the best of 28 pairs.
 
-<figure id="figure-23">
+<figure id="figure-22">
   <img src="/assets/img/pairs-trading/sharpe-luck.png" width="1204" height="750" loading="lazy" alt="Three histograms of the measured Sharpe ratio. No skill: centred at 0, between about minus 3 and 3. The best of 28 with no skill: centred at 2.3, between about 1 and 4. True Sharpe ratio 7: centred at 7, between about 4 and 10.">
-  <figcaption><strong>Figure 23.</strong> Simulated. The measurement is off by about ±1.2, as (92) says. A Sharpe ratio of 7 is far outside what luck gives. Choosing the best of 28 worthless pairs shows 2 to 3 from nothing.</figcaption>
+  <figcaption><strong>Figure 22.</strong> Simulated. The measurement is off by about ±1.2, as (92) says. A Sharpe ratio of 7 is far outside what luck gives. Choosing the best of 28 worthless pairs shows 2 to 3 from nothing.</figcaption>
 </figure>
 
 {% details Code: traders with and without skill %}
@@ -3377,14 +3300,14 @@ More than half of it is rebates. That deserves a closer look.
 
 ### Where the profit comes from
 
-<figure id="figure-24">
+<figure id="figure-23">
   <img src="/assets/img/pairs-trading/paper-fig5.png" width="667" height="600" loading="lazy" alt="Line chart from the paper, December 2018 to September 2019. Two solid lines show realised profit without commission profits for Scenario 1 with the ADF test (blue, ending near 1.0 XBT) and the KSS test (red, ending near 0.9 XBT). Two dotted lines show the commission profits (rebates), rising almost straight to about 0.55 XBT (ADF) and 0.33 XBT (KSS).">
-  <figcaption><strong>Figure 24.</strong> Reproduced unchanged from Figure 5 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "Pairs trading strategy P&amp;L in the first scenario". Solid lines: profit from the spread trades. Dotted lines: rebates, which rise almost in a straight line.</figcaption>
+  <figcaption><strong>Figure 23.</strong> Reproduced unchanged from Figure 5 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "Pairs trading strategy P&amp;L in the first scenario". Solid lines: profit from the spread trades. Dotted lines: rebates, which rise almost in a straight line.</figcaption>
 </figure>
 
-[Figure 24](#figure-24) is from the paper. It draws Scenario 1's realised PnL without rebates and the rebates as separate lines. Read off at the end of the sample (±0.02 XBT), it gives:
+[Figure 23](#figure-23) is from the paper. It draws Scenario 1's realised PnL without rebates and the rebates as separate lines. Read off at the end of the sample (±0.02 XBT), it gives:
 
-**Table 24.** Scenario 1 profit split into spread PnL and rebates, read from [Figure 24](#figure-24).
+**Table 24.** Scenario 1 profit split into spread PnL and rebates, read from [Figure 23](#figure-23).
 {: .table-caption #table-24}
 
 | Scenario 1 | Spread PnL (XBT) | Rebates (XBT) | Total (XBT) | Total / 9 months | Rebate share |
@@ -3392,12 +3315,12 @@ More than half of it is rebates. That deserves a closer look.
 | ADF | ≈ 1.00 | ≈ 0.55 | ≈ 1.55 | 17.2% (reported 17.3%) | 35% (reported 35%) |
 | KSS | ≈ 0.92 | ≈ 0.33 | ≈ 1.25 | 13.9% (reported 13.9%) | 26% (reported 26%) |
 
-<figure id="figure-25">
+<figure id="figure-24">
   <img src="/assets/img/pairs-trading/paper-fig6.png" width="667" height="591" loading="lazy" alt="Bar chart from the paper of monthly returns from January to September 2019 for Scenario 1 with ADF (blue), Scenario 1 with KSS (yellow) and Scenario 2 with Johansen (magenta). Most months are positive, between about 4% and 24%. April 2019 is negative for all three, and Scenario 2 has one month near 46% in March.">
-  <figcaption><strong>Figure 25.</strong> Reproduced unchanged from Figure 6 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "Monthly return in the first and second scenarios". Each month has three bars: Scenario 1 with ADF, Scenario 1 with KSS, and Scenario 2.</figcaption>
+  <figcaption><strong>Figure 24.</strong> Reproduced unchanged from Figure 6 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "Monthly return in the first and second scenarios". Each month has three bars: Scenario 1 with ADF, Scenario 1 with KSS, and Scenario 2.</figcaption>
 </figure>
 
-The totals match the reported monthly returns, so those returns include the rebates. (Read by eye, the nine monthly bars of [Figure 25](#figure-25) average about 10.5% (ADF) and 9.4% (KSS), closer to the spread PnL alone.) The rebate line is almost straight. It adds return but little volatility, which is candy for a Sharpe ratio. At the same $$\sigma_{\text{ann}}$$, without rebates:
+The totals match the reported monthly returns, so those returns include the rebates. (Read by eye, the nine monthly bars of [Figure 24](#figure-24) average about 10.5% (ADF) and 9.4% (KSS), closer to the spread PnL alone.) The rebate line is almost straight. It adds return but little volatility, which is candy for a Sharpe ratio. At the same $$\sigma_{\text{ann}}$$, without rebates:
 
 $$
 \begin{gathered}
@@ -3430,9 +3353,9 @@ $$
 
 With (95) and (96) we can draw the profit of all three versions at any fee:
 
-<figure id="figure-26">
+<figure id="figure-25">
   <img src="/assets/img/pairs-trading/any-fee.png" width="1516" height="812" loading="lazy" alt="Three falling lines: the profit over 39 weeks in XBT against the fee per fill, from the maker rebate of minus 0.025 percent to 0.08 percent. At the maker rebate all three are between 1.2 and 1.6. Scenario 2 crosses zero at 0.019 percent, Scenario 1 with ADF at 0.045 percent and Scenario 1 with KSS at 0.070 percent, all before the taker fee of 0.075 percent.">
-  <figcaption><strong>Figure 26.</strong> The paper's profit at any fee, from (95) and (96). At the maker rebate on the left, all three versions earn. All three lines cross zero before the taker fee on the right. The basket (Scenario 2) has the best Sharpe ratio in the paper and is the most fragile: it breaks even at 0.019% per fill.</figcaption>
+  <figcaption><strong>Figure 25.</strong> The paper's profit at any fee, from (95) and (96). At the maker rebate on the left, all three versions earn. All three lines cross zero before the taker fee on the right. The basket (Scenario 2) has the best Sharpe ratio in the paper and is the most fragile: it breaks even at 0.019% per fill.</figcaption>
 </figure>
 
 {% details Code: the profit at any fee %}
@@ -3483,19 +3406,19 @@ plt.show()
 
 About 2,200 XBT of maker volume on about 1 XBT of capital is roughly 56 XBT traded per week. The same money goes round and round, so no wonder the fee decides everything. With taker fees, all three versions lose money, even before counting the bid-ask spread that market orders pay. The edge exists only with maker fills and rebates.
 
-<figure id="figure-27">
+<figure id="figure-26">
   <img src="/assets/img/pairs-trading/paper-fig7.png" width="667" height="590" loading="lazy" alt="Line chart from the paper of Scenario 2 profit by contract, December 2018 to September 2019. TRX ends highest near 0.41 XBT, ADA near 0.37 and XRP near 0.29. ETH, ETHp, BCH and LTC end lower, and USD and EOS end slightly below zero.">
-  <figcaption><strong>Figure 27.</strong> Reproduced unchanged from Figure 7 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "P&amp;L of the second scenario separately for each coin". Three contracts, TRX, ADA and XRP, carry most of the basket's profit.</figcaption>
+  <figcaption><strong>Figure 26.</strong> Reproduced unchanged from Figure 7 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "P&amp;L of the second scenario separately for each coin". Three contracts, TRX, ADA and XRP, carry most of the basket's profit.</figcaption>
 </figure>
 
-Which coins did the work? Scenario 2's profit by contract, read from the end of [Figure 27](#figure-27) (±0.01 XBT): TRX 0.41, ADA 0.37, XRP 0.29, ETH future 0.19, ETH perpetual 0.11, BCH 0.08, LTC 0.04, XBT perpetual −0.02, EOS −0.04. The sum is 1.43 (reported 1.44). TRX, ADA and XRP give 1.07 XBT, about 74% of the total.
+Which coins did the work? Scenario 2's profit by contract, read from the end of [Figure 26](#figure-26) (±0.01 XBT): TRX 0.41, ADA 0.37, XRP 0.29, ETH future 0.19, ETH perpetual 0.11, BCH 0.08, LTC 0.04, XBT perpetual −0.02, EOS −0.04. The sum is 1.43 (reported 1.44). TRX, ADA and XRP give 1.07 XBT, about 74% of the total.
 
-<figure id="figure-28">
+<figure id="figure-27">
   <img src="/assets/img/pairs-trading/paper-fig4.png" width="657" height="467" loading="lazy" alt="Three panels from the paper, one per trading week 33 to 35 in August 2019, for the pair XRP/XBT and ADA/XBT. Each shows the spread value, the open and close thresholds for long and short trades as drifting lines, and dots for open-long, open-short and close signals.">
-  <figcaption><strong>Figure 28.</strong> Reproduced unchanged from Figure 4 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "Pairs trading strategy backtesting during some trading weeks". The spread (blue) with the entry bands (solid) and exit bands (dashed). The bands move with the rolling mean.</figcaption>
+  <figcaption><strong>Figure 27.</strong> Reproduced unchanged from Figure 4 of <a href="https://arxiv.org/abs/2109.10662">Tadi and Kortchemski (2021), arXiv:2109.10662</a>, under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Paper's caption: "Pairs trading strategy backtesting during some trading weeks". The spread (blue) with the entry bands (solid) and exit bands (dashed). The bands move with the rolling mean.</figcaption>
 </figure>
 
-[Figure 28](#figure-28) shows the whole machine at work, in weeks 33–35 for XRP/XBT against ADA/XBT. The spread is of order $$10^{-6}$$ XBT per unit, and the $$\pm 2$$ and $$\pm 1$$ bands drift with the rolling mean. At first sight it is just a bunch of wiggly lines. Now we know what every one of them does.
+[Figure 27](#figure-27) shows the whole machine at work, in weeks 33–35 for XRP/XBT against ADA/XBT. The spread is of order $$10^{-6}$$ XBT per unit, and the $$\pm 2$$ and $$\pm 1$$ bands drift with the rolling mean. At first sight it is just a bunch of wiggly lines. Now we know what every one of them does.
 
 ## So, are we rich now? {#so-are-we-rich-now}
 
