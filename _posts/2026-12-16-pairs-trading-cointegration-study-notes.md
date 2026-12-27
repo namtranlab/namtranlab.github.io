@@ -1716,8 +1716,6 @@ The first $$LR$$ is already below its line, so $$r = 0$$: no stationary spread a
 
 ## How fast does it come back? The half-life {#how-fast-does-it-come-back-the-half-life}
 
-(In the paper: §5.2.)
-
 Say a spread has passed the tests, so we trust that it comes back. But how fast? A spread that needs a year is no use to someone who trades it for one week. The answer is one number, the **half-life**: the time a gap needs to shrink by half. The paper uses it twice, to pick the spread that comes back fastest and to set the window of the z-score.
 
 ### Half-life from the DF regression
