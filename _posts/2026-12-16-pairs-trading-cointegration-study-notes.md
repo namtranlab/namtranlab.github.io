@@ -2022,30 +2022,7 @@ $$
 
 The gap decays exponentially. Nice and quiet. Now the same method on the real equation, with the kicks switched back on.
 
-**Now for real: solving (49).** Multiply by $$e^{\theta t}$$ again. But careful, with noise we must first check the product rule. In discrete steps, the change of a product is exact: $$\Delta(XY) = X\,\Delta Y + Y\,\Delta X + \Delta X\,\Delta Y$$. In school we throw away the last term, because it is a product of two tiny things. With noise, that can go wrong. $$(dW)^2 = dt$$, so a product of two kicks is as large as a $$dt$$ term, while $$dt\,dW$$ and $$(dt)^2$$ are negligible. Itô's product rule keeps it: $$d(XY) = X\,dY + Y\,dX + dX\,dY$$, and $$dX\,dY$$ survives only when both factors carry a $$dW$$.
-
-**In code:** add up both kinds of products over one hour. Here $$X = e^{\theta t}$$ is smooth.
-
-{% details Code: products of small changes %}
-
-```python
-rng = np.random.default_rng(28)
-for bars in (10, 1000, 100_000):
-    dW = rng.normal(0, 1, bars) / np.sqrt(bars)      # one hour of kicks
-    dX = np.diff(np.exp(0.03 * np.linspace(0, 1, bars + 1)))  # smooth
-    print(f"{bars:7,} bars:  sum of dX dW {abs(np.sum(dX * dW)):.4f}"
-          f"   sum of dW dW {np.sum(dW * dW):.4f}")
-```
-
-{% enddetails %}
-
-```text
-     10 bars:  sum of dX dW 0.0018   sum of dW dW 0.4523
-  1,000 bars:  sum of dX dW 0.0000   sum of dW dW 0.9850
-100,000 bars:  sum of dX dW 0.0000   sum of dW dW 0.9898
-```
-
-With a smooth factor the extra term vanishes. With two random factors it stays near 1 and refuses to go away. That is $$(dW)^2 = dt$$.
+**Now for real: solving (49).** Multiply by $$e^{\theta t}$$ again. But careful, with noise we must first check the product rule. In discrete steps, the change of a product is exact: $$\Delta(XY) = X\,\Delta Y + Y\,\Delta X + \Delta X\,\Delta Y$$. Itô's product rule keeps the last term: $$d(XY) = X\,dY + Y\,dX + dX\,dY$$. The term $$dX\,dY$$ survives only when both factors carry a $$dW$$, because $$(dW)^2 = dt$$.
 
 In our case, $$X = e^{\theta t}$$ and $$Y = S_t$$, with
 
