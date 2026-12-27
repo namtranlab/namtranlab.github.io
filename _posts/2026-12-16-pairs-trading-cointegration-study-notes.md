@@ -1799,17 +1799,17 @@ plt.show()
 
 {% enddetails %}
 
-**How many half-lives does the test need?** The DF test can only notice a pull by watching the spread come back, again and again. What counts is how many half-lives fit in the sample. With only a few of them, the spread comes back a handful of times, and a random walk also does that by luck. This is the secret behind [Figure 5](#figure-5).
+**How many half-lives does the test need?** The DF test can only notice a pull by watching the spread come back, again and again. What counts is how many half-lives fit in the sample, $$n/k_{1/2}$$ for $$n$$ steps. With only a few of them, the spread comes back a handful of times, and a random walk also does that by luck. This is the secret behind [Figure 5](#figure-5).
 
-The size of the t-value shows it. From the DF section we have
+The plan: calculate the typical $$\tau$$ for a given number of half-lives, then turn it around. We know the $$\tau$$ that we need, the 1% line of −2.58, so we can solve for the number of half-lives. From the DF section we have
 
 $$
 \tau = \frac{\hat b}{SE},\qquad SE = \frac{\sigma}{\sqrt{\sum_t S_{t-1}^2}} \qquad (43)
 $$
 
-$$\tau$$ is large when the spread spends a lot of time away from 0. We need the size of $$\sum_t S_{t-1}^2$$, and that takes three small steps.
+We want to calculate $$\tau$$ from the pull $$b$$ and the number of steps $$n$$ alone. The missing piece in (43) is the sum $$\sum_t S_{t-1}^2$$. For a spread with mean 0, the average of $$S_{t-1}^2$$ is about the variance $$V$$ of the spread, so the sum is about $$nV$$. That takes three small steps: find $$V$$, simplify it for a weak pull, and go from $$V$$ to the sum.
 
-**First, the variance of a stationary spread.** Measure the spread from its level, so its mean is 0, and take the variance of both sides of $$S_t = \phi_1 S_{t-1} + \varepsilon_t$$. The kick $$\varepsilon_t$$ is brand new, so it knows nothing about $$S_{t-1}$$, and independent variances simply add:
+**First, the variance of a stationary spread.** Measure the spread from its level, so its mean is 0, and take the variance of both sides of $$S_t = \phi_1 S_{t-1} + \varepsilon_t$$:
 
 $$
 \operatorname{Var}(S_t) = \phi_1^2\,\operatorname{Var}(S_{t-1}) + \sigma^2 \qquad (44)
@@ -1889,7 +1889,9 @@ Here is the formula against the simulation of [Figure 5](#figure-5) ($$n = 500$$
 | 0.97 | 23 | 22 | −2.7 | −2.8 | 67% |
 | 0.95 | 13.5 | 37 | −3.6 | −3.6 | 99% |
 
-Why bother with a formula when we can simulate? Because it also works for cases that nobody simulated: other pairs, windows and bar sizes. Count the half-lives, get the typical $$\tau$$, and compare it with the line. The typical $$\tau$$ reaches the 1% line (−2.58) when $$0.59\sqrt{\text{half-lives}} = 2.58$$, at about 19 half-lives, where we catch about half of the real spreads. So a pair needs **about 20 half-lives** in the formation window to have a fair chance, and more to be caught almost always.
+Why bother with a formula when we can simulate? Because it also works for cases that nobody simulated: other pairs, windows and bar sizes. Count the half-lives, get the typical $$\tau$$, and compare it with the line.
+
+**Now turn it around.** The typical $$\tau$$ should reach the 1% line, −2.58. So $$0.59\sqrt{\text{half-lives}} = 2.58$$, which gives $$(2.58/0.59)^2 \approx 19$$ half-lives. There we catch about half of the real spreads. So a pair needs **about 20 half-lives** in the formation window to have a fair chance, and more to be caught almost always.
 
 That was for a given spread. A pair that we fit ourselves has to beat the stricter Engle-Granger line, −3.90 at 1%, and $$0.59\sqrt{\text{half-lives}} = 3.90$$ gives about 44 half-lives. Fitting also makes a real spread look a little tidier, which helps, so the true number is somewhat lower. Roughly, a fitted pair needs about twice as many half-lives, around 40.
 
