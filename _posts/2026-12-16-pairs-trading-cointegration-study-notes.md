@@ -1974,13 +1974,11 @@ $$
 
 **The pull part** is our regression (40) in a nicer suit: $$\theta\mu\,\Delta t - \theta\Delta t\,S = a + b\,S$$ gives $$b = -\theta\,\Delta t$$ and $$a = \theta\mu\,\Delta t$$. The two models are the same. OU only writes the per-bar numbers as a rate times $$\Delta t$$.
 
-**The kick part: the Wiener process.** How does $$dW_t$$ in (49) become $$\sqrt{\Delta t}$$ in (50)? The Wiener process $$W_t$$ is the running sum of many small, independent, random kicks, and $$dW_t$$ is its change during $$dt$$. Over one bar, the change is $$\Delta W = W_{t+\Delta t} - W_t$$.
+**The kick part: the Wiener process.** How does $$dW_t$$ in (49) become $$\sqrt{\Delta t}$$ in (50)? The Wiener process $$W_t$$ is the running sum of many small, independent, random kicks, and $$dW_t$$ is its change during $$dt$$. Over one bar, the change is $$\Delta W = W_{t+\Delta t} - W_t$$. The old kicks are in both terms and cancel, so $$\Delta W$$ is the sum of the new kicks in this bar.
 
-**The math.** Take two independent kicks of size $$s$$ and square their sum: $$(k_1 + k_2)^2 = k_1^2 + k_2^2 + 2k_1k_2$$. Now take the average. The first two terms give $$s^2$$ each. The last one gives 0, because $$k_2$$ goes up or down whatever $$k_1$$ did. So the variance of the sum is $$2s^2$$, and its size is the square root of that, $$\sqrt2\,s$$, not $$2s$$. The variances add, not the sizes.
+**The math.** Say the bar has two independent kicks of size $$s$$, so $$\Delta W = k_1 + k_2$$. Square it: $$(k_1 + k_2)^2 = k_1^2 + k_2^2 + 2k_1k_2$$. Now take the average. The first two terms give $$s^2$$ each. The last one gives 0, because $$k_2$$ goes up or down whatever $$k_1$$ did. So the variance of the sum is $$2s^2$$, and its size is the square root of that, $$\sqrt2\,s$$, not $$2s$$. The variances add, not the sizes.
 
-The same happens with time. Twice the time gives twice the variance, and $$W$$ is defined such that $$\operatorname{Var}(\Delta W) = \Delta t$$. Its size is again the square root, $$\sqrt{\Delta t}$$. So the kick $$\sigma\,\Delta W$$ has size $$\sigma\sqrt{\Delta t}$$, as in (50).
-
-**In words.** More time means more kicks, but also more cancelling. So the size grows more slowly than the time. Take one hour, with variance 1, and cut it into four quarters. Each quarter has variance 1/4, because the four add up to 1. So the kick of one quarter has size $$\sqrt{1/4} = 1/2$$, not 1/4.
+The same happens with time. Twice the time means twice as many kicks, so twice the variance, and $$W$$ is defined such that $$\operatorname{Var}(\Delta W) = \Delta t$$. Its size is again the square root, $$\sqrt{\Delta t}$$. So the kick $$\sigma\,\Delta W$$ has size $$\sigma\sqrt{\Delta t}$$, as in (50).
 
 What goes wrong with another power of $$\Delta t$$? Suppose one kick over a step $$\Delta t$$ has size $$\Delta t^{\,q}$$. Over a time $$T$$ there are $$T/\Delta t$$ independent kicks, and their variances add:
 
