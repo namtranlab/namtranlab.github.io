@@ -22,7 +22,6 @@ toc:
   - name: "How fast does it come back? The half-life"
   - name: "When to bet? The trading strategy"
   - name: "Is there any money in it? The results"
-  - name: "So, are we rich now?"
   - name: "References"
 
 _styles: >
@@ -2310,8 +2309,6 @@ The signal uses only $$Z_{t-1}$$ and $$Z_{t-2}$$, and the order is placed at $$t
 
 ## Is there any money in it? The results {#is-there-any-money-in-it-the-results}
 
-(In the paper: §7–8.)
-
 The moment of truth. Did the strategy make money? Is the result real? And where did the money come from?
 
 The short answer: yes, it made money within the sample, and the result is well above noise. But much of the profit is maker rebates, small gifts from the exchange, and not trading. With taker fees instead, every version loses money.
@@ -2541,16 +2538,6 @@ About 2,200 XBT of maker volume on about 1 XBT of capital is roughly 56 XBT trad
 </figure>
 
 Which coins did the work? Scenario 2's profit by contract, read from the end of [Figure 22](#figure-22) (±0.01 XBT): TRX 0.41, ADA 0.37, XRP 0.29, ETH future 0.19, ETH perpetual 0.11, BCH 0.08, LTC 0.04, XBT perpetual −0.02, EOS −0.04. The sum is 1.43 (reported 1.44). TRX, ADA and XRP give 1.07 XBT, about 74% of the total.
-
-## So, are we rich now? {#so-are-we-rich-now}
-
-Not yet :) But here is what to take home:
-
-- **The idea works on paper.** The method finds real mean reversion in crypto spreads.
-- **The fees decide.** The paper's profit depends on maker rebates and on optimistic limit-order fills.
-- **It is very easy to fool yourself.** Fit first and test with the wrong table. Pick the best of 28. Peek at the next kick. Each of these finds something that is not there.
-
-A fair test needs taker costs, realistic fills and out-of-sample data (prices that the fit has not seen). That is the next step: a walk-forward backtest. Wish us luck. Or better, wish us a result that does not need any.
 
 ## References {#references}
 
