@@ -37,6 +37,29 @@ _styles: >
   .chapter-arrow.open { transform: rotate(180deg); }
   .chapter-body { display: none; padding: 1.25rem 1.5rem 1.5rem; border-top: 0.5px solid #e0e0e0; }
   .chapter-body.open { display: block; }
+  .chapter-subtitle { line-height: 1.45; }
+  /* ── Fluid page grid for this post: the text column grows with the window (up to 960px)
+        instead of jumping between the theme's fixed 472 / 580 / 864px steps ── */
+  d-title, d-byline, d-article, d-appendix, distill-appendix, d-footnote-list, d-citation-list {
+    grid-template-columns: [screen-start] minmax(16px, 1fr) [page-start kicker-start middle-start text-start] minmax(0, 960px) [text-end middle-end page-end kicker-end gutter-start gutter-end] minmax(16px, 1fr) [screen-end] !important;
+    grid-column-gap: 0 !important;
+  }
+  @media (max-width: 1279px) {
+    d-article d-contents { display: block; grid-column: text; grid-row: auto; width: auto; justify-self: stretch; padding: 0.5em 2em; margin-bottom: 1em; border: 1px solid var(--global-divider-color); }
+    d-article d-contents nav { grid-column: none; }
+  }
+  @media (max-width: 767px) {
+    .chapter-body table { display: block; overflow-x: auto; }
+  }
+  @media (min-width: 1280px) {
+    d-title, d-byline, d-article, d-appendix, distill-appendix, d-footnote-list, d-citation-list {
+      grid-template-columns: [screen-start] minmax(16px, 1fr) [page-start kicker-start middle-start] 210px [kicker-end text-start] minmax(0, 960px) [text-end middle-end page-end gutter-start gutter-end] minmax(16px, 1fr) [screen-end] !important;
+      grid-column-gap: 24px !important;
+    }
+    d-article d-contents { grid-column: 2 / 3; grid-row: 1 / span 16; display: block; width: auto; justify-self: stretch; padding: 0 1em 0 0; }
+  }
+  /* ── Long display equations scroll sideways instead of being clipped ── */
+  .chapter-body mjx-container[display="true"] { max-width: 100%; min-width: 0 !important; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
   /* ── Shared content styles ── */
   .note-abstract { background: #f0f4ff; border-left: 4px solid #5b7de8; padding: 0.9rem 1.1rem; margin: 1rem 0 1.5rem 0; border-radius: 0 6px 6px 0; font-style: italic; color: #333; }
   .example-block { background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 6px; padding: 0.85rem 1.1rem; margin: 0.75rem 0; }
